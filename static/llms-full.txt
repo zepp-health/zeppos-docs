@@ -11910,7 +11910,7 @@ createSysTimer(false, 5000, () => {
 ### Import
 
 ```js
-import TransferFile from "@zos/ble/TransferFile"
+import TransferFile from '@zos/ble/TransferFile'
 ```
 
 > Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
@@ -11931,7 +11931,7 @@ getInbox(): Inbox
 
 | Property    | Type                                                                           | Description                                            | API_LEVEL |
 | ----------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ | --------- |
-| getNextFile | `() => FileObject`                                              | Return `FileObject` to receive the file object         | 3.0       |
+| getNextFile | `() => FileObject&#124;undefined`                               | Return `FileObject` to receive the file object         | 3.0       |
 | on          | `(eventName: InboxEventName, callback: () => void) => void` | Listening event, event name reference `InboxEventName` | 3.0       |
 
 #### FileObject
@@ -11982,7 +11982,7 @@ getInbox(): Inbox
 | Property  | Type                             | Description                                       | API_LEVEL |
 | --------- | -------------------------------- | ------------------------------------------------- | --------- |
 | type      | `'readyStateChanged'` | Event type, value is ` readyStateChanged` string  | 3.0       |
-| date      | `ChangeEventData`     | Event data object, see `ChangeEventData` for type | 3.0       |
+| data      | `ChangeEventData`     | Event data object, see `ChangeEventData` for type | 3.0       |
 | timestamp | `number`              | UTC timestamp of the event, in milliseconds       | 3.0       |
 
 #### ChangeEventData
@@ -12002,7 +12002,7 @@ getInbox(): Inbox
 | Property  | Type                           | Description                                         | API_LEVEL |
 | --------- | ------------------------------ | --------------------------------------------------- | --------- |
 | type      | `'progress'`        | Event type, value is `progress` string              | 3.0       |
-| date      | `ProgressEventData` | Event data object, see `ProgressEventData` for type | 3.0       |
+| data      | `ProgressEventData` | Event data object, see `ProgressEventData` for type | 3.0       |
 | timestamp | `number`            | UTC timestamp at the time of the event              | 3.0       |
 
 #### ProgressEventData
@@ -12036,22 +12036,23 @@ const inbox = transferFile.getInbox()
 
 Page({
   onInit() {
-    inbox.on('NEWFILE', function() {
+    inbox.on('NEWFILE', function () {
       const fileObject = inbox.getNextFile()
+      if (!fileObject) return
       fileObject.on('progress', (event) => {
-        console.log("progress total size",  event.data.fileSize)
-        console.log("progress total size",  event.data.loadedSize)
+        console.log('progress total size', event.data.fileSize)
+        console.log('progress total size', event.data.loadedSize)
       })
 
       fileObject.on('change', (event) => {
         if (event.data.readyState === 'transferred') {
           console.log('transfered file success')
-        } else (event.data.readyState === 'error') {
-          console.log('error')
+        } else if (event.data.readyState === 'error') {
+          console.log('transfer failed')
         }
       })
     })
-  }
+  },
 })
 
 // Send File
@@ -12061,21 +12062,21 @@ const outbox = transferFile.getOutbox()
 
 Page({
   onInit() {
-    const fileObject = outbox.enqueueFile("assets://logo.png", { test: 1})
+    const fileObject = outbox.enqueueFile('assets://logo.png', { test: 1 })
 
     fileObject.on('progress', (event) => {
-      console.log("progress total size",  event.data.fileSize)
-      console.log("progress total size",  event.data.loadedSize)
+      console.log('progress total size', event.data.fileSize)
+      console.log('progress total size', event.data.loadedSize)
     })
 
-    file.on('change', (event) => {
+    fileObject.on('change', (event) => {
       if (event.data.readyState === 'transferred') {
         console.log('transfered file success')
-      } else (event.data.readyState === 'error') {
-        console.log('error')
+      } else if (event.data.readyState === 'error') {
+        console.log('transfer failed')
       }
     })
-  }
+  },
 })
 ```
 
