@@ -39,19 +39,17 @@ Create UI widgets.
 
 ## Widget Display Level
 
-The watch face has three states: screen off, normal display, and editable.
+Set `show_level` when creating a widget to specify which watch face states display it.
 
-You can set the widget display level when creating widgets.
-
-| State | Property |
-| -------- | --------------------------- |
-| Normal Display | hmUI.show_level.ONLY_NORMAL |
-| Screen Off | hmUI.show_level.ONAL_AOD |
-| Edit | hmUI.show_level.ONLY_EDIT |
+| State                   | Property                      |
+| ----------------------- | ----------------------------- |
+| Normal display          | `hmUI.show_level.ONLY_NORMAL` |
+| Always-on display (AOD) | `hmUI.show_level.ONLY_AOD`    |
+| Edit mode               | `hmUI.show_level.ONLY_EDIT`   |
 
 ### Example Code
 
-The display level must be passed when creating the widget to take effect
+Use `|` to display the widget in both normal display and AOD.
 
 ```js
 const widget = hmUI.createWidget(hmUI.widget.IMG, {
@@ -61,7 +59,6 @@ const widget = hmUI.createWidget(hmUI.widget.IMG, {
   h: 136,
   alpha: 100,
   src: 'a.png',
-  // Only displayed in normal watchface and screen-off states, not created in editable state
-  show_level: hmUI.show_level.ONLY_NORMAL | hmUI.show_level.ONAL_AOD
+  show_level: hmUI.show_level.ONLY_NORMAL | hmUI.show_level.ONLY_AOD
 })
 ```
