@@ -21,7 +21,7 @@ getInbox(): Inbox
 
 | 属性        | 类型                                                                           | 说明                                    | API_LEVEL |
 | ----------- | ------------------------------------------------------------------------------ | --------------------------------------- | --------- |
-| getNextFile | <code>() =&#62; FileObject</code>                                              | 返回 `FileObject` 接收文件对象          | 3.0       |
+| getNextFile | <code>() =&#62; FileObject&#124;undefined</code>                               | 返回 `FileObject` 接收文件对象          | 3.0       |
 | on          | <code>(eventName: InboxEventName, callback: () =&#62; void) =&#62; void</code> | 监听事件，事件名称参考 `InboxEventName` | 3.0       |
 
 #### FileObject
@@ -72,7 +72,7 @@ getInbox(): Inbox
 | 属性      | 类型                             | 说明                                      | API_LEVEL |
 | --------- | -------------------------------- | ----------------------------------------- | --------- |
 | type      | <code>'readyStateChanged'</code> | 事件类型，值为 `readyStateChanged` 字符串 | 3.0       |
-| date      | <code>ChangeEventData</code>     | 事件数据对象，类型见 `ChangeEventData`    | 3.0       |
+| data      | <code>ChangeEventData</code>     | 事件数据对象，类型见 `ChangeEventData`    | 3.0       |
 | timestamp | <code>number</code>              | 事件发生时的 UTC 时间戳，单位毫秒         | 3.0       |
 
 #### ChangeEventData
@@ -92,7 +92,7 @@ getInbox(): Inbox
 | 属性      | 类型                           | 说明                                     | API_LEVEL |
 | --------- | ------------------------------ | ---------------------------------------- | --------- |
 | type      | <code>'progress'</code>        | 事件类型，值为 `progress` 字符串         | 3.0       |
-| date      | <code>ProgressEventData</code> | 事件数据对象，类型见 `ProgressEventData` | 3.0       |
+| data      | <code>ProgressEventData</code> | 事件数据对象，类型见 `ProgressEventData` | 3.0       |
 | timestamp | <code>number</code>            | 事件发生时的 UTC 时间戳                  | 3.0       |
 
 #### ProgressEventData
@@ -120,53 +120,54 @@ getOutbox(): Outbox
 
 ```js
 // Receiving File
-import TransferFile from "@zos/ble/TransferFile"
+import TransferFile from '@zos/ble/TransferFile'
 
 const transferFile = new TransferFile()
 const inbox = transferFile.getInbox()
 
 Page({
   onInit() {
-    inbox.on('NEWFILE', function() {
+    inbox.on('NEWFILE', function () {
       const fileObject = inbox.getNextFile()
+      if (!fileObject) return
       fileObject.on('progress', (event) => {
-        console.log("progress total size",  event.data.fileSize)
-        console.log("progress total size",  event.data.loadedSize)
+        console.log('progress total size', event.data.fileSize)
+        console.log('progress total size', event.data.loadedSize)
       })
 
       fileObject.on('change', (event) => {
         if (event.data.readyState === 'transferred') {
           console.log('transfered file success')
-        } else (event.data.readyState === 'error') {
-          console.log('error')
+        } else if (event.data.readyState === 'error') {
+          console.log('transfer failed')
         }
       })
     })
-  }
+  },
 })
 
 // Send File
-import TransferFile from "@zos/ble/TransferFile"
+import TransferFile from '@zos/ble/TransferFile'
 
 const transferFile = new TransferFile()
 const outbox = transferFile.getOutbox()
 
 Page({
   onInit() {
-    const fileObject = outbox.enqueueFile("assets://logo.png", { test: 1})
+    const fileObject = outbox.enqueueFile('assets://logo.png', { test: 1 })
 
     fileObject.on('progress', (event) => {
-      console.log("progress total size",  event.data.fileSize)
-      console.log("progress total size",  event.data.loadedSize)
+      console.log('progress total size', event.data.fileSize)
+      console.log('progress total size', event.data.loadedSize)
     })
 
-    file.on('change', (event) => {
+    fileObject.on('change', (event) => {
       if (event.data.readyState === 'transferred') {
         console.log('transfered file success')
-      } else (event.data.readyState === 'error') {
-        console.log('error')
+      } else if (event.data.readyState === 'error') {
+        console.log('transfer failed')
       }
     })
-  }
+  },
 })
 ```

@@ -5,41 +5,48 @@ sidebar_label: Editable watchface
 
 ## Editable Widget
 
-| Value                             | Description                                              |
-| --------------------------------- | -------------------------------------------------------- |
-| hmUI.data_type.BATTERY            | Electricity                                              |
-| hmUI.data_type.STEP               | Current Step Count                                       |
-| hmUI.data_type.STEP_TARGET        | Target number of steps                                   |
-| hmUI.data_type.CAL                | Current Calories                                         |
-| hmUI.data_type.CAL_TARGET         | Target Calories                                          |
-| hmUI.data_type.HEART              | Current heart rate                                       |
-| hmUI.data_type.PAI_DAILY          | Today PAI                                                |
-| hmUI.data_type.PAI_WEEKLY         | Total PAI                                                |
-| hmUI.data_type.DISTANCE           | Distance                                                 |
-| hmUI.data_type.STAND              | Current stand                                            |
-| hmUI.data_type.STAND_TARGET       | Target stand                                             |
-| hmUI.data_type.WEATHER_CURRENT    | Current temperature                                      |
-| hmUI.data_type.WEATHER_LOW        | Current low temperature                                  |
-| hmUI.data_type.WEATHER_HIGH       | Current high temperature                                 |
-| hmUI.data_type.UVI                | Ultraviolet light                                        |
-| hmUI.data_type.AQI                | Air Quality (only available in Chinese mainland)                                              |
-| hmUI.data_type.HUMIDITY           | Humidity                                                 |
-| hmUI.data_type.FAT_BURNING        | Fat Burning                                              |
-| hmUI.data_type.FAT_BURNING_TARGET | Fat Burning Goals                                        |
-| hmUI.data_type.SUN_CURRENT        | Sunrise and sunset will be displayed according to the time |
-| hmUI.data_type.SUN_RISE           | Sunrise                                                  |
-| hmUI.data_type.SUN_SET            | Sunset                                                   |
-| hmUI.data_type.WIND               | Wind Power                                               |
-| hmUI.data_type.STRESS             | Pressure                                                 |
-| hmUI.data_type.SPO2               | Blood oxygen                                             |
-| hmUI.data_type.BODY_TEMP          | Temperature                                              |
-| hmUI.data_type.ALTIMETER          | Pneumatic pressure                                       |
-| hmUI.data_type.MOON               | Moon phase. Only progress is supported                   |
-| hmUI.data_type.FLOOR              | Climbing a building                                      |
-| hmUI.data_type.ALARM_CLOCK        | Alarm Clock                                              |
-| hmUI.data_type.COUNT_DOWN         | Countdown                                                |
-| hmUI.data_type.STOP_WATCH         | Stopwatch                                                |
-| hmUI.data_type.SLEEP              | Sleep                                                    |
+Use `hmUI.edit_type` to set the available options (`optional_types`) and the default option (`default_type`).
+
+| Value                            | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `hmUI.edit_type.STEP`            | Steps                                         |
+| `hmUI.edit_type.BATTERY`         | Battery level                                 |
+| `hmUI.edit_type.HEART`           | Heart rate                                    |
+| `hmUI.edit_type.CAL`             | Calories                                      |
+| `hmUI.edit_type.PAI`             | Daily PAI, retained for compatibility         |
+| `hmUI.edit_type.PAI_DAILY`       | Daily PAI                                     |
+| `hmUI.edit_type.PAI_WEEKLY`      | Weekly PAI                                    |
+| `hmUI.edit_type.BIO_CHARGE`      | BioCharge                                     |
+| `hmUI.edit_type.DISTANCE`        | Distance                                      |
+| `hmUI.edit_type.AQI`             | Air quality, available only in mainland China |
+| `hmUI.edit_type.HUMIDITY`        | Humidity                                      |
+| `hmUI.edit_type.UVI`             | Ultraviolet data                              |
+| `hmUI.edit_type.DATE`            | Date                                          |
+| `hmUI.edit_type.WEEK`            | Day of the week                               |
+| `hmUI.edit_type.WEATHER`         | Weather                                       |
+| `hmUI.edit_type.TEMPERATURE`     | Temperature                                   |
+| `hmUI.edit_type.WEATHER_CURRENT` | Current temperature                           |
+| `hmUI.edit_type.WEATHER_HIGH`    | High temperature                              |
+| `hmUI.edit_type.WEATHER_LOW`     | Low temperature                               |
+| `hmUI.edit_type.SUN`             | Sunrise and sunset                            |
+| `hmUI.edit_type.STAND`           | Stand count                                   |
+| `hmUI.edit_type.SUN_RISE`        | Sunrise                                       |
+| `hmUI.edit_type.SUN_SET`         | Sunset                                        |
+| `hmUI.edit_type.WIND`            | Wind level                                    |
+| `hmUI.edit_type.WIND_DIRECTION`  | Wind direction                                |
+| `hmUI.edit_type.SPO2`            | Blood oxygen                                  |
+| `hmUI.edit_type.STRESS`          | Stress                                        |
+| `hmUI.edit_type.FAT_BURN`        | Fat-burning duration                          |
+| `hmUI.edit_type.FLOOR`           | Floors climbed                                |
+| `hmUI.edit_type.ALTIMETER`       | Air pressure                                  |
+| `hmUI.edit_type.BODY_TEMP`       | Body temperature                              |
+| `hmUI.edit_type.MOON`            | Moon phase                                    |
+| `hmUI.edit_type.APP_PAI`         | Reserved                                      |
+| `hmUI.edit_type.COUNT_DOWN`      | Countdown                                     |
+| `hmUI.edit_type.STOP_WATCH`      | Stopwatch                                     |
+| `hmUI.edit_type.SLEEP`           | Sleep duration                                |
+| `hmUI.edit_type.ALARM_CLOCK`     | Alarm clock                                   |
+| `hmUI.edit_type.ALTITUDE`        | Altitude                                      |
 
 ## Levels
 
@@ -51,7 +58,7 @@ sidebar_label: Editable watchface
 
 `getProperty(hmUI.prop.CURRENT_TYPE)`
 
-Calling this property returns the `type` type selected by the current user Use this `type` to draw different components.
+This property returns the `type` of the selected option. For a built-in option, compare it with the corresponding `hmUI.edit_type` value.
 
 ```js
 const groupX = 153
@@ -76,10 +83,10 @@ editGroup = hmUI.createWidget(hmUI.widget.WATCHFACE_EDIT_GROUP, {
 })
 const editType = editGroup.getProperty(hmUI.prop.CURRENT_TYPE)
 switch (editType) {
-  case hmUI.data_type.HEART:
+  case hmUI.edit_type.HEART:
     this.drawHeartWidget(groupX, groupY)
     break
-  case hmUI.data_type.BATTERY:
+  case hmUI.edit_type.BATTERY:
     break
 }
 //100%mask

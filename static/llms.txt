@@ -260,7 +260,7 @@ Per-module enhanced references are available at `/llms/@zos-{module}.md`. Each m
 
 ### @zos/transfer-file — File Transfer
 
-- [transferFile](https://docs.zepp.com/docs/reference/device-app-api/newAPI/transfer-file/transferFile/): Transfer file to side service
+- [TransferFile](https://docs.zepp.com/docs/reference/device-app-api/newAPI/transfer-file/TransferFile/): Transfer file to side service
 
 ### @zos/utils — Utilities
 

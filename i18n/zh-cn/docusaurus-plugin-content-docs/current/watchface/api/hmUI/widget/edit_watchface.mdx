@@ -5,39 +5,48 @@ sidebar_label: 可编辑表盘
 
 ## 可编辑 Widget
 
-| 值                            | 说明             |
-| ----------------------------- | ---------------- |
-| hmUI.edit_type.STEP           | 步数             |
-| hmUI.edit_type.BATTERY        | 电量             |
-| hmUI.edit_type.HEART          | 心率             |
-| hmUI.edit_type.CAL            | 消耗             |
-| hmUI.edit_type.PAI            | PAI              |
-| hmUI.edit_type.DISTANCE       | 距离             |
-| hmUI.edit_type.AQI            | 空气质量（仅在中国大陆支持）         |
-| hmUI.edit_type.HUMIDITY       | 湿度             |
-| hmUI.edit_type.UVI            | 紫外线           |
-| hmUI.edit_type.DATE           | 日期             |
-| hmUI.edit_type.WEEK           | 星期             |
-| hmUI.edit_type.WEATHER        | 天气             |
-| hmUI.edit_type.TEMPERATURE    | 温度             |
-| hmUI.edit_type.SUN            | 日出日落         |
-| hmUI.edit_type.STAND          | 站立             |
-| hmUI.edit_type.SUN_RISE       | 日出             |
-| hmUI.edit_type.SUN_SET        | 日落             |
-| hmUI.edit_type.WIND           | 风力             |
-| hmUI.edit_type.WIND_DIRECTION | 风向             |
-| hmUI.edit_type.SPO2           | 血氧             |
-| hmUI.edit_type.STRESS         | 压力             |
-| hmUI.edit_type.FAT_BURN       | 燃脂             |
-| hmUI.edit_type.FLOOR          | 爬楼             |
-| hmUI.edit_type.ALTIMETER      | 压强             |
-| hmUI.edit_type.BODY_TEMP      | 温度             |
-| hmUI.edit_type.MOON           | 月相             |
-| hmUI.edit_type.APP_PAI        | APP_PAI 暂时无用 |
-| hmUI.edit_type.COUNT_DOWN     | 倒计时           |
-| hmUI.edit_type.STOP_WATCH     | 秒表             |
-| hmUI.edit_type.SLEEP          | 睡眠             |
-| hmUI.edit_type.ALARM_CLOCK    | 闹钟             |
+使用 `hmUI.edit_type` 设置可选类型（`optional_types`）和默认类型（`default_type`）。
+
+| 值                               | 说明                     |
+| -------------------------------- | ------------------------ |
+| `hmUI.edit_type.STEP`            | 步数                     |
+| `hmUI.edit_type.BATTERY`         | 电量                     |
+| `hmUI.edit_type.HEART`           | 心率                     |
+| `hmUI.edit_type.CAL`             | 消耗热量                 |
+| `hmUI.edit_type.PAI`             | 每日 PAI，保留用于兼容   |
+| `hmUI.edit_type.PAI_DAILY`       | 每日 PAI                 |
+| `hmUI.edit_type.PAI_WEEKLY`      | 每周 PAI                 |
+| `hmUI.edit_type.BIO_CHARGE`      | 身体电量                 |
+| `hmUI.edit_type.DISTANCE`        | 距离                     |
+| `hmUI.edit_type.AQI`             | 空气质量，仅中国大陆可用 |
+| `hmUI.edit_type.HUMIDITY`        | 湿度                     |
+| `hmUI.edit_type.UVI`             | 紫外线数据               |
+| `hmUI.edit_type.DATE`            | 日期                     |
+| `hmUI.edit_type.WEEK`            | 星期                     |
+| `hmUI.edit_type.WEATHER`         | 天气                     |
+| `hmUI.edit_type.TEMPERATURE`     | 温度                     |
+| `hmUI.edit_type.WEATHER_CURRENT` | 当前温度                 |
+| `hmUI.edit_type.WEATHER_HIGH`    | 最高温度                 |
+| `hmUI.edit_type.WEATHER_LOW`     | 最低温度                 |
+| `hmUI.edit_type.SUN`             | 日出日落                 |
+| `hmUI.edit_type.STAND`           | 站立次数                 |
+| `hmUI.edit_type.SUN_RISE`        | 日出                     |
+| `hmUI.edit_type.SUN_SET`         | 日落                     |
+| `hmUI.edit_type.WIND`            | 风力                     |
+| `hmUI.edit_type.WIND_DIRECTION`  | 风向                     |
+| `hmUI.edit_type.SPO2`            | 血氧                     |
+| `hmUI.edit_type.STRESS`          | 压力                     |
+| `hmUI.edit_type.FAT_BURN`        | 燃脂时间                 |
+| `hmUI.edit_type.FLOOR`           | 爬楼                     |
+| `hmUI.edit_type.ALTIMETER`       | 气压                     |
+| `hmUI.edit_type.BODY_TEMP`       | 体温                     |
+| `hmUI.edit_type.MOON`            | 月相                     |
+| `hmUI.edit_type.APP_PAI`         | 保留值                   |
+| `hmUI.edit_type.COUNT_DOWN`      | 倒计时                   |
+| `hmUI.edit_type.STOP_WATCH`      | 秒表                     |
+| `hmUI.edit_type.SLEEP`           | 睡眠时长                 |
+| `hmUI.edit_type.ALARM_CLOCK`     | 闹钟                     |
+| `hmUI.edit_type.ALTITUDE`        | 海拔高度                 |
 
 ## 层级
 
@@ -49,7 +58,7 @@ sidebar_label: 可编辑表盘
 
 `getProperty(hmUI.prop.CURRENT_TYPE)`
 
-调用此属性会返回当前用户选择 `type` 类型 使用此 `type` 来绘制不同的组件
+此属性返回当前选项的 `type`。内置选项可与对应的 `hmUI.edit_type` 值比较。
 
 ```js
 const groupX = 153
@@ -74,10 +83,10 @@ editGroup = hmUI.createWidget(hmUI.widget.WATCHFACE_EDIT_GROUP, {
 })
 const editType = editGroup.getProperty(hmUI.prop.CURRENT_TYPE)
 switch (editType) {
-  case hmUI.data_type.HEART:
+  case hmUI.edit_type.HEART:
     this.drawHeartWidget(groupX, groupY)
     break
-  case hmUI.data_type.BATTERY:
+  case hmUI.edit_type.BATTERY:
     break
 }
 //100%mask
