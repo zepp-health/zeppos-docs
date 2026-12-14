@@ -10537,15 +10537,15 @@ for (let i = 0; i < tideData.count; i++) {
 
 | Method | Signature | Description | API_LEVEL | Permission |
 |--------|-----------|-------------|-----------|------------|
-| `getForecastWeather` | `getForecastWeather(): Weather.getForecastWeather.ForecastWeather` | Get weather forecast data | — | — |
+| `getForecast` | `getForecast(): Weather.getForecast.ForecastWeather` | Get weather forecast data | — | — |
 
 ### Method Details
 
-#### getForecastWeather
+#### getForecast
 
-- Signature: `getForecastWeather(): Weather.getForecastWeather.ForecastWeather`
+- Signature: `getForecast(): Weather.getForecast.ForecastWeather`
 - Description: Get weather forecast data
-- Returns: `Weather.getForecastWeather.ForecastWeather`
+- Returns: `Weather.getForecast.ForecastWeather`
 
 > **⚠️ Warning**
 >
@@ -10557,12 +10557,12 @@ Weather Forecasts sensor.
 
 ## Methods
 
-### getForecastWeather
+### getForecast
 
 Get weather forecast data
 
 ```ts
-getForecastWeather(): ForecastWeather
+getForecast(): ForecastWeather
 ```
 
 #### ForecastWeather
@@ -10645,10 +10645,10 @@ getForecastWeather(): ForecastWeather
 
 #### Sunset
 
-| Property | Type                | Description           | API_LEVEL |
-| -------- | ------------------- | --------------------- | --------- |
-| hour     | `number` | Sunrise time - hour   | 2.0       |
-| minute   | `number` | Sunrise time - minute | 2.0       |
+| Property | Type                | Description          | API_LEVEL |
+| -------- | ------------------- | -------------------- | --------- |
+| hour     | `number` | Sunset time - hour   | 2.0       |
+| minute   | `number` | Sunset time - minute | 2.0       |
 
 ## Example
 
