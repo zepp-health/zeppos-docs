@@ -11,10 +11,10 @@ sidebar_label: Vibrator 振动马达
 
 ### start
 
-开始振动，传入的 `option` 参数，只对此次振动生效，在 API_LEVEL 3.6 后支持传入震动场景数组
+开始振动，传入的 `option` 参数只对此次振动生效；在 API_LEVEL `3.6` 后支持传入自定义振动动作数组 `Array<Action>`，并可通过可选参数 `repeat`（范围 `0~8`，默认 `0`，仅传入 `Array<Action>` 时生效）指定额外重复次数。
 
 ```ts
-start(option?: Option | Array<Action>): void
+start(option?: Option | Array<Action>, repeat?: number): void
 ```
 
 #### Option
@@ -25,10 +25,16 @@ start(option?: Option | Array<Action>): void
 
 #### Action
 
-| 属性     | 类型                | 必填 | 默认值 | 说明         | API_LEVEL |
-| -------- | ------------------- | ---- | ------ | ------------ | --------- |
-| type     | <code>number</code> | 是   | -      | 震动场景类型 | 3.6       |
-| duration | <code>number</code> | 否   | -      | 震动持续时长 | 3.6       |
+| 属性     | 类型                | 必填 | 默认值 | 说明                                                                  | API_LEVEL |
+| -------- | ------------------- | ---- | ------ | --------------------------------------------------------------------- | --------- |
+| type     | <code>number</code> | 是   | -      | 振动场景类型，取值通过 `vibrator.getType()` 获取                      | 3.6       |
+| duration | <code>number</code> | 否   | -      | 振动或停顿持续时长，单位毫秒（ms），通常配合 `PAUSE` / `CONTINUOUS` 使用 | 3.6       |
+
+#### repeat
+
+| 类型                | 必填 | 默认值 | 说明                                                               | API_LEVEL |
+| ------------------- | ---- | ------ | ------------------------------------------------------------------ | --------- |
+| <code>number</code> | 否   | `0`    | 传入 `Array<Action>` 时的额外重复次数，取值范围 `0~8`（`0` 不重复） | 3.6       |
 
 #### 常量
 
@@ -118,4 +124,38 @@ vibrator.start()
 // set scene
 vibrator.setMode(VIBRATOR_SCENE_DURATION)
 vibrator.start()
+
+// API_LEVEL 3.6+：自定义振动动作数组
+const vibrateType = vibrator.getType()
+vibrator.start(
+  [
+    {
+      type: vibrateType.GENTLE_SHORT,
+    },
+    {
+      type: vibrateType.PAUSE,
+      duration: 200,
+    },
+    {
+      type: vibrateType.STRONG_SHORT,
+    },
+  ],
+  1, // 额外重复次数（0~8，默认 0）
+)
+
+// API_LEVEL 3.6+：持续长振与停顿组合（不传 repeat 默认执行 1 次）
+vibrator.start([
+  {
+    type: vibrateType.CONTINUOUS,
+    duration: 500,
+  },
+  {
+    type: vibrateType.PAUSE,
+    duration: 300,
+  },
+  {
+    type: vibrateType.CONTINUOUS,
+    duration: 500,
+  },
+])
 ```
