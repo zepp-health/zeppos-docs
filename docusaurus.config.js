@@ -32,6 +32,12 @@ module.exports = {
   organizationName: 'Zepp Health', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
   trailingSlash: true,
+  future: {
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true,
+    },
+    experimental_faster: true,
+  },
   customFields: {
     description:
       'Documentation provides information about Zepp OS, including Tools, Sample Code, Articles, and API reference, learn how to build Zepp OS Apps and Watchfaces using our documentation.',
