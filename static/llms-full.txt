@@ -10302,6 +10302,40 @@ vibrator.start()
 // set scene
 vibrator.setMode(VIBRATOR_SCENE_DURATION)
 vibrator.start()
+
+// API_LEVEL 3.6+: custom vibration action sequence
+const vibrateType = vibrator.getType()
+vibrator.start(
+  [
+    {
+      type: vibrateType.GENTLE_SHORT,
+    },
+    {
+      type: vibrateType.PAUSE,
+      duration: 200,
+    },
+    {
+      type: vibrateType.STRONG_SHORT,
+    },
+  ],
+  1,
+)
+
+// API_LEVEL 3.6+: continuous vibration with duration (play once, default repeat = 0)
+vibrator.start([
+  {
+    type: vibrateType.CONTINUOUS,
+    duration: 500,
+  },
+  {
+    type: vibrateType.PAUSE,
+    duration: 300,
+  },
+  {
+    type: vibrateType.CONTINUOUS,
+    duration: 500,
+  },
+])
 ```
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
@@ -10312,10 +10346,10 @@ Vibrator.
 
 ### start
 
-Start vibration, the'option 'parameter passed in only takes effect for this vibration, and supports passing in vibration scene arrays after API_LEVEL 3.6
+Start vibration. The passed `option` parameter only takes effect for this vibration. Starting from API_LEVEL `3.6`, passing an `Array<Action>` custom vibration sequence is supported with an optional `repeat` count (`0-8`, default `0`, only effective when passing `Array<Action>`).
 
 ```ts
-start(option?: Option | Array<Action>): void
+start(option?: Option | Array<Action>, repeat?: number): void
 ```
 
 #### Option
@@ -10326,10 +10360,16 @@ start(option?: Option | Array<Action>): void
 
 #### Action
 
-| Property | Type                | Required | DefaultValue | Description           | API_LEVEL |
-| -------- | ------------------- | -------- | ------------ | --------------------- | --------- |
-| type     | `number` | Y        | -            | Vibration Scene Type  | 3.6       |
-| duration | `number` | N        | -            | Duration of vibration | 3.6       |
+| Property | Type                | Required | DefaultValue | Description                                                                                 | API_LEVEL |
+| -------- | ------------------- | -------- | ------------ | ------------------------------------------------------------------------------------------- | --------- |
+| type     | `number` | Y        | -            | Vibration scene type, get values via `vibrator.getType()`                                   | 3.6       |
+| duration | `number` | N        | -            | Duration of vibration or pause in milliseconds (ms), typically used with `PAUSE` / `CONTINUOUS` | 3.6       |
+
+#### repeat
+
+| Type     | Required | DefaultValue | Description                                                                                 | API_LEVEL |
+| -------- | -------- | ------------ | ------------------------------------------------------------------------------------------- | --------- |
+| `number` | N        | `0`          | Additional repeat count (`0-8`) when passing `Array<Action>` (`0` means play once without repeat) | 3.6       |
 
 #### Constants
 
@@ -10418,6 +10458,40 @@ vibrator.start()
 // set scene
 vibrator.setMode(VIBRATOR_SCENE_DURATION)
 vibrator.start()
+
+// API_LEVEL 3.6+: custom vibration action sequence
+const vibrateType = vibrator.getType()
+vibrator.start(
+  [
+    {
+      type: vibrateType.GENTLE_SHORT,
+    },
+    {
+      type: vibrateType.PAUSE,
+      duration: 200,
+    },
+    {
+      type: vibrateType.STRONG_SHORT,
+    },
+  ],
+  1, // repeat count (0-8, default 0)
+)
+
+// API_LEVEL 3.6+: continuous vibration with duration (play once, default repeat = 0)
+vibrator.start([
+  {
+    type: vibrateType.CONTINUOUS,
+    duration: 500,
+  },
+  {
+    type: vibrateType.PAUSE,
+    duration: 300,
+  },
+  {
+    type: vibrateType.CONTINUOUS,
+    duration: 500,
+  },
+])
 ```
 
 ---
@@ -10537,15 +10611,15 @@ for (let i = 0; i < tideData.count; i++) {
 
 | Method | Signature | Description | API_LEVEL | Permission |
 |--------|-----------|-------------|-----------|------------|
-| `getForecastWeather` | `getForecastWeather(): Weather.getForecastWeather.ForecastWeather` | Get weather forecast data | — | — |
+| `getForecast` | `getForecast(): Weather.getForecast.ForecastWeather` | Get weather forecast data | — | — |
 
 ### Method Details
 
-#### getForecastWeather
+#### getForecast
 
-- Signature: `getForecastWeather(): Weather.getForecastWeather.ForecastWeather`
+- Signature: `getForecast(): Weather.getForecast.ForecastWeather`
 - Description: Get weather forecast data
-- Returns: `Weather.getForecastWeather.ForecastWeather`
+- Returns: `Weather.getForecast.ForecastWeather`
 
 > **⚠️ Warning**
 >
@@ -10557,12 +10631,12 @@ Weather Forecasts sensor.
 
 ## Methods
 
-### getForecastWeather
+### getForecast
 
 Get weather forecast data
 
 ```ts
-getForecastWeather(): ForecastWeather
+getForecast(): ForecastWeather
 ```
 
 #### ForecastWeather
@@ -10645,10 +10719,10 @@ getForecastWeather(): ForecastWeather
 
 #### Sunset
 
-| Property | Type                | Description           | API_LEVEL |
-| -------- | ------------------- | --------------------- | --------- |
-| hour     | `number` | Sunrise time - hour   | 2.0       |
-| minute   | `number` | Sunrise time - minute | 2.0       |
+| Property | Type                | Description          | API_LEVEL |
+| -------- | ------------------- | -------------------- | --------- |
+| hour     | `number` | Sunset time - hour   | 2.0       |
+| minute   | `number` | Sunset time - minute | 2.0       |
 
 ## Example
 
