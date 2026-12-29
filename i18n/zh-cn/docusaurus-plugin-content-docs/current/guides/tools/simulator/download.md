@@ -18,6 +18,11 @@ Zepp OS 模拟器全新推出 v2 版本，大大简化流程，无需虚拟网�
 
 | 版本                   | 链接                                                                                                                                   |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1.4 for macOS (Apple Silicon) 14.0+ | [simulator-2.1.4-macos-arm64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261229/simulator-2.1.4-macos-arm64.dmg) |
+| 2.1.4 for macOS (Intel) 14.0+ | [simulator-2.1.4-macos-x64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261229/simulator-2.1.4-macos-x64.dmg) |
+| 2.1.4 for Windows (x64) | [simulator_2.1.4_window_x64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261229/simulator_2.1.4_window_x64.exe) |
+| 2.1.4 for Linux (amd64) | [simulator_2.1.4_linux_amd64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261229/simulator_2.1.4_linux_amd64.deb) |
+| 2.1.4 for Linux (arm64) | [simulator_2.1.4_linux_arm64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261229/simulator_2.1.4_linux_arm64.deb) |
 | 2.1.3 for macOS (Apple Silicon) 14.0+ | [simulator-2.1.3-macos-arm64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261203/simulator-2.1.3-macos-arm64.dmg) |
 | 2.1.3 for macOS (Intel) 14.0+ | [simulator-2.1.3-macos-x64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261203/simulator-2.1.3-macos-x64.dmg) |
 | 2.1.3 for Windows (x64) | [simulator_2.1.3_window_x64](https://upload-cdn.zepp.com/zepp-applet-and-wechat-applet/20261203/simulator_2.1.3_window_x64.exe) |
