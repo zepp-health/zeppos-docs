@@ -99,7 +99,7 @@ If you do not see a prompt, try installing again.
 
 #### 2. Configuring the virtual network card
 
-Run Tunnelblick and find the `tun/tap` installation option in the interface, under the action path `Utillites` => `Install tun and tap system extensions`.
+Run Tunnelblick and find the `tun/tap` installation option in the interface, under the action path `Utilities` => `Install tun and tap system extensions`.
 
 ![tun.png](/img/simulator/tun.png)
 

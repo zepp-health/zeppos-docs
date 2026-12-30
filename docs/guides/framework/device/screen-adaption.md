@@ -58,7 +58,7 @@ An example:
 }
 ```
 
-The full name of `st` Screen Type stands for Screen Type.
+`st` stands for Screen Type.
 
 | `st` Value | Description          |
 | ---------- | -------------------- |
@@ -106,7 +106,7 @@ The `utils` module implements a utility function [utils - `px`](../../../referen
 Requires developers to do adaptive calculations at the coding level for position and size properties such as coordinates, width and height, fonts, etc. for all widgets, using the `px` function to wrap the baseline values from the design draft.
 :::
 
-An example：
+An example:
 
 ```js
 import { createWidget, widget, text_style, align } from '@zos/ui'
