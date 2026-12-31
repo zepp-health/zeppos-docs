@@ -1,14 +1,42 @@
 ---
-title: IMG_STATUS 
-sidebar_label: IMG_STATUS 
+title: IMG_STATUS
+sidebar_label: IMG_STATUS
 ---
 
-| Value                             | Description           |
-| --------------------------------- | --------------------- |
-| hmUI.system_status.CLOCK          | Alarm clock on        |
-| DISCONNECT                        | Bluetooth Disconnect | 
-| hmUI.system_status.DISTURB        | Do not disturb        |
-| hmUI.system_status.LOCK           | Lock screen on        |
+Displays a status icon bound to a watch system status flag (alarm, Bluetooth disconnect, Do Not Disturb, or lock screen).
+
+## Create UI widget
+
+```js
+const status = hmUI.createWidget(hmUI.widget.IMG_STATUS, Param)
+```
+
+## Type
+
+### Param: object
+
+| Properties | Description | Required | Type |
+| ---------- | ----------- | -------- | ---- |
+| x          | x-coordinate of the icon | YES | `number` |
+| y          | y-coordinate of the icon | YES | `number` |
+| w          | Width of the icon (defaults to image width) | NO | `number` |
+| h          | Height of the icon (defaults to image height) | NO | `number` |
+| type       | System status type (`hmUI.system_status.*`) | YES | `number` |
+| src        | Image resource path | YES | `string` |
+| show_level | Display level (`hmUI.show_level.ONLY_NORMAL`, `ONLY_AOD`, `ONLY_EDIT`) | NO | `number` |
+
+### `hmUI.system_status` values
+
+| Value                         | Description          |
+| ----------------------------- | -------------------- |
+| `hmUI.system_status.CLOCK`      | Alarm clock on       |
+| `hmUI.system_status.DISCONNECT` | Bluetooth disconnect |
+| `hmUI.system_status.DISTURB`    | Do not disturb       |
+| `hmUI.system_status.LOCK`       | Lock screen on       |
+
+:::info Device API_LEVEL 5.2 Update
+On devices supporting `API_LEVEL 5.2` and above, `IMG_STATUS` adds firmware support for dual-image state configuration in third-party watchfaces (using the watchface `hmUI` API).
+:::
 
 ## Code example
 
@@ -16,8 +44,8 @@ sidebar_label: IMG_STATUS
 const status = hmUI.createWidget(hmUI.widget.IMG_STATUS, {
   x: 0,
   y: 0,
-  // w,h are optional settings. Use image width and height by default.
-  type: hmUI.system_status.DISCONNECT, // Data types, refer to the table above.
+  // w, h are optional; image width and height are used by default.
+  type: hmUI.system_status.DISCONNECT,
   src: 'status.png'
 })
 ```

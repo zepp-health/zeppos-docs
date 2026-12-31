@@ -4,75 +4,68 @@ title: WatchFace Maker
 
 # FAQ
 
-### Q1: What is the difference between choosing a single language and multiple languages when creating a Watchface?
+## Q1: What is the difference between choosing a single language and multiple languages when creating a Watchface?
 
-If the Watchface supports only one language, select a single language, and if you support a simple english, choose a multilingual language. A single language only needs to upload the corresponding language cut, multi-language needs to upload a cut in 3 languages.
+Select **Single Language** if the watchface supports only one language. Select **Multi-Language** if it supports Simplified Chinese, Traditional Chinese, and English. Single-language watchfaces only require one set of language assets, whereas multi-language watchfaces require assets for all 3 languages.
 
-### Q2: Does the preview of the Watchface support modifications?
+## Q2: Does the preview image of the Watchface support modifications?
 
-Changes are supported. Go to the Watchface making page and click the edit icon next to the Watchface name in the upper left corner to modify it.
+Yes. Open the watchface editor page and click the edit icon next to the watchface name in the upper-left corner to update the preview image.
 
-### Q3: What does independence and follow-up mean in the Master-From relationship?
+## Q3: What do "Independent" and "Follow" mean in the parent-child relationship?
 
-Independence sets the coordinates of the element individually
+**Independent** sets the element's coordinates separately. **Follow** keeps the element positioned immediately after the preceding data item as a group.
 
-### Q4: How are digital resources uploaded on the Watchface?
+## Q4: How are digit image resources uploaded in Watchface Maker?
 
-Select in the digital tangent, use the new tangent, and then upload the digital picture, named in the corresponding numerical order, 0-9 digital tangent needs to be the same size, otherwise can not be uploaded
+In the digit image panel, choose **Use New Images** and upload images named in order for `0`–`9`. All 10 digit images must have identical dimensions; otherwise, the upload will fail.
 
-### Q5: The number element tangents in the Watchface are all in the same style, do you need to repeat each one?
+## Q5: If digit elements share the same style, do I need to upload them repeatedly?
 
-No, you can choose to use images already uploaded.<br/>
-<img src="https://img-testing-cdn.huami.com/20210726/ca82c66d-dd50-4bae-a2bb-e99377fa2c381627279134116.png" alt="" width="302" height="201" />
+No. In the digit image selector on the right configuration panel, choose **Use Uploaded Images** to reuse digit images you have already uploaded.
 
-### Q6: What does the center of rotation of the Watchface mean?
+## Q6: What does the center of rotation of the Watchface mean?
 
-In general, the center of the Watchface dimensions is the special position of the following graph, whichever is the actual pointer rotation coordinates. <br/>
-<img src="https://img-testing-cdn.huami.com/20210726/4fb710be-ca18-4f71-b251-3b3292beee9d1627279160910.png" alt="" width="211" height="211" />
+It is normally the geometric center of the watchface canvas (for example, `(240, 240)` on a `480 × 480` watchface). For an off-center sub-dial, enter the actual `(x, y)` center coordinate where the hand should pivot on the watchface.
 
-### Q7: What does the center of rotation of the pointer mean?
+## Q7: What does the center of rotation of the hand (pointer) mean?
 
-Pointer tangent, anchor coordinates that need to be rotated. As shown in the following image<br/>
-<img src="https://img-testing-cdn.huami.com/20210726/ee123fa7-cd78-4c4e-851f-9df560da5d121627279186603.png" alt="" width="50" height="138" />
+It is the anchor coordinate `(x, y)` **within the hand image itself** that aligns with the watchface's rotation center and acts as the pivot point when rotating.
 
-### Q8: What is the hierarchical order of the data modules on the Watchface?
+## Q8: How is the layer order of data modules adjusted on the Watchface?
 
-Drag adjustments can be made according to the actual display.
+Drag modules up or down in the left-side layer panel to adjust their stacking order.
 
-### Q9: How should the parameters of the radius of the ring and the width of the ring be filled in?
+## Q9: How should the ring radius and ring width parameters be filled in?
 
-As shown in the following image <br/>
-<img src="https://img-testing-cdn.huami.com/20210728/81627458900687.png" alt="" width="290" height="122" />
+**Ring radius** is the distance from the center of the ring to the centerline of the stroke; **ring width** is the stroke thickness in pixels. Adjust both values in the right-side configuration panel while checking the live preview.
 
-### Q10: What is the difference between 'single display' and 'continuous display' in the picture progress?
+## Q10: What is the difference between "Single Display" and "Continuous Display" in image progress?
 
-As shown in the following image <br/>
-<img src="https://img-testing-cdn.huami.com/20210728/91627458912808.png" alt="" width="266" height="74" />
+**Single Display** shows only the single image frame corresponding to the current progress step (for example, one indicator icon per range). **Continuous Display** cumulatively displays frames from the start up to the current progress step.
 
-### Q11: What is a data-free placeholder chart?
+## Q11: What is a no-data placeholder image?
 
-When the corresponding module data is empty, a data-free placemap is displayed, and in the heart rate, weather, and humidity modules, no data placemap is required.
+When a module has no data available, the no-data placeholder image is displayed instead. It is required for modules such as Heart Rate, Weather, and Humidity.
 
-### Q12: What is the cut-out of the system state?
+## Q12: How should system status icons be prepared?
 
-System status: do not disturb, Bluetooth, lock, etc. , if there is not turned on, must be cut in the background, upload the open status map can be.
+For system statuses such as Do Not Disturb, Bluetooth, and Lock, draw the inactive ("off") state on the background image if needed, and upload the active ("on") state icon to the status component.
 
-### Q13: Export prompt file too large?
+## Q13: What if exporting reports that the file is too large?
 
-"Watchface is too big", see this prompt to check: 1. Picture progress bar is too large or too many, thin progress bar 2. screen scale is too rich in detail, thin scale.
+If you see `"Watchface is too big"`, check:
+1. Reduce the dimensions or frame count of image progress bars.
+2. Simplify complex AOD/Always-On dial scale graphics and reduce unnecessary high-resolution images.
 
-### Q14: Scan code installation prompts download failed?
+## Q14: What if scanning the QR code fails to download the watchface?
 
-Please check whether the information listed in "Supported Watches" on the current Watchface making interface includes the watch device bound to the current Zepp App<br/>
+Open **Supported Watches** in the Watchface Maker editor and confirm that the watch model bound to your Zepp App is listed as supported before scanning again.
 
-<img src="https://img-cdn.huami.com/20220329/7dbf8792a8c49b572c5d43e2317d6795.png" alt="" width="266" height="74" />
+## Q15: How do I configure the temperature unit image for Zepp OS Watchfaces?
 
-### Q15: How to configure the temperature unit image for Zepp OS Watchfaces?
+Because Watchface Maker does not currently separate Celsius and Fahrenheit unit images, upload the degree symbol `°` as the temperature unit image. Use the same image height as your temperature digit images for clean alignment.
 
-The Fahrenheit and Celsius temperature scales are the two main international standards for measuring temperature. The Watchface Maker does not currently support separate units for Celsius and Fahrenheit. Therefore, when designing a Watchface, please upload the temperature units as degrees "°", the unit image height is recommended to be the same as the number image height.<br/>
-<img src="https://img-cdn.huami.com/20220629/5f32586b478cbc19236eeb05f2197477.png" alt="" width="266" height="74" />
+## Q16: How do I configure the distance unit image for Zepp OS Watchfaces?
 
-### Q16: How to configure the distance unit image for Zepp OS Watchfaces?
-
-Because the distance unit and value will change according to the unit settings of the Zepp App, the distance unit cannot be cut to the background cover, and the distance unit needs to be configured in kilometers (km) and miles (mi) respectively.<br/>
-<img src="https://img-cdn.huami.com/20220629/145e89305ddf13d35f6bb675cafddca6.png" alt="" width="266" height="74" />
+Because distance units and values follow the user's Zepp App settings, do not bake the distance unit into the background image. Upload separate unit images for kilometers (`km`) and miles (`mi`) in the distance module's unit configuration.

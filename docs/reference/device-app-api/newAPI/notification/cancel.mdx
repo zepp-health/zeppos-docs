@@ -11,13 +11,17 @@ permission code: `device:os.notification`
 ## Type
 
 ```ts
-function cancel(alarmId: number | Array<number>): void
+function cancel(notificationId: number | Array<number>): void
 ```
 
 ## Example
 
 ```js
-import { cancel } from '@zos/notification'
+import { getAllNotifications, cancel } from '@zos/notification'
 
-cancel(alarmID)
+const ids = getAllNotifications()
+if (ids.length > 0) {
+  cancel(ids[0])
+  console.log('cancelled notification:', ids[0])
+}
 ```

@@ -1,19 +1,25 @@
 ---
-sidebar_label: Contrast ratio
+sidebar_label: Contrast
 ---
 
-# Contrast ratio
+# Contrast
 
-- Follow the [WCAG](https://www.w3.org/TR/WCAG22/#contrast-minimum) principles.
+## Text contrast
 
-    According to [WCAG](https://www.w3.org/TR/WCAG22/#contrast-minimum) principles (Web Content Accessibility Guidelines), the visual presentation of text and images of text has a contrast ratio of at least 4.5:1 (contrast ratio between text and background behind the text), except for the following:
+Under [WCAG 2.2](https://www.w3.org/WAI/WCAG22/), text and images of text must have a contrast ratio of at least 4.5:1 against the background, or 3:1 for large text.
 
-    **Large text:** Large-scale text and images of large-scale text have a contrast ratio of at least 3:1.
+**WCAG defines large text as at least 18 pt for regular text or 14 pt for bold text. Do not equate pixels in watch font resources with points. Check pixel density, glyph size, and the rendered size on the device. If no mapping is available, use the 4.5:1 threshold.**
 
-    **Incidental:** Text or images of text that are part of an inactive user interface component, that are pure decoration, that are not visible to anyone, or that are part of a picture that contains significant other visual content, have no contrast requirement.
+**Exceptions include text in inactive controls, purely decorative or invisible text, incidental text in a picture with significant other visual content, and text in logos. Supporting text and secondary information are not automatically exempt.**
 
-- Use the contrast checker to check the text contrast.
+## Non-text contrast
 
-    Contrast checker: [Color contrast checker & ratio calculator](https://hexcolor.co/color-contrast-checker).
+Visual cues needed to identify controls, recognize their states, or understand graphics must have a contrast ratio of at least 3:1 against adjacent colors, unless an exception in the relevant criterion applies.
 
-![Design](/img/design/ba249c39206dd58206c480b8f37aebdc.png)
+## Testing
+
+Use a contrast checker to test text. Check the default, selected, and pressed states as well.
+
+Tool: [Color Contrast Checker & Ratio Calculator](https://hexcolor.co/color-contrast-checker).
+
+![Contrast](/img/design/v6/bd2323995375.webp)

@@ -1,0 +1,46 @@
+---
+title: IMG_GROUP
+sidebar_label: IMG_GROUP 多图轮播
+---
+
+> 仅在支持 `API_LEVEL 2.0` 及以上的设备上可用（表盘开发统一使用 `hmUI` / `hmSensor` 表盘接口，不适用小程序 `API_LEVEL 2.0+` 的 `@zos/*` 模块语法）。
+
+表盘多图轮播控件，支持在亮屏、抬腕、点击或返回表盘时切换展示多张图片。
+
+## 创建 UI 控件
+
+```js
+const imgGroup = hmUI.createWidget(hmUI.widget.IMG_GROUP, Param)
+```
+
+## 类型
+
+### Param: object
+
+| 属性         | 说明 | 是否必须 | 类型 |
+| ------------ | ---- | -------- | ---- |
+| x            | 控件 x 坐标 | 是 | `number` |
+| y            | 控件 y 坐标 | 是 | `number` |
+| w            | 控件宽度 | 否 | `number` |
+| h            | 控件高度 | 否 | `number` |
+| image_array  | 图片资源路径数组 | 是 | `Array<string>` |
+| image_length | 图片数组长度（默认为 `image_array.length`） | 否 | `number` |
+| src          | 兜底图片路径（当 `image_array` 为空或加载失败时显示） | 否 | `string` |
+| mode         | 切换模式：`0`（从其他应用页面返回表盘时切换）；`1`（同时支持从负一屏、控制中心、通知中心返回表盘时切换）。两种模式均在亮屏、抬腕及点击时切换 | 否 | `number` |
+| show_level   | 显示级别（`hmUI.show_level.ONLY_NORMAL`、`ONLY_AOD`、`ONLY_EDIT`） | 否 | `number` |
+
+## 代码示例
+
+```js
+const imgGroup = hmUI.createWidget(hmUI.widget.IMG_GROUP, {
+  x: 0,
+  y: 0,
+  w: 480,
+  h: 480,
+  image_array: ['bg_1.png', 'bg_2.png', 'bg_3.png'],
+  image_length: 3,
+  src: 'bg_default.png',
+  mode: 1,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+```

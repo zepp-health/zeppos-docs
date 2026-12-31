@@ -6,17 +6,52 @@ sidebar_label: Slider
 ## Type
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| Name        | Description                                            | Required | Type       | Default |
-| ----------- | ------------------------------------------------------ | -------- | ---------- | ------- |
-| label       | slider label text                                      | NO       | `string`   | -       |
-| max         | maximum                                                | NO       | `number`   | -       |
-| min         | min                                                    | NO       | `number`   | -       |
-| step        | step                                                   | NO       | `number`   | -       |
-| value       | value                                                  | NO       | `number`   | -       |
-| onChange    | `(value: SelectValue) => void`                         | NO       | `function` | -       |
-| settingsKey | the key for storing values in the Settings Storage API | NO       | `string`   | -       |
+| Name        | Description                                            | Required | Type                      | Default |
+| ----------- | ------------------------------------------------------ | -------- | ------------------------- | ------- |
+| label       | Slider label text                                      | NO       | `string`                  | -       |
+| max         | Maximum value                                          | NO       | `number`                  | `100`   |
+| min         | Minimum value                                          | NO       | `number`                  | `0`     |
+| step        | Step increment                                         | NO       | `number`                  | `1`     |
+| value       | Current value                                          | NO       | `number`                  | -       |
+| onChange    | `(value: number) => void`                              | NO       | `function`                | -       |
+| settingsKey | The key for storing values in the Settings Storage API | NO       | `string`                  | -       |
+
+:::info
+`Slider` does not accept a `style` prop. Wrap it in `View({ style })` to control card borders, padding, or background.
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build(props) {
+    const targetHr = Number(props.settingsStorage.getItem('targetHr') || '150')
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 16px',
+        },
+      },
+      [
+        Slider({
+          label: `Target HR: ${targetHr} bpm`,
+          min: 100,
+          max: 200,
+          step: 5,
+          value: targetHr,
+          onChange: (val) => {
+            props.settingsStorage.setItem('targetHr', String(val))
+          },
+        }),
+      ],
+    )
+  },
+})
+```

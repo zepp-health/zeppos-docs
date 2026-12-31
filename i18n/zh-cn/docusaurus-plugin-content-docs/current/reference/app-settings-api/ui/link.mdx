@@ -6,11 +6,49 @@ sidebar_label: Link 链接
 ## 类型
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props, renderFuncArr?: RenderChild | Array<RenderChild>) => RenderFunc
 ```
 
 ## Props: object
 
-| 属性   | 说明           | 必填 | 类型     | 默认值 |
-| ------ | -------------- | ---- | -------- | ------ |
+| 属性   | 说明 | 必填 | 类型     | 默认值 |
+| ------ | ---- | ---- | -------- | ------ |
 | source | 链接 | 否   | `string` | -      |
+
+:::info
+`Link` 不支持 `style` 属性。外层间距通过 `View({ style })` 控制，链接文字样式可在内部嵌入带 `style` 的 `Text` 子组件。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build() {
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 14px',
+        },
+      },
+      [
+        Text({ paragraph: true, style: { fontSize: '14px', marginBottom: '6px' } }, '参考资料'),
+        Link(
+          { source: 'https://docs.zepp.com/' },
+          Text(
+            {
+              style: {
+                color: '#1976d2',
+                fontSize: '14px',
+                textDecoration: 'underline',
+              },
+            },
+            '打开 Zepp OS 开发者文档',
+          ),
+        ),
+      ],
+    )
+  },
+})
+```

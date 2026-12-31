@@ -91,7 +91,7 @@ Refer to [Zepp OS Design Specifications](../../designs/index.md)
 
 ## Full Examples
 
-Two Mini Programs demonstrating the capabilities of Zepp OS v3 are available in our Github Sample repository at
+Two Mini Programs demonstrating the capabilities of API_LEVEL 3.0 are available in our GitHub sample repository at
 
 - [3.0-feature](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/3.0-feature)
 - [notification](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/notification)

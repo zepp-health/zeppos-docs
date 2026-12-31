@@ -1,21 +1,72 @@
 ---
-title: TextImageRow 
-sidebar_label: TextImageRow 
+title: TextImageRow
+sidebar_label: TextImageRow
 ---
 
 ## Type
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-|    Name   |            Description        | Required |    Type    | Default |
-| --------- | ----------------------------- | -------- | --------- | ------ |
-|   label   | Primary text for TextImageRow | NO        | `string` | - |
-| sublabel | gray text below label          | NO        | `string` | - |
-|   icon   | the source of the icon         | NO        | `string` | - |
-| iconColor | the color of the icon         | NO        | `string` | - |
-| rounded   | If true, the icon is rounded. | NO        | `boolean` | - |
-| iconRight | If true, the icon is on the right side. | NO | `boolean` | - |
+| Name      | Description                             | Required | Type      | Default |
+| --------- | --------------------------------------- | -------- | --------- | ------- |
+| label     | Primary text for `TextImageRow`         | NO       | `string`  | -       |
+| sublabel  | Gray text below label                   | NO       | `string`  | -       |
+| icon      | Image URL source of the icon            | NO       | `string`  | -       |
+| iconColor | Solid background color for the icon box | NO       | `string`  | -       |
+| rounded   | If `true`, the icon is circular         | NO       | `boolean` | -       |
+| iconRight | If `true`, the icon sits on the right   | NO       | `boolean` | -       |
+
+:::info
+`TextImageRow` does not declare a `style` prop. Wrap it in `View({ style })` to apply outer borders, spacing, or card backgrounds.
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build() {
+    return View({ style: { padding: '12px 16px' } }, [
+      View(
+        {
+          style: {
+            backgroundColor: '#fff',
+            borderRadius: '10px',
+            padding: '10px 12px',
+            marginBottom: '10px',
+          },
+        },
+        [
+          TextImageRow({
+            label: 'Account Connected',
+            sublabel: 'Sync enabled every 30 minutes',
+            icon: 'https://docs.zepp.com/img/logo.png',
+            rounded: true,
+          }),
+        ],
+      ),
+      View(
+        {
+          style: {
+            backgroundColor: '#fff',
+            borderRadius: '10px',
+            padding: '10px 12px',
+          },
+        },
+        [
+          TextImageRow({
+            label: 'Theme Accent',
+            sublabel: 'Displayed on the watch widget',
+            iconColor: '#D85E33',
+            rounded: true,
+            iconRight: true,
+          }),
+        ],
+      ),
+    ])
+  },
+})
+```

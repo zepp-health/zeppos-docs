@@ -13,7 +13,16 @@ function removeListener(): void
 ## Example
 
 ```js
-import { removeListener } from '@zos/ble'
+import { addListener, removeListener } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    addListener((status) => {
+      console.log('BLE connected:', status)
+    })
+  },
+  onDestroy() {
+    removeListener()
+  },
+})
 ```

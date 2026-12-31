@@ -82,7 +82,7 @@ sidebar_label: 版本历史
 
 1. 新建表盘时预览图改为非必填，导出支持选择由系统生成预览图还是自定义上传预览图
 1. 新建表盘表盘名称扩充至30个字符
-1. 教程：新增[文档教程](https://docs.zepp.com/zh-cn/docs/guides/tools/watchface/guides/date/) - 指针时间、日期、星期及[视频教程](https://www.youtube.com/watch?v=luCC6byMxK8&ab_channel=ZeppHealthDeveloper) - ”Adding a Date and Week to the Watchface“
+1. 教程：新增[文档教程](./guides/date.md) - 指针时间、日期、星期
 
 #### 📈 优化
 

@@ -3,16 +3,18 @@ title: TransferFile
 sidebar_label: TransferFile
 ---
 
-The `TransferFile` file transfer module can transfer files from the "Side Service" of the Mini Program to the "Device App".
+The `TransferFile` file transfer module transfers files between the "Side Service" (`app-side`) and the "Device App" of a Mini Program.
 
-## getOnbox
+On the Side Service, `transferFile` is an injected global singleton instance provided by the runtime. Call `transferFile.getOutbox()` and `transferFile.getInbox()` directly—do not import `@zos/*` or instantiate `new TransferFile()` in `app-side`.
 
-Returns an `Onbox` object for sending files.
+## getOutbox
+
+Returns an `Outbox` object for sending files to the Device App.
 
 ### Types
 
 ```ts
-() => Onbox
+() => Outbox
 ```
 
 ### Example
@@ -21,32 +23,49 @@ Returns an `Onbox` object for sending files.
 const outbox = transferFile.getOutbox()
 ```
 
-### `Onbox` object
+### `Outbox` Object
 
-#### enqueFile
+#### enqueueFile
 
 ##### Types
 
 ```ts
-(fileName: string, params: object) => FileObject
+(fileName: string, params?: object, opts?: OutboxOptions) => FileObject
 ```
 
-| Properties     | Description                     | Required | Type    |
+| Properties | Description | Required | Type |
 | -------- | ------------------------ | -------- | -------- |
-| fileName | File Path                 | NO       | `string` |
-| params   | Parameters passed to Device App | NO       | `object` |
+| fileName | File path (such as `'data://download/test.png'`) | YES | `string` |
+| params | Parameters passed to Device App | NO | `object` |
+| opts | Optional transfer options (`{ appId?: number, compress?: boolean }`) | NO | `object` |
 
-`FileObject` reference [`FileObject` Type definition](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject)
+For `FileObject` fields, see [`FileObject` Type definition](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject). Note the Side Service `Outbox` differences:
+
+- `sessionId` is a UUID `string` (distinct from the numeric `sessionId` on the Device App).
+- The `'progress'` event on Side Service `Outbox` emits `{ type: 'fileTransferProgress', target: 'outbox', data: { progress }, timestamp }` where `event.data.progress` is a percentage number.
+- The `'change'` event emits `{ type: 'readyStateChanged', target, data: { readyState }, timestamp }` and does **not** include `progress`—read progress only inside `'progress'`, never inside `'change'`.
+- On the Device App, `Inbox` pushes the file on `'newfile'` before `filePath` is populated; read `file.filePath` only after `readyState === 'transferred'`.
 
 ##### Example
 
 ```js
-const fileObject = onbox.enqueueFile('data://download/test.png', { type: 'image', name: 'fdsa' })
+const outbox = transferFile.getOutbox()
+const fileObject = outbox.enqueueFile('data://download/test.png', { type: 'image', name: 'demo.png' })
+```
+
+#### cancel
+
+Cancel an outgoing file transfer task.
+
+##### Types
+
+```ts
+(fileObject: FileObject) => boolean
 ```
 
 ## getInbox
 
-Returns an `Inbox` object for receiving files.
+Returns an `Inbox` object for receiving files from the Device App.
 
 ### Types
 
@@ -60,45 +79,131 @@ Returns an `Inbox` object for receiving files.
 const inbox = transferFile.getInbox()
 ```
 
-#### `Inbox` Object
+### `Inbox` Object
 
 #### getNextFile
 
 ##### Types
 
 ```ts
-() => FileObject
+() => FileObject | undefined
 ```
 
-`FileObject` type reference [`FileObject` type definition](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject)
+For `FileObject` fields, see [`FileObject` type definition](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject).
+
+:::info
+On Side Service, `Inbox` emits `'file'` when an incoming file finishes transferring (there is no `'newfile'` event) and buffers at most **64** pending items (dropping the oldest item on overflow). If the Side Service is woken directly by an incoming file (`launchType === 'fileTransfer'`, i.e., `sideService.launchReasons.fileTransfer` is `true`), the initial file is queued **without** emitting `'file'`, so drain `inbox.getNextFile()` inside `onInit()` in addition to subscribing to `'file'`.
+:::
 
 ##### Code Example
 
 ```js
-const fileObject = onbox.enqueueFile('data://download/test.png', { type: 'image', name: 'fdsa' })
+const inbox = transferFile.getInbox()
+
+const onFile = () => {
+  const fileObject = inbox.getNextFile()
+  if (!fileObject) return
+  console.log('received file', fileObject.fileName, fileObject.filePath, fileObject.params)
+}
+
+inbox.on('file', onFile)
+```
+
+#### on / off
+
+Register or unregister Side Service inbox listeners (`'file'`).
+
+##### Types
+
+```ts
+on(eventName: 'file', callback: (file?: FileObject) => void): void
+off(eventName: 'file', callback?: (file?: FileObject) => void): void
 ```
 
 ## Full Example
 
+### Send File to Device App
+
 ```js
-const outbox = tranfserFile.getOutBox()
+const outbox = transferFile.getOutbox()
+let sendTask = null
+let onProgress = null
+let onChange = null
+
+function cleanupSendTask() {
+  if (!sendTask) return
+  if (onProgress) sendTask.off('progress', onProgress)
+  if (onChange) sendTask.off('change', onChange)
+  sendTask = null
+  onProgress = null
+  onChange = null
+}
 
 AppSideService({
   onInit() {
-    const fileObject = outbox.enqueueFile('data://download/1.png', {type: "image", name: "fdsa"})
+    onProgress = (event) => {
+      console.log('transfer progress', event.data.progress)
+    }
 
-    file.on('progress', (event) => {
-        console.log("progress total size",  event.data.fileSize)
-        console.log("progress total size",  event.data.loadedSize)
-    })
+    onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred') {
+        console.log('transferred file success')
+        cleanupSendTask()
+      } else if (state === 'error' || state === 'canceled') {
+        console.log('transfer stopped:', state)
+        cleanupSendTask()
+      }
+    }
 
-    file.on('change', (event) => {
-        if (event.data.readyState === 'transferred') {
-          console.log('transfered file success')
-        } else (event.data.readyState === 'error') {
-          console.log('error')
-        }
-    })
-  }
+    sendTask = outbox.enqueueFile('data://download/pack.json', { type: 'pack', name: 'pack.json' })
+    sendTask.on('progress', onProgress)
+    sendTask.on('change', onChange)
+  },
+  onRun() {},
+  onDestroy() {
+    cleanupSendTask()
+  },
 })
 ```
+
+### Receive File from Device App
+
+```js
+const inbox = transferFile.getInbox()
+let onInboxFile = null
+
+function handleIncomingFile(fileObject) {
+  if (!fileObject) return
+  console.log('received file', fileObject.fileName, fileObject.filePath, fileObject.params)
+}
+
+function drainInbox() {
+  let queued = inbox.getNextFile()
+  while (queued) {
+    handleIncomingFile(queued)
+    queued = inbox.getNextFile()
+  }
+}
+
+AppSideService({
+  onInit() {
+    onInboxFile = () => {
+      drainInbox()
+    }
+    inbox.on('file', onInboxFile)
+
+    if (typeof sideService !== 'undefined' && sideService.launchReasons.fileTransfer) {
+      drainInbox()
+    }
+  },
+  onRun() {},
+  onDestroy() {
+    if (onInboxFile) {
+      inbox.off('file', onInboxFile)
+      onInboxFile = null
+    }
+  },
+})
+```
+

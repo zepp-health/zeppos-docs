@@ -3,24 +3,169 @@ title: Auth OAUTH
 sidebar_label: Auth OAUTH
 ---
 
+The `Auth` component renders an OAuth 2.0 sign-in trigger inside an `AppSettingsPage` (`setting/index.js`). Zepp App handles the browser authorization redirect through the official redirect bridge:
+
+```text
+https://zepp-os.zepp.com/app-settings/redirect.html
+```
+
+Register this exact URL as the **Callback / Redirect URI** in your OAuth 2.0 provider's application settings.
+
 ## Type
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| Name            | Description                                                                                                                                                                                                                                     | Required | Type       | Default |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- | ------- |
-| title           | The title of the OAuth component                                                                                                                                                                                                                | NO       | `string`   | -       |
-| label           | The label text of the OAuth component                                                                                                                                                                                                           | NO       | `string`   | -       |
-| description     | The description of the OAuth component                                                                                                                                                                                                          | NO       | `string`   | -       |
-| authorizeUrl    | Url for requesting user authorization for the Token                                                                                                                                                                                             | NO       | `string`   | -       |
-| requestTokenUrl | Url to get the unauthorized Token                                                                                                                                                                                                               | NO       | `string`   | -       |
-| clientId        | The client ID specified on the authorized provider account                                                                                                                                                                                      | NO       | `string`   | -       |
-| clientSecret    | The password corresponding to the specified client ID on the authorized provider's account                                                                                                                                                      | NO       | `string`   | -       |
-| scope           | the scope of the request being made                                                                                                                                                                                                             | NO       | `string`   | -       |
-| pkce            | Protect authorization code authorization. This is actually a cryptographic means of ensuring that a malicious third party canNOt exchange Access Token to the authentication server even if they intercept the Authorization Code or other key. | NO       | `boolean`  | -       |
-| onAccessToken   | A function that receives the accessToken and anything provided by OAuth (such as refresh tokens and expiration times)                                                                                                                           | NO       | `function` | -       |
-| onReturn        | A function that receives an oauthCode                                                                                                                                                                                                           | NO       | `function` | -       |
+| Name | Description | Required | Type | Default |
+| :--- | :--- | :---: | :--- | :--- |
+| `title` | The heading displayed above the OAuth component | NO | `string` | - |
+| `label` | The button or row label text of the OAuth component | NO | `string` | - |
+| `description` | Helper text displayed under the title | NO | `string` | - |
+| `status` | Status text displayed in the component row (for example, `'Not connected'` or `'Connected'`) | NO | `string` | - |
+| `authorizeUrl` | Provider authorization endpoint URL opened in the webview | NO | `string` | - |
+| `requestTokenUrl` | Provider token exchange endpoint URL called by the built-in `fetch()` when `onReturn` is omitted | NO | `string` | - |
+| `requestTokenHeader` | Optional authorization header mode for the token request; pass `'basic'` to send HTTP Basic authentication (`clientId:clientSecret`) | NO | `'basic'` | - |
+| `clientId` | OAuth 2.0 client ID issued by the provider | NO | `string` | - |
+| `clientSecret` | OAuth 2.0 client secret corresponding to `clientId` (omit for public PKCE clients and avoid embedding sensitive secrets in distributed packages) | NO | `string` | - |
+| `scope` | Space-separated OAuth scopes requested from the provider | NO | `string` | - |
+| `state` | Optional opaque CSRF `state` parameter appended to the authorization URL | NO | `string` | - |
+| `pkce` | Enables PKCE protection for the authorization code flow. The runtime uses `code_challenge_method: 'plain'` (verify that your provider accepts `plain`; otherwise handle `S256` exchange via `onReturn` and `app-side` or your backend). | NO | `boolean` | - |
+| `oAuthParams` | Extra key-value query parameters appended to `authorizeUrl` (for example, `{ access_type: 'offline' }`) | NO | `Record<string, any>` | - |
+| `settingsKey` | Optional `settingsStorage` key bound to the component state | NO | `string` | - |
+| `onAccessToken` | Callback receiving the parsed JSON body returned by `requestTokenUrl` (such as `access_token`, `refresh_token`, and `expires_in`). **Always validate `data && typeof data.access_token === 'string'`** — the runtime parses JSON without checking `response.ok` and has **no** `onError` prop. | NO | `(data: Record<string, any>) => void` | - |
+| `onReturn` | Callback receiving the parsed redirect query object (`{ code, state, ... }`, or raw query string on older clients). When provided, the runtime **returns early before its internal token `fetch()`** — use this for CORS-blocked providers, `S256` PKCE, or `app-side` / backend code exchange. | NO | `(oauthParams: Record<string, string> \| string) => void` | - |
+
+## Runtime Caveats
+
+:::caution No `onError` prop & no `response.ok` check
+- `Auth` does **not** expose an `onError` prop.
+- When `onReturn` is omitted, the runtime calls `fetch(requestTokenUrl)` and passes `response.json()` straight to `onAccessToken` **without checking `response.ok`**. HTTP `4xx`/`5xx` JSON error bodies can still invoke `onAccessToken`, so always check `data && typeof data.access_token === 'string' && data.access_token.trim() !== ''` before saving tokens.
+:::
+
+:::caution `onReturn` vs `onAccessToken`
+- Passing `onReturn` short-circuits the built-in token exchange and returns early before calling `requestTokenUrl`.
+- Omit `onReturn` if you want `Auth` to exchange the code and call `onAccessToken` automatically. Provide `onReturn` instead when your provider blocks browser CORS requests, requires `code_challenge_method: 'S256'`, or needs custom token exchange inside `app-side` or your backend server.
+:::
+
+:::caution PKCE uses `code_challenge_method: 'plain'`
+Setting `pkce: true` sends `code_challenge_method: 'plain'`. Providers that mandate `S256` will reject the authorization request unless you manage PKCE and code exchange through `onReturn` + `app-side` (or a backend proxy).
+:::
+
+## Example
+
+### Direct token exchange (`onAccessToken`)
+
+```js
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const isConnected = Boolean(store.getItem('auth_access_token'))
+
+    return Section(
+      {
+        title: 'Account Connection',
+        description: 'Redirect URI: https://zepp-os.zepp.com/app-settings/redirect.html',
+      },
+      [
+        Auth({
+          title: 'Connect Account',
+          label: isConnected ? 'Reconnect OAuth 2.0' : 'Sign in with OAuth 2.0',
+          description: 'PKCE uses plain challenge mode; validate access_token before saving.',
+          status: store.getItem('auth_status_message') || (isConnected ? 'Connected' : 'Not connected'),
+          authorizeUrl: 'https://example.com/oauth/authorize',
+          requestTokenUrl: 'https://api.example.com/oauth/token',
+          clientId: 'YOUR_OAUTH_CLIENT_ID',
+          scope: 'profile:read',
+          pkce: true,
+          oAuthParams: { access_type: 'offline' },
+          onAccessToken: (data) => {
+            if (!data || typeof data.access_token !== 'string' || !data.access_token.trim()) {
+              store.setItem('auth_status_message', 'OAuth response missing valid access_token')
+              return
+            }
+            if (typeof data.refresh_token === 'string' && data.refresh_token.trim()) {
+              store.setItem('auth_refresh_token', data.refresh_token.trim())
+            }
+            store.setItem('auth_status_message', 'Connected via OAuth 2.0')
+            store.setItem('auth_access_token', data.access_token.trim())
+          },
+        }),
+      ],
+    )
+  },
+})
+```
+
+### Code handoff for CORS-blocked providers or `app-side` exchange (`onReturn`)
+
+```js
+function decodeQueryComponent(value) {
+  try {
+    return decodeURIComponent(value.replace(/\+/g, ' '))
+  } catch {
+    return value
+  }
+}
+
+function extractAuthCode(oauthParams) {
+  if (oauthParams && typeof oauthParams === 'object' && typeof oauthParams.code === 'string') {
+    return oauthParams.code.trim()
+  }
+  if (typeof oauthParams !== 'string') {
+    return ''
+  }
+  const trimmed = oauthParams.trim()
+  if (!trimmed) {
+    return ''
+  }
+  const hasQueryDelimiters =
+    trimmed.startsWith('?') || trimmed.startsWith('#') || trimmed.includes('=') || trimmed.includes('&')
+  if (hasQueryDelimiters) {
+    const qIdx = trimmed.indexOf('?')
+    const queryWithHash = qIdx >= 0 ? trimmed.slice(qIdx + 1) : trimmed.replace(/^[?#]+/, '')
+    const hIdx = queryWithHash.indexOf('#')
+    const query = qIdx >= 0 && hIdx >= 0 ? queryWithHash.slice(0, hIdx) : queryWithHash
+    const pairs = query.split('&')
+    for (let i = 0; i < pairs.length; i++) {
+      const part = pairs[i]
+      if (!part) continue
+      const eqIdx = part.indexOf('=')
+      if (eqIdx < 0) continue
+      const key = decodeQueryComponent(part.slice(0, eqIdx)).trim()
+      if (key === 'code') {
+        return decodeQueryComponent(part.slice(eqIdx + 1)).trim()
+      }
+    }
+    return ''
+  }
+  return trimmed
+}
+
+Auth({
+  title: 'Connect Account',
+  label: 'Sign in with OAuth 2.0',
+  authorizeUrl: 'https://example.com/oauth/authorize',
+  clientId: 'YOUR_OAUTH_CLIENT_ID',
+  scope: 'profile:read',
+  state: 'opaque-csrf-token',
+  oAuthParams: { access_type: 'offline' },
+  // Omit onAccessToken when using onReturn — runtime exits before internal token fetch().
+  onReturn: (oauthParams) => {
+    const code = extractAuthCode(oauthParams)
+    if (!code) {
+      props.settingsStorage.setItem('auth_status_message', 'Missing authorization code')
+      return
+    }
+    props.settingsStorage.setItem('auth_pending_code', code)
+  },
+})
+```
+
+## Security Best Practices
+
+- **Keep tokens on the phone**: store `access_token` and `refresh_token` in phone `settingsStorage` only. Send slimmed display payloads to the watch — never transmit raw tokens over BLE.
+- **Avoid embedding long-lived secrets**: for public clients or providers supporting server-side exchange, hand off the authorization `code` via `onReturn` to your backend instead of shipping `clientSecret` inside the Settings App bundle.
+- **Validate `res.ok` and `res.body` in `app-side`**: when exchanging or refreshing tokens with `fetch()`, follow the safe response handling pattern documented in [Fetch API](../../side-service-api/fetch.mdx).

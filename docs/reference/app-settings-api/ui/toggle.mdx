@@ -6,14 +6,46 @@ sidebar_label: Toggle
 ## Type
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
 | Name        | Description                 | Required | Type                       | Default |
 | ----------- | --------------------------- | -------- | -------------------------- | ------- |
-| label       | label                       | NO       | `string`                   | -       |
-| settingsKey | the key in Settings Storage | NO       | `string`                   | -       |
-| value       | value                       | NO       | `boolean`                  | -       |
-| onChange    | change event callback       | NO       | `(value: boolean) => void` | -       |
+| label       | Label                       | NO       | `string`                   | -       |
+| settingsKey | The key in Settings Storage | NO       | `string`                   | -       |
+| value       | Current boolean state       | NO       | `boolean`                  | `false` |
+| onChange    | Change event callback       | NO       | `(value: boolean) => void` | -       |
+
+:::info
+`Toggle` does not accept a `style` prop. Wrap it in `View({ style })` to control card borders, padding, or background.
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build(props) {
+    const enabled = props.settingsStorage.getItem('alertsEnabled') === 'true'
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '10px 14px',
+        },
+      },
+      [
+        Toggle({
+          label: 'Vibration Alert',
+          value: enabled,
+          onChange: (next) => {
+            props.settingsStorage.setItem('alertsEnabled', String(next))
+          },
+        }),
+      ],
+    )
+  },
+})
+```

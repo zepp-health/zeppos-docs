@@ -1,0 +1,194 @@
+---
+title: File System 文件系统
+sidebar_label: File System 文件系统
+---
+
+伴生服务（`app-side`）运行时全局注入了 `fs` 对象（无需 `import`），提供基于手机端伴生文件系统的异步文件与目录操作能力。
+
+:::caution
+伴生服务全局 `fs` 与设备端 [`@zos/fs`](../device-app-api/newAPI/fs/openSync.mdx) 模块**相互独立**，请勿在 `app-side/` 中导入 `@zos/fs`。
+:::
+
+支持的路径协议包括 `data://`（默认）、`root://`、`app-side://`、`app-settings://`、`app-side-data://` 与 `app-settings-data://`。通过 [`network.downloader`](./download-file.mdx) 下载的文件默认保存至 `data://download/`。
+
+以下接口均为异步接口，返回 `Promise`；若原生层返回错误，`Promise` 会携带原错误拒绝（reject）。
+
+## 方法
+
+### fs.readFile
+
+读取伴生服务应用目录下的文件，并将二进制响应解码为 `ArrayBuffer`。
+
+#### 类型
+
+```ts
+fs.readFile(filePath: string, options?: { encoding?: 'base64' | 'hex' | string }): Promise<ArrayBuffer>
+```
+
+#### 参数
+
+| 属性             | 说明                                                               | 是否必须 | 类型     |
+| ---------------- | ------------------------------------------------------------------ | -------- | -------- |
+| filePath         | 伴生服务存储空间中的目标文件路径                                   | 是       | `string` |
+| options          | 读取选项                                                           | 否       | `object` |
+| options.encoding | 原生桥接传输编码（默认 `'base64'`，也可传 `'hex'`）                 | 否       | `string` |
+
+### fs.writeFile
+
+将 `ArrayBuffer` 写入伴生服务应用目录下的文件。
+
+#### 类型
+
+```ts
+fs.writeFile(filePath: string, data: ArrayBuffer, options?: Record<string, unknown>): Promise<Record<string, unknown>>
+```
+
+#### 参数
+
+| 属性     | 说明                                 | 是否必须 | 类型          |
+| -------- | ------------------------------------ | -------- | ------------- |
+| filePath | 伴生服务存储空间中的目标文件路径     | 是       | `string`      |
+| data     | 待写入的二进制数据                   | 是       | `ArrayBuffer` |
+| options  | 可选的原生桥接扩展参数               | 否       | `object`      |
+
+成功时 resolve 为 `{}`。
+
+### fs.removeFile
+
+删除伴生服务应用目录下的文件。
+
+#### 类型
+
+```text
+fs.removeFile(filePath: string): Promise<{ code: number; message: string }>
+```
+
+成功时 resolve 为 `{ code: 1, message: 'success' }`。
+
+### fs.stat
+
+获取文件或目录的元数据。
+
+#### 类型
+
+```ts
+fs.stat(filePath: string): Promise<FileStat>
+```
+
+### fs.copyFile
+
+将文件从 `srcPath` 复制到 `destPath`。
+
+#### 类型
+
+```ts
+fs.copyFile(srcPath: string, destPath: string): Promise<[]>
+```
+
+### fs.rename
+
+将文件或目录从 `oldPath` 重命名/移动至 `newPath`。
+
+#### 类型
+
+```ts
+fs.rename(oldPath: string, newPath: string): Promise<[]>
+```
+
+### fs.mkdir
+
+创建目录。
+
+#### 类型
+
+```ts
+fs.mkdir(path: string, options?: { recursive?: boolean }): Promise<[]>
+```
+
+`options.recursive` 会按调用者传入的值原样发送，SDK **不会**自动开启递归创建。
+
+### fs.rmdir
+
+删除目录。
+
+#### 类型
+
+```ts
+fs.rmdir(path: string, options?: { recursive?: boolean }): Promise<[]>
+```
+
+`options.recursive` 会按调用者传入的值原样发送，SDK **不会**自动开启递归删除。
+
+### fs.readdir
+
+读取目录下的条目列表。
+
+#### 类型
+
+```ts
+fs.readdir(path: string): Promise<Array<Dir | File>>
+```
+
+## 返回类型
+
+### FileStat
+
+| 属性        | 说明                       | 类型      |
+| ----------- | -------------------------- | --------- |
+| isDirectory | 是否为目录                 | `boolean` |
+| isFile      | 是否为普通文件             | `boolean` |
+| size        | 文件大小（字节）           | `number`  |
+| createdAt   | 创建时间戳（Unix 毫秒）    | `number`  |
+| updatedAt   | 最后修改时间戳（Unix 毫秒）| `number`  |
+
+### Dir
+
+| 属性        | 说明                       | 类型     |
+| ----------- | -------------------------- | -------- |
+| name        | 目录名称                   | `string` |
+| isDirectory | 恒为 `true`                | `true`   |
+| isFile      | 恒为 `false`               | `false`  |
+| createdAt   | 创建时间戳（Unix 毫秒）    | `number` |
+| updatedAt   | 最后修改时间戳（Unix 毫秒）| `number` |
+
+### File
+
+在 `FileStat` 基础上包含：
+
+| 属性        | 说明                       | 类型     |
+| ----------- | -------------------------- | -------- |
+| name        | 文件名称                   | `string` |
+| isDirectory | 恒为 `false`               | `false`  |
+| isFile      | 恒为 `true`                | `true`   |
+| size        | 文件大小（字节）           | `number` |
+| createdAt   | 创建时间戳（Unix 毫秒）    | `number` |
+| updatedAt   | 最后修改时间戳（Unix 毫秒）| `number` |
+
+`createdAt` 和 `updatedAt` 直接返回原生毫秒时间戳，不做单位换算。
+
+## 代码示例
+
+```js
+AppSideService({
+  async onInit() {
+    try {
+      await fs.mkdir('parent/child', { recursive: true })
+      await fs.writeFile('parent/child/file.bin', new Uint8Array([0, 1, 255]).buffer)
+      await fs.copyFile('parent/child/file.bin', 'parent/child/copy.bin')
+      await fs.rename('parent/child/copy.bin', 'parent/child/renamed.bin')
+
+      const entries = await fs.readdir('parent/child')
+      const info = await fs.stat('parent/child/file.bin')
+      const content = await fs.readFile('parent/child/file.bin', { encoding: 'hex' })
+      Logger.info('fs ready', entries.length, info.size, content.byteLength)
+
+      await fs.removeFile('parent/child/renamed.bin')
+      await fs.removeFile('parent/child/file.bin')
+      await fs.rmdir('parent/child', { recursive: true })
+    } catch (err) {
+      Logger.error('fs error', err)
+    }
+  },
+})
+```
+

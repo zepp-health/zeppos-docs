@@ -4,26 +4,31 @@ sidebar_label: Switches
 
 # Switches
 
-A switch is a control used to toggle the state of a single option/card.
+A switch toggles a single setting on or off.
 
-![Design](/img/design/switches_1.png)
+![Switches](/img/design/v6/70dc9fbfc68f.webp)
 
-## Rules for use
+## Usage guidelines
+Use switches to turn a feature on or off, not to choose between distinct options. Enabled and disabled describe whether the control accepts input, not whether the feature is on or off.
 
-When the user toggles the "switch" button, it directly triggers a state change. 
+![Switches](/img/design/v6/267aecf17ee3.webp)
 
-![Design](/img/design/switches_2.png)
+- Switch actions should provide timely feedback; show the final state once the setting succeeds. When there is a processing delay, provide feedback that it is in progress or has failed.
+- If a switch controls an important feature or setting, add a prompt (such as a dialog) asking for confirmation.
 
 ## Visual specifications
+- A switch control has four states. A switch in the disabled state keeps its state and does not respond to user actions.
 
-- The switch corresponds to four states:  
-① On. The switch is turned on, and the user can manually turn it on/off.  
-② Off. The switch is turned off, and the user can manually turn it off/on.  
-③ On (disabled) The switch is turned on, and the user cannot manually turn it off.  
-④ Off (disabled) The switch is turned off, and the user cannot manually turn it on.
+![Switches](/img/design/v6/abaa49a3ded7.webp)
 
-![Design](/img/design/switches_3.png)
+> ① On
+> 
+> ② Off
+> 
+> ③ On (disabled)
+> 
+> ④ Off (disabled)
 
-As for the page layout, a switch is always displayed on the right side of a list item or a card 
+- Place switches on the right side of list items or cards in left-to-right (LTR) layouts and on the left in right-to-left (RTL) layouts. The examples below show an LTR layout.
 
-![Design](/img/design/switches_4.png)
+![Switches](/img/design/v6/c01fa7e6bd13.webp)

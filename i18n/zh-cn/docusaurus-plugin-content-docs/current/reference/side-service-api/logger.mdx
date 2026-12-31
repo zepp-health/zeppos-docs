@@ -1,0 +1,68 @@
+---
+title: Logger 日志
+sidebar_label: Logger 日志
+---
+
+伴生服务（`app-side`）运行时全局注入了 `Logger` 对象（无需 `import`）。它会自动为日志附带当前伴生服务的上下文作用域（应用名、`appId`、设备 ID、启动 ID），并内置速率限制保护。
+
+## 方法
+
+### Logger.log / debug / info / warn
+
+按对应级别输出结构化诊断日志。
+
+#### 类型
+
+```ts
+Logger.log(...args: unknown[]): void
+Logger.debug(...args: unknown[]): void
+Logger.info(...args: unknown[]): void
+Logger.warn(...args: unknown[]): void
+```
+
+### Logger.error / fatal
+
+输出错误或严重故障日志。当第一个参数传入 `Error` 实例时，会自动格式化其堆栈信息。
+
+#### 类型
+
+```ts
+Logger.error(error: Error, message?: string, ...extras: unknown[]): void
+Logger.error(message: string, ...extras: unknown[]): void
+Logger.fatal(error: Error, message?: string, ...extras: unknown[]): void
+Logger.fatal(message: string, ...extras: unknown[]): void
+```
+
+### Logger.getLogger
+
+创建或复用继承当前伴生服务作用域的子模块日志器。
+
+#### 类型
+
+```ts
+Logger.getLogger(key: string, opts?: { name?: string }): SideLogger
+```
+
+#### 参数
+
+| 属性      | 说明                                 | 是否必须 | 类型     |
+| --------- | ------------------------------------ | -------- | -------- |
+| key       | 子日志器标识                         | 是       | `string` |
+| opts      | 可选配置项                           | 否       | `object` |
+| opts.name | 自定义展示名称（默认同 `key`）       | 否       | `string` |
+
+## 代码示例
+
+```js
+const syncLogger = Logger.getLogger('sync-service')
+
+AppSideService({
+  onInit() {
+    Logger.info('side service initialized')
+    syncLogger.debug('waiting for device message')
+  },
+  onError(error) {
+    Logger.error(error, 'unhandled side service error')
+  },
+})
+```

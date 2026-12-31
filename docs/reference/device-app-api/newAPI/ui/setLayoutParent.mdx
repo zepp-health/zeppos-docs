@@ -22,14 +22,16 @@ Sets the parent node of the current node.
 ## Example
 
 ```js
-const container = hmUI.createWidget(hmUI.widget.VIRTUAL_CONTAINER, {
+import { createWidget, widget } from '@zos/ui'
+
+const container = createWidget(widget.VIRTUAL_CONTAINER, {
   x: 0,
   y: 0,
   w: 480,
   h: 480
 })
 
-const text = hmUI.createWidget(hmUI.widget.TEXT, {
+const text = createWidget(widget.TEXT, {
   text: 'Hello Zepp OS'
 })
 

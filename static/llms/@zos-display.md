@@ -1,4 +1,8 @@
+> **[Context]** Runtime: Device (`@zos/display`) | App Kind: Mini Program / Watchface | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/display`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/display
+
+Display
 
 ## getAutoBrightness
 
@@ -10,22 +14,12 @@ import { getAutoBrightness } from '@zos/display'
 
 ### Typings
 
-- Description: Get whether to turn on the screen auto brightness setting
-- Example:
+- Description: Get whether screen auto-brightness is enabled
+- Signature: `function getAutoBrightness(): getAutoBrightness.Result`
 
-```js
-import { getAutoBrightness } from '@zos/display'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = getAutoBrightness()
-
-if (result) {
-  console.log('Auto brightness setting is turned on')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Get whether to turn on the screen auto brightness setting.
+Get whether screen auto-brightness is enabled.
 
 ## Type
 
@@ -44,6 +38,7 @@ function getAutoBrightness(): Result
 ## Example
 
 ```js
+import { getAutoBrightness } from '@zos/display'
 
 const result = getAutoBrightness()
 
@@ -65,16 +60,9 @@ import { getBrightness } from '@zos/display'
 ### Typings
 
 - Description: Get the screen brightness of the current device
-- Example:
+- Signature: `function getBrightness(): getBrightness.Result`
 
-```js
-import { getBrightness } from '@zos/display'
-
-const result = getBrightness()
-console.log(`current brightness ${result}`)
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get the screen brightness of the current device.
 
@@ -95,6 +83,7 @@ function getBrightness(): Result
 ## Example
 
 ```js
+import { getBrightness } from '@zos/display'
 
 const result = getBrightness()
 console.log(`current brightness ${result}`)
@@ -114,15 +103,9 @@ import { getSettings } from '@zos/display'
 
 - Description: Get system display related information
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function getSettings(): getSettings.Result`
 
-```js
-import { getSettings } from '@zos/display'
-
-console.log(getSettings())
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get system display related information.
 
@@ -136,49 +119,50 @@ function getSettings(): Result
 
 ### Result
 
-| Property | Type                    | Required | DefaultValue | Description                     | API_LEVEL |
-| -------- | ----------------------- | -------- | ------------ | ------------------------------- | --------- |
-| screen   | `ScreenObj`  | Y        | -            | Screen Status                   | 3.0       |
-| wrist    | `WristObj`   | Y        | -            | Lift wrist to view info setting | 3.0       |
-| standby  | `StandbyObj` | Y        | -            | Rest screen display settings    | 3.0       |
+| Property | Type                    | Description                      | API_LEVEL |
+| -------- | ----------------------- | -------------------------------- | --------- |
+| screen   | `ScreenObj`  | Screen Status                    | 3.0       |
+| wrist    | `WristObj`   | Lift wrist to view info setting  | 3.0       |
+| standby  | `StandbyObj` | Always-On Display (AOD) settings | 3.0       |
 
 ### ScreenObj
 
-| Property | Type                | Required | DefaultValue | Description                              | API_LEVEL |
-| -------- | ------------------- | -------- | ------------ | ---------------------------------------- | --------- |
-| status   | `number` | Y        | -            | Current screen status, `1`: On, `2`: Off | 3.0       |
-| duration | `number` | Y        | -            | Screen light-up time, in seconds         | 3.0       |
+| Property | Type                | Description                              | API_LEVEL |
+| -------- | ------------------- | ---------------------------------------- | --------- |
+| status   | `number` | Current screen status, `1`: On, `2`: Off | 3.0       |
+| duration | `number` | Screen light-up time, in seconds         | 3.0       |
 
 ### WristObj
 
-| Property  | Type                | Required | DefaultValue | Description                                                   | API_LEVEL |
-| --------- | ------------------- | -------- | ------------ | ------------------------------------------------------------- | --------- |
-| speed     | `number` | Y        | -            | Response speed                                                | 3.0       |
-| model     | `number` | Y        | -            | Mode, see `model` for value                                   | 3.0       |
-| startTime | `number` | Y        | -            | Start time, based on the number of minutes at 0:00 of the day | 3.0       |
-| endTime   | `number` | Y        | -            | End time, based on the number of minutes at 0:00 of the day   | 3.0       |
+| Property  | Type                | Required | DefaultValue | Description                                 | API_LEVEL |
+| --------- | ------------------- | -------- | ------------ | ------------------------------------------- | --------- |
+| speed     | `number` | Y        | -            | Response speed                              | 3.0       |
+| model     | `number` | Y        | -            | Mode, see `model` for value                 | 3.0       |
+| startTime | `number` | Y        | -            | Start time in minutes since 0:00 of the day | 3.0       |
+| endTime   | `number` | Y        | -            | End time in minutes since 0:00 of the day   | 3.0       |
 
 ### StandbyObj
 
-| Property  | Type                | Required | DefaultValue | Description                                                                    | API_LEVEL |
-| --------- | ------------------- | -------- | ------------ | ------------------------------------------------------------------------------ | --------- |
-| style     | `number` | Y        | -            | Rest screen Watchface style, `0`: system default, `1`: follow the current dial | 3.0       |
-| model     | `number` | Y        | -            | Mode, see `model` for value                                                    | 3.0       |
-| startTime | `number` | Y        | -            | Start time, based on the number of minutes at 0:00 of the day                  | 3.0       |
-| endTime   | `number` | Y        | -            | End time, based on the number of minutes at 0:00 of the day                    | 3.0       |
+| Property  | Type                | Required | DefaultValue | Description                                                                 | API_LEVEL |
+| --------- | ------------------- | -------- | ------------ | --------------------------------------------------------------------------- | --------- |
+| style     | `number` | Y        | -            | AOD watchface style, `0`: system default, `1`: follow the current watchface | 3.0       |
+| model     | `number` | Y        | -            | Mode, see `model` for value                                                 | 3.0       |
+| startTime | `number` | Y        | -            | Start time in minutes since 0:00 of the day                                 | 3.0       |
+| endTime   | `number` | Y        | -            | End time in minutes since 0:00 of the day                                   | 3.0       |
 
 ### mode
 
-| Value | Type                | Description         | API_LEVEL |
-| ----- | ------------------- | ------------------- | --------- |
-| 0     | `number` | Measurement invalid | 3.0       |
-| 1     | `number` | Measurement invalid | 3.0       |
-| 2     | `number` | Measurement invalid | 3.0       |
-| 3     | `number` | Measurement invalid | 3.0       |
+| Value | Type                | Description | API_LEVEL |
+| ----- | ------------------- | ----------- | --------- |
+| 0     | `number` | Off         | 3.0       |
+| 1     | `number` | Scheduled   | 3.0       |
+| 2     | `number` | All day     | 3.0       |
+| 3     | `number` | Smart       | 3.0       |
 
 ## Example
 
 ```js
+import { getSettings } from '@zos/display'
 
 console.log(getSettings())
 ```
@@ -195,21 +179,13 @@ import { pauseDropWristScreenOff } from '@zos/display'
 
 ### Typings
 
-- Description: Suspension of wrist resting behavior
+- Description: Pause wrist-drop screen-off behavior
 - API_LEVEL: 2.1
-- Example:
+- Signature: `function pauseDropWristScreenOff( option: pauseDropWristScreenOff.Option, ): pauseDropWristScreenOff.Result`
 
-```js
-import { pauseDropWristScreenOff } from '@zos/display'
+> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-pauseDropWristScreenOff({
-  duration: 60000
-})
-```
-
-> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Suspension of wrist resting behavior.
+Pause wrist-drop screen-off behavior.
 
 ## Type
 
@@ -221,9 +197,9 @@ function pauseDropWristScreenOff(option: Option): Result
 
 ### Option
 
-| Property | Type                | Required | DefaultValue       | Description                                                                                                               | API_LEVEL |
-| -------- | ------------------- | -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------- | --------- |
-| duration | `number` | N        | `30000` | Duration (milliseconds), if `0` is passed, the wrist rest behavior will be suspended until `resetPalmScreenOff` is called | 2.1       |
+| Property | Type                | Required | DefaultValue       | Description                                                                                                                         | API_LEVEL |
+| -------- | ------------------- | -------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| duration | `number` | N        | `30000` | Duration in milliseconds. If `0` is passed, wrist-drop screen-off behavior remains paused until `resetDropWristScreenOff` is called | 2.1       |
 
 ### Result
 
@@ -234,6 +210,7 @@ function pauseDropWristScreenOff(option: Option): Result
 ## Example
 
 ```js
+import { pauseDropWristScreenOff } from '@zos/display'
 
 pauseDropWristScreenOff({
   duration: 60000,
@@ -252,21 +229,13 @@ import { pausePalmScreenOff } from '@zos/display'
 
 ### Typings
 
-- Description: Suspension of overlapping palm resting screen behavior
+- Description: Pause palm-to-sleep screen-off behavior
 - API_LEVEL: 2.1
-- Example:
+- Signature: `function pausePalmScreenOff(option: pausePalmScreenOff.Option): pausePalmScreenOff.Result`
 
-```js
-import { pausePalmScreenOff } from '@zos/display'
+> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-pausePalmScreenOff({
-  duration: 60000
-})
-```
-
-> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Suspension of overlapping palm resting screen behavior.
+Pause palm-to-sleep screen-off behavior.
 
 ## Type
 
@@ -291,6 +260,7 @@ function pausePalmScreenOff(option: Option): Result
 ## Example
 
 ```js
+import { pausePalmScreenOff } from '@zos/display'
 
 pausePalmScreenOff({
   duration: 60000,
@@ -309,25 +279,13 @@ import { pauseDropWristScreenOff, resetDropWristScreenOff } from '@zos/display'
 
 ### Typings
 
-- Description: Resume wrist drop resting behavior
+- Description: Resume wrist-drop screen-off behavior
 - API_LEVEL: 2.1
-- Example:
+- Signature: `function resetDropWristScreenOff(): resetDropWristScreenOff.Result`
 
-```js
-import { pauseDropWristScreenOff, resetDropWristScreenOff } from '@zos/display'
+> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-pauseDropWristScreenOff({
-  duration: 0
-})
-
-setTimeout(() => {
-  resetDropWristScreenOff()
-}, 3000)
-```
-
-> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Resume wrist drop resting behavior.
+Resume wrist-drop screen-off behavior.
 
 ## Type
 
@@ -346,6 +304,7 @@ function resetDropWristScreenOff(): Result
 ## Example
 
 ```js
+import { pauseDropWristScreenOff, resetDropWristScreenOff } from '@zos/display'
 
 pauseDropWristScreenOff({
   duration: 0,
@@ -369,19 +328,9 @@ import { setPageBrightTime, resetPageBrightTime } from '@zos/display'
 ### Typings
 
 - Description: Cancel the bright time set by `setPageBrightTime`
-- Example:
+- Signature: `function resetPageBrightTime(): resetPageBrightTime.Result`
 
-```js
-import { setPageBrightTime, resetPageBrightTime } from '@zos/display'
-
-setPageBrightTime({
-  brightTime: 60000
-})
-
-const result = resetPageBrightTime()
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Cancel the bright time set by `setPageBrightTime`.
 
@@ -402,6 +351,7 @@ function resetPageBrightTime(): Result
 ## Example
 
 ```js
+import { setPageBrightTime, resetPageBrightTime } from '@zos/display'
 
 setPageBrightTime({
   brightTime: 60000,
@@ -422,25 +372,13 @@ import { pausePalmScreenOff, resetPalmScreenOff } from '@zos/display'
 
 ### Typings
 
-- Description: Recovery of overlapping palm resting screen behavior
+- Description: Resume palm-to-sleep screen-off behavior
 - API_LEVEL: 2.1
-- Example:
+- Signature: `function resetPalmScreenOff(): resetPalmScreenOff.Result`
 
-```js
-import { pausePalmScreenOff, resetPalmScreenOff } from '@zos/display'
+> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-pausePalmScreenOff({
-  duration: 0
-})
-
-setTimeout(() => {
-  resetPalmScreenOff()
-}, 3000)
-```
-
-> Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Recovery of overlapping palm resting screen behavior.
+Resume palm-to-sleep screen-off behavior.
 
 ## Type
 
@@ -459,6 +397,7 @@ function resetPalmScreenOff(): Result
 ## Example
 
 ```js
+import { pausePalmScreenOff, resetPalmScreenOff } from '@zos/display'
 
 pausePalmScreenOff({
   duration: 0,
@@ -481,20 +420,12 @@ import { setAutoBrightness } from '@zos/display'
 
 ### Typings
 
-- Description: Set whether to turn on auto-brightness, if it is on, then the screen brightness will be controlled by the light sensor and the `setBrightness` will be disabled
-- Example:
+- Description: Set whether to enable auto-brightness. When enabled, screen brightness is controlled by the ambient light sensor and `setBrightness` does not take effect
+- Signature: `function setAutoBrightness(option: setAutoBrightness.Option): void`
 
-```js
-import { setAutoBrightness } from '@zos/display'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-setAutoBrightness({
-  autoBright: true
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Set whether to turn on auto-brightness, if it is on, then the screen brightness will be controlled by the light sensor and the `setBrightness` will be disabled.
+Set whether to enable auto-brightness. When enabled, screen brightness is controlled by the ambient light sensor and `setBrightness` does not take effect.
 
 ## Type
 
@@ -512,13 +443,14 @@ function setAutoBrightness(autoBright: boolean): void
 
 ### Option
 
-| Property   | Type                 | Required | DefaultValue | Description                              | API_LEVEL |
-| ---------- | -------------------- | -------- | ------------ | ---------------------------------------- | --------- |
-| autoBright | `boolean` | Y        | -            | Whether to open the automatic brightness | 2.0       |
+| Property   | Type                 | Required | DefaultValue | Description                       | API_LEVEL |
+| ---------- | -------------------- | -------- | ------------ | --------------------------------- | --------- |
+| autoBright | `boolean` | Y        | -            | Whether to enable auto-brightness | 2.0       |
 
 ## Example
 
 ```js
+import { setAutoBrightness } from '@zos/display'
 
 setAutoBrightness({
   autoBright: true,
@@ -538,21 +470,9 @@ import { setBrightness } from '@zos/display'
 ### Typings
 
 - Description: Set the screen brightness of the current device. If the auto brightness setting is currently turned on, the brightness is automatically adjusted by the light sensor, calling `setBrightness` will not take effect at this time, you need to use `setAutoBrightness` to turn off the auto brightness and then set it again. Note: If you exit the current page, you need to consider whether you need to set the brightness back to the original brightness
-- Example:
+- Signature: `function setBrightness(option: setBrightness.Option): setBrightness.Result`
 
-```js
-import { setBrightness } from '@zos/display'
-
-const result = setBrightness({
-  brightness: 50
-})
-
-if (result === 0) {
-  console.log('setBrightness success')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Set the screen brightness of the current device. If the auto brightness setting is currently turned on, the brightness is automatically adjusted by the light sensor, calling `setBrightness` will not take effect at this time, you need to use `setAutoBrightness` to turn off the auto brightness and then set it again. Note: If you exit the current page, you need to consider whether you need to set the brightness back to the original brightness.
 
@@ -585,6 +505,7 @@ function setBrightness(brightness: number): Result
 ## Example
 
 ```js
+import { setBrightness } from '@zos/display'
 
 const result = setBrightness({
   brightness: 50,
@@ -607,24 +528,12 @@ import { setPageBrightTime } from '@zos/display'
 
 ### Typings
 
-- Description: Set the current page screen lighting time, this setting will follow the page destruction to do reset
-- Example:
+- Description: Set the screen-on duration for the current page; this setting resets when the page is destroyed
+- Signature: `function setPageBrightTime(option: setPageBrightTime.Option): setPageBrightTime.Result`
 
-```js
-import { setPageBrightTime } from '@zos/display'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = setPageBrightTime({
-  brightTime: 60000
-})
-
-if (result === 0) {
-  console.log('setPageBrightTime success')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Set the current page screen lighting time, this setting will follow the page destruction to do reset.
+Set the screen-on duration for the current page; this setting resets when the page is destroyed.
 
 ## Type
 
@@ -636,9 +545,9 @@ function setPageBrightTime(option: Option): Result
 
 ### Option
 
-| Property   | Type                | Required | DefaultValue       | Description                                                    | API_LEVEL |
-| ---------- | ------------------- | -------- | ------------------ | -------------------------------------------------------------- | --------- |
-| brightTime | `number` | N        | `10000` | Screen lighting time (milliseconds), range [1000 - 2147483000] | 2.0       |
+| Property   | Type                | Required | DefaultValue       | Description                                                   | API_LEVEL |
+| ---------- | ------------------- | -------- | ------------------ | ------------------------------------------------------------- | --------- |
+| brightTime | `number` | N        | `10000` | Screen-on duration in milliseconds, range [1000 - 2147483000] | 2.0       |
 
 ### Result
 
@@ -649,6 +558,7 @@ function setPageBrightTime(option: Option): Result
 ## Example
 
 ```js
+import { setPageBrightTime } from '@zos/display'
 
 const result = setPageBrightTime({
   brightTime: 60000,
@@ -672,19 +582,9 @@ import { setScreenOff } from '@zos/display'
 ### Typings
 
 - Description: Set the screen to rest
-- Example:
+- Signature: `function setScreenOff(): setScreenOff.Result`
 
-```js
-import { setScreenOff } from '@zos/display'
-
-const result = setScreenOff()
-
-if (result === 0) {
-  console.log('setScreenOff success')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Set the screen to rest.
 
@@ -705,6 +605,7 @@ function setScreenOff(): Result
 ## Example
 
 ```js
+import { setScreenOff } from '@zos/display'
 
 const result = setScreenOff()
 
@@ -725,20 +626,12 @@ import { setWakeUpRelaunch } from '@zos/display'
 
 ### Typings
 
-- Description: By default, the system will off the screen in one page of the Mini Program, and the system will exit the Mini Program after 10s, and enter the dial page when the watch is woken up again. If `relaunch` is set to `true`, the Mini Program will reopen and enter the corresponding page when the watch is woken up again
-- Example:
+- Description: By default, when the system turns off the screen on a Mini Program page, the system exits the Mini Program after 10s and returns to the watchface page when the watch wakes up again. If `relaunch` is set to `true`, the Mini Program reopens directly to the corresponding page when the watch wakes up again
+- Signature: `function setWakeUpRelaunch(option: setWakeUpRelaunch.Option): void`
 
-```js
-import { setWakeUpRelaunch } from '@zos/display'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-setWakeUpRelaunch({
-  relaunch: true
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-By default, the system will off the screen in one page of the Mini Program, and the system will exit the Mini Program after 10s, and enter the dial page when the watch is woken up again. If `relaunch` is set to `true`, the Mini Program will reopen and enter the corresponding page when the watch is woken up again.
+By default, when the system turns off the screen on a Mini Program page, the system exits the Mini Program after 10s and returns to the watchface page when the watch wakes up again. If `relaunch` is set to `true`, the Mini Program reopens directly to the corresponding page when the watch wakes up again.
 
 ## Type
 
@@ -756,19 +649,20 @@ function setWakeUpRelaunch(relaunch: boolean): void
 
 ### Option
 
-| Type                              | Description                                                                    |
-| --------------------------------- | ------------------------------------------------------------------------------ |
-| `Options&#124;boolean` | `true` - auto-brightness is set to on, `false` - auto-brightness is set to off |
+| Type                              | Description                                                       |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `Options\|boolean` | If `boolean`, specifies `relaunch`; otherwise an `Options` object |
 
 ### Options
 
-| Property | Type                 | Required | DefaultValue | Description                                                                             | API_LEVEL |
-| -------- | -------------------- | -------- | ------------ | --------------------------------------------------------------------------------------- | --------- |
-| relaunch | `boolean` | Y        | -            | Whether to reopen the Mini Program after waking up the watch again after a screen break | 2.0       |
+| Property | Type                 | Required | DefaultValue | Description                                                                           | API_LEVEL |
+| -------- | -------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- | --------- |
+| relaunch | `boolean` | Y        | -            | Whether to reopen the Mini Program when the watch wakes up after the screen turns off | 2.0       |
 
 ## Example
 
 ```js
+import { setWakeUpRelaunch } from '@zos/display'
 
 setWakeUpRelaunch({
   relaunch: true,
@@ -776,4 +670,3 @@ setWakeUpRelaunch({
 ```
 
 ---
-

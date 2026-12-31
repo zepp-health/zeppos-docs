@@ -3,9 +3,13 @@ title: 代码适配更多 Zepp OS 设备
 sidebar_label: 代码适配更多 Zepp OS 设备
 ---
 
+:::tip v3+ 推荐适配方案（configVersion: v3）
+面向 `API_LEVEL 3.0+` 的新建项目，推荐优先遵循 [屏幕适配规范（`st` / `sr`）](../framework/device/screen-adaption.md) 与 [Flex 布局](../framework/device/layout.md)（`API_LEVEL 4.0+`）。下文的按机型 `targets` 配置方案主要用于 `v2` 配置或单机型覆盖场景。
+:::
+
 开发者已经以一款设备为基准完成了小程序的开发，如何让其运行在更多已发布的 Zepp OS 设备上？
 
-本文帮助开发者快速地将现有小程序代码适配到更多搭载 Zepp OS 的设备上。
+本文介绍如何将现有小程序代码适配到更多 Zepp OS 设备（`API_LEVEL 3.0+` 新建项目推荐优先使用 `configVersion: "v3"` 的 `st` / `sr` 屏幕适配及 `480×480` 圆屏 / `390×450` 方屏设计基准）。
 
 Zepp OS 小程序在设计之初就考虑到了兼容性，无需开发者调整过多代码，对各个设备之间的差异部分进行适当处理即可，主要差异有：
 
@@ -63,9 +67,9 @@ Zepp OS 小程序在设计之初就考虑到了兼容性，无需开发者调整
 
 比如 `IMG` 控件的参数中 `src: 'image/logo.png'` 在此 `target` 配置下对应的图片路径就是 `/assets/gtr-3-pro/image/logo.png`。
 
-为什么同一款 GTR 3 PRO 设备的 `deviceSource` 会有多个，此问题可以不用关心，参考 [设备基本信息](../../reference/related-resources/device-list.mdx) 中的 `deviceSource` 填入即可。
+同一款机型可能存在多个 `deviceSource`（如不同区域或版本 SKU），从 [设备基本信息](../../reference/related-resources/device-list.mdx) 中查出并填入对应值即可。
 
-下面进行一个实战，让此仅支持 GTR3 PRO 的小程序适配 GTR3 机型。
+下面通过一个完整示例，将仅支持 GTR3 PRO 的小程序适配到 GTR3 机型。
 
 1.首先添加针对 GTR3 的 target 配置
 
@@ -137,6 +141,10 @@ Zepp OS 小程序在设计之初就考虑到了兼容性，无需开发者调整
 
 ## 实体按键，表冠逻辑适配
 
-搭载 Zepp OS 的产品根据场景需要，会有不一样的实体按键数量，并且部分机型会配备数字表冠。关于按键的排布和命名可以参考 [实体按键](../../reference/related-resources/physical-keys.mdx)。
+搭载 Zepp OS 的产品根据机型配备 0 至 5 枚实体按键，部分机型配有数字表冠。按键排布图与 `keyType` 编码表请参考 [实体按键](../../reference/related-resources/physical-keys.mdx)，事件处理细节与代码示例请阅读 [实体按键、数字表冠与按键模式](../framework/device/physical-keys-and-button-mode.md)。
 
-对于实体按键和表冠逻辑的适配，需要进行对应代码逻辑的调整，参考对应的按键事件和表冠事件 API 即可。
+跨机型适配时重点关注以下三点：
+
+1. **双/三键表冠手表系统按键模式**：仅支持该开关的带数字表冠双/三键手表（如 Amazfit Balance、Balance 2、GTR 4）可在系统设置切换；通过 `getSystemMode().button` 或 `getDeviceInfo().keyType.indexOf('sport') !== -1` 检测。开启后 `KEY_HOME` / `KEY_SHORTCUT` 重映射为 `KEY_SELECT` / `KEY_BACK`，表冠旋转转为 `KEY_UP` / `KEY_DOWN` 点击事件，不触发 `onDigitalCrown`。
+2. **原生四键表（`sport_40`）**：无数字表冠、**无系统「按键模式」设置**，出厂即支持 `KEY_UP`、`KEY_DOWN`、`KEY_SELECT`、`KEY_BACK` 四个物理按键；未处理的按键请返回 `false`，以保留 `KEY_BACK` 的默认返回行为。
+3. **原生五键表（`sport_51`，`API_LEVEL 5.0+`）**：**无系统「按键模式」设置**，新增左侧中键 `KEY_MIDDLE` 与右上可按压的 `SELECT` 数字表冠（按压上报 `KEY_SELECT`）。

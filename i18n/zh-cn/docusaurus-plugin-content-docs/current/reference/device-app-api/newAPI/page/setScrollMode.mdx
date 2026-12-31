@@ -38,23 +38,23 @@ function setScrollMode(option: Option): Result
 
 ### ScrollObj
 
-| 属性    | 类型                | 说明           | API_LEVEL |
-| ------- | ------------------- | -------------- | --------- |
-| type    | <code>number</code> | 待补充         | 3.0       |
-| yoffset | <code>number</code> | y 轴偏移的像素 | 3.0       |
+| 属性    | 类型                | 说明                                                                       | API_LEVEL |
+| ------- | ------------------- | -------------------------------------------------------------------------- | --------- |
+| type    | <code>number</code> | 滚动状态类型（`0`: 手指仍在触碰屏幕拖动；`1`: 手指松开后处于惯性滚动阶段） | 3.0       |
+| yoffset | <code>number</code> | y 轴偏移的像素                                                             | 3.0       |
 
 ### SwipeModeParams
 
-| 属性         | 类型                                         | 说明                                                                    | API_LEVEL |
-| ------------ | -------------------------------------------- | ----------------------------------------------------------------------- | --------- |
-| on_page      | <code>(pageIndex: number) =&#62; void</code> | 翻页完成后的回调函数，`pageIndex` 为翻页完成后的页面索引，索引从 0 开始 | 3.0       |
-| crown_enable | <code>boolean</code>                         | 是否响应表冠事件，默认响应，可以通过表冠来控制翻页                      | 3.0       |
+| 属性         | 类型                                         | 说明                                                                      | API_LEVEL |
+| ------------ | -------------------------------------------- | ------------------------------------------------------------------------- | --------- |
+| on_page      | <code>(pageIndex: number) =&#62; void</code> | 翻页完成后的回调函数，`pageIndex` 为翻页完成后的页面索引，索引从 `0` 开始 | 3.0       |
+| crown_enable | <code>boolean</code>                         | 是否响应表冠事件，默认响应，可以通过表冠来控制翻页                        | 3.0       |
 
 ### Result
 
-| 类型                | 说明                       |
-| ------------------- | -------------------------- |
-| <code>number</code> | 如果返回 `true` 则表明成功 |
+| 类型                 | 说明                       |
+| -------------------- | -------------------------- |
+| <code>boolean</code> | 如果返回 `true` 则表明成功 |
 
 ## 常量
 
@@ -70,11 +70,12 @@ function setScrollMode(option: Option): Result
 
 ```js
 import { setScrollMode, SCROLL_MODE_SWIPER } from '@zos/page'
+import { px } from '@zos/utils'
 
 setScrollMode({
   mode: SCROLL_MODE_SWIPER,
   options: {
-    height: 480,
+    height: px(480),
     count: 10,
   },
 })

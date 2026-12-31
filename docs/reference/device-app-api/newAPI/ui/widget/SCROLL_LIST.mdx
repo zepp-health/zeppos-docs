@@ -4,6 +4,8 @@ sidebar_label: SCROLL_LIST
 ---
 
 > Start from API_LEVEL `2.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
+>
+> Design specification (Zepp OS 6.0): [Lists](../../../../../designs/template/list.md).
 
 ![scroll_list_sample](/img/api/scroll_list_sample.png)
 
@@ -93,6 +95,7 @@ const text_view = [
 ```js
 // Each structure in the array is an imageView
 const image_view = [{ x: 0, y: 0, w: 20, h: 20, key: 'img_src', action: true }]
+```
 
 ### data_array
 
@@ -235,7 +238,7 @@ scrollList.setProperty(prop.MOVE_ITEM, {
 
 ## Property Access Support List
 
-| 属性名                     | setProperty | getProperty | [setter](../gettersetter.mdx) | [getter](../gettersetter.mdx) |
+| Property                   | setProperty | getProperty | [setter](../gettersetter.mdx) | [getter](../gettersetter.mdx) |
 | -------------------------- | ----------- | ----------- | ----------------------------- | ----------------------------- |
 | x                          | N           | Y           | N                             | Y                             |
 | y                          | N           | Y           | N                             | Y                             |
@@ -260,7 +263,7 @@ scrollList.setProperty(prop.MOVE_ITEM, {
 | enable_scroll_bar          | N           | N           | N                             | N                             |
 | view_index                 | N           | N           | N                             | N                             |
 
-## 代码示例
+## Code example
 
 ```js
 import { createWidget, widget, prop } from '@zos/ui'
@@ -338,10 +341,7 @@ Page({
           type_id: 2
         }
       ],
-      data_type_config_count: 2,
-      snap_to_center: true,
-      item_enable_horizon_drag: true,
-      item_drag_max_distance: -112
+      data_type_config_count: 2
     })
 
     function updateConfig() {
@@ -366,6 +366,8 @@ Page({
 ## Additional Examples
 
 > Supported from API_LEVEL `4.0`.
+
+### Example 1
 
 ```js
 import { createWidget, widget } from '@zos/ui'

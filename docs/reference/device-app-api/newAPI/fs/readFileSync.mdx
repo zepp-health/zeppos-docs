@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Returns the entire contents of the specified file in the `/data` directory of the Mini Program.
+Return the entire contents of the specified file in the `/data` directory of the Mini Program. Returns `undefined` if the file cannot be read (for bundled `/assets` files, use `openAssetsSync` with `readSync` instead).
 
 ## Type
 
@@ -39,11 +39,17 @@ import { readFileSync } from '@zos/fs'
 const contentBuffer = readFileSync({
   path: 'test.txt',
 })
+if (contentBuffer instanceof ArrayBuffer) {
+  console.log('buffer size:', contentBuffer.byteLength)
+}
 
 const contentString = readFileSync({
-  path: 'test.txt',
+  path: 'content.txt',
   options: {
     encoding: 'utf8',
   },
 })
+if (typeof contentString === 'string') {
+  console.log('content:', contentString)
+}
 ```

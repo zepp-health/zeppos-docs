@@ -1,9 +1,93 @@
 ---
 title: 快速上手
 sidebar_label: 快速上手
+keywords:
+  - Zepp OS 快速上手
+  - zeus create
+  - zeppos-skills
+  - AI 提示词
+  - 模拟器预览
+  - 真机预览
 ---
 
-快速上手教程分为以下几个部分：
+import QuickStartAi from '@site/src/components/QuickStartAi';
+import LlmDigest from '@site/src/components/LlmDigest';
+
+:::info
+开始前，请先阅读 [《成为 Zepp OS 开发者》](./become-developer.md)，完成统一 Zepp 账号准备并开启开发者模式。
+:::
+
+通过 AI 驱动流程，只需三步即可跑通你的第一个 Zepp OS 小程序、运动扩展或表盘：**一条命令安装工具与官方技能**、**复制提示词交给 AI 编程助手**、**扫码真机或模拟器预览**。
+
+:::tip 表盘开发支持两种模式
+表盘支持**在线表盘制作工具**（[Watchface Maker](./tools/watchface/index.md)，零代码可视化设计导出）与**代码方式开发**（使用下方 `WatchFace()` + Zeus CLI 自定义逻辑与交互）两种模式。
+:::
+
+## 1. 一条命令安装工具与 AI 技能
+
+在终端执行以下命令，一次安装 `@zeppos/zeus-cli` 与 Zepp OS 官方 Agent Skills：
+
+```sh
+npm i -g @zeppos/zeus-cli && npx skills add zepp-health/zeppos-skills
+```
+
+该命令会安装 Zeus 命令行工具（`zeus`）以及四个官方技能包（`zeppos-mini-program`、`zeppos-workout-extension`、`zeppos-watchface-code`、`zeppos-bridge`）。如果你只需安装构建 CLI 或处于受限网络环境，直接运行 `npm i -g @zeppos/zeus-cli` 即可 —— 第 2 步生成的提示词已内嵌 [`/llms.txt`](pathname:///llms.txt) 与 [`/devices.json`](pathname:///devices.json) 地址，任意 AI 助手均开箱可用。
+
+<details>
+<summary>还没有安装 Node.js？（要求 Node.js &gt;= 18）</summary>
+
+前往 [Node.js 官网](https://nodejs.org/zh-cn/download/package-manager) 安装 LTS 版本，或在 macOS / Linux 下使用 `fnm`：
+
+```sh
+curl -o- https://fnm.vercel.app/install | bash
+fnm install 24
+node -v && npm -v
+```
+
+安装 Zeus CLI 后，可通过以下命令确认版本：
+
+```sh
+node -v && zeus -v
+```
+
+遇到安装报错时，请查阅 [环境安装常见问题](./faq/env-setup.md)。
+
+</details>
+
+## 2. 复制提示词交给 AI 构建
+
+选择开发赛道并填入目标手表型号与需求，一键复制提示词粘贴到 Cursor、Claude Code、Codex、Trae、Windsurf 或 GitHub Copilot 即可自动完成环境体检、机型查表、建项编码与 `.zab` 打包验证。
+
+<QuickStartAi locale="zh-cn" />
+
+<LlmDigest>
+
+**AI 确定性构建流程**
+
+AI 编程助手新建任意 Zepp OS 项目时应按以下 4 步执行：
+
+1. **体检本地环境**：确认 `Node.js >= 18`（`node -v`）与 `zeus -v`（缺失则执行 `npm i -g @zeppos/zeus-cli`）。
+2. **锁定设备真值**：读取 [`/devices.json`](pathname:///devices.json)，确认目标机型的 `deviceSource`、屏幕形状/分辨率与精确 `API_LEVEL`：
+   - **小程序**：`API_LEVEL >= 3.6` 使用 `@zos/*` + `@zeppos/zml`（纯表端 `minVersion: "3.0.0"`，含伴生服务 `minVersion: "3.6.0"`）；`3.0 ~ 3.5` 使用模块化 `@zos/*`；`2.0 / 2.1` 使用 `@zos/*` ESM 模块化 API（不含 `App Service` 与 `configVersion: "v3"` 的 `st/sr` 适配）；`1.0` 使用旧版 `hm*` 全局 API（严禁混用 `hm*` 与 `@zos/*`）。
+   - **运动扩展（`data-widget`）**：要求 `API_LEVEL >= 3.6`（`minVersion: "3.6.0"`）。
+   - **代码表盘**：使用已验证的 `WatchFace()` + `hmUI` + 显式三态 `show_level`（`ONLY_NORMAL` / `ONLY_AOD`）+ `hmSensor.id.TIME`（避免 `createTimer` 轮询和未确认支持表盘的 `@zos/*` 模块）。
+3. **加载官方契约**：阅读 [`/llms.txt`](pathname:///llms.txt) 及对应赛道 `.md` 切片，使用 [`/schemas/app.schema.json`](pathname:///schemas/app.schema.json) 校验 `app.json`；若涉及伴生服务或设置页，同时参考 [`/typings/app-side.d.ts`](pathname:///typings/app-side.d.ts) 与 [`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)。
+4. **非交互建项与打包验证**：
+   - 小程序（`v3+`）：`zeus create my-zepp-app --appType app --apilevel 4.0 --template Hello_World`
+   - 运动扩展：`zeus create my-workout-ext --appType workout_extension --template Empty`（将 `runtime.apiVersion` 设为 `3.6.0` 并按 `app.schema.json` 配置 `data-widget`）
+   - 代码表盘：直接按目标设备的 `deviceSource` 与分辨率生成 `app.json`（`appType: "watchface"`）与 `watchface/index.js`
+   - 统一运行 `zeus build` 验证生成 `.zab` 安装包且零报错。
+
+</LlmDigest>
+
+## 3. 真机扫码或模拟器预览
+
+- **方案 A — 真机扫码预览（推荐，无需下载桌面模拟器）**：在 Zepp App 开启开发者模式后，于项目目录运行 `zeus login` 与 `zeus preview`，使用 Zepp App 扫码即可在手表上实时查看效果。详见 [真机运行](./quick-start/preview.mdx)。
+- **方案 B — 桌面模拟器调试**：如果手边暂无手表真机，请下载并打开 [Zepp OS 模拟器](./tools/simulator/download.md)，拉取虚拟设备镜像后运行 `zeus dev`。详见 [模拟器运行](./quick-start/simulator-dev.mdx)。
+
+## 手动分步教程（传统方式）
+
+如果你更习惯逐步手动操作，请按以下传统教程顺序阅读：
 
 1. [环境准备](./quick-start/environment.mdx)
 2. [创建项目](./quick-start/create.mdx)
@@ -11,4 +95,15 @@ sidebar_label: 快速上手
 4. [编码调试](./quick-start/development.mdx)
 5. [真机运行](./quick-start/preview.mdx)
 
-Zepp OS 团队同时提供了视频版本的快速上手内容，请参考 [Youtube - Zepp OS Program Environment Setup and Development Beginner's Guide](https://www.youtube.com/watch?v=RPyTge0kjWQ)
+Zepp OS 团队同时提供了视频版本的快速上手内容，请参考 [YouTube - Zepp OS Program Environment Setup and Development Beginner's Guide](https://www.youtube.com/watch?v=RPyTge0kjWQ)。
+
+```mdx-code-block
+import LiteYouTubeEmbed from 'react-lite-youtube-embed';
+
+<div className="video-container">
+  <LiteYouTubeEmbed
+    id="RPyTge0kjWQ"
+    title="Zepp OS Program Environment Setup and Development Beginner's Guide"
+  />
+</div>
+```

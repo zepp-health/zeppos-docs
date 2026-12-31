@@ -5,29 +5,33 @@ sidebar_label: "System Events"
 
 ## Introduction
 
-In Zepp OS v3, we organize system level state changes, health sensor anomalies, and other scenarios and notify them in the form of ""System Events"s" to ["App Service"](./app-service.md).
+Starting from API_LEVEL 3.0, system-level state changes, health sensor alerts, and other events are delivered as **System Events** to an [App Service](./app-service.md).
 
-## "System Events" Definition
+## System Event Definitions
 
-| "System Events"                      | Scene        | Other Params                            | API_LEVEL |
-| --------------------------------- | ------------ | --------------------------------------- | --------- |
-| `event:os.health.sleep_status`    | Sleep state change | -                                       | 3.0       |
-| `event:os.health.heart_rate_abnl` | Abnormal heart rate     | -                                       | 3.0       |
-| `event:os.helath.stress_remind`   | Stress Relief Alert     | -                                       | 3.0       |
-| `event:os.health.wear_status`     | Change of wearing status | -                                       | 3.0       |
-| `event:os.system.sleep_mode`      | Sleep mode switch | `status`: `enter` - Enter, `exit` - Exit | 3.0       |
-| `event:os.weather.sun_rise`       | Sunrise         | -                                       | 3.0       |
-| `event:os.weather.sun_set`       | Sunset         | -                                       | 3.0       |
-| `event:os.weather.moon_rise`      | Moonrise         | -                                       | 3.0       |
-| `event:os.weather.moon_set`       | Moonset         | -                                       | 3.0       |
+| System Event | Scenario | Other Params | API_LEVEL |
+| --- | --- | --- | --- |
+| `event:os.health.sleep_status` | Sleep state change | `status`: `fall sleep` / `wake up` | 3.0 |
+| `event:os.health.heart_rate_abnl` | Abnormal heart rate | - | 3.0 |
+| `event:os.health.stress_remind` | Stress relief alert | - | 3.0 |
+| `event:os.health.wear_status` | Wearing status change | `status`: `no wear` / `wear still` / `wear motion` | 3.0 |
+| `event:os.system.sleep_mode` | Sleep mode switch | `status`: `enter` / `exit` | 3.0 |
+| `event:os.weather.sun_rise` | Sunrise | - | 3.0 |
+| `event:os.weather.sun_set` | Sunset | - | 3.0 |
+| `event:os.weather.moon_rise` | Moonrise | - | 3.0 |
+| `event:os.weather.moon_set` | Moonset | - | 3.0 |
 
-## Listening to ""System Events"s" with "App Service"
+:::note
+Earlier documentation misspelled `event:os.health.stress_remind` as `event:os.helath.stress_remind`. Verify the exact event string against your target watch firmware when subscribing to stress relief alerts.
+:::
 
-### Configuring "System Events"s
+## Listening to System Events with App Service
 
-Configure the module in [Mini Program configuration app.json](../../../reference/app-json.mdx), an Mini Program specifies an `App Service` to respond to `"System Events"s`, and the `path` is the path to the `App Service`.
+### Configuring System Events
 
-During the coding process, first register the "App Service", and then specify one of the registered "App Service"s to respond to the "System Events", refer to the sample configuration.
+Configure the module in [app.json](../../../reference/app-json.mdx). A Mini Program specifies one `App Service` to respond to System Events via `module["app-event"].path`.
+
+First register the App Service under `module["app-service"].services`, then reference that path in `module["app-event"].path`:
 
 ```json
 {
@@ -42,11 +46,11 @@ During the coding process, first register the "App Service", and then specify on
 }
 ```
 
-To listen to a system event, developer need to add the corresponding event name to the `permissions` array. For example, if you want to listen to the sunset event, you need to add the event name `event:os.weather.sun_rise` to the `permissions` array.
+To subscribe to a System Event, developers need to add its event name to the `permissions` array. For example, to listen for the sunset event, add `event:os.weather.sun_set`:
 
 ```json
 {
-  "permissions": ["event:os.weather.sun_rise"],
+  "permissions": ["event:os.weather.sun_set"],
   "module": {
     "app-service": {
       "services": ["app-service/demo_service"]
@@ -58,31 +62,39 @@ To listen to a system event, developer need to add the corresponding event name 
 }
 ```
 
-### "App Service" Response to System Events Policy
+### App Service Response Policy
 
-When the `System Event` is triggered, the `AppService` that responds to the `System Event` is evoked and the `AppService` constructor is executed, and the event-related parameters are passed in the `options`.
+When a System Event fires, the system wakes the registered `AppService` and passes the event parameters in `options` to `onInit(options)` (if the service is not running), or to `onEvent(options)` (if it is already running).
 
 ```js
 AppService({
   onInit(options) {
-    // evoke
+    // Handle event payload
   }
 })
 ```
 
-<!-- // TODO: 这里有流程图 -->
+```mermaid
+flowchart LR
+  Event["System Event Fires"] --> Dispatch["Check app.json permissions & app-event"]
+  Dispatch --> Running{"AppService Running?"}
+  Running -- No --> Init["Invoke AppService onInit(options)"]
+  Running -- Yes --> OnEvent["Invoke AppService onEvent(options)"]
+  Init --> Done["Single execution (<=600ms) then exit"]
+  OnEvent --> Done
+```
 
-### options Data format
+### `options` Data Format
 
-Parameters are organized in a manner similar to WEB URI query parameter splicing, with `&` separating parameters and `=` separating keys and values.
+Parameters are formatted like URL query strings, separated by `&` with `=` between keys and values.
 
-Look at two examples:
+Examples:
 
-- Sunrise event：`event:os.weather.sun_rise`
-- Enter sleep mode `event=event:os.system.sleep_mode&status=enter`
+- Sunrise event: `event=event:os.weather.sun_rise`
+- Entering sleep mode: `event=event:os.system.sleep_mode&status=enter`
 
 ## Custom Events
 
-In addition to registering "App Service" to respond to System Events, we have also opened up this event-based communication mechanism to allow developers to customize system events and perform event dispatching to evoke "App Service" in response to System Events
+In addition to system-defined events, Zepp OS allows Mini Programs to define and dispatch custom events to wake the configured `App Service`.
 
-Refer to [@zos/app emitCustomSystemEvent](../../../reference/device-app-api/newAPI/app/emitCustomSystemEvent.mdx)
+See [`@zos/app emitCustomSystemEvent`](../../../reference/device-app-api/newAPI/app/emitCustomSystemEvent.mdx).

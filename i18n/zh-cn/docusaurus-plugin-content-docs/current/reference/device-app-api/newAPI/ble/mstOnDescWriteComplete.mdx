@@ -51,7 +51,20 @@ function mstOnDescWriteComplete(callback: Callback): Result
 ## 代码示例
 
 ```js
-import { mstOnDescWriteComplete } from '@zos/ble'
+import { mstOnDescWriteComplete, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnDescWriteComplete((profile, uuid, descUuid, status) => {
+      if (status === 0) {
+        console.log('descriptor write complete:', profile, uuid, descUuid)
+      } else {
+        console.log('descriptor write failed:', descUuid, status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地获取小程序 `/assets` 目录下的文件信息。
+同步地获取小程序 `/assets` 目录（只读打包资源）下的文件信息；查询应用 `/data` 目录请使用 `statSync`。
 
 ## 类型
 
@@ -26,9 +26,12 @@ function statAssetsSync(option: Option): Result
 
 ### FSStat
 
-| 属性 | 类型                | 说明                   | API_LEVEL |
-| ---- | ------------------- | ---------------------- | --------- |
-| size | <code>number</code> | 文件大小（单位为字节） | 2.0       |
+| 属性    | 类型                 | 说明                   | API_LEVEL |
+| ------- | -------------------- | ---------------------- | --------- |
+| size    | <code>number</code>  | 文件大小（单位为字节） | 2.0       |
+| mtimeMs | <code>number</code>  | 最后修改时间戳（毫秒） | 2.0       |
+| isDir   | <code>boolean</code> | 是否为目录             | 2.0       |
+| isFile  | <code>boolean</code> | 是否为普通文件         | 2.0       |
 
 ## 代码示例
 
@@ -36,11 +39,10 @@ function statAssetsSync(option: Option): Result
 import { statAssetsSync } from '@zos/fs'
 
 const result = statAssetsSync({
-  path: 'test.txt',
+  path: 'config.json',
 })
 
 if (result) {
-  const { size } = result
-  console.log(size)
+  console.log(result.size, result.isFile)
 }
 ```

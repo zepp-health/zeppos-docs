@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Synchronously gets information about the files in the Mini Program `/assets` directory.
+Synchronously get information about a bundled read-only file in the Mini Program `/assets` directory. For writable files under `/data`, use `statSync` instead.
 
 ## Type
 
@@ -26,9 +26,12 @@ function statAssetsSync(option: Option): Result
 
 ### FSStat
 
-| Property | Type                | Description                   | API_LEVEL |
-| -------- | ------------------- | ----------------------------- | --------- |
-| size     | <code>number</code> | The size of the file in bytes | 2.0       |
+| Property | Type                 | Description                                 | API_LEVEL |
+| -------- | -------------------- | ------------------------------------------- | --------- |
+| size     | <code>number</code>  | The size of the file in bytes               | 2.0       |
+| mtimeMs  | <code>number</code>  | Last modification timestamp in milliseconds | 2.0       |
+| isDir    | <code>boolean</code> | Whether the entry is a directory            | 2.0       |
+| isFile   | <code>boolean</code> | Whether the entry is a regular file         | 2.0       |
 
 ## Example
 
@@ -36,11 +39,10 @@ function statAssetsSync(option: Option): Result
 import { statAssetsSync } from '@zos/fs'
 
 const result = statAssetsSync({
-  path: 'test.txt',
+  path: 'config.json',
 })
 
 if (result) {
-  const { size } = result
-  console.log(size)
+  console.log(result.size, result.isFile)
 }
 ```

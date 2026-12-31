@@ -18,12 +18,13 @@ function notify(option: Option): Result
 
 ### Option
 
-| Property | Type                               | Required | DefaultValue   | Description                                                                                                                                                                  | API_LEVEL |
-| -------- | ---------------------------------- | -------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| title    | <code>string</code>                | Y        | -              | Notice title text                                                                                                                                                            | 3.0       |
-| content  | <code>string</code>                | Y        | -              | Text of the notice                                                                                                                                                           | 3.0       |
-| actions  | <code>Array&#60;Action&#62;</code> | Y        | -              | Custom button arrays                                                                                                                                                         | 3.0       |
-| vibrate  | <code>number</code>                | N        | <code>0</code> | Specify the vibration effect when the notification center pops up, 0 - default, 1 - beep, 2 - birdsong, 3 - drumbeat, 4 - gentle, 5 - buzz, Only effective for linear motors | 3.0       |
+| Property | Type                               | Required | DefaultValue       | Description                                                                                                                                                                                                                                                                                                                                                           | API_LEVEL |
+| -------- | ---------------------------------- | -------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| title    | <code>string</code>                | Y        | -                  | Notice title text                                                                                                                                                                                                                                                                                                                                                     | 3.0       |
+| content  | <code>string</code>                | Y        | -                  | Text of the notice                                                                                                                                                                                                                                                                                                                                                    | 3.0       |
+| actions  | <code>Array&#60;Action&#62;</code> | Y        | -                  | Custom button arrays. Pass `[]` when there are no buttons; currently at most the first 3 buttons are processed                                                                                                                                                                                                                                                        | 3.0       |
+| vibrate  | <code>number&#124;boolean</code>   | N        | <code>0</code>     | Specify the vibration effect when the notification center pops up: 0 - default, 1 - beep, 2 - birdsong, 3 - drumbeat, 4 - gentle, 5 - buzz (only effective for linear motors). Since API 5.2, boolean values are supported; passing `false` disables system vibration for this notification only (for example, when the Mini Program uses a custom vibration pattern) | 3.0       |
+| silence  | <code>boolean</code>               | N        | <code>false</code> | When `true`, stores the notification in the notification center without triggering system alert reminders (for example, to honor an app-level silent notification setting); when omitted or `false`, follows the system reminder policy                                                                                                                               | 5.2       |
 
 ### Action
 
@@ -43,4 +44,22 @@ function notify(option: Option): Result
 
 ```js
 import { notify } from '@zos/notification'
+
+const notificationId = notify({
+  title: 'Sync Complete',
+  content: 'Your latest schedule is ready.',
+  actions: [
+    {
+      text: 'Open',
+      file: 'app-service/index',
+      param: 'action=open',
+    },
+  ],
+  vibrate: 0,
+})
+if (notificationId !== 0) {
+  console.log('notification sent, id:', notificationId)
+} else {
+  console.log('notification failed')
+}
 ```

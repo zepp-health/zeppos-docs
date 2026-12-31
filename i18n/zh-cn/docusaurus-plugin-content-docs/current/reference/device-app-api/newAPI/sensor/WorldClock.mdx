@@ -19,10 +19,10 @@ getCount(): number
 
 ### getInfo
 
-根据索引获取配置的世界时钟信息
+根据索引获取配置的世界时钟信息，`index` 默认为 `0`
 
 ```ts
-getInfo(index: number): WorldClockInfo
+getInfo(index?: number): WorldClockInfo
 ```
 
 #### WorldClockInfo
@@ -35,6 +35,14 @@ getInfo(index: number): WorldClockInfo
 | minute         | <code>number</code> | 分钟                     | 3.0       |
 | timeZoneHour   | <code>number</code> | 时区小时                 | 3.0       |
 | timeZoneMinute | <code>number</code> | 时区分钟                 | 3.0       |
+
+### destroy
+
+销毁世界时钟传感器实例并释放相关资源，不再使用时需要调用此方法
+
+```ts
+destroy(): void
+```
 
 ## 代码示例
 

@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地读取小程序 `/data` 目录下的目录。
+同步地读取目录内容。默认操作 `/data` 目录；自 API_LEVEL 5.2 起支持 `private://` 与 `protected://` 逻辑路径前缀。
 
 ## 类型
 
@@ -29,7 +29,10 @@ function readdirSync(option: Option): Result
 ```js
 import { readdirSync } from '@zos/fs'
 
-const result = readdirSync({
+const entries = readdirSync({
   path: 'content',
 })
+if (Array.isArray(entries)) {
+  console.log('entries:', entries)
+}
 ```

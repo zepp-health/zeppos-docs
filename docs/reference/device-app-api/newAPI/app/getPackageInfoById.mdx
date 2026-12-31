@@ -2,12 +2,12 @@
 
 > Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Get some of the fields in the Mini Program configuration `app.json` by app ID.
+Get basic information for a Mini Program by app ID; returns `undefined` if not found or unavailable.
 
 ## Type
 
 ```ts
-function getPackageInfoById(option: Option): Result
+function getPackageInfoById(option: Option): Result | undefined
 ```
 
 ## Parameters
@@ -20,9 +20,14 @@ function getPackageInfoById(option: Option): Result
 
 ### Result
 
-| Type                | Description                                          |
-| ------------------- | ---------------------------------------------------- |
-| <code>object</code> | Please see the fields in `app.json` for more details |
+| Property    | Type                | Description                                                      | API_LEVEL |
+| ----------- | ------------------- | ---------------------------------------------------------------- | --------- |
+| appId       | <code>number</code> | Mini Program ID                                                  | 4.0       |
+| name        | <code>string</code> | Mini Program name                                                | 4.0       |
+| type        | <code>string</code> | Package type, such as `'app'`                                    | 4.0       |
+| version     | <code>string</code> | Version name, corresponding to `version.name` in `app.json`      | 4.0       |
+| versionCode | <code>number</code> | Version code, corresponding to `version.code` in `app.json`      | 4.0       |
+| vender      | <code>string</code> | Vendor / developer name, corresponding to `vender` in `app.json` | 4.0       |
 
 ## Example
 
@@ -30,5 +35,7 @@ function getPackageInfoById(option: Option): Result
 import { getPackageInfoById } from '@zos/app'
 
 const packageInfo = getPackageInfoById({ appId: 1001 })
-console.log(packageInfo.name)
+if (packageInfo) {
+  console.log(packageInfo.name, packageInfo.version)
+}
 ```

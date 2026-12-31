@@ -11,18 +11,18 @@ In this step, we will accomplish the following tasks.
 
 ## Installing the Editor
 
-We recommend using VSCode code editor, visit the official website to install it. [https://code.visualstudio.com/download](https://code.visualstudio.com/download)
+We recommend using the VS Code editor; download it from [https://code.visualstudio.com/download](https://code.visualstudio.com/download).
 
-Once the installation is complete, we open the project `hello-world` using VSCode.
+Once installed, open the `hello-world` project in VS Code.
 
 ## Modify the code to preview in real time in the Simulator
 
-First we execute `zeus dev` command in the console, Zeus CLI will listen to the project code, if there is a code change, it will compile the project immediately, and the Simulator will refresh the preview applet in real time.
+First, run `zeus dev` in your terminal. Zeus CLI watches the project code, recompiles immediately on change, and refreshes the Mini Program preview in the Simulator in real time.
 
 Modify `page/gt/home/index.page.js` as follows.
 
 ```js
-import * as hmUI from "@zos/ui";
+import { createWidget, widget } from "@zos/ui";
 import { log as Logger } from "@zos/utils";
 import { TEXT_STYLE } from "zosLoader:./index.page.[pf].layout.js";
 
@@ -35,7 +35,7 @@ Page({
   },
   build() {
     logger.debug("page build invoked");
-    hmUI.createWidget(hmUI.widget.TEXT, TEXT_STYLE);
+    createWidget(widget.TEXT, TEXT_STYLE);
   },
   onDestroy() {
     logger.debug("page onDestroy invoked");
@@ -46,7 +46,7 @@ Page({
 Modify `page/gt/home/index.page.r.layout.js` as follows.
 
 ```js
-import * as hmUI from "@zos/ui";
+import { align, text_style } from "@zos/ui";
 import { getText } from "@zos/i18n";
 import { getDeviceInfo } from "@zos/device";
 import { px } from "@zos/utils";
@@ -62,9 +62,9 @@ export const TEXT_STYLE = {
   h: px(100),
   color: 0xffffff,
   text_size: px(36),
-  align_h: hmUI.align.CENTER_H,
-  align_v: hmUI.align.CENTER_V,
-  text_style: hmUI.text_style.WRAP,
+  align_h: align.CENTER_H,
+  align_v: align.CENTER_V,
+  text_style: text_style.WRAP,
 };
 ```
 
@@ -74,6 +74,6 @@ Save the file, wait for the Simulator to refresh, and after the Mini Program reo
 
 ## View logs on the Simulator's console
 
-Statements printed using the `logger.log` API can be seen in the console. This method of printing statements is very efficient way to debug a program.
+Statements printed using the `logger.log` API appear in the console. This is a very efficient way to debug a program.
 
-![applist.png](/img/simulator/5.png)
+![Simulator Console log output](/img/simulator/5.png)

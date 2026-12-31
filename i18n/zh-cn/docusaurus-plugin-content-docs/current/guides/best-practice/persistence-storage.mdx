@@ -13,7 +13,7 @@ sidebar_label: 数据持久化
 
 ## 思路
 
-在小程序中实现数据持久化，可以借助文件系统相关 API，即读写文件来实现。但这样的操作较为繁琐，可以借助 [`localStorage` API](../../reference/device-app-api/newAPI/storage/localStorage.mdx) 来实现。
+在小程序中实现数据持久化，可以借助文件系统 API（[`@zos/fs`](../framework/device/fs.md)，如在 `data://` 目录下使用 `readFileSync` / `writeFileSync`）处理较大或结构化文件。对于轻量级键值状态，推荐使用 `@zos/storage` 中的 [`LocalStorage`](../../reference/device-app-api/newAPI/storage/localStorage.mdx)：
 
 ```js title="page.js"
 import { LocalStorage } from '@zos/storage'

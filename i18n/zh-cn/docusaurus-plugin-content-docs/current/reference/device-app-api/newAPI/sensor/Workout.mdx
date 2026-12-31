@@ -15,7 +15,7 @@ sidebar_label: Workout 运动
 
 ### getStatus
 
-获取运动状态
+获取运动状态（最大摄氧量、训练负荷和完全恢复时间）
 
 ```ts
 getStatus(): Status
@@ -56,11 +56,11 @@ getUserHrZoneSettings(): HrZoneSettings
 
 #### HrZoneSettings
 
-| 属性  | 类型                  | 说明                                                                                              | API_LEVEL |
-| ----- | --------------------- | ------------------------------------------------------------------------------------------------- | --------- |
-| type  | <code>number</code>   | 心率区间类型，0: 按储备心率，1: 按最大心率                                                        | 4.2       |
-| rest  | <code>number</code>   | 静息心率值                                                                                        | 4.2       |
-| range | <code>number[]</code> | 心率区间值数组，含 6 个数值，依次对应：热身放松、脂肪燃烧、心肺强化、耐力强化、无氧极限和最大心率 | 4.2       |
+| 属性  | 类型                  | 说明                                                                                                                                                                                                               | API_LEVEL |
+| ----- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| type  | <code>number</code>   | 心率区间类型，0: 按储备心率，1: 按最大心率，2: 按乳酸阈值心率（部分跑步项目支持）                                                                                                                                  | 4.2       |
+| rest  | <code>number</code>   | 静息心率值                                                                                                                                                                                                         | 4.2       |
+| range | <code>number[]</code> | 心率区间值数组，含 6 个数值；当 `type` 为 `0` 或 `1` 时依次对应：热身放松、脂肪燃烧、心肺强化、耐力强化、无氧极限和最大心率；当 `type` 为 `2` 时依次对应：主动恢复、高效燃脂、有氧耐力、乳酸阈、无氧耐力和最大心率 | 4.2       |
 
 ### getWorkoutTrackNavInfo
 
@@ -104,13 +104,16 @@ getWorkoutTrackNavInfo(): WorkoutTrackNavInfo | undefined
 import { Workout } from '@zos/sensor'
 
 const workout = new Workout()
-
 const status = workout.getStatus()
 const history = workout.getHistory()
+console.log('status:', status, 'history count:', history.length)
 
+// API_LEVEL 4.2+
 const hrZoneSettings = workout.getUserHrZoneSettings()
-// {"type":0,"rest":83,"range":[129,138,147,157,166,175]}
-// {"type":1,"rest":70,"range":[90,108,126,144,162,181]}
+console.log('HR zones:', hrZoneSettings.type, hrZoneSettings.range)
 
 const trackNavInfo = workout.getWorkoutTrackNavInfo()
+if (trackNavInfo) {
+  console.log('track navigation active:', trackNavInfo)
+}
 ```

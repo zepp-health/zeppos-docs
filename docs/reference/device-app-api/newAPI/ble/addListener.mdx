@@ -21,7 +21,16 @@ function addListener(callback: Callback): void
 ## Example
 
 ```js
-import { addListener } from '@zos/ble'
+import { addListener, removeListener } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    addListener((status) => {
+      console.log('BLE connection status changed:', status)
+    })
+  },
+  onDestroy() {
+    removeListener()
+  },
+})
 ```

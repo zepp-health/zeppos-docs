@@ -26,7 +26,7 @@ function cancel(id: number): Result
 
 | Property | Type                | Required | DefaultValue | Description                           | API_LEVEL |
 | -------- | ------------------- | -------- | ------------ | ------------------------------------- | --------- |
-| id       | <code>number</code> | Y        | -            | Vertical axis coordinates of the page | 3.0       |
+| id       | <code>number</code> | Y        | -            | Timer ID returned by the `set` method | 3.0       |
 
 ### Result
 
@@ -37,7 +37,13 @@ function cancel(id: number): Result
 ## Example
 
 ```js
-import { cancel } from '@zos/alarm'
+import { getAllAlarms, cancel } from '@zos/alarm'
 
-cancel(id)
+const alarms = getAllAlarms()
+if (alarms.length > 0) {
+  const result = cancel(alarms[0])
+  if (result === 0) {
+    console.log('cancelled alarm:', alarms[0])
+  }
+}
 ```

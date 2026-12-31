@@ -3,12 +3,40 @@ title: IMG_STATUS 系统状态
 sidebar_label: IMG_STATUS 系统状态
 ---
 
-| 值                            | 说明     |
-| ----------------------------- | -------- |
-| hmUI.system_status.CLOCK      | 闹钟开启 |
-| hmUI.system_status.DISCONNECT | 蓝牙断连 |
-| hmUI.system_status.DISTURB    | 勿扰开启 |
-| hmUI.system_status.LOCK       | 锁屏开启 |
+用于显示与手表系统状态（闹钟、蓝牙断连、勿扰、锁屏）绑定的状态图标。
+
+## 创建 UI 控件
+
+```js
+const status = hmUI.createWidget(hmUI.widget.IMG_STATUS, Param)
+```
+
+## 类型
+
+### Param: object
+
+| 属性       | 说明 | 是否必须 | 类型 |
+| ---------- | ---- | -------- | ---- |
+| x          | 图标 x 坐标 | 是 | `number` |
+| y          | 图标 y 坐标 | 是 | `number` |
+| w          | 图标宽度（默认使用图片宽度） | 否 | `number` |
+| h          | 图标高度（默认使用图片高度） | 否 | `number` |
+| type       | 系统状态类型（`hmUI.system_status.*`） | 是 | `number` |
+| src        | 图片资源路径 | 是 | `string` |
+| show_level | 显示级别（`hmUI.show_level.ONLY_NORMAL`、`ONLY_AOD`、`ONLY_EDIT`） | 否 | `number` |
+
+### `hmUI.system_status` 枚举值
+
+| 值                              | 说明     |
+| ------------------------------- | -------- |
+| `hmUI.system_status.CLOCK`      | 闹钟开启 |
+| `hmUI.system_status.DISCONNECT` | 蓝牙断连 |
+| `hmUI.system_status.DISTURB`    | 勿扰开启 |
+| `hmUI.system_status.LOCK`       | 锁屏开启 |
+
+:::info 设备 API_LEVEL 5.2 更新说明
+在支持 `API_LEVEL 5.2` 及以上的设备上，固件层已为第三方表盘的 `IMG_STATUS` 增加双图状态配置能力支持（仍使用表盘 `hmUI` 接口，不适用小程序 `@zos/*` 语法）。
+:::
 
 ## 代码示例
 
@@ -16,8 +44,8 @@ sidebar_label: IMG_STATUS 系统状态
 const status = hmUI.createWidget(hmUI.widget.IMG_STATUS, {
   x: 0,
   y: 0,
-  // w,h为可选设置, 默认使用图片宽高
-  type: hmUI.system_status.DISCONNECT, // 数据类型, 参考上方表格
+  // w, h 为可选设置，默认使用图片宽高
+  type: hmUI.system_status.DISCONNECT,
   src: 'status.png'
 })
 ```

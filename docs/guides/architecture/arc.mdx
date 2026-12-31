@@ -5,7 +5,13 @@ sidebar_label: Overall Architecture
 
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-![Architecture Diagram](/img/docs/guides/architecture/architecture.jpg)
+```mermaid
+flowchart LR
+  Watch["Zepp OS Watch (Device App / Workout Extension)"] <-->|"BLE / @zeppos/zml / TransferFile"| Side["Zepp App (Side Service)"]
+  Side -->|"LocalTransferFile (5.0+ one-way)"| Watch
+  Side <-->|"Settings Storage"| Settings["Zepp App (Settings App)"]
+  Side -->|"Fetch API / Downloader"| Server["Third-Party Service"]
+```
 
 The complete Mini Program includes Device App, Settings App and Side Service.
 
@@ -32,7 +38,7 @@ BLE is used for communication between Device App and Side Service. The underlyin
 - Use `this.call` method to send messages in Side Service and `onCall` to receive messages in Device App
 
 :::info
-For more information about ZML, please refer to [ZML - Github](https://github.com/zepp-health/zml)
+For more information about ZML, please refer to [ZML - GitHub](https://github.com/zepp-health/zml)
 :::
 
 ### Settings Storage
@@ -59,13 +65,19 @@ To facilitate the display of data relationships, two Settings Storage are drawn 
 
 Usage reference [Fetch API](../../reference/side-service-api/fetch.mdx)
 
+### File Transfer (`TransferFile` & `LocalTransferFile`)
+
+- Use [`TransferFile`](../../reference/side-service-api/transfer-file.mdx) (`API_LEVEL 3.0+`) for small-to-medium bidirectional files between Watch and Side Service.
+- Use [`LocalTransferFile`](../../reference/side-service-api/local-transfer-file.mdx) (`API_LEVEL 5.0+`) for large one-way transfers from Side Service to Watch.
+
 ## More Info
 
 :::caution
-Direct communication between "Device App" and "Settings App" is not possible and requires a "Side Service".
+Direct communication between "Device App" and "Settings App" is not possible and requires a "Side Service". For Workout Extensions (`API_LEVEL 3.6+`), wrap `DataWidget(BasePage({ ... }))` with `App(BaseApp({ ... }))` to share the same `BaseSideService` + `AppSettingsPage` architecture.
 :::
 
-:::tip
-- For more information on communication relationships, please refer to [How To Extract Health Data from Amazfit Smartwatches to a Web Server](https://github.com/orgs/zepp-health/discussions/276)
-- For a complete example of communication between Device App, Side Service, and Settings App, please refer to the example [Post-Health-Data](https://github.com/zepp-health/zeppos-samples/tree/main/application/2.0/post-health-data)
+:::tip Official Samples
+- [ToDoList](../../samples/app/toDoList.md) — Device App, Side Service, and Settings App communication sample
+- [FetchAPI](../../samples/app/fetchAPI.md) — Side Service network request sample
+- [`zepp-health/zeppos-samples`](https://github.com/zepp-health/zeppos-samples) — public sample projects repository
 :::

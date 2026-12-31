@@ -14,17 +14,17 @@ function getSystemMode(): Result
 
 ### Result
 
-| 属性             | 类型                 | 说明                 | API_LEVEL |
-| ---------------- | -------------------- | -------------------- | --------- |
-| DND              | <code>boolean</code> | 勿扰模式开关状态     | 3.0       |
-| sleep            | <code>boolean</code> | 睡眠模式开关状态     | 3.0       |
-| theater          | <code>boolean</code> | 剧场模式开关状态     | 3.0       |
-| systemLock       | <code>boolean</code> | 屏幕锁定开关状态     | 3.0       |
-| lowTemperature   | <code>boolean</code> | 低温模式开关状态     | 3.0       |
-| powerSaving      | <code>boolean</code> | 省电模式开关状态     | 3.0       |
-| ultraPowerSaving | <code>boolean</code> | 省电时钟模式开关状态 | 3.0       |
-| button           | <code>boolean</code> | 按键模式开关状态     | 3.0       |
-| accessibleSwitch | <code>boolean</code> | 无障碍模式开关状态   | 3.0       |
+| 属性             | 类型                 | 说明                                                                                                                                                                                                          | API_LEVEL |
+| ---------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| DND              | <code>boolean</code> | 勿扰模式开关状态                                                                                                                                                                                              | 3.0       |
+| sleep            | <code>boolean</code> | 睡眠模式开关状态                                                                                                                                                                                              | 3.0       |
+| theater          | <code>boolean</code> | 剧场模式开关状态                                                                                                                                                                                              | 3.0       |
+| systemLock       | <code>boolean</code> | 屏幕锁定开关状态                                                                                                                                                                                              | 3.0       |
+| lowTemperature   | <code>boolean</code> | 低温模式开关状态                                                                                                                                                                                              | 3.0       |
+| powerSaving      | <code>boolean</code> | 省电模式开关状态                                                                                                                                                                                              | 3.0       |
+| ultraPowerSaving | <code>boolean</code> | 省电时钟模式开关状态                                                                                                                                                                                          | 3.0       |
+| button           | <code>boolean</code> | 系统「按键模式」开关状态。在支持按键模式的双键/三键表冠设备上开启后，旋转表冠会转为 `KEY_UP`/`KEY_DOWN` 按键事件且不再触发 `onDigitalCrown`，`KEY_HOME`/`KEY_SHORTCUT` 会分别重映射为 `KEY_SELECT`/`KEY_BACK` | 3.0       |
+| accessibleSwitch | <code>boolean</code> | 无障碍模式开关状态                                                                                                                                                                                            | 3.0       |
 
 ## 代码示例
 

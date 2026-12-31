@@ -3,7 +3,7 @@ title: ShareTypedStorage
 sidebar_label: ShareTypedStorage
 ---
 
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
 Shared typed key-value storage for cross-application scenarios. Application A publishes system properties with this class, and application B reads them with `TypedStorage` from `@zos/share-storage` and application A's appId. When using a custom scope, both applications must use the same scope.
 
@@ -57,6 +57,16 @@ Get a string value
 getString(key: string, defaultValue: string): string
 ```
 
+### getBytes
+
+> Start from API_LEVEL `5.0`
+
+Read binary data and return the default value when the key does not exist
+
+```ts
+getBytes(key: string, defaultValue: ArrayBuffer): ArrayBuffer
+```
+
 ### putBool
 
 Set a boolean value
@@ -97,6 +107,16 @@ Set a string value
 putString(key: string, value: string): number
 ```
 
+### putBytes
+
+> Start from API_LEVEL `5.0`
+
+Save binary data
+
+```ts
+putBytes(key: string, val: ArrayBuffer): number
+```
+
 ### has
 
 Check whether a key exists
@@ -124,7 +144,7 @@ remove(key: string): boolean
 ## Example
 
 ```js
-// ==================== Application A (data provider) ====================
+// Application A (data provider)
 import { ShareTypedStorage } from '@zos/storage'
 
 const sharedStorage = new ShareTypedStorage('watchface-data')
@@ -139,15 +159,18 @@ if (sharedStorage.has('legacy-theme')) {
 }
 // Clear all shared typed data when it is no longer needed.
 // sharedStorage.clear()
+```
 
-// ==================== Application B (data consumer) ====================
-// This section runs in application B. Use application A's appId and the same scope.
+```js
+// Application B (data consumer): use application A's appId and the same scope.
 import { TypedStorage } from '@zos/share-storage'
 
+const appIdOfApplicationA = 1000001
 const storage = new TypedStorage(appIdOfApplicationA, 'watchface-data')
 const enabled = storage.getBool('enabled', false)
 const steps = storage.getInt('steps', 0)
 const lastUpdatedAt = storage.getInt64('lastUpdatedAt', 0)
 const progress = storage.getDouble('progress', 0)
 const theme = storage.getString('theme', 'light')
+console.log(enabled, steps, lastUpdatedAt, progress, theme)
 ```

@@ -3,47 +3,57 @@ title: Messaging API
 sidebar_label: Messaging API
 ---
 
-The "Side Service" uses the Zepp Bluetooth communication capability through the `Messaging API` module to communicate with the "Device App".
+The Side Service (`app-side`) communicates with the Device App over BLE through `messaging.peerSocket`.
 
-> Currently, only binary data is supported, and developers need to convert the data structure themselves.
+> Only binary buffers (`ArrayBuffer` / typed array) are supported at this layer; your app must frame and serialize payloads manually.
 
-:::tip
-For a complete example of Bluetooth communication, please refer to [Bluetooth Communication](../../guides/best-practice/bluetooth-communication.mdx)
+:::tip Recommended for `API_LEVEL 3.6+`
+For new projects targeting `API_LEVEL 3.6+` (and most `3.0+` apps), prefer the official [`@zeppos/zml`](https://github.com/zepp-health/zml) package (`BaseApp` + `BasePage` + `BaseSideService`) instead of using `messaging.peerSocket` directly or copying legacy `MessageBuilder` / `device-polyfill` files. See [ToDoList](../../samples/app/toDoList.md), [FetchAPI](../../samples/app/fetchAPI.md), and [Bluetooth Communication](../../guides/best-practice/bluetooth-communication.mdx).
 :::
 
 ## addListener
 
-Listening to messages
+Listen for incoming binary messages (and detach the listener inside `onDestroy()`).
 
 ### Code example
 
 ```js
-messaging.peerSocket.addListener('message', (payload) => {
-  // The Buffer here is polyfill.
-  const message = JSON.parse(Buffer.from(payload).toString('utf-8'))
-
-  if (message.type === 'command') {
-    switch (message.name) {
-      case GET_NOTE_LIST:
-        const notes = settings.settingsStorage.getItem('notes')
-        const noteBuffer = Buffer.from(notes)
-        messaging.peerSocket.send(noteBuffer.buffer)
-        break
-    }
+function onMessage(payload) {
+  let message
+  try {
+    message = JSON.parse(Buffer.from(payload).toString('utf-8'))
+  } catch (err) {
+    console.log('invalid payload', err)
+    return
   }
+
+  if (message.type === 'command' && message.name === 'GET_NOTE_LIST') {
+    const rawNotes = settings.settingsStorage.getItem('notes') || '[]'
+    const noteBuffer = Buffer.from(rawNotes, 'utf-8')
+    messaging.peerSocket.send(noteBuffer.buffer)
+  }
+}
+
+AppSideService({
+  onInit() {
+    messaging.peerSocket.addListener('message', onMessage)
+  },
+  onDestroy() {
+    messaging.peerSocket.removeListener('message', onMessage)
+  },
 })
 ```
 
 ## send
 
-After establishing a connection, send a message.
+After a connection is established, serialize non-empty data to an `ArrayBuffer` and send it to the Device App.
 
 ### Code example
 
 ```js
-if (key === 'notes') {
-  const notes = settings.settingsStorage.getItem('notes')
-  const noteBuffer = Buffer.from(notes)
+function sendNotesUpdate() {
+  const rawNotes = settings.settingsStorage.getItem('notes') || '[]'
+  const noteBuffer = Buffer.from(rawNotes, 'utf-8')
   messaging.peerSocket.send(noteBuffer.buffer)
 }
 ```

@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Set whether to turn on auto-brightness, if it is on, then the screen brightness will be controlled by the light sensor and the `setBrightness` will be disabled.
+Set whether to enable auto-brightness. When enabled, screen brightness is controlled by the ambient light sensor and `setBrightness` does not take effect.
 
 ## Type
 
@@ -20,9 +20,9 @@ function setAutoBrightness(autoBright: boolean): void
 
 ### Option
 
-| Property   | Type                 | Required | DefaultValue | Description                              | API_LEVEL |
-| ---------- | -------------------- | -------- | ------------ | ---------------------------------------- | --------- |
-| autoBright | <code>boolean</code> | Y        | -            | Whether to open the automatic brightness | 2.0       |
+| Property   | Type                 | Required | DefaultValue | Description                       | API_LEVEL |
+| ---------- | -------------------- | -------- | ------------ | --------------------------------- | --------- |
+| autoBright | <code>boolean</code> | Y        | -            | Whether to enable auto-brightness | 2.0       |
 
 ## Example
 

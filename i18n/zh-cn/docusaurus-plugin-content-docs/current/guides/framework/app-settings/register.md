@@ -3,17 +3,19 @@ title: 注册设置应用
 sidebar_label: 注册设置应用
 ---
 
-设置应用需要使用 `AppSettingsPage` 构造函数注册，仅有一个 `build` 生命周期。
+设置应用需要使用 `AppSettingsPage` 构造函数注册，且仅有一个 `build` 生命周期。
 
-```js title="app.js"
+```js title="setting/index.js"
 AppSettingsPage({
   build(props) {
-    return RenderFunc
-  }
+    return View({ style: { padding: '12px 16px' } }, [
+      Text({ bold: true }, 'Hello Zepp OS'),
+    ])
+  },
 })
 ```
 
-`AppSettingsPage` 构造函数签名:
+`AppSettingsPage` 构造函数签名：
 
 ```ts
 interface Props {
@@ -21,67 +23,87 @@ interface Props {
 }
 
 interface Option {
+  state?: Record<string, any>
   build: (props: Props) => RenderFunc
+  [key: string]: any
 }
 
-interface AppSettingsPage {
-  (option: Option): void
-}
+declare function AppSettingsPage(option: Option): void
 ```
 
-`build` 生命周期中在构造函数调用后立即执行，返回的 `RenderFunc` 是 UI 渲染函数，通过 `RenderFunc` 绘制视图，所有的 UI 组件函数返回值均为 `RenderFunc`，关于 UI 组件，参考 [UI 组件使用介绍](./ui-intro.md)。
-
-通过 `props.settingsStorage` 调用 SettingsStorage API，实现数据更新、视图更新、与伴生服务通信的目的，参考 [SettingsStorage API](../../../reference/side-service-api/settings-storage.mdx)。
+- `build(props)` 在注册后立即执行，返回的是 `RenderFunc` **视图节点**（不是回调函数——直接 `return View(...)` 或 `Section(...)`，不要写成 `() => View(...)`）。
+- `AppSettingsPage` **只有** `build(props)` 一个生命周期（没有 `onInit` / `onReady` / `onShow` / `onHide` / `onDestroy`）。
+- `AppSettingsPage` 与全部 13 个 UI 组件均由运行时全局注入，不要 `import`，也不要写 JSX。详见 [UI 组件使用介绍](./ui-intro.md)。
+- 通过 `props.settingsStorage` 访问存储（不存在全局 `settingsStorage` 变量），详见 [SettingsStorage API](../../../reference/app-settings-api/settings-storage.mdx)。
 
 :::info
-设置应用具有响应式的特性，每当 `SettingsStorage` 中数据变化，都会执行 `build` 生命周期函数，重新渲染视图。
+仅修改 `this.state` **不会**触发界面重绘。只有写入、删除或清空 `props.settingsStorage`，才会自动重新执行 `build(props)` 并同步通知伴生服务（`app-side`）。
 :::
 
 ## 完整示例
 
-建议开发者参考以下的代码结构来开发设置应用。
+建议在 `setting/index.js` 中按以下五个部分组织代码：
 
 ```js
+function parseJson(raw, fallback) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
 AppSettingsPage({
-  // 1. Define state
+  // 1. 定义 state（用于缓存从 props.settingsStorage 解析的数据）
   state: {
-    testKey: null
+    config: null,
   },
   build(props) {
-    // 2. Get SettingsStorage
+    // 2. 读取并规范化 props.settingsStorage
     this.getStorage(props)
 
-    // 3. Logic
-    const toggleButtonMap = {
-      ['Hello Zepp OS']: 'Hello World',
-      ['Hello World']: 'Hello Zepp OS'
+    // 3. 封装局部更新并写回 props.settingsStorage
+    const update = (patch) => {
+      const next = { ...this.state.config, ...patch }
+      props.settingsStorage.setItem('appConfig', JSON.stringify(next))
     }
 
-    // 4. Return Render Function
-    return Button({
-      label: this.state.testKey,
-      style: {
-        fontSize: '12px',
-        borderRadius: '30px',
-        background: '#D85E33',
-        color: 'white'
-      },
-      onClick: () => {
-        // 5. Modify the data in settingsStorage in the callback function of the event
-        props.settingsStorage.setItem('testKey', toggleButtonMap[this.state.testKey])
-      }
-    })
+    // 4. 直接返回视图节点（不要包裹 () => ...）
+    return Section({ title: '偏好设置' }, [
+      Toggle({
+        label: '离线演示模式',
+        value: Boolean(this.state.config.offlineDemo),
+        onChange: (offlineDemo) => update({ offlineDemo }),
+      }),
+      Button({
+        label: this.state.config.greeting,
+        style: {
+          fontSize: '12px',
+          borderRadius: '30px',
+          background: '#D85E33',
+          color: 'white',
+        },
+        onClick: () => {
+          // 5. 写入 props.settingsStorage 触发响应式重绘
+          const nextGreeting =
+            this.state.config.greeting === 'Hello Zepp OS' ? 'Hello World' : 'Hello Zepp OS'
+          update({ greeting: nextGreeting })
+        },
+      }),
+    ])
   },
   getStorage(props) {
-    this.state.testKey = props.settingsStorage.getItem('testKey') || 'Hello World'
-  }
+    this.state.config = parseJson(props.settingsStorage.getItem('appConfig'), {
+      offlineDemo: false,
+      greeting: 'Hello World',
+    })
+  },
 })
 ```
 
-建议设置应用的代码分为五个部分来组织
-
-1. 定义 `state`，在构造函数内部可以通过 `this.state` 来访问
-2. 在 `build` 生命周期一开始获取 `SettingsStorage` 中的数据，并存入 `state` 中
-3. 程序逻辑
-4. 返回 Render 函数，渲染视图
-5. 在视图注册的事件回调函数中操作 `SettingsStorage`，重新执行 `build` 生命周期函数，触发视图更新
+1. 定义 `state` 缓存解析后的状态（通过 `this.state` 访问）。
+2. 在 `build(props)` 开头从 `props.settingsStorage` 读取字符串并反序列化。
+3. 编写事件处理与辅助函数。
+4. 直接返回根视图节点（`View(...)` 或 `Section(...)`）。
+5. 在事件回调中操作 `props.settingsStorage`，触发重新渲染。

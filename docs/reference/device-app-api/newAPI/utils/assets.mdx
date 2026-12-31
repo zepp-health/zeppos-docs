@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Used to handle resource file paths, splice `basePath`. and can pass in parameters for rtl path conversion of images, for RTL adaptation of Mini Program.
+Used to resolve resource file paths by prepending `basePath`, with optional RTL image path conversion for Mini Program RTL adaptation.
 
 ## Type
 
@@ -14,9 +14,9 @@ function assets(basePath: BasePath): AssetsPathFunc
 
 ### BasePath
 
-| Type                | Description                                                        |
-| ------------------- | ------------------------------------------------------------------ |
-| <code>string</code> | The base path, which will be spliced before the resource file path |
+| Type                | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| <code>string</code> | The base path prepended to the resource file path |
 
 ### AssetsPathFunc
 
@@ -32,9 +32,9 @@ function assets(basePath: BasePath): AssetsPathFunc
 
 ### IsRtl
 
-| Type                 | Description                    |
-| -------------------- | ------------------------------ |
-| <code>boolean</code> | Whether to splice the rtl path |
+| Type                 | Description                               |
+| -------------------- | ----------------------------------------- |
+| <code>boolean</code> | Whether to construct an RTL resource path |
 
 ### ResultPath
 

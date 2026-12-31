@@ -1,32 +1,42 @@
+---
+keywords:
+  - workout extension
+  - data-widget
+  - SPORT_DATA
+  - getSportData
+  - DataWidget
+  - API_LEVEL 3.6
+---
+
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
 # Intro
 
-"Workout Extension" is a new feature of Zepp OS 3.5, which extends the functionality of the "Workout" system application in the form of a plug-in, aiming to enhance the user experience in workouts.
+"Workout Extension" is a system extension capability starting from **`API_LEVEL 3.6`** that extends the functionality of the "Workout" system application in the form of a plug-in, aiming to enhance the user experience in workouts.
 
 This feature allows developers to use the Zepp OS JS API to create "Workout Extension" plugins, providing users with more features in "Workout" system applications, including but not limited to workout data, workout charts, Compass, GoPro, and other applications.
 
 :::info
-Currently, the "Workout Extension" feature can be experienced on Amazfit T-Rex 3, Amazfit Cheetah Pro, Amazfit Cheetah (Round), Amazfit Cheetah Square, Amazfit T-Rex Ultra, and Amazfit Falcon devices.
+"Workout Extension" is supported on Zepp OS devices with **`API_LEVEL 3.6` or above** (for example, Amazfit Balance, Amazfit Balance 2, Amazfit T-Rex 3, Amazfit Cheetah Pro, Amazfit Cheetah (Round), Amazfit Cheetah Square, Amazfit T-Rex Ultra, Amazfit Falcon, Amazfit Active 2, and Amazfit Bip 6). See the [device list](../../reference/related-resources/device-list.mdx) for exact `API_LEVEL` values per model.
 :::
 
-Workout Extension has the following core values:
+## Core Capabilities
 
-1. **Customizability**
+### Customizable Workout Pages
 
-- **Personalized UI design** : Developers can take advantage of the powerful widget capabilities of Zepp OS to draw and customize views with complete freedom.
-- **Exclusive workout data combination** : Developers can design and choose the displayed data combination according to their personal sports type and preferences, making the interface more tailored to the needs of specific sports.
-- **Instant feature expansion** : Users can add new workout features to the "Workout" system application without the need for over-the-air (OTA) technology.
+- **Custom UI layout**: Use Zepp OS widgets to build tailored workout data screens and controls.
+- **Focused metric combinations**: Combine the specific metrics needed for a given sport instead of relying only on default system pages.
+- **Independent updates**: Install and update Workout Extensions as standalone apps without waiting for a system firmware update.
 
-1. **Real-time and rich workout data**
+### Real-Time Workout Data
 
-- **Real-time key indicator monitoring** : During exercise or training, users can monitor key indicators such as heart rate, speed, and distance in real-time, which helps them adjust exercise intensity and strategy in a timely manner to optimize training effectiveness.
-- **In-depth high-level Data Analysis** : Provide higher-level and multi-dimensional workout data to help users deeply understand their sports performance and further improve sports skills and performance.
+- **Live metric access**: Render system metrics with the `SPORT_DATA` widget or query 200+ real-time metrics such as heart rate, speed, and distance via `getSportData`.
+- **Derived on-device calculations**: Compute custom pace deltas, zone prompts, or sport-specific summaries directly on the watch.
 
-1. **Functional scalability**
+### Peripheral and Network Integration
 
-- **Bluetooth connectivity capability** : Smartwatches can connect with external devices such as cadence sensors to obtain more comprehensive data, thereby enhancing the accuracy and depth of motion analysis.
-- **Network Function** : Smartwatches will be able to use network connections to synchronize data in real time to the cloud for more complex data processing and analysis.
+- **Bluetooth peripherals**: Connect to external sensors such as cadence sensors, power meters, or heart-rate straps.
+- **3-end architecture (`DataWidget(BasePage) + BaseSideService + AppSettingsPage`)**: While the Workout Extension page is active in the foreground, it supports communicating with both the **Companion Side Service (`app-side`)** and a **Settings App (`setting`)** via `props.settingsStorage` (for example, configuring target HR/pace zones and alert toggles on the phone before a run). When you leave or swipe away from the extension page, the instance is destroyed (`onDestroy`), and persistent device background services (`app-service`) are not supported.
 
 ## Experience Workout Extension
 
@@ -36,7 +46,7 @@ Workout Extension has the following core values:
 
 ### 2. Add "Workout Extension" to Workout app
 
-Enable any workout in the "Workout" system application, follow the instructions to add "Motion Extensions". The configuration page here is multi-select, and multiple "Motion Extensions" can be run at the same time.
+Enable any workout in the "Workout" system application, follow the instructions to add "Workout Extensions". The configuration page here is multi-select, and multiple "Workout Extensions" can be run at the same time.
 
 <img src={useBaseUrl('/img/docs/workout-extension/add.png')} width="100%" title="download_zepp" />
 

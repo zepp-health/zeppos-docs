@@ -1,4 +1,8 @@
 {
+  "version.label": {
+    "message": "1.0",
+    "description": "The label for version 1.0"
+  },
   "sidebar.guides.category.Mini Program Architecture": {
     "message": "小程序架构",
     "description": "The label for category Architecture in sidebar guides"

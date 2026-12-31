@@ -1,0 +1,46 @@
+---
+title: IMG_GROUP
+sidebar_label: IMG_GROUP
+---
+
+> Supported on devices with `API_LEVEL 2.0` and above. Watchface development uses `hmUI` / `hmSensor` watchface APIs rather than Mini Program `API_LEVEL 2.0+` `@zos/*` module syntax.
+
+Photo carousel widget for watchfaces that switches between multiple images on screen wake, wrist raise, tap, or returning to the watchface.
+
+## Create UI widget
+
+```js
+const imgGroup = hmUI.createWidget(hmUI.widget.IMG_GROUP, Param)
+```
+
+## Type
+
+### Param: object
+
+| Properties   | Description | Required | Type |
+| ------------ | ----------- | -------- | ---- |
+| x            | x-coordinate of the widget | YES | `number` |
+| y            | y-coordinate of the widget | YES | `number` |
+| w            | Width of the widget | NO | `number` |
+| h            | Height of the widget | NO | `number` |
+| image_array  | Array of image resource paths | YES | `Array<string>` |
+| image_length | Number of images in `image_array` (defaults to `image_array.length`) | NO | `number` |
+| src          | Fallback image path when `image_array` is empty or fails to load | NO | `string` |
+| mode         | Switch mode: `0` (switch when returning to watchface from other app pages); `1` (also switch when returning from shortcut cards, control center, or notification center). Both modes switch on screen wake, wrist raise, and tap | NO | `number` |
+| show_level   | Display level (`hmUI.show_level.ONLY_NORMAL`, `ONLY_AOD`, `ONLY_EDIT`) | NO | `number` |
+
+## Code example
+
+```js
+const imgGroup = hmUI.createWidget(hmUI.widget.IMG_GROUP, {
+  x: 0,
+  y: 0,
+  w: 480,
+  h: 480,
+  image_array: ['bg_1.png', 'bg_2.png', 'bg_3.png'],
+  image_length: 3,
+  src: 'bg_default.png',
+  mode: 1,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+```

@@ -45,21 +45,67 @@ Cancel the air pressure and altitude change event callback function
 offChange(callback: () => void): void
 ```
 
+### onRealtimeChange
+
+> Start from API_LEVEL `5.2`
+
+Register the real-time air pressure and altitude change event callback function, also supported in watchfaces
+
+```ts
+onRealtimeChange(callback: () => void): void
+```
+
+### offRealtimeChange
+
+> Start from API_LEVEL `5.2`
+
+Cancel the real-time air pressure and altitude change event callback function, also supported in watchfaces
+
+```ts
+offRealtimeChange(callback: () => void): void
+```
+
 ## Example
 
 ```js
 import { Barometer } from '@zos/sensor'
 
-const barometer = new Barometer()
-const airPressure = barometer.getAirPressure()
-const altitude = barometer.getAltitude()
+Page({
+  state: {
+    barometer: null,
+    onChange: null,
+    onRealtimeChange: null,
+  },
+  onInit() {
+    const barometer = new Barometer()
+    console.log('initial:', barometer.getAirPressure(), 'hPa,', barometer.getAltitude(), 'm')
 
-const callback = () => {
-  console.log(barometer.getAltitude())
-}
+    const onChange = () => {
+      console.log('altitude:', barometer.getAltitude())
+    }
+    const onRealtimeChange = () => {
+      console.log('realtime:', barometer.getAirPressure(), barometer.getAltitude())
+    }
 
-barometer.onChange(callback)
+    this.state.barometer = barometer
+    this.state.onChange = onChange
+    this.state.onRealtimeChange = onRealtimeChange
 
-// When not needed for use
-barometer.offChange(callback)
+    barometer.onChange(onChange)
+    // API_LEVEL 5.2+
+    barometer.onRealtimeChange(onRealtimeChange)
+  },
+  onDestroy() {
+    if (this.state.barometer) {
+      if (this.state.onChange) {
+        this.state.barometer.offChange(this.state.onChange)
+        this.state.onChange = null
+      }
+      if (this.state.onRealtimeChange) {
+        this.state.barometer.offRealtimeChange(this.state.onRealtimeChange)
+        this.state.onRealtimeChange = null
+      }
+    }
+  },
+})
 ```

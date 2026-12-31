@@ -6,15 +6,54 @@ sidebar_label: Image
 ## Type
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
 | Name   | Description                                         | Required | Type                 | Default |
 | ------ | --------------------------------------------------- | -------- | -------------------- | ------- |
-| style  | Style property, support for CSS attributes          | NO       | `object`             | -       |
-| src    | Image URL or base64 string                          | YES      | `string`             | -       |
+| style  | Style property supporting camelCase CSS attributes  | NO       | `object`             | -       |
+| src    | Image URL or base64 data URI string                 | YES      | `string`             | -       |
 | alt    | Alternative text when the image cannot be displayed | NO       | `string`             | -       |
 | width  | The width of the component                          | NO       | `string` or `number` | -       |
 | height | The height of the component                         | NO       | `string` or `number` | -       |
+
+## Example
+
+```js
+AppSettingsPage({
+  build() {
+    return View(
+      {
+        style: {
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 14px',
+        },
+      },
+      [
+        Image({
+          src: 'https://docs.zepp.com/img/logo.png',
+          alt: 'App Icon',
+          width: 48,
+          height: 48,
+          style: {
+            borderRadius: '50%',
+            objectFit: 'cover',
+            display: 'block',
+            marginRight: '12px',
+          },
+        }),
+        View({ style: { flex: 1 } }, [
+          Text({ bold: true, paragraph: true, style: { fontSize: '15px' } }, 'Zepp OS Companion'),
+          Text({ style: { fontSize: '12px', color: '#6b7280' } }, 'Supports HTTPS URLs and base64 data URIs.'),
+        ]),
+      ],
+    )
+  },
+})
+```

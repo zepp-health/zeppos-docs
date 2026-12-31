@@ -11,26 +11,26 @@ EventBus 是一个提供事件发布/订阅的工具类，发布-订阅模式的
 
 ### on
 
-为 `eventName` 对应的的监听器数组中添加一个事件监听器
+为 `eventName` 对应的监听器数组中添加一个事件监听器
 
 ```ts
-on(eventName: string, listener: (...args: any[]) => void): void
+on(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### off
 
-移除 `eventName` 对应的的监听器数组中的一个事件监听器
+移除 `eventName` 对应的监听器数组中的一个事件监听器
 
 ```ts
-off(eventName: string, listener: (...args: any[]) => void): void
+off(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### emit
 
-触发 `eventName` 对应的的监听器数组中的所有事件监听器
+触发 `eventName` 对应的监听器数组中的所有事件监听器
 
 ```ts
-emit(eventName: string, ...args: any[]): void
+emit(eventName: string, ...args: unknown[]): void
 ```
 
 ### once
@@ -38,7 +38,7 @@ emit(eventName: string, ...args: any[]): void
 为 `eventName` 添加一个仅生效一次的事件监听器
 
 ```ts
-once(eventName: string, listener: (...args: any[]) => void): void
+once(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### clear

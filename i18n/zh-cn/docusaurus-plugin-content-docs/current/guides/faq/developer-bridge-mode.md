@@ -11,7 +11,7 @@ title: Developer Bridge模式
 > Zepp APP：`>= 6.9.0`
 
 ## 整体结构
-Developer Bridge 由三部分组成（开发工具、运行环境、Developer Bridge服务），Developer Bridge服务作为桥梁将开发工具与运行环境建立连接，实现端与端的通信。
+Developer Bridge 由三部分组成（开发工具、运行环境、Developer Bridge 服务），Developer Bridge 服务作为桥梁将开发工具与运行环境建立连接，实现端与端的通信。
 ![Developer Bridge Main](/img/docs/guides/faq/bridge/main.png)
 
 ## 使用步骤
@@ -28,30 +28,30 @@ Developer Bridge 由三部分组成（开发工具、运行环境、Developer Br
 ![App Bridge](/img/docs/guides/faq/bridge/zepp-zh.gif)
 
 ### Zepp OS Simulator
-首先，需要登录Zepp账号。点击左上角头像打开登录弹窗，输入您的账号密码，登录完成后左上角会展示您的头像图片。
+首先，需要登录 Zepp 账号。点击左上角头像打开登录弹窗，输入您的账号密码，登录完成后左上角会展示您的头像图片。
 
 ![Simulator Login](/img/docs/guides/faq/bridge/simulator-login.png)
 
-登录完成后即可用使用 Developer Bridge 功能，点击顶栏Bridge按钮，按钮点亮表示 Developer Bridge 模式开启成功。
+登录完成后即可用使用 Developer Bridge 功能，点击顶栏 Bridge 按钮，按钮点亮表示 Developer Bridge 模式开启成功。
 
 ![Simulator Bridge](/img/docs/guides/faq/bridge/simulator-bridge.png)
 
-### Zepp CLI
-打开终端，进入项目根目录，在命令行中输入zeus bridge命令进入 Developer Bridge 模式。
+### Zeus CLI
+打开终端，进入项目根目录，在命令行中输入 `zeus bridge` 命令进入 Developer Bridge 模式。
 > 注意
-> 使用zeus bridge之前需通过zeus login命令登录与运行环境相同的Zepp账号。
+> 使用 `zeus bridge` 之前需通过 `zeus login` 命令登录与运行环境相同的 Zepp 账号。
 
 ![CLI Bridge](/img/docs/guides/faq/bridge/cli-bridge.png)
 
-输入connect命令，建立与运行环境设备的连接。连接成功后终端会显示成功提示。
+输入 connect 命令，建立与运行环境设备的连接。连接成功后终端会显示成功提示。
 
 ![CLI Bridge](/img/docs/guides/faq/bridge/cli-bridge-connect.png)
 
-与运行环境建立连接后，输入install命令，可构建当前目录的项目，并安装至已连接的运行环境。
+与运行环境建立连接后，输入 install 命令，可构建当前目录的项目，并安装至已连接的运行环境。
 
 ![CLI Bridge Install](/img/docs/guides/faq/bridge/cli-bridge-install.png)
 
-输入uninstall命令，可从运行环境中卸载当前目录的应用。
+输入 uninstall 命令，可从运行环境中卸载当前目录的应用。
 
 ![CLI Bridge Uninstall](/img/docs/guides/faq/bridge/cli-bridge-uninstall.png)
 

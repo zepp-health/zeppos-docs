@@ -32,6 +32,18 @@ See [LIST_VIEW](../../reference/device-app-api/newAPI/ui/widget/LIST_VIEW.mdx) f
 
 The query covers the entire data partition, rather than storage used by the current application. Check `isSuccess` before reading the capacity fields.
 
+## Local file transfer (`LocalTransferFile`)
+
+`@zos/ble` adds [LocalTransferFile](../../reference/device-app-api/newAPI/ble/LocalTransferFile.mdx), paired with the Side Service global [localTransferFile](../../reference/side-service-api/local-transfer-file.mdx), for sending large files from the phone Side Service to the device over high-bandwidth transport channels (`AUTO` / `BT` / `WIFI` / `FTP` / `HTTP`).
+
+## Five-key device support
+
+`@zos/interaction` expands physical key support for five-key watches (for example, Amazfit Balance 3 and Amazfit Balance Ultra):
+
+- Adds `KEY_MIDDLE` (`API_LEVEL 5.0`) for the left-middle physical key.
+
+For hardware diagrams, `keyType` encodings, and the distinction between System Button Mode (`getSystemMode().button`, 2/3-key crown watches only) and native 4/5-key watches, see [Physical Keys, Digital Crown, and Button Mode](../framework/device/physical-keys-and-button-mode.md) and [Physical keys](../../reference/related-resources/physical-keys.mdx).
+
 ## Internationalization improvements
 
 Internationalization processing is optimized in the firmware. Existing internationalization code can continue using the same APIs without modification.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zepp OS Watchface"
+  short_description: "Route visual watchfaces to Watchface Maker or build verified JS code watchfaces"
+  default_prompt: "Use $zeppos-watchface-code to build or check a JS code watchface with show_level AOD and hmSensor.id.TIME, then run pre_publish_check.mjs."

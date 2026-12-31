@@ -1,6 +1,6 @@
-# @zos/ui-animations
+> **[Context]** Runtime: Device (`@zos/ui-animations`) | App Kind: Mini Program / Watchface | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/ui`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
 
-Widget animation APIs.
+# @zos/ui-animations
 
 ## Widget Animation
 
@@ -10,7 +10,9 @@ Widget animation APIs.
 import { createWidget, widget, align, text_style, prop, anim_status } from '@zos/ui'
 ```
 
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Animations](https://docs.zepp.com/docs/designs/visual/animations/).
 
 [Image: widget_anim]
 
@@ -68,6 +70,8 @@ The properties that support setting animations are
 ## Code example
 
 ```js
+import { createWidget, widget, align, text_style, prop, anim_status } from '@zos/ui'
+import { px } from '@zos/utils'
 
 Page({
   build() {
@@ -121,4 +125,3 @@ Page({
 ```
 
 ---
-

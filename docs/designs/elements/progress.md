@@ -4,35 +4,35 @@ sidebar_label: Progress
 
 # Progress
 
-The progress indicator provides feedback on the current task progress and reasonable time consumption. It guides uses to complete the target tasks and makes the wait clear and hassle-free.
+A progress indicator shows how much of a task is complete and helps users estimate how much longer they’ll need to wait.
 
 ## Design goals
 
-- Help the user understand the current status and provide sufficient support for the user's subsequent decision-making.
-- Provide well-founded reasons for the wait to ease user anxiety while waiting.
+- Clear status: State which task is in progress and how far it has advanced.
+- Clear expectation: When the information is reliable, provide the remaining time or the reason for the wait to reduce uncertainty during the wait.
 
-## Horizontal progress bars
+## Linear progress bar
 
-Horizontal progress bars are used to describe the progress of a task.
+Shows the progress of a task
 
-![Design](/img/design/6a6750a2999f9233e95a7459ec1f6938.png)
+![Progress](/img/design/v6/4b50920225b7.webp)
 
-![Design](/img/design/67269d299d87a49e5c7bd0efafee8195.png)
+![Progress](/img/design/v6/d95d1bce2b8f.webp)
 
-## Circular progress bars
+## Circular progress bar
 
-Circular progress bars are used to describe the progress of a task.
+Shows the progress of a task.
 
-![Design](/img/design/bac47c120665cd48f79f026ee8a2625f.png)
+![Progress](/img/design/v6/d87e5da05fb3.webp)
 
-Please note that the circular progress bar may become a horizontal progress bar when adapting to the layout on non-circular screens.
+On rectangular screens, a linear progress bar may be used depending on the layout; the meaning and feedback of task progress should remain consistent.
 
-![Design](/img/design/42d31b3d453d0abfe0e7bf6b568e43bf.png)
+![Progress](/img/design/v6/f7383667e00b.webp)
 
-## Text progress indicators
+## Text progress indicator
 
-Text progress indicators are used to describe the progress of a task in text.
+Use text to describe task progress, such as the completion ratio, the number of items completed, or the current step.
 
-![Design](/img/design/6e7a8c92054e669ec91aeb659a5f237d.png)
+![Progress](/img/design/v6/a20afe952750.webp)
 
-![Design](/img/design/ac91e19ec29a2a5179f49de902f668ea.png)
+![Progress](/img/design/v6/4b223662f926.webp)

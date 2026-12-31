@@ -3,9 +3,11 @@ title: PICKER
 sidebar_label: PICKER
 ---
 
-> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
 
-An universal selector, use to text and number list selection
+> Design specification (Zepp OS 6.0): [Selectors](../../../../../designs/input/selectors.md).
+
+A universal selector for text and number list selection.
 
 ## Create UI widget
 
@@ -70,7 +72,7 @@ picker_cb(picker: WIDGET, event_type: number, column_index: number, select_index
 function picker_cb(picker, event_type, column_index, select_index) {
   if (event_type == 2) {
     picker.setProperty(prop.TITLE, 'End Date')
-    picker.setProperty(prop.SUBTITLE, '3 days in totals')
+    picker.setProperty(prop.SUBTITLE, '3 days in total')
 
     picker.setProperty(prop.UPDATE_DATA, {
       col_index: 0,

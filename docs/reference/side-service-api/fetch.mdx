@@ -3,38 +3,64 @@ title: Fetch API
 sidebar_label: Fetch API
 ---
 
-The Fetch API can be used to send HTTP requests in JS. The use of `fetch()` in the "Side Service" can be found in [Fetch API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
+The Fetch API sends HTTP requests from the Side Service (`app-side`). For standard browser semantics, see [Fetch API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 
-When called by passing in a `URL` address string, it is a `GET` request.
+Passing a URL string performs a `GET` request with default options. Unlike standard Web `fetch`, passing an options object puts `url`, `method`, `headers`, `body`, and `timeout` in a single object.
 
-```js
-const url = 'https://xxx.com/api/xxx'
-const { body: { data = {} } = {} } = await fetch(url)
-```
+## Safe Request & Response Handling
 
-When more request parameters need to be passed, the behavior differs from the standard Fetch API in that all parameters are in a single object and only the `url`, `method`, `headers`, and `body` attributes are supported.
+Always validate `res.ok` (or `res.status`) and normalize `res.body` before reading fields:
 
 ```js
-const res = await fetch({
-  url: 'https://xxx.com/api/xxx',
+async function fetchJson(url, options = {}) {
+  const res = await fetch({
+    url,
+    method: options.method || 'GET',
+    headers: options.headers || {},
+    body: options.body,
+    timeout: options.timeout || 15000,
+  })
+
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`HTTP ${res.status}`)
+  }
+  if (res.status === 204 || res.body === undefined || res.body === null || res.body === '') {
+    return null
+  }
+  return typeof res.body === 'string' ? JSON.parse(res.body) : res.body
+}
+
+// GET example
+const profile = await fetchJson('https://api.example.com/v1/items')
+
+// POST example (use exact 'Content-Type' casing for object bodies)
+const created = await fetchJson('https://api.example.com/v1/items', {
   method: 'POST',
   headers: {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
   },
-  body: JSON.stringify({
-    text: 'Hello Zepp OS'
-  })
+  body: JSON.stringify({ text: 'Hello Zepp OS' }),
 })
-
-const data = typeof res.body === 'string' ?  JSON.parse(res.body) : res.body
 ```
 
-:::caution
-Due to the compatibility of the models, `res.body` on some models is a string of JSON. It is suggested that developers should add compatibility judgment when processing the returned data.
+## Runtime Notes & Best Practices
 
-`const data = typeof res.body === 'string' ?  JSON.parse(res.body) : res.body`
+:::caution Body type & empty responses
+- `res.body` is a JSON `string` on some models and a parsed `object` on others (depending on response `Content-Type` and runtime version). Always normalize with `typeof res.body === 'string' ? JSON.parse(res.body) : res.body` instead of destructuring `res.body.data` directly.
+- Empty responses such as HTTP `204 No Content` or malformed JSON bodies can throw inside `JSON.parse`—guard empty bodies before parsing.
 :::
 
-:::tip
-For a sample of the Fetch API used in an Mini Program, see [FetchAPI](../../samples/app/fetchAPI.md).
+:::caution Status codes & header casing
+- HTTP `4xx` and `5xx` responses **do not reject** the `fetch()` Promise; only transport errors and timeouts reject. Always check `res.ok` (or `200 <= res.status && res.status <= 299`) and handle `401` explicitly.
+- When passing a plain JS object as `body`, `Content-Type` matching is **case-sensitive** (`headers['Content-Type']`). Passing lowercase `'content-type': 'application/x-www-form-urlencoded'` can fall back to JSON encoding. Always serialize `body` explicitly and pass `'Content-Type'`.
+:::
+
+:::tip `@zeppos/zml` timeout & BLE payload slimming
+- Direct `fetch()` defaults to a `60000ms` timeout, whereas `@zeppos/zml`'s `httpRequest` helper overrides the default timeout to **`10000ms`** and forwards the raw response object over BLE. Pass an explicit `timeout` when needed.
+- BLE messages are split into ~3.5 KB payload chunks (`3518` bytes/chunk in `@zeppos/zml`). Filter and project API responses inside `app-side` (keep only the fields your watch UI renders and paginate lists) before replying to the Device App; use [`TransferFile`](./transfer-file.mdx) or [`LocalTransferFile`](./local-transfer-file.mdx) for large payloads.
+- Retry only idempotent transient failures (network errors, timeouts, `502`/`503`/`504`) with a small cap—never blindly retry `400`/`401`/`403`/`404`.
+:::
+
+:::tip Sample
+See [FetchAPI](../../samples/app/fetchAPI.md) for a sample Mini Program using the Fetch API.
 :::

@@ -6,15 +6,66 @@ sidebar_label: Text 文字
 ## 类型
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props, renderFuncArr?: RenderChild | Array<RenderChild>) => RenderFunc
 ```
 
 ## Props: object
 
 | 名称      | 说明                                         | 必填 | 类型      | 默认值  |
 | --------- | -------------------------------------------- | ---- | --------- | ------- |
-| style     | 样式属性，支持 CSS 属性                      | 否   | `object`  | -       |
+| style     | 样式属性，支持小驼峰命名的 CSS 属性          | 否   | `object`  | -       |
 | align     | 水平对齐方式，支持 `left`、`center`、`right` | 否   | `string`  | `left`  |
 | bold      | 加粗                                         | 否   | `boolean` | `false` |
 | italic    | 斜体                                         | 否   | `boolean` | `false` |
-| paragraph | 是否作为段落                                 | 否   | `boolean` | `false` |
+| paragraph | 是否作为 `<p>` 段落元素渲染（默认为 `<span>`）| 否   | `boolean` | `false` |
+
+:::info
+`align` 仅在块级元素上生效；居中或右对齐时需设置 `paragraph: true` 或 `style: { display: 'block' }`。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build() {
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '14px',
+        },
+      },
+      [
+        Text(
+          {
+            align: 'center',
+            bold: true,
+            paragraph: true,
+            style: { fontSize: '18px', color: '#111827', marginBottom: '8px' },
+          },
+          '同步概览',
+        ),
+        Text(
+          {
+            paragraph: true,
+            style: { fontSize: '13px', lineHeight: '20px', color: '#4b5563' },
+          },
+          [
+            '配置变更后会自动通知 ',
+            Text({ bold: true, style: { color: '#1976d2' } }, '伴生服务'),
+            ' 执行更新。',
+          ],
+        ),
+        Text(
+          {
+            italic: true,
+            style: { display: 'block', marginTop: '8px', fontSize: '12px', color: '#9ca3af' },
+          },
+          '所有时间戳均使用手机当前时区。',
+        ),
+      ],
+    )
+  },
+})
+```

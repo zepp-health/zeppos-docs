@@ -1,4 +1,8 @@
+> **[Context]** Runtime: Device (`@zos/user`) | App Kind: Mini Program | Min API_LEVEL: 2.0 | Permission: data:user.health, data:user.info | Anti-Hallucination: Import from `@zos/user`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/user
+
+User
 
 ## Constants
 
@@ -21,18 +25,9 @@ import { addHealthData } from '@zos/user'
 - Description: Set user health data information
 - API_LEVEL: 3.0
 - Permission: `data:user.health`
-- Example:
+- Signature: `function addHealthData(option: addHealthData.Option): addHealthData.Result`
 
-```js
-import { addHealthData } from '@zos/user'
-
-addHealthData({
-  weight: 65,
-  bmi: 1900
-})
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Set user health data information.
 
@@ -64,6 +59,7 @@ function addHealthData(option: Option): Result
 ## Example
 
 ```js
+import { addHealthData } from '@zos/user'
 
 addHealthData({
   weight: 65,
@@ -86,20 +82,9 @@ import { getProfile, GENDER_MALE } from '@zos/user'
 - Description: Get user information
 - Permission: `data:user.info`
 - Constants: `gender`
-- Example:
+- Signature: `function getProfile(): getProfile.Result`
 
-```js
-import { getProfile, GENDER_MALE } from '@zos/user'
-
-const { age, gender } = getProfile()
-console.log(age)
-
-if (gender === GENDER_MALE) {
-  console.log('male')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get user information.
 
@@ -122,7 +107,7 @@ function getProfile(): Result
 | age      | `number` | User age, `0` if no data                                               | 2.0       |
 | height   | `number` | User height, `0` if no data                                            | 2.0       |
 | weight   | `number` | User weight, `0` if no data                                            | 2.0       |
-| gender   | `number` | User gender, value refer to user gender constants                      | 2.0       |
+| gender   | `number` | User gender; see the user gender constants                             | 2.0       |
 | nickName | `string` | User's nickname                                                        | 2.0       |
 | region   | `string` | ISO code of the country or region where the user account is registered | 2.0       |
 
@@ -139,6 +124,7 @@ function getProfile(): Result
 ## Example
 
 ```js
+import { getProfile, GENDER_MALE } from '@zos/user'
 
 const { age, gender } = getProfile()
 console.log(age)
@@ -149,4 +135,3 @@ if (gender === GENDER_MALE) {
 ```
 
 ---
-

@@ -11,13 +11,17 @@
 ## 类型
 
 ```ts
-function cancel(alarmId: number | Array<number>): void
+function cancel(notificationId: number | Array<number>): void
 ```
 
 ## 代码示例
 
 ```js
-import { cancel } from '@zos/notification'
+import { getAllNotifications, cancel } from '@zos/notification'
 
-cancel(alarmID)
+const ids = getAllNotifications()
+if (ids.length > 0) {
+  cancel(ids[0])
+  console.log('cancelled notification:', ids[0])
+}
 ```

@@ -50,9 +50,9 @@ Use `hmUI.edit_type` to set the available options (`optional_types`) and the def
 
 ## Levels
 
-![图层1](/img/api/edit_layer1.png)
+![Layer 1](/img/api/edit_layer1.png)
 
-![图层2](/img/api/edit_layer2.png)
+![Layer 2](/img/api/edit_layer2.png)
 
 - Note that the tips_x tips_y coordinates are relative to the x y inside the component, so if the tips are above the component, you need to write negative values.
 
@@ -126,7 +126,7 @@ editGroup = hmUI.createWidget(hmUI.widget.WATCHFACE_EDIT_GROUP, {
 
 ## Advanced Usage Customizing editType
 
-If the `editType` supported by the current firmware is incomplete (possibly a new product requirement) and does not support the current dial, you can customize the `type`.
+If the `editType` supported by the current firmware is incomplete (possibly a new product requirement) and does not support the current watchface, you can customize the `type`.
 
 Custom `type` range 0x186a0 - UINT32_MAX
 
@@ -137,9 +137,9 @@ const optional_types = [
   {
     type: 100001,
     preview: rootPath + 'preview/bat.png',
-    title_sc: '标题',
-    title_tc: '标题',
-    title_en: 'title'
+    title_sc: 'Title (SC)',
+    title_tc: 'Title (TC)',
+    title_en: 'Title'
   }
 ]
 ```

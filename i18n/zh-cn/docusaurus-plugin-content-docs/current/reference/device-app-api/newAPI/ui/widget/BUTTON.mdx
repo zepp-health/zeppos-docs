@@ -4,6 +4,8 @@ sidebar_label: BUTTON 按钮
 ---
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+>
+> 设计规范参考（Zepp OS 6.0）：[按钮](../../../../../designs/operations/buttons.md)。
 
 ![button_sample](/img/api/button_sample.jpg)
 
@@ -25,8 +27,8 @@ const button = createWidget(widget.BUTTON, Param)
 | -------------- | ---------------------------------------------------------------------------------------------- | -------- | ----------- | --------- |
 | x              | 控件 x 坐标                                                                                    | 是       | `number`    | 2.0       |
 | y              | 控件 y 坐标                                                                                    | 是       | `number`    | 2.0       |
-| w              | 控件显示宽度 注: 设为-1 则优先根据 normal_src 的 size 适配，否则默认为 100                     | 是       | `number`    | 2.0       |
-| h              | 控件显示高度 注: 设为-1 则优先根据 normal_src 的 size 适配，否则默认为 40                      | 是       | `number`    | 2.0       |
+| w              | 控件显示宽度 注：设为 -1 则优先根据 normal_src 的 size 适配，否则默认为 100                     | 是       | `number`    | 2.0       |
+| h              | 控件显示高度 注：设为 -1 则优先根据 normal_src 的 size 适配，否则默认为 40                      | 是       | `number`    | 2.0       |
 | text           | 按钮显示的文本                                                                                 | 否       | `string`    | 2.0       |
 | color          | 文本颜色                                                                                       | 否       | `number`    | 2.0       |
 | text_size      | 文本字体大小                                                                                   | 否       | `number`    | 2.0       |
@@ -36,7 +38,7 @@ const button = createWidget(widget.BUTTON, Param)
 | normal_src     | 正常状态的背景图，需要与 `press_src` 同时设置才能生效                                          | 否       | `string`    | 2.0       |
 | press_src      | 按压时显示的背景图，需要与 `normal_src` 同时设置才能生效                                       | 否       | `string`    | 2.0       |
 | click_func     | 点击按钮的回调                                                                                 | 否       | `ClickFunc` | 2.0       |
-| longpress_func | 长按（700ms）按钮的回调                                                                        | 否       | `ClickFunc` | 2.0       |
+| longpress_func | 长按（700 ms）按钮的回调                                                                        | 否       | `ClickFunc` | 2.0       |
 | font           | 字体路径，资源存放路径参考 [目录结构](../../../../../guides/architecture/folder-structure.mdx) | 否       | `string`    | 3.6       |
 | text_w         | 按钮文本宽度                                                                                   | 否       | `number`    | 3.6       |
 

@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Synchronously write ArrayBuffer to the file specified by fd.
+Synchronously write an `ArrayBuffer` to the file specified by `fd`.
 
 ## Type
 
@@ -22,11 +22,11 @@ function writeSync(option: Option): Result
 
 ### Options
 
-| Property | Type                          | Required | DefaultValue                   | Description                                                                                                                                                                                  | API_LEVEL |
-| -------- | ----------------------------- | -------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| offset   | <code>number</code>           | N        | <code>0</code>                 | Based on first address offset in ArrayBuffer to write the data                                                                                                                               | 2.0       |
-| length   | <code>number</code>           | N        | <code>buffer.byteLength</code> | The number of bytes to write, the default is the length of the incoming buffer                                                                                                               | 2.0       |
-| position | <code>number&#124;null</code> | N        | <code>null</code>              | Position refers to the offset from the beginning of the file where this data should be written. If position is 'null', the data will be written at the and the file position will be updated | 2.0       |
+| Property | Type                          | Required | DefaultValue                   | Description                                                                                                                                                                        | API_LEVEL |
+| -------- | ----------------------------- | -------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| offset   | <code>number</code>           | N        | <code>0</code>                 | Based on first address offset in ArrayBuffer to write the data                                                                                                                     | 2.0       |
+| length   | <code>number</code>           | N        | <code>buffer.byteLength</code> | The number of bytes to write, the default is the length of the incoming buffer                                                                                                     | 2.0       |
+| position | <code>number&#124;null</code> | N        | <code>null</code>              | Specifies the offset from the beginning of the file where writing starts. If `position` is `null`, data is written from the current file position and the file position is updated | 2.0       |
 
 ### Result
 
@@ -37,16 +37,19 @@ function writeSync(option: Option): Result
 ## Example
 
 ```js
-import { openSync, writeSync, O_RDWR, O_CREAT } from '@zos/fs'
+import { openSync, writeSync, closeSync, O_RDWR, O_CREAT, O_TRUNC } from '@zos/fs'
 
 const fd = openSync({
   path: 'test.txt',
-  flag: O_RDWR | O_CREAT,
+  flag: O_RDWR | O_CREAT | O_TRUNC,
 })
-
-const buffer = new ArrayBuffer(4)
-const result = writeSync({
-  fd,
-  buffer,
-})
+if (fd >= 0) {
+  try {
+    const data = new Uint8Array([1, 2, 3, 4])
+    const bytesWritten = writeSync({ fd, buffer: data.buffer })
+    console.log('bytes written:', bytesWritten)
+  } finally {
+    closeSync({ fd })
+  }
+}
 ```

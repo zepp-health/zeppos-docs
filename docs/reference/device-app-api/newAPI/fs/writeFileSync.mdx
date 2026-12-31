@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Synchronously write data to a file in the `/data` directory of the Mini Program, replacing the file if it already exists, or creating a new file if it doesn't.
+Synchronously write data to a file in the `/data` directory of the Mini Program, replacing the file if it already exists or creating it otherwise. Caveats: (1) if you pass a numeric `fd` for `path`, `writeFileSync` closes that `fd` unconditionally after writing (validate `fd >= 0` first, or use `openSync` / `writeSync` / `closeSync` when you need explicit descriptor control); (2) if you pass a `DataView` or typed-array view (such as `subarray()`), the runtime writes the underlying `data.buffer` ignoring `byteOffset` and `byteLength`, so pass a standalone `ArrayBuffer` (or `view.slice().buffer`).
 
 ## Type
 
@@ -31,15 +31,17 @@ function writeFileSync(option: Option): void
 ```js
 import { writeFileSync } from '@zos/fs'
 
-const buffer = new ArrayBuffer(4)
+// Pass a standalone ArrayBuffer (slice views first to preserve offset/length)
+const full = new Uint8Array([0, 1, 2, 3, 4, 5])
+const sliceBuffer = full.slice(1, 5).buffer
 writeFileSync({
-  path: 'test.txt',
-  data: buffer,
+  path: 'data.bin',
+  data: sliceBuffer,
 })
 
 writeFileSync({
   path: 'content.txt',
-  data: 'some content...',
+  data: 'hello world',
   options: {
     encoding: 'utf8',
   },

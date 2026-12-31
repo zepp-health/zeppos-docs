@@ -41,7 +41,36 @@ function mstConnect(deviceAddress: DeviceAddress, callback: Callback): Result
 ## Example
 
 ```js
-import { mstConnect } from '@zos/ble'
+import { mstConnect, mstDisconnect, mstOffAllCb } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+
+Page({
+  state: {
+    connectId: null,
+  },
+  onInit() {
+    const ok = mstConnect(remoteAddr, (result) => {
+      if (result.connected === 0) {
+        this.state.connectId = result.connect_id
+        console.log('connected, id:', result.connect_id)
+      } else if (result.connected === 1) {
+        console.log('connection failed')
+      } else if (result.connected === 2) {
+        this.state.connectId = null
+        console.log('disconnected')
+      }
+    })
+    if (!ok) {
+      console.log('mstConnect call failed')
+    }
+  },
+  onDestroy() {
+    if (typeof this.state.connectId === 'number') {
+      mstDisconnect(this.state.connectId)
+      this.state.connectId = null
+    }
+    mstOffAllCb()
+  },
+})
 ```

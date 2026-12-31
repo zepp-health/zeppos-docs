@@ -5,7 +5,7 @@ sidebar_label: 屏幕适配规范
 
 ## 介绍
 
-在 Zepp OS v3 版本中，我们推出了全新的屏幕适配方案，将屏幕特征进行了抽象，分为方屏、圆屏和手环条状屏幕。
+从 API_LEVEL 3.0 起，Zepp OS 提供了新的屏幕适配方案，将屏幕特征进行了抽象，分为方屏、圆屏和手环条状屏幕。
 
 按照屏幕适配规范编码，针对每一种屏幕类型维护一份资源文件，代码就可以在同类型所有屏幕的设备上运行，无需针对某款设备进行单独适配。
 
@@ -20,6 +20,10 @@ sidebar_label: 屏幕适配规范
 1. 圆屏设计基准：480 x 480 px
 2. 方屏设计基准：390 x 450 px
 3. 手环条状屏幕设计基准：194 x 368 px
+
+:::tip 设计规范参考（Zepp OS 6.0）
+圆屏与方屏的页面边距、结构框架及状态栏规范，请参考 [界面框架](../../../designs/structure/interface-framework.md)、[页面类型](../../../designs/structure/page-types.md) 与 [状态栏](../../../designs/elements/status-bars.md)。
+:::
 
 ## 屏幕适配规范
 
@@ -146,7 +150,7 @@ const text = createWidget(widget.TEXT, textStyle)
 | config-qualifier | 配置限定符 |
 
 :::info
-配置限定符 `config-qualifier` 的命名规则:
+配置限定符 `config-qualifier` 的命名规则：
 
 `sr` 的值在前，随后是 `st` 的值，如果 `st` 和 `sr` 同时配置，使用 `-` 进行分隔
 :::

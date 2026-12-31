@@ -12,7 +12,7 @@ Before reading this document, it is recommended to finish reading [2.0 API Intro
 :::
 
 :::info
-To facilitate quick migration for developers, the Zepp OS team provides command line tools to improve migration efficiency [`@zeppos/zmt`](#MigrationTools).
+To facilitate quick migration for developers, the Zepp OS team provides command line tools to improve migration efficiency [`@zeppos/zmt`](#migration-tools).
 :::
 
 ## Benefits of the Migration 2.0 API

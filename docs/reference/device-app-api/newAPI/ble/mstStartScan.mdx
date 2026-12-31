@@ -7,16 +7,16 @@ Scan and discover Bluetooth peripherals, which can be filtered according to filt
 ## Type
 
 ```ts
-function mstStartScan(callback: Callback, filter?: Filter): Result
+function mstStartScan(callback: Callback, filter?: Filter, timeout?: Timeout): Result
 ```
 
 ## Parameters
 
 ### Callback
 
-| Type                                                                              | Description                                  |
-| --------------------------------------------------------------------------------- | -------------------------------------------- |
-| <code>(result: ScanResult, filter?: Filter, timeout?: Timeout) =&#62; void</code> | Callback function for receiving scan results |
+| Type                                          | Description                                  |
+| --------------------------------------------- | -------------------------------------------- |
+| <code>(result: ScanResult) =&#62; void</code> | Callback function for receiving scan results |
 
 ### ScanResult
 
@@ -37,13 +37,13 @@ function mstStartScan(callback: Callback, filter?: Filter): Result
 
 ### Filter
 
-| Property          | Type                | Required | DefaultValue | Description                                        | API_LEVEL |
-| ----------------- | ------------------- | -------- | ------------ | -------------------------------------------------- | --------- |
-| device_name       | <code>string</code> | N        | -            | Device name                                        | 3.0       |
-| fuzzy_mode        | <code>string</code> | N        | -            | Whether to use fuzzy mode for device name matching | 3.0       |
-| service_uuid      | <code>string</code> | N        | -            | Service UUID                                       | 3.0       |
-| service_data_uuid | <code>string</code> | N        | -            | Service data UUID                                  | 3.0       |
-| manufacturer_id   | <code>number</code> | N        | -            | Manufacturer ID                                    | 3.0       |
+| Property          | Type                | Required | DefaultValue | Description                                       | API_LEVEL |
+| ----------------- | ------------------- | -------- | ------------ | ------------------------------------------------- | --------- |
+| device_name       | <code>string</code> | N        | -            | Device name                                       | 3.0       |
+| fuzzy_mode        | <code>string</code> | N        | -            | Whether to use fuzzy matching for the device name | 3.0       |
+| service_uuid      | <code>string</code> | N        | -            | Service UUID                                      | 3.0       |
+| service_data_uuid | <code>string</code> | N        | -            | Service data UUID                                 | 3.0       |
+| manufacturer_id   | <code>number</code> | N        | -            | Manufacturer ID                                   | 3.0       |
 
 ### Timeout
 
@@ -61,7 +61,31 @@ function mstStartScan(callback: Callback, filter?: Filter): Result
 ## Example
 
 ```js
-import { mstStartScan } from '@zos/ble'
+import { mstStartScan, mstStopScan } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    const started = mstStartScan(
+      (result) => {
+        const mac = Array.from(new Uint8Array(result.dev_addr))
+          .map((b) => (b < 16 ? '0' : '') + b.toString(16))
+          .join(':')
+        console.log('found:', result.dev_name, mac, result.rssi)
+      },
+      { service_uuid: '0000180d-0000-1000-8000-00805f9b34fb' },
+      {
+        duration: 10,
+        on_timeout: () => {
+          console.log('scan timeout')
+        },
+      },
+    )
+    if (!started) {
+      console.log('failed to start BLE scan')
+    }
+  },
+  onDestroy() {
+    mstStopScan()
+  },
+})
 ```

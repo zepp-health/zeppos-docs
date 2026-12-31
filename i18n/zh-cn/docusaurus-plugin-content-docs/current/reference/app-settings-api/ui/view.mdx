@@ -3,17 +3,85 @@ title: View 视图容器
 sidebar_label: View 视图容器
 ---
 
-View 视图容器类比与 Web 标准中的 `div`
+`View` 视图容器类比于 Web 标准中的 `<div>`，常用于 `View` 多层嵌套（`div` 套 `div`）、Flexbox 布局，以及包裹不支持 `style` 属性的组件。
 
 ## 类型
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props, renderFuncArr?: RenderChild | Array<RenderChild>) => RenderFunc
 ```
 
 ## Props: object
 
-| 名称    | 说明                     | 必填 | 类型       | 默认值 |
-| ------- | ------------------------ | ---- | ---------- | ------ |
-| style   | 样式属性，支持 CSS 属性  | 否   | `object`   | -      |
-| onClick | 当组件请求关闭时触发回调 | 否   | `function` | -      |
+| 名称    | 说明                                    | 必填 | 类型         | 默认值 |
+| ------- | --------------------------------------- | ---- | ------------ | ------ |
+| style   | 样式属性，支持小驼峰命名的 CSS 属性     | 否   | `object`     | -      |
+| onClick | 点击该 `View` 容器时触发的回调          | 否   | `() => void` | -      |
+
+## 示例
+
+```js
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const expanded = store.getItem('cardExpanded') === 'true'
+
+    return View({ style: { padding: '12px 16px' } }, [
+      View(
+        {
+          style: {
+            backgroundColor: '#fff',
+            borderRadius: '10px',
+            border: '1px solid #e5e7eb',
+            padding: '12px 14px',
+          },
+        },
+        [
+          View(
+            {
+              style: {
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              },
+            },
+            [
+              View({ style: { flex: 1, marginRight: '12px' } }, [
+                Text({ bold: true, paragraph: true, style: { fontSize: '15px', color: '#111827' } }, '同步状态'),
+                Text({ style: { fontSize: '12px', color: '#6b7280' } }, expanded ? '已展开详情' : '紧凑视图'),
+              ]),
+              View(
+                {
+                  style: {
+                    padding: '6px 12px',
+                    borderRadius: '16px',
+                    backgroundColor: '#1976d2',
+                    color: '#fff',
+                    fontSize: '12px',
+                  },
+                  onClick: () => {
+                    store.setItem('cardExpanded', String(!expanded))
+                  },
+                },
+                expanded ? '收起' : '展开',
+              ),
+            ],
+          ),
+          expanded &&
+            View(
+              {
+                style: {
+                  marginTop: '10px',
+                  paddingTop: '10px',
+                  borderTop: '1px solid #f0f0f0',
+                },
+              },
+              [Text({ paragraph: true, style: { fontSize: '13px', color: '#4b5563' } }, '最近一次同步已在手机端完成。')],
+            ),
+        ],
+      ),
+    ])
+  },
+})
+```

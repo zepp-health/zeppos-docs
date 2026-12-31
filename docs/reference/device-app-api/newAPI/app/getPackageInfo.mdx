@@ -14,15 +14,29 @@ function getPackageInfo(): Result
 
 ### Result
 
-| Type                | Description                                          |
-| ------------------- | ---------------------------------------------------- |
-| <code>object</code> | Please see the fields in `app.json` for more details |
+| Property        | Type                               | Description                                                                                | API_LEVEL |
+| --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ | --------- |
+| appId           | <code>number</code>                | Mini Program ID                                                                            | 2.0       |
+| name            | <code>string</code>                | Mini Program name                                                                          | 2.0       |
+| type            | <code>string</code>                | Package type, such as `'app'`                                                              | 2.0       |
+| version         | <code>string</code>                | Version name, corresponding to `version.name` in `app.json`                                | 2.0       |
+| versionCode     | <code>number</code>                | Version code, corresponding to `version.code` in `app.json`                                | 2.0       |
+| vender          | <code>string</code>                | Vendor / developer name, corresponding to `vender` in `app.json`                           | 2.0       |
+| description     | <code>string</code>                | Mini Program description                                                                   | 2.0       |
+| icon            | <code>string</code>                | Mini Program icon path                                                                     | 2.0       |
+| designWidth     | <code>number</code>                | Design benchmark width of the current target, corresponding to `designWidth` in `app.json` | 2.1       |
+| permissions     | <code>Array&#60;string&#62;</code> | Permissions declared by the Mini Program                                                   | 2.0       |
+| pages           | <code>Array&#60;string&#62;</code> | Registered page paths                                                                      | 2.0       |
+| pageCnt         | <code>number</code>                | Number of registered pages                                                                 | 2.0       |
+| widgets         | <code>Array&#60;string&#62;</code> | Registered AppWidget paths                                                                 | 2.0       |
+| widgetCnt       | <code>number</code>                | Number of registered AppWidgets                                                            | 2.0       |
+| defaultLanguage | <code>string</code>                | Default language code, such as `'en-US'`                                                   | 2.0       |
 
 ## Example
 
 ```js
 import { getPackageInfo } from '@zos/app'
 
-const packageInfo = getPackageInfo()
-console.log(packageInfo.name)
+const { appId, name, version, designWidth } = getPackageInfo()
+console.log(appId, name, version, designWidth)
 ```

@@ -27,22 +27,20 @@ const cycleImageTextList = createWidget(widget.CYCLE_IMAGE_TEXT_LIST, Param)
 | y                 | The y-coordinate of widgets.                   | YES       | `number` |
 | w                 | The width of widgets.                          | YES       | `number` |
 | h                 | The height of widgets.                         | YES       | `number` |
-| item_image_x      |  The x-coordinate of Image.(Relative coordinate)  | YES       | `number`        |
-| item_image_y      |  The y-coordinate of Image.(Relative coordinate)  | YES       | `number`        |
-| item_text_x       |  The x-coordinate of text.(Relative coordinate)   | YES       | `number`        |
-| item_text_y       |  The y-coordinate of text.(Relative coordinate)   | YES       | `number`        |
+| item_text_x       | The x-coordinate of text (relative coordinate). | YES       | `number` |
+| item_text_y       | The y-coordinate of text (relative coordinate). | YES       | `number` |
 | item_text_size    |  Font Size.                                       | YES       | `number`        |
 | item_text_color   |  Font color.                                      | YES       | `number`        |
 | item_bg_color     |  Background color.                                | YES       | `number`        |
 | item_height       |  The height of item.                              | YES       | `number`        |
 | data_array        | Data arrays.                                      | YES       | `Array<Data>`   |
 | data_size         | The length of the array.                          | YES       | `number`        |
-| item_text_align_h | Text horizontal orientation.Unfilled default horizontal centering.              | NO | `number` |
-| item_text_align_v | Vertical orientation of text.Unfilled defaults to vertical centering.           | NO | `number` |
-| item_text_height  | Actual display area of text.Default to item_height if not filled.               | NO | `number` |
-| item_text_width   | The actual text display area.Default to the widget display width if not filled. | NO | `number` |
-| item_image_x           | item Image x-coordinate, relative coordinates                | NO       | `number`              |
-| item_image_y           | item Image y-coordinate, relative coordinates                | NO       | `number`              |
+| item_text_align_h      | Horizontal text alignment. Defaults to horizontal center if omitted.                     | NO        | `number`              |
+| item_text_align_v      | Vertical text alignment. Defaults to vertical center if omitted.                         | NO        | `number`              |
+| item_text_height       | Text display height. Defaults to `item_height` if omitted.                               | NO        | `number`              |
+| item_text_width        | Text display width. Defaults to the widget width if omitted.                             | NO        | `number`              |
+| item_image_x           | Item image x-coordinate (relative coordinates).                                          | NO        | `number`              |
+| item_image_y           | Item image y-coordinate (relative coordinates).                                          | NO        | `number`              |
 | item_click_func   | Callback for item click.                                                         | NO | `ItemClickFunc` |
 | item_focus_change_func | Item focus state callback.  | NO       | `ItemFocusChangeFunc` |
 
@@ -62,7 +60,7 @@ const cycleImageTextList = createWidget(widget.CYCLE_IMAGE_TEXT_LIST, Param)
 | Properties | Type     | Notes                      |
 | ---------- | -------- | -------------------------- |
 |  cycleList | `object` | The instance of cycleList.  |
-|  index     | `number` | Clicked item index.Starting from 0. |
+|  index     | `number` | Clicked item index (0-based). |
 
 ### ItemFocusChangeFunc: function
 
@@ -70,11 +68,11 @@ const cycleImageTextList = createWidget(widget.CYCLE_IMAGE_TEXT_LIST, Param)
 (cycleList: CycleList, index: number, isFocus: boolean) => void
 ```
 
-| 参数      | 说明                       | 类型     |
-| --------- | -------------------------- | -------- |
-| cycleList | The instance of cycleList.             | `object` |
-| index     | Losing/getting the index of the focus item. | `number` |
-| isFocus     | Whether to get the focus. | `boolean` |
+| Parameter | Description                                 | Type      |
+| --------- | ------------------------------------------- | --------- |
+| cycleList | The instance of `cycleList`.                | `object`  |
+| index     | Index of the item losing/gaining focus.     | `number`  |
+| isFocus   | Whether the item gained focus.              | `boolean` |
 
 ## Set the properties of a single item text
 
@@ -84,7 +82,7 @@ Setting the properties of a single `item` text is not stored by the widget and t
 
 | Properties      | Description                        | Required | Type     |
 | --------------- | ---------------------------------- | -------- | -------- |
-| index           | The index of item.Starting from 0. | YES       | `number` |
+| index           | Item index (0-based).              | YES       | `number` |
 | item_text_color | The color of the text.             | NO       | `number` |
 | item_text_size  | The size of the text.              | NO       | `number` |
 
@@ -111,7 +109,32 @@ widget.setProperty(prop.ITEM_REFRESH, 0) // 0 is the index of item , starting fr
 
 | Name   | Description                        |  Required | Type     |
 | ------ | ---------------------------------- | --------- | -------- |
-| index  | The index of item.Starting from 0. | YES       | `number` |
+| index  | Item index (0-based).              | YES       | `number` |
+
+## Property Access Support List
+
+| Property               | setProperty | getProperty | [setter](../gettersetter.mdx) | [getter](../gettersetter.mdx) |
+| ---------------------- | ----------- | ----------- | ----------------------------- | ----------------------------- |
+| x                      | Y           | Y           | Y                             | Y                             |
+| y                      | Y           | Y           | Y                             | Y                             |
+| w                      | Y           | Y           | Y                             | Y                             |
+| h                      | Y           | Y           | Y                             | Y                             |
+| data_array             | N           | N           | N                             | Y                             |
+| data_size              | N           | N           | N                             | Y                             |
+| item_height            | N           | N           | N                             | Y                             |
+| item_bg_color          | N           | N           | N                             | Y                             |
+| item_text_color        | N           | N           | N                             | Y                             |
+| item_text_size         | N           | N           | N                             | Y                             |
+| item_text_x            | N           | N           | N                             | Y                             |
+| item_text_y            | N           | N           | N                             | Y                             |
+| item_text_width        | N           | N           | N                             | Y                             |
+| item_text_height       | N           | N           | N                             | Y                             |
+| item_text_align_h      | N           | N           | N                             | Y                             |
+| item_text_align_v      | N           | N           | N                             | Y                             |
+| item_image_x           | N           | N           | N                             | Y                             |
+| item_image_y           | N           | N           | N                             | Y                             |
+| item_click_func        | N           | N           | N                             | Y                             |
+| item_focus_change_func | N           | N           | Y                             | Y                             |
 
 ## Code example
 

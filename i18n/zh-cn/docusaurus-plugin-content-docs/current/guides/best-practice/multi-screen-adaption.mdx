@@ -3,6 +3,10 @@ title: 屏幕适配
 sidebar_label: 屏幕适配
 ---
 
+:::tip v3+ 推荐适配方案（configVersion: v3）
+面向 `API_LEVEL 3.0+` 的新建项目，推荐优先遵循 [屏幕适配规范（`st` / `sr`）](../framework/device/screen-adaption.md) 与 [Flex 布局](../framework/device/layout.md)（`API_LEVEL 4.0+`）。下文的按机型 `targets` 与 `px()` 方案主要用于 `v2` 配置或单机型覆盖场景。
+:::
+
 ## 不同屏幕简介
 
 可以在 [设备基本信息](../../reference/related-resources/device-list.mdx) 中查到各设备的屏幕形状和尺寸。
@@ -19,6 +23,8 @@ sidebar_label: 屏幕适配
   - 可用于控制状态栏的隐藏和显示
 - [updateStatusBarTitle](../../reference/device-app-api/newAPI/ui/updateStatusBarTitle.mdx)
   - 可用于设置状态栏左侧的文本显示内容
+
+不同屏幕形态的视觉布局与状态栏规范，请参考 [界面框架](../../designs/structure/interface-framework.md)、[状态栏](../../designs/elements/status-bars.md) 与 [标题栏](../../designs/elements/title-bar.md)。
 
 ## 适配方案
 
@@ -71,7 +77,7 @@ console.log(px(100)) // 100
 console.log(px(100)) // 95
 ```
 
-建议在进行 UI 设计时，圆屏统一以 `480px` 为基准，其余圆屏设备进行等比例缩放即可。
+建议在进行 UI 设计时，圆屏统一以 `480px` 为基准（如 Amazfit Balance 3 / Balance 2 / T-Rex 3 等 `480×480` 圆屏机型），方屏以 `390×450` 为基准（如 Amazfit Active 2 (Square)），手环屏以 `194×368` 为基准，同形态设备按比例缩放即可。
 
 在编码层面，只需要在 `app.json` 中配置上缩放基准 `designWidth` 字段，在代码中适当的地方包裹 `px` 函数，就可以做到布局自适应。
 

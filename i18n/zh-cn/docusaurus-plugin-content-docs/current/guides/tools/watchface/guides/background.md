@@ -104,17 +104,17 @@ sidebar_label: 背景
 
 ![backgroundAddScale](/img/zh-cn/docs/guides/tools/watchface/bg-add-scale-zh.png)
 
-#### 素材
+### 素材
 
 小于或等于表盘尺寸的刻度图片
 
-#### 操作
+### 操作
 
 在右侧菜单中上传图片
 
 ![backgroundScaleImg](/img/zh-cn/docs/guides/tools/watchface/bg-scale-img-zh.png)
 
-#### 预览及使用
+### 预览及使用
 
 参见[扫码安装](scanCode.md)
 

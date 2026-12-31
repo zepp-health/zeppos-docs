@@ -22,7 +22,7 @@ sidebar_label: 4. 编码调试
 对 `page/gt/home/index.page.js` 进行如下修改
 
 ```js
-import * as hmUI from "@zos/ui";
+import { createWidget, widget } from "@zos/ui";
 import { log as Logger } from "@zos/utils";
 import { TEXT_STYLE } from "zosLoader:./index.page.[pf].layout.js";
 
@@ -35,7 +35,7 @@ Page({
   },
   build() {
     logger.debug("page build invoked");
-    hmUI.createWidget(hmUI.widget.TEXT, TEXT_STYLE);
+    createWidget(widget.TEXT, TEXT_STYLE);
   },
   onDestroy() {
     logger.debug("page onDestroy invoked");
@@ -46,7 +46,7 @@ Page({
 对 `page/gt/home/index.page.r.layout.js` 进行如下修改
 
 ```js
-import * as hmUI from "@zos/ui";
+import { align, text_style } from "@zos/ui";
 import { getText } from "@zos/i18n";
 import { getDeviceInfo } from "@zos/device";
 import { px } from "@zos/utils";
@@ -62,9 +62,9 @@ export const TEXT_STYLE = {
   h: px(100),
   color: 0xffffff,
   text_size: px(36),
-  align_h: hmUI.align.CENTER_H,
-  align_v: hmUI.align.CENTER_V,
-  text_style: hmUI.text_style.WRAP,
+  align_h: align.CENTER_H,
+  align_v: align.CENTER_V,
+  text_style: text_style.WRAP,
 };
 ```
 
@@ -76,4 +76,4 @@ export const TEXT_STYLE = {
 
 我们使用 `logger.log` API 打印的语句，可以在控制台中进行查看，打印语句是非常实用的程序调试方法。
 
-![applist.png](/img/simulator/5.png)
+![模拟器控制台日志输出](/img/simulator/5.png)

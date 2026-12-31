@@ -1,11 +1,23 @@
 {
+  "version.label": {
+    "message": "最新版",
+    "description": "The label for version current"
+  },
   "sidebar.guides.category.Introduction": {
     "message": "Zepp OS 开发文档介绍",
     "description": "The label for category Architecture in sidebar guides"
   },
+  "sidebar.guides.category.Become a Zepp OS Developer": {
+    "message": "成为 Zepp OS 开发者",
+    "description": "The label for category Become a Zepp OS Developer in sidebar guides"
+  },
   "sidebar.guides.category.Quick Start": {
     "message": "快速上手",
     "description": "The label for category Architecture in sidebar guides"
+  },
+  "sidebar.guides.category.Manual Step-by-Step Guide": {
+    "message": "手动分步教程",
+    "description": "The label for category Manual Step-by-Step Guide in sidebar guides"
   },
   "sidebar.guides.category.Mini Program Architecture": {
     "message": "小程序架构",
@@ -55,17 +67,9 @@
     "message": "常见问题",
     "description": "The label for category FAQ in sidebar guides"
   },
-  "sidebar.reference.category.Sample App": {
-    "message": "应用示例",
-    "description": "The label for category App in sidebar samples"
-  },
   "sidebar.guides.category.Community": {
     "message": "生态社区",
     "description": "The label for category Tools in sidebar guides"
-  },
-  "sidebar.watchface.category.Sample Watchface": {
-    "message": "表盘示例",
-    "description": "The label for category Watchface in sidebar samples"
   },
   "sidebar.reference.category.Device App API": {
     "message": "设备应用 API",
@@ -279,37 +283,25 @@
     "message": "hmUI 控件模块",
     "description": "The label for category Reference in sidebar reference"
   },
-  "sidebar.designs.category.Design Concept": {
-    "message": "设计理念",
-    "description": "The label for category Reference in sidebar reference"
-  },
-  "sidebar.designs.category.Structure": {
-    "message": "结构",
-    "description": "The label for category Reference in sidebar reference"
+  "sidebar.designs.category.Interface hierarchy and navigation": {
+    "message": "界面层级与关系",
+    "description": "The label for category Interface hierarchy and navigation in sidebar designs"
   },
   "sidebar.designs.category.Interaction": {
     "message": "交互",
     "description": "The label for category Reference in sidebar reference"
   },
-  "sidebar.designs.category.Visual": {
+  "sidebar.designs.category.Visual design": {
     "message": "视觉",
-    "description": "The label for category Reference in sidebar reference"
+    "description": "The label for category Visual design in sidebar designs"
   },
   "sidebar.designs.category.Templates": {
     "message": "模板",
     "description": "The label for category Reference in sidebar reference"
   },
-  "sidebar.designs.category.Elements": {
-    "message": "元素",
-    "description": "The label for category Reference in sidebar reference"
-  },
-  "sidebar.designs.category.Operations": {
-    "message": "操作",
-    "description": "The label for category Reference in sidebar reference"
-  },
-  "sidebar.designs.category.Input": {
-    "message": "输入",
-    "description": "The label for category Reference in sidebar reference"
+  "sidebar.designs.category.Basic elements": {
+    "message": "基础元素",
+    "description": "The label for category Basic elements in sidebar designs"
   },
   "sidebar.designs.category.Customization": {
     "message": "定制化",
@@ -319,8 +311,60 @@
     "message": "国际化",
     "description": "The label for category Reference in sidebar reference"
   },
-  "sidebar.designs.category.Accessibility Design": {
+  "sidebar.designs.category.Accessibility": {
     "message": "无障碍设计",
-    "description": "The label for category Reference in sidebar reference"
+    "description": "The label for category Accessibility in sidebar designs"
+  },
+  "sidebar.designsV5.category.Design Concept": {
+    "message": "设计理念",
+    "description": "The label for category Design Concept in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-structure": {
+    "message": "结构",
+    "description": "The label for category Structure in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-interaction": {
+    "message": "交互",
+    "description": "The label for category Interaction in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-visual": {
+    "message": "视觉",
+    "description": "The label for category Visual in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-templates": {
+    "message": "模板",
+    "description": "The label for category Templates in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-elements": {
+    "message": "元素",
+    "description": "The label for category Elements in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-operations": {
+    "message": "操作",
+    "description": "The label for category Operations in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-input": {
+    "message": "输入",
+    "description": "The label for category Input in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-customization": {
+    "message": "定制化",
+    "description": "The label for category Customization in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-internationalization": {
+    "message": "国际化",
+    "description": "The label for category Internationalization in sidebar designsV5"
+  },
+  "sidebar.designsV5.category.v5-accessibility": {
+    "message": "无障碍设计",
+    "description": "The label for category Accessibility Design in sidebar designsV5"
+  },
+  "sidebar.reference.category.Sample App": {
+    "message": "应用示例",
+    "description": "The label for category App in sidebar samples"
+  },
+  "sidebar.watchface.category.Sample Watchface": {
+    "message": "表盘示例",
+    "description": "The label for category Watchface in sidebar samples"
   }
 }

@@ -11,8 +11,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 :::info
 
 - 「运动扩展」必须在 API_LEVEL 3.6 及以上的设备才可以使用
-- 「运动扩展」拥有大多数 JS API 的能力，但存在部分限制，详情请参考 [API 限制](#api-限制)
+- 「运动扩展」支持标准 Zepp OS 小程序 JS API，但在页面布局、路由跳转与后台运行方面存在特定限制，详见 [API 限制](#api-限制)
 - 「运动扩展」是独立的应用，拥有独立的 appId，需要在开发者后台完成创建，提交，审核流程后才可以在应用商店上线
+- 用户可以同时启用多个「运动扩展」
 
 :::
 
@@ -27,7 +28,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 在创建项目的环节，我们直接使用 [Zeus CLI](../tools/cli/index.md) 工具的 `zeus create workout-sample` 命令创建「运动扩展」模版项目，项目类型选择 `WORKOUT_EXTENSION`
 
 :::note
-在执行命令之前请先使用 `npm i @zeppos/zeus-cli -g` 安装 Zeus CLI 的最新版本
+在执行命令之前请先使用 `npm i @zeppos/zeus-cli -g` 安装 Zeus CLI 的最新版本。
+
+如果使用 Agent 工具（如 Claude Code、Codex）辅助开发，也可通过 `npx skills add zepp-health/zeppos-skills --skill zeppos-workout-extension` 安装官方运动扩展 Skill（[GitHub](https://github.com/zepp-health/zeppos-skills)）。
 :::
 
 ### 3. 模拟器运行
@@ -64,39 +67,90 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 `app.json` 请参考 [小程序配置](../../reference/app-json.mdx)。
 
-运动扩展的区别仅在 `module` 字段的配置，`data-widget` 代表运动扩展配置。
+运动扩展的配置差异体现在 `app.extType` 字段与 `module["data-widget"]` 字段。
 
 :::info
-「运动扩展」必须在 API_LEVEL `3.6` 及以上的设备才可以使用，`minVersion` 需要配置为 `3.6`。
+「运动扩展」必须在 API_LEVEL `3.6` 及以上的设备才可以使用，`minVersion` 需要配置为 `3.6`；若调用 `getSportData` 或 `Workout`，请在 `permissions` 中声明 `"data:user.hd.workout"`。
 :::
 
-`widgets` 字段为一个数组，目前最大长度为 `1`，即同一个 appId 的「运动扩展」应用中，最多可以同时存在 `1` 个「运动扩展」插件（后期可能会支持多个）。
+`widgets` 数组当前最多配置 `1` 项，即同一个 `appId` 的运动扩展应用仅支持包含 `1` 个扩展页面。
 
 ```json
-"module": {
-  "data-widget":{
-    "widgets": [{
-      "path": "pages/plugin1",
-      "window": {
-        "isPinned": 1
-      },
-      "name": "plugin2",
-      "icon": "icon2.png",
-      "runtime": {
-        "ability": [{
-          "type": 1,
-          "subType": [1, 2, 3]
-        }]
-      }
-    }]
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1000000,
+    "appName": "Workout Extension Demo",
+    "appType": "app",
+    "extType": "workout",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "example-dev",
+    "description": "Custom workout data page"
   },
+  "permissions": ["data:user.hd.workout"],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.6",
+      "target": "3.6",
+      "minVersion": "3.6"
+    }
+  },
+  "targets": {
+    "common": {
+      "module": {
+        "data-widget": {
+          "widgets": [
+            {
+              "path": "data-widget/common/index",
+              "name": "Workout Extension Demo",
+              "icon": "icon.png",
+              "window": {
+                "isPinned": 1
+              },
+              "runtime": {
+                "ability": [
+                  {
+                    "type": 1,
+                    "subType": [1, 2, 3]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "st": "r"
+        }
+      ],
+      "designWidth": 480
+    }
+  }
 }
 ```
 
-| 属性    | 类型            | 说明                                                                                      |
-| ------- | --------------- | ----------------------------------------------------------------------------------------- |
-| type    | `number`        | 目前只支持填写 `1`，代表「运动扩展」类型                                                  |
-| subType | `Array<number>` | 支持的运动类型，如果设置空数组 `[]` 代表支持所有运动类型，其余运动类型含义请参考文末 `subType` 运动类型 |
+:::info 可选伴生模块 `app-side`、`setting` 与 `module.page`
+- 独立运动扩展可在 `"data-widget"` 同级直接配置 `"app-side"` 与 `"setting"`，无需额外添加 `"page"`；若未声明 `module.page` 但提供了手机端设置页，请在发布前于真机 Zepp App 中验证设置入口的展示效果。
+- 普通小程序（含 `module.page`）同样允许同时包含 `"data-widget"` 作为运动扩展组件；若采用此形态，请在应用介绍中明确说明包含运动扩展组件及在「运动」应用中的添加方式。
+:::
+
+| 属性              | 类型            | 说明                                                                                      |
+| ----------------- | --------------- | ----------------------------------------------------------------------------------------- |
+| `app.extType`     | `string`        | 固定填 `"workout"`（必填，用于在开发者控制台上传 `.zab` 后自动识别归入「运动扩展」分类） |
+| `window.isPinned` | `number`        | 控制顶部悬浮电量与时间栏是否显示：`0` 显示，`1` 不显示（获得全屏绘图区域）                |
+| `type`            | `number`        | 目前只支持填写 `1`，代表「运动扩展」类型                                                  |
+| `subType`         | `Array<number>` | 支持的运动类型，如果设置空数组 `[]` 代表支持所有运动类型，其余运动类型含义请参考文末 `subType` 运动类型 |
 
 `isPinned` 字段控制顶部悬浮的电量和时间标记是否显示，`0` 显示，`1` 不显示，当设置其不显示时，运动扩展获得整个屏幕的绘图区域。
 
@@ -120,59 +174,245 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 ### 生命周期
 
-运动扩展与 [Zepp OS 小程序生命周期](../../guides/framework/device/life-cycle.md) 基本一致，新增了 `onResume` 和 `onPause` 生命周期。
+运动扩展要求设备 **`API_LEVEL >= 3.6`**。用户在运动中切换到/激活运动扩展页面时，会依次执行 `app.js` 的 `onCreate`，以及扩展页面的 `onInit`、`build` 和 `onResume` 生命周期。
 
-在介绍生命周期之前，先引入一个概念，叫做「Pause」状态，在这个状态下应用的上下文信息会保留，但是无法响应注册的回调函数，注册的定时器会暂停。
+- **请使用 `build()` 而非 `init()`**：`DataWidget` 仅挂接 `onInit`、`onResume`、`build`、`onPause` 与 `onDestroy`。写入 `init()` 方法会被忽略且不会执行，请始终在 `build()` 中创建控件。
+- **`onPause()` 暂停，`onDestroy()` 彻底销毁**：在 `onPause()` 中暂停定时器、轮询和高频 UI 刷新（在 `onResume()` 中恢复）；当用户滑离/退出运动扩展页面（或结束运动）时触发 `onDestroy()`，应彻底清除定时器、注销监听、停止震动并设置 `destroyed = true`，确保未完成的异步回调安全返回。
+- **`DataWidget(BasePage({ ... }))` 前置要求**：配合 `@zeppos/zml` 的 `BasePage` 时，`app.js` **必须**使用 `App(BaseApp({ ... }))`，确保 `BasePage` 求值时 `globalData.messaging` 与 `globalData.fileTransferLib` 已就绪。
 
-在完成「运动扩展」插件的添加后，触发 `app.js` 的 `onCreate` 生命周期。
-
-随后执行「运动扩展」的 `onInit` 和 `build` 生命周期。之后 `app.js` 进入「Pause」状态，直到进入对应的「运动扩展」。
-
-「运动扩展」有获得焦点的特性，即页面聚焦到「运动扩展」插件时，会触发 `onResume` 生命周期，当「运动扩展」失去焦点时触发 `onPause` 生命周期。
-
-:::info
-当「运动扩展」插件失去焦点后，会进入「Pause」 状态。
+:::info 伴生服务（`app-side`）与设置页（`setting`）边界
+运动扩展页面处于前台激活态时，**支持与 `app-side`（`BaseSideService`）通信**，并读取 **`setting`（`AppSettingsPage` + `props.settingsStorage`）** 保存的用户配置。不支持设备端常驻后台服务（`app-service`），也不支持滑离扩展页面后继续在后台监听运动状态/事件。
 :::
 
 ### API 限制
 
-「运动扩展」在 UI 交互方面存在部分限制。
+「运动扩展」在运行时与 UI 交互方面存在以下限制：
 
-- 绘制区域有限制，只可以在设备屏幕边界范围内绘制 UI 控件，如「运动扩展」在 Amazfit T-Rex Ultra 设备上的绘图区域大小与屏幕分辨率一致为 454 x 454 px。
-- 只能展示单页内容，不支持长页面滚动。
-- 不支持滑动操作。页面内不支持 `SCROLL_LIST`、`VIEW_CONTAINER`、`PAGE_INDICATOR`、`SCROLL_BAR` 等支持滑动或者堆叠布局的控件。
-- 不支持手势监听。
-- 不支持按键响应。
-- 支持 `CLICK` 事件。页面内控件支持点击事件。
+- 绘制区域受屏幕边界限制（例如 Amazfit T-Rex Ultra 上为 454 x 454 px）。
+- 仅支持单页展示，不支持长页面滚动。
+- 不支持 `SCROLL_LIST`、`VIEW_CONTAINER`、`PAGE_INDICATOR`、`SCROLL_BAR` 等滑动或堆叠布局控件。
+- 不支持多页路由跳转（`@zos/router`）。
+- 不支持设备端后台长服务（`app-service`）以及离页后的持续后台运动事件监听。
+- 不支持手势监听与物理按键响应。
+- 单页视口内控件 **支持** `CLICK` 点击事件。
+
+### 场景代码示例
+
+#### 示例 1：端侧实时指标与自定义派生计算
+
+配合 `SPORT_DATA` 展示系统运动指标，并通过 `getSportData` 计算派生值，使用 `px()` 适配屏幕尺寸，在 `onPause()` 暂停轮询、在 `onDestroy()` 彻底清理定时器。
+
+```js
+import { createWidget, edit_widget_group_type, prop, sport_data, widget } from '@zos/ui'
+import { getSportData } from '@zos/app-access'
+import { px } from '@zos/utils'
+
+let destroyed = false
+let refreshTimer = null
+let derivedText = null
+
+function updateDerived() {
+  getSportData({ type: 'distance' }, ({ code, data }) => {
+    if (destroyed || !derivedText || code !== 0 || !data) return
+    try {
+      const items = JSON.parse(data)
+      if (!Array.isArray(items) || items.length === 0) return
+      const value = items[0].distance
+      const unit = items[0].unit || ''
+      derivedText.setProperty(prop.TEXT, `距离: ${value}${unit}`)
+    } catch {
+      // Ignore malformed workout data payload
+    }
+  })
+}
+
+function stopTimer() {
+  if (refreshTimer !== null) {
+    clearInterval(refreshTimer)
+    refreshTimer = null
+  }
+}
+
+DataWidget({
+  build() {
+    destroyed = false
+
+    createWidget(widget.SPORT_DATA, {
+      x: px(40),
+      y: px(120),
+      w: px(400),
+      h: px(96),
+      edit_id: 1,
+      category: edit_widget_group_type.SPORTS,
+      default_type: sport_data.HR,
+      text_size: px(48),
+      text_color: 0xffffff,
+    })
+
+    derivedText = createWidget(widget.TEXT, {
+      x: px(40),
+      y: px(250),
+      w: px(400),
+      h: px(64),
+      text: '距离: --',
+      text_size: px(32),
+      color: 0x00e676,
+    })
+
+    updateDerived()
+    refreshTimer = setInterval(updateDerived, 1000)
+  },
+
+  onPause() {
+    stopTimer()
+  },
+
+  onResume() {
+    if (destroyed || refreshTimer !== null) return
+    updateDerived()
+    refreshTimer = setInterval(updateDerived, 1000)
+  },
+
+  onDestroy() {
+    destroyed = true
+    stopTimer()
+    derivedText = null
+  },
+})
+```
+
+#### 示例 2：三端架构 `DataWidget(BasePage) + BaseSideService + AppSettingsPage`
+
+需在 `app.js` 使用 `App(BaseApp({ ... }))`，在异步回调中检查 `this.state.destroyed`，并在 `onRequest` 中保留 `default:` 分支调用 `res(...)`。
+
+```js
+// app.js
+import { BaseApp } from '@zeppos/zml/base-app'
+
+App(
+  BaseApp({
+    globalData: {},
+  }),
+)
+```
+
+```js
+// data-widget/common/index.js
+import { BasePage } from '@zeppos/zml/base-page'
+import { createWidget, prop, widget } from '@zos/ui'
+import { px } from '@zos/utils'
+
+DataWidget(
+  BasePage({
+    state: {
+      destroyed: false,
+      label: null,
+    },
+
+    build() {
+      this.state.destroyed = false
+      this.state.label = createWidget(widget.TEXT, {
+        x: px(40),
+        y: px(200),
+        w: px(400),
+        h: px(80),
+        text: '同步中...',
+        text_size: px(32),
+        color: 0xffffff,
+      })
+
+      this.request({ method: 'SYNC_METRIC' })
+        .then((res) => {
+          if (this.state.destroyed || !this.state.label) return
+          const text = res && res.message ? res.message : 'OK'
+          this.state.label.setProperty(prop.TEXT, text)
+        })
+        .catch(() => {
+          if (this.state.destroyed || !this.state.label) return
+          this.state.label.setProperty(prop.TEXT, '离线')
+        })
+    },
+
+    onDestroy() {
+      this.state.destroyed = true
+      this.state.label = null
+    },
+  }),
+)
+```
+
+```js
+// app-side/index.js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(
+  BaseSideService({
+    onSettingsChange() {},
+
+    onRequest(req, res) {
+      switch (req.method) {
+        case 'SYNC_METRIC': {
+          const targetPace = settings.settingsStorage.getItem('targetPace') || '4:50'
+          res(null, { message: `目标配速: ${targetPace}/km` })
+          break
+        }
+        default:
+          res(null, { ok: false, error: `Unknown method: ${req.method}` })
+          break
+      }
+    },
+  }),
+)
+```
+
+```js
+// setting/index.js
+AppSettingsPage({
+  build(props) {
+    const targetPace = props.settingsStorage.getItem('targetPace') || '4:50'
+    return Section({ title: '配速目标' }, [
+      TextInput({
+        label: '目标配速（分/公里）',
+        value: targetPace,
+        onChange: (val) => {
+          props.settingsStorage.setItem('targetPace', val.trim() || '4:50')
+        },
+      }),
+    ])
+  },
+})
+```
 
 ### 运动扩展 i18n 配置
 
 ```json
-"i18n": {
-  "ar-EG": {
-    "data-widget": {
-      "widgets": [
-        {
-          "name": "Running Pace Master"
-        }
-      ]
+{
+  "i18n": {
+    "ar-EG": {
+      "data-widget": {
+        "widgets": [
+          {
+            "name": "Running Pace Master"
+          }
+        ]
+      }
+    },
+    "ca-ES": {
+      "data-widget": {
+        "widgets": [
+          {
+            "name": "Running Pace Master"
+          }
+        ]
+      }
     }
-  },
-  "ca-ES": {
-    "data-widget": {
-      "widgets": [
-        {
-          "name": "Running Pace Master"
-        }
-      ]
-    }
-  },
+  }
 }
 ```
 
 ## 完整示例
 
-请看 Zepp Health Github 示例仓库 [workout-extension](https://github.com/zepp-health/zeppos-samples/tree/main/workout-extensions)
+访问 GitHub [workout-extensions](https://github.com/zepp-health/zeppos-samples/tree/main/workout-extensions) 示例目录。
 
 <img
   src={useBaseUrl('/img/docs/workout-extension/sample_both.jpeg')}
@@ -189,6 +429,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 ## 附录
 
 ### `subType` 运动类型值
+
+:::tip 兼容运动编号提示
+部分运动类型存在多个兼容 `subType` 编号；若不传空数组 `[]` 而按运动限制，建议成对同时配置：网球 `[17, 199]`、足球 `[18, 191]`、冲浪 `[62, 201]`、钓鱼 `[64, 193]`、风筝冲浪 `[106, 202]`。
+:::
 
 | `subType` 值 | 运动类型             |
 | ------------ | -------------------- |
@@ -361,16 +605,16 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 | `188`        | 地板球               |
 | `189`        | 电子竞技             |
 | `190`        | 沙滩车               |
-| `191`        | 足球（无 GPS）       |
-| `192`        | 操场跑步             |
-| `193`        | 钓鱼（钓鱼数量）     |
-| `194`        | 室内攀岩             |
-| `195`        | 登山滑雪             |
-| `196`        | 户外自由潜水         |
-| `197`        | 室内自由潜水         |
-| `198`        | 渔猎                 |
-| `199`        | 简单网球             |
-| `200`        | 尾波冲浪             |
-| `201`        | 冲浪（识别趟数）     |
-| `202`        | 风筝冲浪（识别滑翔） |
-| `203`        | 超级马拉松           |
+| `191`        | 足球（兼容编号，建议与 `18` 同时配置）      |
+| `192`        | 操场跑步                                    |
+| `193`        | 钓鱼（兼容编号，建议与 `64` 同时配置）      |
+| `194`        | 室内攀岩                                    |
+| `195`        | 登山滑雪                                    |
+| `196`        | 户外自由潜水                                |
+| `197`        | 室内自由潜水                                |
+| `198`        | 渔猎                                        |
+| `199`        | 网球（兼容编号，建议与 `17` 同时配置）      |
+| `200`        | 尾波冲浪                                    |
+| `201`        | 冲浪（兼容编号，建议与 `62` 同时配置）      |
+| `202`        | 风筝冲浪（兼容编号，建议与 `106` 同时配置） |
+| `203`        | 超级马拉松                                  |

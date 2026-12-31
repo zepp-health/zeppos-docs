@@ -3,6 +3,10 @@ title: Installation and launch(for v1 Simulator)
 sidebar_label: Installation and launch(for v1 Simulator)
 ---
 
+:::tip Applies to Legacy v1 Simulator Only
+Simulator v2+ does not require virtual network card configuration and is recommended for daily development. Download the latest release from [Simulator Download](./download.md) and see [Guide to using the simulator](./index.md).
+:::
+
 Different operating systems correspond to different installation and startup methods, so developers should refer to the corresponding chapters according to the operating system.
 
 - [Windows Version Installation](#windows-version-installation)
@@ -37,7 +41,7 @@ The simulator communication relies on the virtual network card, so developers sh
 
 #### 1. Installing a virtual network card
 
-Download and install the Virtual network card [Tap-Windows](https://upload-cdn.huami.com/zeppos/simulator/download/tap-windows-9.21.2.zip), and perform the default installation.
+Download and install the Virtual network card [Tap-Windows](https://upload-cdn.zepp.com/zeppos/simulator/download/tap-windows-9.21.2.zip), and perform the default installation.
 
 #### 2. Configuring the virtual network card
 
@@ -116,7 +120,7 @@ Check if `tap0` - `tap15` appears in the result list, if it does, then the insta
 :::tip
 If the installation fails, please double check the above steps, you can try the following methods
 
-Re-execute [Configuring the virtual network card](#2-configuring-the-virtual-network-card-1), if it shows that `tun/tap` system extension is installed, uninstall it first and then reinstall it, and reboot the operating system after the installation is completed. Some users might need to manually start the tap/tun devices using the following command: /Applications/Tunnelblick.app/Contents/Resources/openvpnstart loadKexts 3 (as per https://github.com/Tunnelblick/Tunnelblick/issues/703)
+Re-execute [Configuring the virtual network card](#2-configuring-the-virtual-network-card-1), if it shows that `tun/tap` system extension is installed, uninstall it first and then reinstall it, and reboot the operating system after the installation is completed. Some users might need to manually start the `tap/tun` devices using `/Applications/Tunnelblick.app/Contents/Resources/openvpnstart loadKexts 3` (see [Tunnelblick #703](https://github.com/Tunnelblick/Tunnelblick/issues/703)).
 :::
 
 ### Install and launch the Simulator

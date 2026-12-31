@@ -40,7 +40,7 @@ opus2wav("userContent.opus", "userContent.wav");
 
 可以将 `wav` 库替换为 [ffmpeg 的 WASM 实现](https://github.com/ffmpegwasm/ffmpeg.wasm)，从而可以实现到 wav、aac、mp3 等更多格式的转换。
 
-## 方案二：opus_demo 和 ffmpeg命令行工具
+## 方案二：opus_demo 和 ffmpeg 命令行工具
 
 ### 需要如下工具
 

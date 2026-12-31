@@ -1,0 +1,276 @@
+.root {
+  --zl-paper: var(--zepp-surface, #f9f9f9);
+  --zl-surface: var(--zepp-bg, #ffffff);
+  --zl-surface-soft: var(--zepp-surface, #f9f9f9);
+  --zl-surface-hover: var(--zepp-surface-hover, #f2f2f3);
+  --zl-ink: var(--zepp-ink, #111111);
+  --zl-muted: var(--zepp-ink-secondary, #2b2b2b);
+  --zl-quiet: var(--zepp-muted, #5e5e5e);
+  --zl-line: var(--zepp-line, #ebebeb);
+  --zl-line-strong: var(--zepp-line-strong, #d8d8da);
+  --zl-accent: var(--zepp-accent, #d93829);
+  --zl-accent-text: #b4281b;
+  --zl-accent-hover: var(--zepp-accent-hover, #bd2d20);
+  --zl-on-accent: var(--zepp-on-accent, #ffffff);
+  --zl-accent-soft: var(--zepp-accent-soft, rgba(217, 56, 41, 0.08));
+  --zl-accent-border: var(--zepp-accent-border, rgba(217, 56, 41, 0.28));
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+  color: var(--zl-ink);
+}
+
+:global(html[data-theme='dark']) .root {
+  --zl-accent-text: var(--zepp-accent, #ff6b57);
+}
+
+.tabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--zl-line-strong);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-surface);
+  color: var(--zl-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: var(--zl-accent-border);
+    color: var(--zl-ink);
+    background: var(--zl-surface-soft);
+  }
+}
+
+.tabBtnActive {
+  border-color: var(--zl-accent);
+  background: var(--zl-accent-soft);
+  color: var(--zl-accent-text);
+}
+
+.tabBadge {
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: var(--zl-surface-hover);
+  color: var(--zl-quiet);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.tabBtnActive .tabBadge {
+  background: var(--zl-accent-soft);
+  color: var(--zl-accent-text);
+}
+
+.watchfaceTip {
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--zl-line);
+  border-left: 3px solid var(--zl-accent);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-surface-soft);
+  color: var(--zl-ink);
+  font-size: 0.9rem;
+
+  a {
+    color: var(--zl-accent);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.controlsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  border: none;
+  border-radius: var(--zepp-radius-md, 10px);
+  background: var(--zl-surface-soft);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fieldLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--zl-muted);
+}
+
+.resetLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--zl-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.textInput {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--zl-line-strong);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-surface);
+  color: var(--zl-ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    border-color: var(--zl-accent);
+    box-shadow: 0 0 0 2px var(--zl-accent-soft);
+  }
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.1rem;
+}
+
+.pillBtn {
+  padding: 0.25rem 0.62rem;
+  border: 1px solid var(--zl-line-strong);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-surface);
+  color: var(--zl-quiet);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--zl-accent-border);
+    color: var(--zl-ink);
+  }
+}
+
+.pillBtnActive {
+  border-color: var(--zl-accent);
+  background: var(--zl-accent-soft);
+  color: var(--zl-accent-text);
+  font-weight: 600;
+}
+
+/* Flat docs-native borderless grey prompt block */
+.promptPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.95rem 1.05rem 1.05rem;
+  border: none;
+  border-radius: var(--zepp-radius-md, 10px);
+  background: var(--zl-surface-soft);
+  color: var(--zl-ink);
+}
+
+.promptHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.promptTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--zl-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.copyBtn {
+  padding: 0.34rem 0.82rem;
+  border: 1px solid var(--zl-accent);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-accent);
+  color: var(--zl-on-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: var(--zl-accent-hover);
+    border-color: var(--zl-accent-hover);
+  }
+}
+
+.promptBody {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--zl-line);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-surface);
+  color: var(--zl-ink);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+}
+
+.toolBadgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.toolBadge {
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--zl-line);
+  border-radius: var(--zepp-radius-sm, 6px);
+  background: var(--zl-surface);
+  color: var(--zl-quiet);
+  font-size: 0.74rem;
+  font-weight: 500;
+}

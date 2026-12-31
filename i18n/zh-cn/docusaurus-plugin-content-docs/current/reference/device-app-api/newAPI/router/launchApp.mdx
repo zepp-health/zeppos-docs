@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-打开小程序。
+打开小程序或系统应用（跳转系统应用时将 `native` 设为 `true`，`appId` 取系统应用 ID 常量）。
 
 ## 类型
 
@@ -25,65 +25,67 @@ function launchApp(option: Option): void
 
 ### 系统应用 ID 常量
 
-| 常量                          | 说明          | API_LEVEL |
-| ----------------------------- | ------------- | --------- |
-| `SYSTEM_APP_STATUS`           | 今日活动      | 3.0       |
-| `SYSTEM_APP_HR`               | 心率          | 3.0       |
-| `SYSTEM_APP_SPORT`            | 运动          | 3.0       |
-| `SYSTEM_APP_WEATHER`          | 天气          | 3.0       |
-| `SYSTEM_APP_ALARM`            | 闹钟          | 3.0       |
-| `SYSTEM_APP_CAMERA`           | 遥控拍照      | 3.0       |
-| `SYSTEM_APP_MUSIC`            | 音乐          | 3.0       |
-| `SYSTEM_APP_STOPWATCH`        | 秒表          | 3.0       |
-| `SYSTEM_APP_COUNTDOWN`        | 倒计时        | 3.0       |
-| `SYSTEM_APP_FINE_PHONE`       | 查找手机      | 3.0       |
-| `SYSTEM_APP_CARD`             | 卡包          | 3.0       |
-| `SYSTEM_APP_ALIPAY`           | 支付宝        | 3.0       |
-| `SYSTEM_APP_SETTING`          | 设置          | 3.0       |
-| `SYSTEM_APP_SPORT_HISTORY`    | 运动记录      | 3.0       |
-| `SYSTEM_APP_COMPASS`          | 指南针        | 3.0       |
-| `SYSTEM_APP_PAI`              | PAI           | 3.0       |
-| `SYSTEM_APP_WORLD_CLOCK`      | 世界时钟      | 3.0       |
-| `SYSTEM_APP_PRESSURE`         | 压力          | 3.0       |
-| `SYSTEM_APP_MENSTRUAL`        | 生理周期      | 3.0       |
-| `SYSTEM_APP_SPORT_STATUS`     | 运动状态      | 3.0       |
-| `SYSTEM_APP_CALENDAR`         | 日历          | 3.0       |
-| `SYSTEM_APP_SLEEP`            | 睡眠          | 3.0       |
-| `SYSTEM_APP_SPO2`             | 血氧          | 3.0       |
-| `SYSTEM_APP_PHONE`            | 电话          | 3.0       |
-| `SYSTEM_APP_NETEASE_MUSIC`    | 网易云音乐    | 3.0       |
-| `SYSTEM_APP_WEPAY`            | 微信支付      | 3.0       |
-| `SYSTEM_APP_BREATH`           | 呼吸          | 3.0       |
-| `SYSTEM_APP_POMODORO`         | 番茄钟        | 3.0       |
-| `SYSTEM_APP_ALEAX`            | Alexa         | 3.0       |
-| `SYSTEM_APP_THERMOMETER`      | 温度计        | 3.0       |
-| `SYSTEM_APP_TODO_LIST`        | 待办事项      | 3.0       |
-| `SYSTEM_APP_ALTIMETER`        | 气压高度计    | 3.0       |
-| `SYSTEM_APP_VOICE_MEMO`       | 语音备忘录    | 3.0       |
-| `SYSTEM_APP_SUN_AND_MOON`     | 太阳和月亮    | 3.0       |
-| `SYSTEM_APP_MEASUREMENT`      | 一键测量      | 3.0       |
-| `SYSTEM_APP_ZEPP_COACH`       | Zepp 运动教练 | 3.0       |
-| `SYSTEM_APP_CLUB_CARD`        | 会员卡        | 3.0       |
-| `SYSTEM_APP_BODY_COMPOSITION` | 身体成分      | 3.0       |
-| `SYSTEM_APP_READINESS`        | 身心准备度    | 3.0       |
+| 常量                          | 说明                                               | API_LEVEL |
+| ----------------------------- | -------------------------------------------------- | --------- |
+| `SYSTEM_APP_STATUS`           | 今日活动                                           | 3.0       |
+| `SYSTEM_APP_HR`               | 心率                                               | 3.0       |
+| `SYSTEM_APP_SPORT`            | 运动                                               | 3.0       |
+| `SYSTEM_APP_WEATHER`          | 天气                                               | 3.0       |
+| `SYSTEM_APP_ALARM`            | 闹钟                                               | 3.0       |
+| `SYSTEM_APP_CAMERA`           | 遥控拍照                                           | 3.0       |
+| `SYSTEM_APP_MUSIC`            | 音乐                                               | 3.0       |
+| `SYSTEM_APP_STOPWATCH`        | 秒表                                               | 3.0       |
+| `SYSTEM_APP_COUNTDOWN`        | 倒计时                                             | 3.0       |
+| `SYSTEM_APP_FINE_PHONE`       | 查找手机                                           | 3.0       |
+| `SYSTEM_APP_CARD`             | 卡包                                               | 3.0       |
+| `SYSTEM_APP_ALIPAY`           | 支付宝                                             | 3.0       |
+| `SYSTEM_APP_SETTING`          | 设置                                               | 3.0       |
+| `SYSTEM_APP_SPORT_HISTORY`    | 运动记录                                           | 3.0       |
+| `SYSTEM_APP_COMPASS`          | 指南针                                             | 3.0       |
+| `SYSTEM_APP_PAI`              | PAI                                                | 3.0       |
+| `SYSTEM_APP_WORLD_CLOCK`      | 世界时钟                                           | 3.0       |
+| `SYSTEM_APP_PRESSURE`         | 压力                                               | 3.0       |
+| `SYSTEM_APP_MENSTRUAL`        | 生理周期                                           | 3.0       |
+| `SYSTEM_APP_SPORT_STATUS`     | 运动状态                                           | 3.0       |
+| `SYSTEM_APP_CALENDAR`         | 日历                                               | 3.0       |
+| `SYSTEM_APP_SLEEP`            | 睡眠                                               | 3.0       |
+| `SYSTEM_APP_SPO2`             | 血氧                                               | 3.0       |
+| `SYSTEM_APP_PHONE`            | 电话                                               | 3.0       |
+| `SYSTEM_APP_NETEASE_MUSIC`    | 网易云音乐                                         | 3.0       |
+| `SYSTEM_APP_WEPAY`            | 微信支付                                           | 3.0       |
+| `SYSTEM_APP_BREATH`           | 呼吸                                               | 3.0       |
+| `SYSTEM_APP_POMODORO`         | 番茄钟                                             | 3.0       |
+| `SYSTEM_APP_ALEAX`            | Alexa（保留固件历史字面量拼写 `SYSTEM_APP_ALEAX`） | 3.0       |
+| `SYSTEM_APP_THERMOMETER`      | 温度计                                             | 3.0       |
+| `SYSTEM_APP_TODO_LIST`        | 待办事项                                           | 3.0       |
+| `SYSTEM_APP_ALTIMETER`        | 气压高度计                                         | 3.0       |
+| `SYSTEM_APP_VOICE_MEMO`       | 语音备忘录                                         | 3.0       |
+| `SYSTEM_APP_SUN_AND_MOON`     | 太阳和月亮                                         | 3.0       |
+| `SYSTEM_APP_MEASUREMENT`      | 一键测量                                           | 3.0       |
+| `SYSTEM_APP_ZEPP_COACH`       | Zepp 运动教练                                      | 3.0       |
+| `SYSTEM_APP_CLUB_CARD`        | 会员卡                                             | 3.0       |
+| `SYSTEM_APP_BODY_COMPOSITION` | 身体成分                                           | 3.0       |
+| `SYSTEM_APP_READINESS`        | 身心准备度                                         | 3.0       |
 
 ## 代码示例
 
 ```js
 import { launchApp, SYSTEM_APP_HR } from '@zos/router'
 
-// Jump to Mini Program
+// Jump to another Mini Program
 launchApp({
   appId: 1000001,
-  url: 'pages/js_widget_sample',
+  url: 'pages/index',
+  native: false,
   params: {
     type: 1,
   },
 })
 
-// Jump to system App Heart Rate
+// Jump to the system Heart Rate app
 launchApp({
   appId: SYSTEM_APP_HR,
+  url: '',
   native: true,
 })
 ```

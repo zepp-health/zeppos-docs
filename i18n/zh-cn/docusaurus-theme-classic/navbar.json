@@ -20,7 +20,7 @@
     "description": "Navbar item with label distribute"
   },
   "item.label.Samples": {
-    "message": "示例",
+    "message": "代码示例",
     "description": "Navbar item with label Samples"
   },
   "item.label.Design Specifications": {
@@ -28,8 +28,12 @@
     "description": "Navbar item with label Designs"
   },
   "item.label.Console": {
-    "message": "管理中心",
+    "message": "开发者控制台",
     "description": "Navbar item with label Console"
+  },
+  "item.label.Developer Console": {
+    "message": "开发者控制台",
+    "description": "Navbar item with label Developer Console"
   },
   "item.label.Register": {
     "message": "注册",

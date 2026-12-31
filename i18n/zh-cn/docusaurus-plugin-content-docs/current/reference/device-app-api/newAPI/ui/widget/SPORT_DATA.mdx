@@ -10,9 +10,17 @@ sidebar_label: SPORT_DATA 运动数据
 ## 创建 UI 控件
 
 ```js
-import { createWidget, widget } from '@zos/ui'
+import { createWidget, edit_widget_group_type, sport_data, widget } from '@zos/ui'
 
-const sportData = createWidget(widget.SPORT_DATA, Param)
+const sportData = createWidget(widget.SPORT_DATA, {
+  edit_id: 1,
+  category: edit_widget_group_type.SPORTS,
+  default_type: sport_data.CONSUME,
+  x: 50,
+  y: 200,
+  w: 380,
+  h: 80,
+})
 ```
 
 ### Param: object
@@ -26,13 +34,16 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | edit_id          | 控件 ID，确保每个实例唯一性                                | 是       | `number`  |
 | category         | 数据类型，目前仅支持 `edit_widget_group_type.SPORTS`       | 是       | `number`  |
 | default_type     | 展示的数据项，见下文支持的数据项                           | 是       | `number`  |
+| optional_types   | 编辑模式下允许用户切换的可选数据项列表（与 `count` 配合使用） | 否       | `Array<number>` |
+| count            | `optional_types` 可选数据项数量（与 `optional_types` 配合使用） | 否       | `number`  |
 | text_size        | 文本字体大小，默认 `36` px                                 | 否       | `number`  |
-| text_color       | 文本颜色，默认 `0x0000FF`                                  | 否       | `number`  |
+| text_color       | 文本颜色，默认 `0xFFFFFF`                                  | 否       | `number`  |
 | sub_text_visible | 是否显示副文本，默认 `false`                               | 否       | `boolean` |
 | sub_text_size    | 副文本字体大小，默认 `36` px                               | 否       | `number`  |
-| sub_text_color   | 副文本颜色，默认 `0x0000FF`                                | 否       | `number`  |
+| sub_text_color   | 副文本颜色，默认 `0xFFFFFF`                                | 否       | `number`  |
 | rect_visible     | 是否显示文本框，默认 `false`                               | 否       | `boolean` |
 | line_color       | 文本框颜色，默认 `0x0000FF`                                | 否       | `number`  |
+| line_width       | 文本框边框宽度（传 `0` 可隐藏边框）                        | 否       | `number`  |
 | text_x           | 相对坐标，文本框显示位置 x 坐标                                      | 否       | `number`  |
 | text_y           | 相对坐标，文本框显示位置 y 坐标                                      | 否       | `number`  |
 | text_w           | 文本框宽度                                                 | 否       | `number`  |
@@ -46,6 +57,10 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 ### 数据项类型
 
 数据项类型通过 `@zos/ui` 模块的 `sport_data` 对象进行访问
+
+:::tip 枚举键名拼写提示
+以下枚举名请按表格原样使用，请勿改动拼写：`HR_PREV_RESERED_PERCENT`、`OTHER_BORAMETER`、`CHART_STROKE_FREP`、`DESENT_SPEED` / `DESENT_SPEED_MAX` / `DESENT_SPEED_AVG`。
+:::
 
 | 数据项 Key                    | 说明               |
 | ----------------------------- | ------------------ |
@@ -84,11 +99,11 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | SWIM_TOTAL_LAPS               | 趟数               |
 | SWIM_CUR_LAPS                 | 本段趟数           |
 | SWIM_PREV_LAPS                | 上段趟数           |
-| SWIM_TOTAL_STROKE_count       | 总划水次数         |
-| SWIM_CUR_STROKE_count         | 本段划水次数       |
-| SWIM_PREV_STROKE_count        | 上段划水次数       |
+| SWIM_TOTAL_STROKE_CNT         | 总划水次数         |
+| SWIM_CUR_STROKE_CNT           | 本段划水次数       |
+| SWIM_PREV_STROKE_CNT          | 上段划水次数       |
 | SWIM_AVG_STROKE_DISTANCE      | 平均划水距离       |
-| SWIM_AVG_SECTION_STROKE_count | 每段平均划水次数   |
+| SWIM_AVG_SECTION_STROKE_CNT   | 每段平均划水次数   |
 | SWIM_STROKE_SPEED             | 划水速率           |
 | SWIM_CUR_STROKE_SPEED         | 本段划水速率       |
 | SWIM_PREV_STROKE_SPEED        | 上段划水速率       |
@@ -138,10 +153,10 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | SLOPE_AVG_GLIDE               | 平均滑翔比         |
 | SLOPE_CUR_GLIDE               | 本段滑翔比         |
 | SLOPE_PREV_GLIDE              | 上段滑翔比         |
-| BRANDISH_TOTAL_count          | 总挥拍次数         |
-| BRANDISH_POSITIVE_count       | 正手挥拍次数       |
-| BRANDISH_NEGATIVE_count       | 反手挥拍次数       |
-| BRANDISH_SERVE_count          | 发球次数           |
+| BRANDISH_TOTAL_CNT            | 总挥拍次数         |
+| BRANDISH_POSITIVE_CNT         | 正手挥拍次数       |
+| BRANDISH_NEGATIVE_CNT         | 反手挥拍次数       |
+| BRANDISH_SERVE_CNT            | 发球次数           |
 | CONSUME                       | 消耗               |
 | CONSUME_CUR                   | 本组消耗           |
 | BOATING_FREQ                  | 划频               |
@@ -179,9 +194,9 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | PRESSURE_AVG                  | 平均压力           |
 | PRESSURE_CUR                  | 本段压力           |
 | PRESSURE_PREV                 | 上段压力           |
-| TEMP                          | 温度               |
-| TEMP_MAX                      | 最高温度           |
-| TEMP_MIN                      | 最低温度           |
+| TEMP                          | 温度（气压计传感器表体温度） |
+| TEMP_MAX                      | 最高温度（气压计传感器） |
+| TEMP_MIN                      | 最低温度（气压计传感器） |
 | OTHER_SECTION_ORDER           | 当前组数           |
 | OTHER_AEROBIC_TE              | 有氧 TE            |
 | OTHER_ANAEROBIC_TE            | 无氧 TE            |
@@ -190,7 +205,6 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | OTHER_SUNRISE_TIME            | 日出时间           |
 | OTHER_SUNSET_TIME             | 日落时间           |
 | OTHER_BORAMETER               | 气压               |
-| OTHER_ACTIONNAME              | 动作名称           |
 | CHART_HR                      | 心率图             |
 | CHART_SPEED                   | 速度图             |
 | CHART_STROKE_FREP             | 划频图             |
@@ -240,10 +254,77 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | SKYDIVING_HEIGHT              | 跳伞高度           |
 | COUNT_CONTINUOUS_ROPE         | 最大连跳次数       |
 
+### 新增数据项枚举（`API_LEVEL 3.7+`）
+
+以下 `sport_data` 数据项自 `API_LEVEL 3.7` 起支持：
+
+| 数据项 Key | 说明 |
+| --- | --- |
+| RUNNING_POWER | 跑步功率 |
+| RUNNING_POWER_MAX | 最大跑步功率 |
+| RUNNING_POWER_AVG | 平均跑步功率 |
+| RUNNING_POWER_LASTLAP | 上一圈跑步功率 |
+| MAX_HEIGHT | 最大海拔高度 |
+| MIN_HEIGHT | 最小海拔高度 |
+| AVG_HEIGHT | 平均海拔高度 |
+| COUNT_SURFING | 冲浪浪数 |
+| DURATION_SURFING | 冲浪用时 |
+| DURATION_KITESURFING | 风筝冲浪用时 |
+| DISTANCE_CUR_SURFING | 本次冲浪距离 |
+| DISTANCE_TOTAL_SURFING | 累计冲浪距离 |
+| COUNT_FLYING | 起跳/滞空次数 |
+| SPEED_MAX_CURRENT_SURFING | 当前浪最大速度 |
+| MAXIMUMJUMP_HEIGHT | 最大跳高 |
+| DURATION_CLIMBING | 攀登用时 |
+| DURATION_REST | 休息用时 |
+| DURATION_EXERCISE | 训练用时 |
+| SPEED_CUR_AVG_ELEVATION | 本段平均垂直上升速度 |
+| SPEED_AVG_ELEVATION | 平均垂直上升速度 |
+| ELEVATION_CUR | 本段爬升 |
+| ELEVATION_PREV | 上段爬升 |
+| DECLINE_CUR | 本段下降 |
+| DECLINE_PREV | 上段下降 |
+| RELATIVE_HEIGHT | 相对高度 |
+| AIRPRESSURE_AVG | 平均气压 |
+| AIRPRESSURE_MAX | 最大气压 |
+| AIRPRESSURE_MIN | 最小气压 |
+| COUNT_FISH | 渔获数量 |
+| COUNT_ROD | 抛竿次数 |
+| CHART_AIRPRESSURE | 气压曲线图 |
+| DURATION_LAP_REST | 当前圈休息用时 |
+| DURATION_REST_RUNNING | 跑步休息用时 |
+| DURATION_RUNNING | 跑步用时 |
+| DISTANCE_RUNNING | 跑步距离 |
+| PACE_RUNNING_AVG | 平均跑步配速 |
+| DURATION_PREV_SKIING | 上段滑降用时 |
+| DURATION_CUR_SKIING | 本段滑降用时 |
+| DURATION_TOTAL_SKIING | 累计滑降用时 |
+| DURATION_PREV_MOUNTAINEERING | 上段登山用时 |
+| DURATION_CUR_MOUNTAINEERING | 本段登山用时 |
+| DURATION_TOTAL_MOUNTAINEERING | 累计登山用时 |
+| DISTANCE_PREV_SKIING | 上段滑降距离 |
+| DISTANCE_CUR_SKIING | 本段滑降距离 |
+| DISTANCE_TOTAL_SKIING | 累计滑降距离 |
+| DISTANCE_PREV_MOUNTAINEERING | 上段登山距离 |
+| DISTANCE_CUR_MOUNTAINEERING | 本段登山距离 |
+| DISTANCE_TOTAL_MOUNTAINEERING | 累计登山距离 |
+| PACE_AVG_SKIING | 平均滑降配速 |
+| PACE_PREV_SKIING | 上段滑降配速 |
+| PACE_TOTAL_SKIING | 累计滑降配速 |
+| PACE_AVG_MOUNTAINEERING | 平均登山配速 |
+| PACE_PREV_MOUNTAINEERING | 上段登山配速 |
+| PACE_TOTAL_MOUNTAINEERING | 累计登山配速 |
+| SPEED_AVG_SKIING | 平均滑降速度 |
+| SPEED_PREV_SKIING | 上段滑降速度 |
+| SPEED_MAX_SKIING | 最大滑降速度 |
+| SPEED_AVG_CLIMBING | 平均攀登速度 |
+| SPEED_PREV_CLIMBING | 上段攀登速度 |
+| SPEED_MAX_CLIMBING | 最大攀登速度 |
+
 ## 完整示例
 
 ```js
-import { createWidget, widget } from '@zos/ui'
+import { createWidget, edit_widget_group_type, sport_data, widget } from '@zos/ui'
 
 createWidget(widget.SPORT_DATA, {
   edit_id: 1,
@@ -277,6 +358,37 @@ createWidget(widget.SPORT_DATA, {
   text_y: 16,
   text_w: 312,
   text_h: 40,
+})
+```
+
+### 示例 2（可编辑数据项）
+
+```js
+import { createWidget, edit_widget_group_type, sport_data, widget } from '@zos/ui'
+
+const optionalTypes = [
+  sport_data.HR,
+  sport_data.PACE,
+  sport_data.DISTANCE_TOTAL,
+  sport_data.CONSUME,
+]
+
+createWidget(widget.SPORT_DATA, {
+  x: 60,
+  y: 180,
+  w: 360,
+  h: 120,
+  edit_id: 2,
+  category: edit_widget_group_type.SPORTS,
+  default_type: sport_data.HR,
+  optional_types: optionalTypes,
+  count: optionalTypes.length,
+  line_width: 0,
+  text_size: 48,
+  text_color: 0xffffff,
+  sub_text_visible: true,
+  sub_text_size: 24,
+  sub_text_color: 0x999999,
 })
 ```
 

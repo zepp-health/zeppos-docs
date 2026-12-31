@@ -2,58 +2,49 @@
 sidebar_label: Selection and status indicators
 ---
 
-# Selection and status indicators 
+# Selection and status indicators
 
-Selection and status indicators allow the user to choose from a set of predetermined options.
+Selection and status indicators let users choose from a set of predefined options.
 
 ## Radio buttons
 
-Radio buttons (required) allow the user to select one out of several options.
+Radio buttons are used to select one option from a group. When you tap another option, the new option becomes selected and the previous one is automatically deselected; tapping an already selected option does not deselect it.
 
-![Design](/img/design/selection-and-status-indicators_1.png)
+![Selection and status indicators](/img/design/v6/061203ccfd2b.webp)
 
 ### Visual specifications
+- Four radio button states: ① selected, ② unselected, ③ selected (disabled), ④ unselected (disabled)
 
-- Radio buttons have four states:  
-① Selected  
-② Unselected  
-③ Selected (disabled) The item is selected, but the user cannot manually switch between the selected and unselected states.  
-④ Unselected (disabled) The item is not selected, but the user cannot manually switch between the selected and unselected states.   
+![Selection and status indicators](/img/design/v6/d3c52d1061a0.webp)
 
-![Design](/img/design/selection-and-status-indicators_2.png)
+Place radio buttons consistently on the right side of the list
 
-Radio boxes are placed uniformly on the right side of the list
-
-![Design](/img/design/selection-and-status-indicators_3.png)
+![Selection and status indicators](/img/design/v6/4ca59e32e642.webp)
 
 ## Checkboxes
 
-Checkboxes (optional) allow the user to make multiple selections from provided options.
+Checkboxes let users choose zero, one, or multiple options. Tap an unchecked checkbox to check it; tap it again to uncheck it. Each checkbox changes independently.
 
-![Design](/img/design/selection-and-status-indicators_4.png)
+![Selection and status indicators](/img/design/v6/254cf22963a0.webp)
 
-### Visual specifications   
+### Visual specifications
 
-- Checkboxes have four states:  
-① Selected  
-② Unselected  
-③ Selected (disabled) The item is selected, but the user cannot manually switch between the selected and unselected states.  
-④ Unselected (disabled) The item is not selected, but the user cannot manually switch between the selected and unselected states.   
+Four checkbox states: ① checked, ② unchecked, ③ checked (disabled), ④ unchecked (disabled)
 
-![Design](/img/design/checkboxes_2.png)
+![Selection and status indicators](/img/design/v6/c031adabeafc.webp)
 
-- Checkboxes are placed uniformly on the right side of the list
+- Place checkboxes consistently on the right side of the list
 
-![Design](/img/design/checkboxes_3.png)
+![Selection and status indicators](/img/design/v6/f92f2a137358.webp)
 
-## Status indicators
+## Completion status controls
 
-A status indicator is used to indicate the completion of an operation, such as indicating a completed to-do item.
+Use a completion status control to mark an item, such as a task, as complete or incomplete. Tap once to mark the item as complete. Tap again to mark it as incomplete.
 
-![Design](/img/design/8e560172f9557d20cf2a5e2809e89816.png)
+![Selection and status indicators](/img/design/v6/358bfc77d9e5.webp)
 
-### Visual specifications 
+### Visual specifications
 
-Status indicators have two states: ① Completed ② Uncompleted
+A completion status control has two states: ① Complete and ② Incomplete.
 
-![Design](/img/design/status-indicators.png)
+![Selection and status indicators](/img/design/v6/b8e1b142aaf2.webp)

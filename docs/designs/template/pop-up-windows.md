@@ -1,170 +1,93 @@
 ---
-sidebar_label: Pop-up windows
+sidebar_label: Dialogs
 ---
 
-# Pop-up windows
+# Dialogs
 
-A pop-up window is a container displayed on the user interface. It is used for user operation guidance, information presentation, and message prompts.
+A dialog appears over the current page to show information that needs attention, report an outcome, or guide the user through a task.
 
 ## Design principles
+Stay relevant. Show only information and actions that relate to the current task.
 
-Effective: Provide informative feedback to help users improve operation efficiency.
+Be clear. Keep the wording concise and make the task evident.
 
-Easy to understand: The pop-up window must be brief and clear, the task must be short and focused, making it easy for users to quickly understand the information and tasks.
+Limit interruptions. Choose the presentation according to the urgency and impact of the message.
 
-Restraint: Since the pop-up window will affect the user's current operation, select an appropriate reminder method according to the priority of the information, avoid excessive use, and ensure a good user experience.
+## Dialog types
+Choose a presentation for the purpose: handling a task, confirming a change in state, showing a notification, or providing brief feedback.
 
-## Pop-up window types
+The table summarizes the interaction rules.
 
-Based on the usage scenarios and feature attributes, pop-up windows on wearable devices can be divided into four categories: task completion, notification display, status notification, and information prompt.
+<table><thead><tr><th>Dialog category</th><th>Page type</th><th>Display duration</th><th>Display after the screen has been off for 10 seconds</th><th>Swipe right to dismiss</th><th>Available actions</th><th>Long content</th></tr></thead><tbody><tr><td>Task handling</td><td>Task dialog<br/>Task</td><td>No time limit</td><td>Shown</td><td>Not supported</td><td>Button actions</td><td>Not supported</td></tr><tr><td>State change</td><td>Alert dialog<br/>Alert</td><td>No time limit</td><td>Shown</td><td>Not supported</td><td>Button actions</td><td>Supported</td></tr><tr><td>Notification</td><td>Notification dialog<br/>Notify</td><td>No time limit</td><td>Follow system behavior (return to the watch face or ongoing activity).</td><td>Supported</td><td>Button actions or none</td><td>Supported</td></tr><tr><td rowspan="3">Informational feedback</td><td>System-wide message</td><td>At least 2 seconds; configurable</td><td>Follow system behavior</td><td>Supported</td><td>None</td><td>Not supported</td></tr><tr><td>Drawer</td><td>Dismiss after 6 seconds<br/>Dismiss on an UP or DOWN button press</td><td>Follow system behavior</td><td>Not supported</td><td>None</td><td>Not supported</td></tr><tr><td>Toast</td><td>Dismiss after 3 seconds</td><td>Follow system behavior</td><td>Not supported</td><td>None</td><td>Not supported</td></tr></tbody></table>
 
-The interaction rules for pop-up windows are as follows:
+### Task dialogs
 
-<table>
-    <tr>
-        <th>Pop-up window type</th>
-        <th>Page type name</th>
-        <th>Display time</th>
-        <th>Display after screen is off for 10 seconds</th>
-        <th>Swipe right to exit</th>
-        <th>Page operations</th>
-        <th>Long page</th>
-    </tr>
-	 <tr>
-        <td>Task Completion pop-up window</td>
-        <td>Task Popup</td>
-        <td>No time limit</td>
-        <td>Display</td>
-        <td>No</td>
-        <td>Button Operation</td>
-        <td>No</td>
-    </tr>
-	<tr>
-        <td>Status notification pop-up window</td>
-        <td>Alert pop-up window</td>
-        <td>No time limit</td>
-        <td>Display</td>
-        <td>No</td>
-        <td>Button Operation</td>
-        <td>Yes</td>
-    </tr>
-  	<tr>
-        <td>Notification display pop-up window</td>
-        <td>Notification pop-up window</td>
-        <td>No time limit</td>
-        <td>Follow system (return to the Watchface or the on-going page)</td>
-        <td>Yes</td>
-        <td>Button operations/None</td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td rowspan="3">Message prompt pop-up window</td>
-        <td>Global Alert</td>
-        <td>At least 2 seconds, customizable</td>
-        <td>Follow system</td>
-        <td>Yes</td>
-        <td>None</td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td>Drawer</td>
-        <td>Disappear after 6 seconds
-Disappear after pressing the UP/DOWN button</td>
-        <td>Follow system</td>
-        <td>No</td>
-        <td>None</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>Toast</td>
-        <td>Disappear after 3 seconds</td>
-        <td>Follow system</td>
-        <td>No</td>
-        <td>None</td>
-        <td>No</td>
-    </tr>
-</table> 
+A system-initiated task dialog interrupts the current flow for an important task that requires immediate attention. Users can continue only after taking the required action.
 
-## Task Popup
+![Dialogs](/img/design/v6/6186c9061403.webp)
 
-Task pop-up refers to an important task initiated by the system that requires the user to interrupt their current operation and complete the task.
+### Alert dialogs
 
-![Design](/img/design/task-popup.png)
+Use an alert dialog when a state change or outcome requires a choice or confirmation. It can accommodate longer content.
 
-![Design](/img/design/task-popup_2.png)
-## Alert pop-up windows
+![Dialogs](/img/design/v6/6864a429df6c.webp)
 
-Based on the user's status or operation, the system needs to clearly inform the user of the feedback result and allow the user to select or confirm the information. Long page display is supported.
+### Notification dialogs
 
-![Design](/img/design/alert-pop-up-windows_1.png)
+Notification dialogs show system or app status, support long text, and require no response. Notifications also appear in Notification Center. While Quick Access is open, new notifications update the notification card without opening a separate dialog. Notification dialogs don’t appear when notifications are off.
 
-![Design](/img/design/alert-pop-up-windows_2.png)
+![Dialogs](/img/design/v6/a98b53ed534f.webp)
 
+Large-image notification for a milestone
 
-## Notification pop-up windows
+![Dialogs](/img/design/v6/ecda7dfca825.webp)
 
-Notification pop-up windows navigate the user to the Notification Center, convey notification content, and inform the user of the current state of the system. The user is not forced to give feedback. Long page display is supported.
+### System-wide messages
 
-![Design](/img/design/56d3d9f7b548100d36ee4e8a5b412bbe.png)
+A system-wide message briefly displays low-priority status information in full screen. Missing the message must not affect the outcome of the task. You can set how long the message stays on screen before it disappears automatically. Users can also swipe right to dismiss it.
 
-![Design](/img/design/notification-pop-up-windows_2.png)
+![Dialogs](/img/design/v6/848feb4848fb.webp)
 
->① ② Special symbols are used in OS health advice notifications to differentiate them from regular notifications.
+### Drawers
 
-![Design](/img/design/notification-pop-up-windows_3.png)
+A drawer slides in from the screen edge to show an update directly related to the task in progress. A translucent background reduces the interruption. Set a display duration or allow manual dismissal. Full-screen drawers do not support font size adjustment.
 
-## Global Alert
+A drawer consists of a background, title, icon, value, and unit.
 
-It refers to using a complete interface to present lightweight status information. If the user does not see it inadvertently, it will not have any impact on the result. A display time or swipe right to exit can be set to minimize the impact on the user.
+![Dialogs](/img/design/v6/8c5f476508ac.webp)
 
-![Design](/img/design/global-alert.png)
+### Toasts
 
-## Drawers
+A toast gives immediate feedback without blocking the current action or requiring a response.
 
-A drawer appears by sliding in from the edge of the screen. Drawers are suitable for items strongly related to the current task, and allow immediate task information prompts while the task is in progress. They significantly reduce the sense of obstruction by using a translucent background. To reduce disturbance to the user, persistence time can be set or manually turned off.
-
-![Design](/img/design/99a5f0a80f1b12ad1e22aeb62964b803.png)
-
-## Toasts
-
-A toast is the most lightweight feedback and does not affect the user's operations. The user can choose not to respond to a toast.
-
-![Design](/img/design/toasts_1.png)
-
-![Design](/img/design/toasts_2.png)
+![Dialogs](/img/design/v6/1dabf054e9cb.webp)
 
 ## Visual specifications
 
-- There should be no space between illustrations, titles, and text, and a safe distance should be left on both sides. The illustrations, titles, and body text are centered left and right for round devices, and left aligned for square devices.
+- On round screens, center the illustration, title, and body text. On rectangular screens, left-align body text. Follow the template spacing and leave safe margins on both sides.
 
-![Design](/img/design/645f6ac9595d1881a561643b2b691ced.png)
+![Dialogs](/img/design/v6/6f4d6e576b20.webp)
 
-- The coordinates of the illustration and the text are arranged on the upper side of the screen, and the overall content is centered on the layout. If the content exceeds one screen, it will be treated as oversized text.
+- Center the illustration and body text, then move them up 54 px.
 
-![Design](/img/design/visual-specifications_2.png)
+![Dialogs](/img/design/v6/ecf8117acacd.webp)
 
-- Typesetting Rules For Ultra-long Text on Circular Screen Devices: 
+- Long text on round screens
 
-  Line break, unlimited number of lines.  
+Allow long text to wrap.
 
-  Leave a safe distance from the top for the illustration, layout the overall content downwards.  
-  
-  Center align the text.
+Leave a safe margin between the illustration and the top edge. Aim for a title of no more than three lines; split longer content.
 
-  ![Design](/img/design/visual-specifications_3.png)
+Center the text horizontally.
 
-- Typesetting Rules For Ultra-long Text on Landscape Devices:  
+![Dialogs](/img/design/v6/deebd788319c.webp)
 
-  Line break, unlimited number of lines.  
+![Dialogs](/img/design/v6/40f905a985c3.webp)
 
-  Illustrations and titles are aligned center horizontally, layout the overall content downwards.  
+- Retain the status bar for persistent dialogs and dialogs triggered within an app.
 
-  Left aligned text.  
+![Dialogs](/img/design/v6/f00a1f628057.webp)
 
-  Since the in-app status bar is always present, any pop-up triggered within the app needs to preserve the status bar.
+- Use no more than four pill buttons in a dialog.
 
-  ![Design](/img/design/visual-specifications_4.png)
-
-  - When the operation buttons of the pop-up window are capsule buttons, it is recommended to use no more than 4 operation buttons.
-
-  ![Design](/img/design/visual-specifications_5.png)
+![Dialogs](/img/design/v6/a27d5b2cf59c.webp)

@@ -6,15 +6,54 @@ sidebar_label: Image 图片
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| 名称     | 说明                           | 必填 | 类型                        | 默认值  |
-| -------- | ------------------------------ | ---- | --------------------------- | ------- |
-| style | 样式属性，支持 CSS 属性 | 否   | `object`                  | -       |
-| src    | 图片URL或者base64字符串                      | 是   | `string`                    | -       |
-| alt  | 图像无法显示时的替代文本                       | 否   | `string`       | -       |
-| width | 图片宽                      | 否   | `string` 或 `number`                   | - |
-| height    | 图片高                       | 否   | `string` 或 `number` | -       |
+| 名称   | 说明                                    | 必填 | 类型                 | 默认值 |
+| ------ | --------------------------------------- | ---- | -------------------- | ------ |
+| style  | 样式属性，支持小驼峰命名的 CSS 属性     | 否   | `object`             | -      |
+| src    | 图片 URL 或者 base64 Data URI 字符串    | 是   | `string`             | -      |
+| alt    | 图像无法显示时的替代文本                | 否   | `string`             | -      |
+| width  | 图片宽                                  | 否   | `string` 或 `number` | -      |
+| height | 图片高                                  | 否   | `string` 或 `number` | -      |
+
+## 示例
+
+```js
+AppSettingsPage({
+  build() {
+    return View(
+      {
+        style: {
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 14px',
+        },
+      },
+      [
+        Image({
+          src: 'https://docs.zepp.com/img/logo.png',
+          alt: '应用图标',
+          width: 48,
+          height: 48,
+          style: {
+            borderRadius: '50%',
+            objectFit: 'cover',
+            display: 'block',
+            marginRight: '12px',
+          },
+        }),
+        View({ style: { flex: 1 } }, [
+          Text({ bold: true, paragraph: true, style: { fontSize: '15px' } }, 'Zepp OS 伴生配置'),
+          Text({ style: { fontSize: '12px', color: '#6b7280' } }, '支持 HTTPS 图片地址与 base64 Data URI。'),
+        ]),
+      ],
+    )
+  },
+})
+```

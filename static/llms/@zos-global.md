@@ -1,7 +1,10 @@
+> **[Context]** Runtime: Device (`@zos/global`) | App Kind: Mini Program / Watchface | Min API_LEVEL: 2.0 | Permission: device:os.bg_service | Anti-Hallucination: Import from `@zos/global`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/global
 
 ## App
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the Mini Program, specifying the Mini Program's lifecycle callbacks, etc. `App()` must be called in `app.js`, and can only be called once.
 
@@ -15,11 +18,11 @@ function App(option: Option): Result
 
 ### Option
 
-| Property   | Type                                       | Required | DefaultValue | Description                                                                                          | API_LEVEL |
-| ---------- | ------------------------------------------ | -------- | ------------ | ---------------------------------------------------------------------------------------------------- | --------- |
-| globalData | `object`                        | N        | -            | Mounted data objects on App instances that can be used to store the global state of the Mini Program | 2.0       |
-| onCreate   | `(params?: string) => void` | N        | -            | Mounted data objects on App instances that can be used to store the global state of the Mini Program | 2.0       |
-| onDestroy  | `() => void`                | N        | -            | The `onDestroy` lifecycle function is triggered when the Mini Program is destroyed                   | 2.0       |
+| Property   | Type                                       | Required | DefaultValue | Description                                                                                                                                    | API_LEVEL |
+| ---------- | ------------------------------------------ | -------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| globalData | `object`                        | N        | -            | Mounted data objects on App instances that can be used to store the global state of the Mini Program                                           | 2.0       |
+| onCreate   | `(params?: string) => void` | N        | -            | `App` `onCreate` lifecycle function. If the Mini Program is launched via `@zos/router` with `params`, the `params` string can be obtained here | 2.0       |
+| onDestroy  | `() => void`                | N        | -            | The `onDestroy` lifecycle function is triggered when the Mini Program is destroyed                                                             | 2.0       |
 
 ### Result
 
@@ -47,7 +50,8 @@ App({
 ---
 
 ## AppService
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register an App Service in the Mini Program, specify the lifecycle callback for the current App Service, etc. Each App Service file must call the `AppService()` constructor only once.
 
@@ -93,7 +97,8 @@ AppService({
 ---
 
 ## AppWidget
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register AppWidget, specify the lifecycle callback for the current AppWidget, etc. Each AppWidget file must call the `AppWidget()` constructor only once.
 
@@ -142,7 +147,8 @@ AppWidget({
 ---
 
 ## Buffer
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Buffer, Reference Node.js https://nodejs.org/dist/latest-v16.x/docs/api/buffer.html.
 
@@ -155,7 +161,8 @@ Buffer.from('Hello Zepp OS')
 ---
 
 ## DataWidget
-> Start from API_LEVEL `3.6` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `3.6` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register DataWidget, specify the lifecycle callback for the current DataWidget, etc. Each DataWidget file must call the `DataWidget()` constructor only once.
 
@@ -204,7 +211,8 @@ DataWidget({
 ---
 
 ## Page
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register a page in the Mini Program, specify the lifecycle callback for the current page, etc. Each page file must call the `Page()` constructor only once.
 
@@ -251,7 +259,8 @@ Page({
 ---
 
 ## SecondaryWidget
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register SecondaryWidget, specify the lifecycle callback for the current SecondaryWidget, etc. Each SecondaryWidget file must call the `SecondaryWidget()` constructor only once.
 
@@ -300,7 +309,8 @@ SecondaryWidget({
 ---
 
 ## clearInterval
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Cancel the timer registered by `setInterval`.
 
@@ -331,7 +341,8 @@ clearInterval(intervalID)
 ---
 
 ## clearTimeout
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Cancel the timer registered by `setTimeout`.
 
@@ -362,7 +373,8 @@ clearTimeout(timeoutID)
 ---
 
 ## console
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Console Print Log.
 
@@ -373,7 +385,7 @@ Console Print Log.
 Print log level logs with any number of parameters. Each log is limited in length and will be truncated if it is exceeded. To print the full content, the developer needs to print the content in multiple times
 
 ```ts
-log(...data: any[]): void
+log(...data: unknown[]): void
 ```
 
 ## Example
@@ -385,7 +397,8 @@ console.log('Hello Zepp OS')
 ---
 
 ## getApp
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get the app instance object.
 
@@ -432,7 +445,8 @@ console.log(app._options.globalData.text)
 ---
 
 ## getCurrentPage
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get the page instance object.
 
@@ -479,7 +493,8 @@ console.log(page._options.state.text)
 ---
 
 ## setInterval
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Repeatedly call a function with a fixed time interval between each call.
 
@@ -520,7 +535,8 @@ setInterval(() => {
 ---
 
 ## setTimeout
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Set a timer and execute the registered callback function after the timer expires.
 
@@ -559,4 +575,3 @@ setTimeout(() => {
 ```
 
 ---
-

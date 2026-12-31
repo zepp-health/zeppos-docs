@@ -6,13 +6,48 @@ sidebar_label: Section
 ## Type
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props, renderFuncArr?: RenderChild | Array<RenderChild>) => RenderFunc
 ```
 
 ## Props: object
 
-| Name        | Description                                | Required | Type     | Default |
-| ----------- | ------------------------------------------ | -------- | -------- | ------- |
-| style       | style property, support for CSS attributes | NO       | `object` | -       |
-| title       | title of the Section                       | NO       | `string` | -       |
-| description | description of Section                     | NO       | `string` | -       |
+| Name        | Description                                            | Required | Type     | Default |
+| ----------- | ------------------------------------------------------ | -------- | -------- | ------- |
+| style       | Style property supporting camelCase CSS attributes     | NO       | `object` | -       |
+| title       | Title of the `Section`                                 | NO       | `string` | -       |
+| description | Description displayed below the `Section` body         | NO       | `string` | -       |
+
+:::info
+`Section`'s `style` applies to the outer section container `<div>` and does not directly target the inner `title` or `description` elements.
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build(props) {
+    const offlineDemo = props.settingsStorage.getItem('offlineDemo') === 'true'
+    return Section(
+      {
+        title: 'Network Options',
+        description: 'Toggle deterministic offline data when testing without an API server.',
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 16px',
+          marginBottom: '12px',
+        },
+      },
+      [
+        Toggle({
+          label: 'Offline Demo Mode',
+          value: offlineDemo,
+          onChange: (next) => {
+            props.settingsStorage.setItem('offlineDemo', String(next))
+          },
+        }),
+      ],
+    )
+  },
+})
+```

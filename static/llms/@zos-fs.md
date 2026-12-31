@@ -1,4 +1,8 @@
+> **[Context]** Runtime: Device (`@zos/fs`) | App Kind: Mini Program / Watchface | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/fs`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/fs
+
+File System
 
 ## Constants
 
@@ -22,28 +26,12 @@ import { openSync, closeSync, O_RDONLY } from '@zos/fs'
 
 ### Typings
 
-- Description: Close the file handle synchronously
-- Example:
+- Description: Close the file handle synchronously. Always pair `openSync` / `openAssetsSync` with `closeSync` inside `try/finally` to avoid leaking descriptors
+- Signature: `function closeSync(option: closeSync.Option): closeSync.Result`
 
-```js
-import { openSync, closeSync, O_RDONLY } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY
-})
-const result = closeSync({
-  fd
-})
-
-if (result === 0) {
-  console.log('file descriptor closed')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Close the file handle synchronously.
+Close the file handle synchronously. Always pair `openSync` / `openAssetsSync` with `closeSync` inside `try/finally` to avoid leaking descriptors.
 
 ## Type
 
@@ -74,17 +62,21 @@ function closeSync(fd: number): Result
 ## Example
 
 ```js
+import { openSync, closeSync, O_RDONLY } from '@zos/fs'
 
 const fd = openSync({
   path: 'test.txt',
   flag: O_RDONLY,
 })
-const result = closeSync({
-  fd,
-})
-
-if (result === 0) {
-  console.log('file descriptor closed')
+if (fd >= 0) {
+  try {
+    console.log('opened fd:', fd)
+  } finally {
+    const result = closeSync({ fd })
+    if (result === 0) {
+      console.log('file descriptor closed')
+    }
+  }
 }
 ```
 
@@ -100,24 +92,12 @@ import { mkdirSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Synchronously create a directory in the `/data` directory of the Mini Program
-- Example:
+- Description: Synchronously create a directory. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported
+- Signature: `function mkdirSync(option: mkdirSync.Option): mkdirSync.Result`
 
-```js
-import { mkdirSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = mkdirSync({
-  path: 'content',
-})
-
-if (result === 0) {
-  console.log('mkdirSync success')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Synchronously create a directory in the `/data` directory of the Mini Program.
+Synchronously create a directory. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported.
 
 ## Type
 
@@ -148,6 +128,7 @@ function mkdirSync(path: string): Result
 ## Example
 
 ```js
+import { mkdirSync } from '@zos/fs'
 
 const result = mkdirSync({
   path: 'content',
@@ -165,27 +146,18 @@ if (result === 0) {
 ### Import
 
 ```js
-import { openSync, O_RDONLY } from '@zos/fs'
+import { statAssetsSync, openAssetsSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 ```
 
 ### Typings
 
-- Description: Open the file in the `/assets` directory of the Mini Program synchronously and get the file handle
+- Description: Open a bundled read-only file in the Mini Program `/assets` directory (`assets://`) synchronously and get the file handle. For writable files under `/data` (`data://`), use `openSync` and `statSync` instead
 - Constants: `open`
-- Example:
+- Signature: `function openAssetsSync(option: openAssetsSync.Option): openAssetsSync.Result`
 
-```js
-import { openSync, O_RDONLY } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const fd = openAssetsSync({
-  path: 'test.txt',
-  flag: O_RDONLY
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Open the file in the `/assets` directory of the Mini Program synchronously and get the file handle.
+Open a bundled read-only file in the Mini Program `/assets` directory (`assets://`) synchronously and get the file handle. For writable files under `/data` (`data://`), use `openSync` and `statSync` instead.
 
 ## Type
 
@@ -197,10 +169,10 @@ function openAssetsSync(option: Option): Result
 
 ### Option
 
-| Property | Type                | Required | DefaultValue          | Description                        | API_LEVEL |
-| -------- | ------------------- | -------- | --------------------- | ---------------------------------- | --------- |
-| path     | `string` | Y        | -                     | path                               | 2.0       |
-| flag     | `number` | N        | `O_RDONLY` | Value refer to file open constants | 2.0       |
+| Property | Type                | Required | DefaultValue          | Description                 | API_LEVEL |
+| -------- | ------------------- | -------- | --------------------- | --------------------------- | --------- |
+| path     | `string` | Y        | -                     | path                        | 2.0       |
+| flag     | `number` | N        | `O_RDONLY` | See the file open constants | 2.0       |
 
 ### Result
 
@@ -225,11 +197,22 @@ function openAssetsSync(option: Option): Result
 ## Example
 
 ```js
+import { statAssetsSync, openAssetsSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 
-const fd = openAssetsSync({
-  path: 'test.txt',
-  flag: O_RDONLY,
-})
+const path = 'config.json'
+const stat = statAssetsSync({ path })
+if (stat && stat.isFile) {
+  const fd = openAssetsSync({ path, flag: O_RDONLY })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      const bytesRead = readSync({ fd, buffer })
+      console.log('asset bytes read:', bytesRead)
+    } finally {
+      closeSync({ fd })
+    }
+  }
+}
 ```
 
 ---
@@ -239,27 +222,18 @@ const fd = openAssetsSync({
 ### Import
 
 ```js
-import { openSync, O_RDONLY } from '@zos/fs'
+import { statSync, openSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 ```
 
 ### Typings
 
-- Description: Open the file in the `/data` directory of the Mini Program synchronously and get the file handle
+- Description: Open a Mini Program file synchronously and get the file handle. Defaults to `/data` (writable, matching `data://`); for bundled read-only files under `/assets` (`assets://`), use `openAssetsSync` and `statAssetsSync` instead. Since API_LEVEL 5.2, logical prefixes `private://` (app-private read/write; cross-`appId` access denied) and `protected://` (protected privacy files; metadata/directory operations only, JS content open/read/write denied) are supported; files are unencrypted and removed on app uninstall
 - Constants: `open`
-- Example:
+- Signature: `function openSync(option: openSync.Option): openSync.Result`
 
-```js
-import { openSync, O_RDONLY } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Open the file in the `/data` directory of the Mini Program synchronously and get the file handle.
+Open a Mini Program file synchronously and get the file handle. Defaults to `/data` (writable, matching `data://`); for bundled read-only files under `/assets` (`assets://`), use `openAssetsSync` and `statAssetsSync` instead. Since API_LEVEL 5.2, logical prefixes `private://` (app-private read/write; cross-`appId` access denied) and `protected://` (protected privacy files; metadata/directory operations only, JS content open/read/write denied) are supported; files are unencrypted and removed on app uninstall.
 
 ## Type
 
@@ -271,11 +245,11 @@ function openSync(option: Option): Result
 
 ### Option
 
-| Property | Type                 | Required | DefaultValue          | Description                        | API_LEVEL |
-| -------- | -------------------- | -------- | --------------------- | ---------------------------------- | --------- |
-| path     | `string`  | Y        | -                     | path                               | 2.0       |
-| flag     | `number`  | N        | `O_RDONLY` | Value refer to file open constants | 2.0       |
-| options  | `Options` | N        | -                     | Other Options                      | 3.0       |
+| Property | Type                 | Required | DefaultValue          | Description                 | API_LEVEL |
+| -------- | -------------------- | -------- | --------------------- | --------------------------- | --------- |
+| path     | `string`  | Y        | -                     | path                        | 2.0       |
+| flag     | `number`  | N        | `O_RDONLY` | See the file open constants | 2.0       |
+| options  | `Options` | N        | -                     | Other Options               | 3.0       |
 
 ### Options
 
@@ -306,11 +280,22 @@ function openSync(option: Option): Result
 ## Example
 
 ```js
+import { statSync, openSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY,
-})
+const path = 'test.txt'
+const stat = statSync({ path })
+if (stat && stat.isFile) {
+  const fd = openSync({ path, flag: O_RDONLY })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      const bytesRead = readSync({ fd, buffer })
+      console.log('bytes read:', bytesRead)
+    } finally {
+      closeSync({ fd })
+    }
+  }
+}
 ```
 
 ---
@@ -325,27 +310,12 @@ import { readFileSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Returns the entire contents of the specified file in the `/data` directory of the Mini Program
-- Example:
+- Description: Return the entire contents of the specified file in the `/data` directory of the Mini Program. Returns `undefined` if the file cannot be read (for bundled `/assets` files, use `openAssetsSync` with `readSync` instead)
+- Signature: `function readFileSync(option: readFileSync.Option): readFileSync.Result`
 
-```js
-import { readFileSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const contentBuffer = readFileSync({
-  path: 'test.txt',
-})
-
-const contentString = readFileSync({
-  path: 'test.txt',
-  options: {
-    encoding: 'utf8'
-  }
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Returns the entire contents of the specified file in the `/data` directory of the Mini Program.
+Return the entire contents of the specified file in the `/data` directory of the Mini Program. Returns `undefined` if the file cannot be read (for bundled `/assets` files, use `openAssetsSync` with `readSync` instead).
 
 ## Type
 
@@ -372,22 +342,29 @@ function readFileSync(option: Option): Result
 
 | Type                                                | Description                                                          |
 | --------------------------------------------------- | -------------------------------------------------------------------- |
-| `ArrayBuffer&#124;string&#124;undefined` | File content. If `undefined` is returned, the file failed to be read |
+| `ArrayBuffer\|string\|undefined` | File content. If `undefined` is returned, the file failed to be read |
 
 ## Example
 
 ```js
+import { readFileSync } from '@zos/fs'
 
 const contentBuffer = readFileSync({
   path: 'test.txt',
 })
+if (contentBuffer instanceof ArrayBuffer) {
+  console.log('buffer size:', contentBuffer.byteLength)
+}
 
 const contentString = readFileSync({
-  path: 'test.txt',
+  path: 'content.txt',
   options: {
     encoding: 'utf8',
   },
 })
+if (typeof contentString === 'string') {
+  console.log('content:', contentString)
+}
 ```
 
 ---
@@ -397,32 +374,17 @@ const contentString = readFileSync({
 ### Import
 
 ```js
-import { openSync, readSync, O_RDONLY } from '@zos/fs'
+import { statSync, openSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 ```
 
 ### Typings
 
-- Description: Synchronously reads the content from the file specified by the file handle into the given `ArrayBuffer`.
-- Example:
+- Description: Synchronously read content from the file specified by the file handle into the given `ArrayBuffer`
+- Signature: `function readSync(option: readSync.Option): readSync.Result`
 
-```js
-import { openSync, readSync, O_RDONLY } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY
-})
-
-const buffer = new ArrayBuffer(4)
-const result = readSync({
-  fd,
-  buffer
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Synchronously reads the content from the file specified by the file handle into the given `ArrayBuffer`..
+Synchronously read content from the file specified by the file handle into the given `ArrayBuffer`.
 
 ## Type
 
@@ -446,7 +408,7 @@ function readSync(option: Option): Result
 | -------- | ----------------------------- | -------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | offset   | `number`           | N        | `0`                 | The position in buffer to write the data to                                                                                                                                           | 2.0       |
 | length   | `number`           | N        | `buffer.byteLength` | The number of bytes to read, the default is the number of bytes passed into the buffer                                                                                                | 2.0       |
-| position | `number&#124;null` | N        | `null`              | Specifies the position from which to start reading from the file. If `position` is `null`, the data will be read from the current file position and the file position will be updated | 2.0       |
+| position | `number\|null` | N        | `null`              | Specifies the position from which to start reading from the file. If `position` is `null`, the data will be read from the current file position and the file position will be updated | 2.0       |
 
 ### Result
 
@@ -457,17 +419,22 @@ function readSync(option: Option): Result
 ## Example
 
 ```js
+import { statSync, openSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY,
-})
-
-const buffer = new ArrayBuffer(4)
-const result = readSync({
-  fd,
-  buffer,
-})
+const path = 'test.txt'
+const stat = statSync({ path })
+if (stat && stat.isFile) {
+  const fd = openSync({ path, flag: O_RDONLY })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      const bytesRead = readSync({ fd, buffer })
+      console.log('bytes read:', bytesRead)
+    } finally {
+      closeSync({ fd })
+    }
+  }
+}
 ```
 
 ---
@@ -482,20 +449,12 @@ import { readdirSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Read the directory under the `/data` directory of the Mini Program synchronously
-- Example:
+- Description: Read directory entries synchronously. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported
+- Signature: `function readdirSync(option: readdirSync.Option): readdirSync.Result`
 
-```js
-import { readdirSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = readdirSync({
-  path: 'content',
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Read the directory under the `/data` directory of the Mini Program synchronously.
+Read directory entries synchronously. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported.
 
 ## Type
 
@@ -515,15 +474,19 @@ function readdirSync(option: Option): Result
 
 | Type                                              | Description                                                                                           |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `Array<string>&#124;undefined` | If `undefined` is returned, the directory does not exist, otherwise an array of filenames is returned |
+| `Array<string>\|undefined` | If `undefined` is returned, the directory does not exist, otherwise an array of filenames is returned |
 
 ## Example
 
 ```js
+import { readdirSync } from '@zos/fs'
 
-const result = readdirSync({
+const entries = readdirSync({
   path: 'content',
 })
+if (Array.isArray(entries)) {
+  console.log('entries:', entries)
+}
 ```
 
 ---
@@ -538,25 +501,12 @@ import { renameSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Rename the files in the `/data` directory of the Mini Program, renaming the files from `oldPath` to `newPath`
-- Example:
+- Description: Rename a Mini Program file or directory from `oldPath` to `newPath`. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported (cross-scheme rename is forbidden)
+- Signature: `function renameSync(option: renameSync.Option): renameSync.Result`
 
-```js
-import { renameSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = renameSync({
-  oldPath: 'test.txt',
-  newPath: 'new_test.txt'
-})
-
-if (result === 0) {
-  console.log('renameSync success')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Rename the files in the `/data` directory of the Mini Program, renaming the files from `oldPath` to `newPath`.
+Rename a Mini Program file or directory from `oldPath` to `newPath`. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported (cross-scheme rename is forbidden).
 
 ## Type
 
@@ -582,6 +532,7 @@ function renameSync(option: Option): Result
 ## Example
 
 ```js
+import { renameSync } from '@zos/fs'
 
 const result = renameSync({
   oldPath: 'test.txt',
@@ -605,24 +556,12 @@ import { rmSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Synchronously delete files in the `/data` directory of the Mini Program
-- Example:
+- Description: Synchronously delete a Mini Program file or directory. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported
+- Signature: `function rmSync(option: rmSync.Option): rmSync.Result`
 
-```js
-import { rmSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = rmSync({
-  path: 'test.txt',
-})
-
-if (result === 0) {
-  console.log('rmSync success')
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Synchronously delete files in the `/data` directory of the Mini Program.
+Synchronously delete a Mini Program file or directory. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported.
 
 ## Type
 
@@ -653,6 +592,7 @@ function rmSync(path: string): Result
 ## Example
 
 ```js
+import { rmSync } from '@zos/fs'
 
 const result = rmSync({
   path: 'test.txt',
@@ -675,25 +615,12 @@ import { statAssetsSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Synchronously gets information about the files in the Mini Program `/assets` directory
-- Example:
+- Description: Synchronously get information about a bundled read-only file in the Mini Program `/assets` directory. For writable files under `/data`, use `statSync` instead
+- Signature: `function statAssetsSync(option: statAssetsSync.Option): statAssetsSync.Result`
 
-```js
-import { statAssetsSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = statAssetsSync({
-  path: 'test.txt',
-})
-
-if (result) {
-  const { size } = result
-  console.log(size)
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Synchronously gets information about the files in the Mini Program `/assets` directory.
+Synchronously get information about a bundled read-only file in the Mini Program `/assets` directory. For writable files under `/data`, use `statSync` instead.
 
 ## Type
 
@@ -713,25 +640,28 @@ function statAssetsSync(option: Option): Result
 
 | Type                               | Description                                                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `FSStat&#124;undefined` | If `undefined` is returned, the target file does not exist, otherwise the file information object is returned |
+| `FSStat\|undefined` | If `undefined` is returned, the target file does not exist, otherwise the file information object is returned |
 
 ### FSStat
 
-| Property | Type                | Description                   | API_LEVEL |
-| -------- | ------------------- | ----------------------------- | --------- |
-| size     | `number` | The size of the file in bytes | 2.0       |
+| Property | Type                 | Description                                 | API_LEVEL |
+| -------- | -------------------- | ------------------------------------------- | --------- |
+| size     | `number`  | The size of the file in bytes               | 2.0       |
+| mtimeMs  | `number`  | Last modification timestamp in milliseconds | 2.0       |
+| isDir    | `boolean` | Whether the entry is a directory            | 2.0       |
+| isFile   | `boolean` | Whether the entry is a regular file         | 2.0       |
 
 ## Example
 
 ```js
+import { statAssetsSync } from '@zos/fs'
 
 const result = statAssetsSync({
-  path: 'test.txt',
+  path: 'config.json',
 })
 
 if (result) {
-  const { size } = result
-  console.log(size)
+  console.log(result.size, result.isFile)
 }
 ```
 
@@ -747,25 +677,12 @@ import { statSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Get information about the files in the `/data` directory of the Mini Program synchronously
-- Example:
+- Description: Get information about a Mini Program file or directory synchronously. Defaults to `/data` (writable, matching `data://`); for bundled read-only assets under `/assets`, use `statAssetsSync` instead. Since API_LEVEL 5.2, logical prefixes `private://` and `protected://` are supported (files are unencrypted and removed on app uninstall)
+- Signature: `function statSync(option: statSync.Option): statSync.Result`
 
-```js
-import { statSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const result = statSync({
-  path: 'test.txt',
-})
-
-if (result) {
-  const { size } = result
-  console.log(size)
-}
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Get information about the files in the `/data` directory of the Mini Program synchronously.
+Get information about a Mini Program file or directory synchronously. Defaults to `/data` (writable, matching `data://`); for bundled read-only assets under `/assets`, use `statAssetsSync` instead. Since API_LEVEL 5.2, logical prefixes `private://` and `protected://` are supported (files are unencrypted and removed on app uninstall).
 
 ## Type
 
@@ -785,25 +702,29 @@ function statSync(option: Option): Result
 
 | Type                               | Description                                                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `FSStat&#124;undefined` | If `undefined` is returned, the target file does not exist, otherwise the file information object is returned |
+| `FSStat\|undefined` | If `undefined` is returned, the target file does not exist, otherwise the file information object is returned |
 
 ### FSStat
 
-| Property | Type                | Description                   | API_LEVEL |
-| -------- | ------------------- | ----------------------------- | --------- |
-| size     | `number` | The size of the file in bytes | 2.0       |
+| Property | Type                 | Description                                 | API_LEVEL |
+| -------- | -------------------- | ------------------------------------------- | --------- |
+| size     | `number`  | The size of the file in bytes               | 2.0       |
+| mtimeMs  | `number`  | Last modification timestamp in milliseconds | 2.0       |
+| isDir    | `boolean` | Whether the entry is a directory            | 2.0       |
+| isFile   | `boolean` | Whether the entry is a regular file         | 2.0       |
 
 ## Example
 
 ```js
+import { statSync } from '@zos/fs'
 
 const result = statSync({
   path: 'test.txt',
 })
 
 if (result) {
-  const { size } = result
-  console.log(size)
+  const { size, mtimeMs, isDir, isFile } = result
+  console.log(size, mtimeMs, isDir, isFile)
 }
 ```
 
@@ -819,30 +740,12 @@ import { writeFileSync } from '@zos/fs'
 
 ### Typings
 
-- Description: Synchronously write data to a file in the `/data` directory of the Mini Program, replacing the file if it already exists, or creating a new file if it doesn't
-- Example:
+- Description: Synchronously write data to a file in the `/data` directory of the Mini Program, replacing the file if it already exists or creating it otherwise. Caveats: (1) if you pass a numeric `fd` for `path`, `writeFileSync` closes that `fd` unconditionally after writing (validate `fd >= 0` first, or use `openSync` / `writeSync` / `closeSync` when you need explicit descriptor control); (2) if you pass a `DataView` or typed-array view (such as `subarray()`), the runtime writes the underlying `data.buffer` ignoring `byteOffset` and `byteLength`, so pass a standalone `ArrayBuffer` (or `view.slice().buffer`)
+- Signature: `function writeFileSync(option: writeFileSync.Option): void`
 
-```js
-import { writeFileSync } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const buffer = new ArrayBuffer(4)
-writeFileSync({
-  path: 'test.txt',
-  data: buffer
-})
-
-writeFileSync({
-  path: 'content.txt',
-  data: 'some content...',
-  options: {
-    encoding: 'utf8'
-  }
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Synchronously write data to a file in the `/data` directory of the Mini Program, replacing the file if it already exists, or creating a new file if it doesn't.
+Synchronously write data to a file in the `/data` directory of the Mini Program, replacing the file if it already exists or creating it otherwise. Caveats: (1) if you pass a numeric `fd` for `path`, `writeFileSync` closes that `fd` unconditionally after writing (validate `fd >= 0` first, or use `openSync` / `writeSync` / `closeSync` when you need explicit descriptor control); (2) if you pass a `DataView` or typed-array view (such as `subarray()`), the runtime writes the underlying `data.buffer` ignoring `byteOffset` and `byteLength`, so pass a standalone `ArrayBuffer` (or `view.slice().buffer`).
 
 ## Type
 
@@ -856,8 +759,8 @@ function writeFileSync(option: Option): void
 
 | Property | Type                                               | Required | DefaultValue | Description                           | API_LEVEL |
 | -------- | -------------------------------------------------- | -------- | ------------ | ------------------------------------- | --------- |
-| path     | `string&#124;number`                    | Y        | -            | File path or file descriptor          | 2.0       |
-| data     | `ArrayBuffer&#124;string&#124;DataView` | Y        | -            | Data to be written to the target file | 2.0       |
+| path     | `string\|number`                    | Y        | -            | File path or file descriptor          | 2.0       |
+| data     | `ArrayBuffer\|string\|DataView` | Y        | -            | Data to be written to the target file | 2.0       |
 | options  | `Options`                               | N        | -            | Other Options                         | 2.0       |
 
 ### Options
@@ -869,16 +772,19 @@ function writeFileSync(option: Option): void
 ## Example
 
 ```js
+import { writeFileSync } from '@zos/fs'
 
-const buffer = new ArrayBuffer(4)
+// Pass a standalone ArrayBuffer (slice views first to preserve offset/length)
+const full = new Uint8Array([0, 1, 2, 3, 4, 5])
+const sliceBuffer = full.slice(1, 5).buffer
 writeFileSync({
-  path: 'test.txt',
-  data: buffer,
+  path: 'data.bin',
+  data: sliceBuffer,
 })
 
 writeFileSync({
   path: 'content.txt',
-  data: 'some content...',
+  data: 'hello world',
   options: {
     encoding: 'utf8',
   },
@@ -892,32 +798,17 @@ writeFileSync({
 ### Import
 
 ```js
-import { openSync, writeSync, O_RDWR, O_CREAT } from '@zos/fs'
+import { openSync, writeSync, closeSync, O_RDWR, O_CREAT, O_TRUNC } from '@zos/fs'
 ```
 
 ### Typings
 
-- Description: Synchronously write ArrayBuffer to the file specified by fd
-- Example:
+- Description: Synchronously write an `ArrayBuffer` to the file specified by `fd`
+- Signature: `function writeSync(option: writeSync.Option): writeSync.Result`
 
-```js
-import { openSync, writeSync, O_RDWR, O_CREAT } from '@zos/fs'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDWR | O_CREAT
-})
-
-const buffer = new ArrayBuffer(4)
-const result = writeSync({
-  fd,
-  buffer
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Synchronously write ArrayBuffer to the file specified by fd.
+Synchronously write an `ArrayBuffer` to the file specified by `fd`.
 
 ## Type
 
@@ -937,11 +828,11 @@ function writeSync(option: Option): Result
 
 ### Options
 
-| Property | Type                          | Required | DefaultValue                   | Description                                                                                                                                                                                  | API_LEVEL |
-| -------- | ----------------------------- | -------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| offset   | `number`           | N        | `0`                 | Based on first address offset in ArrayBuffer to write the data                                                                                                                               | 2.0       |
-| length   | `number`           | N        | `buffer.byteLength` | The number of bytes to write, the default is the length of the incoming buffer                                                                                                               | 2.0       |
-| position | `number&#124;null` | N        | `null`              | Position refers to the offset from the beginning of the file where this data should be written. If position is 'null', the data will be written at the and the file position will be updated | 2.0       |
+| Property | Type                          | Required | DefaultValue                   | Description                                                                                                                                                                        | API_LEVEL |
+| -------- | ----------------------------- | -------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| offset   | `number`           | N        | `0`                 | Based on first address offset in ArrayBuffer to write the data                                                                                                                     | 2.0       |
+| length   | `number`           | N        | `buffer.byteLength` | The number of bytes to write, the default is the length of the incoming buffer                                                                                                     | 2.0       |
+| position | `number\|null` | N        | `null`              | Specifies the offset from the beginning of the file where writing starts. If `position` is `null`, data is written from the current file position and the file position is updated | 2.0       |
 
 ### Result
 
@@ -952,18 +843,21 @@ function writeSync(option: Option): Result
 ## Example
 
 ```js
+import { openSync, writeSync, closeSync, O_RDWR, O_CREAT, O_TRUNC } from '@zos/fs'
 
 const fd = openSync({
   path: 'test.txt',
-  flag: O_RDWR | O_CREAT,
+  flag: O_RDWR | O_CREAT | O_TRUNC,
 })
-
-const buffer = new ArrayBuffer(4)
-const result = writeSync({
-  fd,
-  buffer,
-})
+if (fd >= 0) {
+  try {
+    const data = new Uint8Array([1, 2, 3, 4])
+    const bytesWritten = writeSync({ fd, buffer: data.buffer })
+    console.log('bytes written:', bytesWritten)
+  } finally {
+    closeSync({ fd })
+  }
+}
 ```
 
 ---
-

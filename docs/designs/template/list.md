@@ -1,95 +1,126 @@
 ---
-sidebar_label: List
+sidebar_label: Lists
 ---
 
-# List
+# Lists
 
-## Typical list
+## Standard lists
 
-A typical list is a finite sequence of data items of the same width, or in other words, a set of data items arranged in a certain linear order.
+A standard list presents related information or actions in a linear sequence.
 
-### Composition
+### Anatomy
 
-The layout of the list is divided into left and right parts. The left side is the information area, which includes icons and text. The text part consists of a main title and a subtitle. The right side is the operation area, which includes operation buttons and status display.
+The information area on the left can contain an icon, title, and supporting text. The action area on the right can contain a button, switch, status, or navigation indicator.
 
-![Design](/img/design/composition.png)
+![Lists](/img/design/v6/8a4e1691e803.webp)
 
-### Inoperable list
+### Read-only lists
 
-List items that only contain text descriptions. The user cannot go to the next level or perform any operations.
+A read-only item displays information. It does not open another page or contain interactive controls.
 
-![Design](/img/design/inoperable-list.png)
+![Lists](/img/design/v6/021810508de0.webp)
 
-### Operable list
+### Interactive lists
 
-List items for which the user can perform further operations according to the description. The list item consists of a schematic icon, a description text, and an operation option. The operation option includes entry, switch, radio button, and checkbox.
+An interactive item opens another page or performs an action. Combine an icon and text with a navigation indicator, switch, or single- or multiple-selection control.
 
-![Design](/img/design/operable-list.png)
+![Lists](/img/design/v6/cb87780a2cbc.webp)
 
-List cascading: Control the expansion and contraction of the current sequence by the operation options (switch) of the current item, in order to display more information and operations for the item.
+A switch in a cascading list reveals or hides related items, giving users access to more information or actions when needed.
 
-![Design](/img/design/operable-list_2.png)
+![Lists](/img/design/v6/c7e6d445cf0c.webp)
 
-### Auxiliary text
+### Supporting text
 
-List subheading: The distance between the subtitle title and the top is fixed, carry out a newline if the subtitle is too long.
+Group headings: Keep a fixed top inset and wrap longer headings.
 
-![Design](/img/design/auxiliary-text.png)
+![Lists](/img/design/v6/d71696a35343.webp)
 
-![Design](/img/design/auxiliary-text_2.png)
+![Lists](/img/design/v6/443331f527b2.webp)
 
-Description text: The description text in the text box must maintain a fixed distance from the bottom. carry out a newline if it is too long, the description text can not be tapped.
+When a group heading is the first item, set the spacing above and below it to zero.
 
-![Design](/img/design/auxiliary-text_3.png)
+![Lists](/img/design/v6/330f0887e161.webp)
 
-### List Sorting
+Explanatory text: Keep a fixed bottom inset and allow the text to wrap. The text is not interactive.
 
-Drag and drop list items,  quickly modify the order of the list.
+![Lists](/img/design/v6/39f1d0e3508c.webp)
 
-![Design](/img/design/list-sorting.png)
+### Usage guidelines
 
-### Rules for use
+- Tap a list item to view details or perform an action.
+- List items on the same page can vary in type and height. Leave 8 px between adjacent items.
 
-- Users can select an item from the list to view details or perform more tasks.
-- A list page can contain multiple different list items, and the list items can be set to different heights.
+![Lists](/img/design/v6/136002f974ad.webp)
 
-![Design](/img/design/list-rules-for-use_1.png)
+- Place the list title according to the screen shape.
 
-- List headers have different layout schemes on different devices.
+![Lists](/img/design/v6/042364437523.webp)
 
-![Design](/img/design/list-rules-for-use_2.png)
+> ① Round screen: Place the title above the list.
+> 
+> ② Rectangular screen: Place the title in the status bar.
 
->① On a circular screen, the title is at the top of the list.
->
->② On a square screen, the title is on the status bar.
+- Keep the title above the supporting information and apply their respective styles consistently.
 
-## Function List 
+![Lists](/img/design/v6/7e9742e165d4.webp)
 
-The feature list is a collection of different functional entry points arranged in a certain linear order.
-### Composition
+> ① Use the highlighted text color for the title.
+> 
+> ② Use gray for supporting information and set it one type size smaller than the title.
+> 
+> ③ Do not interchange title and supporting text styles.
 
-The layout of the function list is divided into left and right parts.It consists of icons on the left and text on the right.
+![Lists](/img/design/v6/4bec395f2d2f.webp)
 
-### Application List
+> ① To emphasize a value, use it as the title.
+> 
+> ② Do not place the emphasized value in the secondary position.
 
-The application list includes the icons and names of the applications.
+Leave enough space below the list for the last item to scroll to the center of the screen.
 
-![Design](/img/design/application-list.png)
+![Lists](/img/design/v6/edc7f2aedbd7.webp)
 
-### List of exercises.
+> ① Allow the last item to scroll to the vertical center of the screen.
+> 
+> ② Set the bottom space based on the screen height and the space occupied when the last item is centered.
+> 
+> ③ If the last item is taller than 164 px, leave at least 120 px below it. Center any information button vertically in this area.
 
-The exercise list contains icons of exercise types and exercise names.
+![Lists](/img/design/v6/8d831083a0b7.webp)
 
-![Design](/img/design/list-of-exercises.png)
+> ① On rectangular screens, leave 60 px below the last item.
+> 
+> ② If the bottom area contains an information button, make the area 88 px high.
 
-### Usage Rules
+## Feature lists
 
-- Users can select an item from the function list to enter a certain function.
-- On a feature list page, icons and names should be provided uniformly
-- The text in the function list should be limited to two lines. If it exceeds two lines, the excess content will be indicated by an ellipsis ...
+A feature list provides a linear set of entry points to apps, workouts, or other features.
 
-![Design](/img/design/list-rules-for-use_3.png)
+### Anatomy
 
->① Add ... at the end after truncating the excess name text
->
->② Name text should not exceed 2 lines
+Place the icon on the left and the name on the right.
+
+### App list
+
+Show each app’s icon and name.
+
+![Lists](/img/design/v6/41c1d2c11d18.webp)
+
+### Workout list
+
+Show each workout type’s icon and name.
+
+![Lists](/img/design/v6/3c9f71f44772.webp)
+
+### Usage guidelines
+
+- Tap an item to open its feature.
+- Use the same icon-and-name arrangement throughout the list.
+- Allow up to two lines for the name. Truncate any remaining text with an ellipsis (…).
+
+![Lists](/img/design/v6/c296cbb7b719.webp)
+
+> ① Correct: The full name fits on one or two lines.
+> 
+> ② Incorrect: The name spans more than two lines.

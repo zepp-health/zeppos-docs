@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Get information about the files in the `/data` directory of the Mini Program synchronously.
+Get information about a Mini Program file or directory synchronously. Defaults to `/data` (writable, matching `data://`); for bundled read-only assets under `/assets`, use `statAssetsSync` instead. Since API_LEVEL 5.2, logical prefixes `private://` and `protected://` are supported (files are unencrypted and removed on app uninstall).
 
 ## Type
 
@@ -26,9 +26,12 @@ function statSync(option: Option): Result
 
 ### FSStat
 
-| Property | Type                | Description                   | API_LEVEL |
-| -------- | ------------------- | ----------------------------- | --------- |
-| size     | <code>number</code> | The size of the file in bytes | 2.0       |
+| Property | Type                 | Description                                 | API_LEVEL |
+| -------- | -------------------- | ------------------------------------------- | --------- |
+| size     | <code>number</code>  | The size of the file in bytes               | 2.0       |
+| mtimeMs  | <code>number</code>  | Last modification timestamp in milliseconds | 2.0       |
+| isDir    | <code>boolean</code> | Whether the entry is a directory            | 2.0       |
+| isFile   | <code>boolean</code> | Whether the entry is a regular file         | 2.0       |
 
 ## Example
 
@@ -40,7 +43,7 @@ const result = statSync({
 })
 
 if (result) {
-  const { size } = result
-  console.log(size)
+  const { size, mtimeMs, isDir, isFile } = result
+  console.log(size, mtimeMs, isDir, isFile)
 }
 ```

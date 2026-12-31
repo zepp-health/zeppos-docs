@@ -3,7 +3,9 @@ title: KEYBOARD
 sidebar_label: KEYBOARD
 ---
 
-> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
+>
+> Design specification (Zepp OS 6.0): [Keyboard](../../../../../designs/input/keyboard.md).
 
 ## Create UI widget
 
@@ -110,7 +112,7 @@ Text styles
 | align_h    | The alignment of the horizontal axis, alignment refer to `TEXT` | NO       | `number`  |
 | alpha      | Text alpha value [0-255], 0 for full transparency               | NO       | `number`  |
 | color      | Text color                                                      | NO       | `number`  |
-| show       | Text showon                                                     | NO       | `boolean` |
+| show       | Whether to show the text                                        | NO       | `boolean` |
 
 ```js
 keyboard.setProperty(prop.TEXT_STYLE, {

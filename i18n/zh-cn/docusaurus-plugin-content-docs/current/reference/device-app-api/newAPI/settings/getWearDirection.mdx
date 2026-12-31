@@ -1,0 +1,34 @@
+# getWearDirection
+
+> API_LEVEL `5.2` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
+
+获取手表按钮所在方向；有数字表冠的机型对应表冠所在侧。
+
+## 类型
+
+```ts
+function getWearDirection(): Result
+```
+
+## 参数
+
+### Result
+
+| 类型                          | 说明                                                                                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>number&#124;null</code> | 手表按钮所在方向；有数字表冠的机型对应表冠所在侧。`0`: 左侧、`1`: 右侧；未保存设置时默认返回 `1`；设备不支持佩戴方向设置时返回 `null` |
+
+## 代码示例
+
+```js
+import { getWearDirection } from '@zos/settings'
+
+const direction = getWearDirection()
+if (direction === null) {
+  console.log('wear direction setting unsupported')
+} else if (direction === 0) {
+  console.log('button/crown on the left side')
+} else {
+  console.log('button/crown on the right side')
+}
+```

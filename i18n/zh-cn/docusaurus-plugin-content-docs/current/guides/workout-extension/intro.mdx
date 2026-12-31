@@ -1,32 +1,42 @@
+---
+keywords:
+  - 运动扩展
+  - workout extension
+  - data-widget
+  - SPORT_DATA
+  - getSportData
+  - DataWidget
+---
+
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
 # 介绍
 
-「运动扩展」是 Zepp OS 3.5 版本的新特性，以插件的形式扩展系统应用「运动」的功能，旨在提升用户在运动中的体验。
+「运动扩展」是自 **`API_LEVEL 3.6`** 起支持的系统扩展能力，以插件的形式扩展系统应用「运动」的功能，旨在提升用户在运动中的体验。
 
 该功能允许开发者使用 Zepp OS JS API 创建「运动扩展」插件，在系统应用「运动」中为用户提供更多功能，包括不限于运动数据、运动图表、指南针、GoPro 等应用。
 
 :::info
-「运动扩展」功能在 Amazfit T-Rex 3、Amazfit Cheetah Pro、Amazfit Cheetah (Round)、Amazfit Cheetah Square、Amazfit T-Rex Ultra、Amazfit Falcon 设备上可以体验。
+「运动扩展」支持 **`API_LEVEL 3.6` 及以上**的 Zepp OS 设备（例如 Amazfit Balance、Amazfit Balance 2、Amazfit T-Rex 3、Amazfit Cheetah Pro、Amazfit Cheetah (Round)、Amazfit Cheetah Square、Amazfit T-Rex Ultra、Amazfit Falcon、Amazfit Active 2、Amazfit Bip 6 等），各机型精确版本请查阅 [设备列表](../../reference/related-resources/device-list.mdx)。
 :::
 
-「运动扩展」有以下核心价值：
+## 核心价值
 
-1. **可定制性**
+### 可定制的运动页面
 
-- **个性化 UI 设计**：开发者可以利用 Zepp OS 的强大控件能力，完全自由地绘制和定制视图。
-- **专属运动数据组合**：开发者能够根据个人的运动类型和偏好，设计并选择显示的数据组合，使界面更加贴合特定运动的需求。
-- **灵活功能拓展**：无需通过空中下载技术（OTA），用户即可为系统应用「运动」增强功能。
+- **自定义 UI 布局**：使用 Zepp OS 控件自由绘制运动数据页与交互界面。
+- **专属指标组合**：按目标运动类型组合需要展示的指标，避免默认数据页信息过少或层级过深。
+- **独立分发更新**：以插件应用形式安装和升级，无需等待系统固件更新。
 
-1. **实时且丰富的运动数据**
+### 实时运动数据
 
-- **实时关键指标监控**：在锻炼或训练中，开发者可以实时监控心率、速度、距离等关键指标，这有助于他们及时调整运动强度和策略，以优化训练效果。
-- **深入的高阶数据分析**：提供更高层次和多维度的运动数据，帮助用户深入理解自己的运动表现，进一步提升运动技能和成绩。
+- **关键指标实时读取**：通过 `SPORT_DATA` 控件展示系统运动数据，或通过 `getSportData` 读取心率、速度、距离等 200+ 项实时指标。
+- **自定义派生计算**：基于实时指标在端侧做配速差、区间提示或专项统计。
 
-1. **功能扩展性**
+### 外设与网络扩展
 
-- **蓝牙连接能力**：智能手表能够与外部设备如踏频传感器进行连接，获取更全面的数据，从而增强运动分析的准确性和深度。
-- **网络功能**：智能手表将能够利用网络连接实时同步数据到云端，进行数据记录，以及更复杂的数据处理和分析。
+- **蓝牙外设连接**：可连接踏频传感器、功率计或心率带等外部设备采集补充数据。
+- **三端架构（`DataWidget(BasePage) + BaseSideService + AppSettingsPage`）**：运动扩展页面处于前台激活态时，支持同时接入 **伴生服务（`app-side`）** 与 **设置应用（`setting`）**（例如在手机端通过 `props.settingsStorage` 配置目标心率/配速区间和提醒开关）。滑离或退出扩展页面后实例会被销毁（`onDestroy`），不支持设备端常驻后台服务（`app-service`）。
 
 ## 体验运动扩展
 

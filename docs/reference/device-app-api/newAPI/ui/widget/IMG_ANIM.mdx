@@ -38,7 +38,7 @@ const imgAnim = createWidget(widget.IMG_ANIM, Param)
 
 ### Supported properties `anim_status`
 
-Please pay attention to the animation order of the current settings when setting animation properties, the widget has been protected internally.
+Please follow the valid state transition order when updating animation properties; invalid transitions are guarded internally by the widget.
 
 | Value              | Description                                                                            |
 | ------------------ | -------------------------------------------------------------------------------------- |
@@ -87,7 +87,7 @@ Please refer to [Design Resources](../../../../related-resources/design-resource
 // Resource Storage Directory
 .
 └── assets
-        └── gtr-3
+        └── <target>
                 └── anim // anim_path
                         ├── animation_0.png
                         ├── animation_1.png

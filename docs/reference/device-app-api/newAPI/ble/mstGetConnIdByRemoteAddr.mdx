@@ -29,5 +29,11 @@ function mstGetConnIdByRemoteAddr(deviceAddress: DeviceAddress): Result
 ```js
 import { mstGetConnIdByRemoteAddr } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = mstGetConnIdByRemoteAddr(remoteAddr)
+if (typeof connectId === 'number') {
+  console.log('active connectId:', connectId)
+} else {
+  console.log('device is not connected')
+}
 ```

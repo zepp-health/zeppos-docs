@@ -6,6 +6,8 @@ sidebar_label: SYSTEM_KEYBOARD 系统键盘
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
 > API_LEVEL `4.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+>
+> 设计规范参考（Zepp OS 6.0）：[键盘](../../../../../designs/input/keyboard.md)。
 
 <img src={useBaseUrl('/img/api/smart_keyboard.jpg')} width="50%" title="smart_keyboard" />
 
@@ -41,6 +43,8 @@ const keyboard = createKeyboard({
 | onComplete | 输入完成回调，用户确认时触发       | 是       | `function` | 4.0       |
 | onCancel   | 取消输入回调，右滑或按返回键时触发 | 是       | `function` | 4.0       |
 | text       | 初始编辑文本                       | 否       | `string`   | 4.0       |
+| minCnt     | 最少输入字符数，默认 `0`           | 否       | `number`   | 5.2       |
+| maxCnt     | 最大输入字符数，默认 `490`         | 否       | `number`   | 5.2       |
 | onClick    | 点击事件回调（暂未开放）           | 否       | `function` | 4.0       |
 | selection  | 快捷回复选项（暂未开放）           | 否       | `array`    | 4.0       |
 

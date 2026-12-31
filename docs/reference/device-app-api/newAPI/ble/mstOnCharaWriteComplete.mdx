@@ -45,7 +45,20 @@ function mstOnCharaWriteComplete(callback: Callback): Result
 ## Example
 
 ```js
-import { mstOnCharaWriteComplete } from '@zos/ble'
+import { mstOnCharaWriteComplete, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaWriteComplete((profile, uuid, status) => {
+      if (status === 0) {
+        console.log('write complete:', profile, uuid)
+      } else {
+        console.log('write failed:', uuid, status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

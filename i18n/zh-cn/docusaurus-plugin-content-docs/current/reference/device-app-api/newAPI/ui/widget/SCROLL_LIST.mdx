@@ -4,6 +4,8 @@ sidebar_label: SCROLL_LIST 滑动列表
 ---
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+>
+> 设计规范参考（Zepp OS 6.0）：[列表](../../../../../designs/template/list.md)。
 
 ![scroll_list_sample](/img/api/scroll_list_sample.png)
 
@@ -40,11 +42,11 @@ const scrollList = createWidget(widget.SCROLL_LIST, Param)
 | item_focus_change_func   | 列表滑动焦点变化回调函数，见 [ItemFocusChangeFunc](#itemfocuschangefunc)          | 否       | `ItemFocusChangeFunc`   | 2.0       |
 | item_enable_horizon_drag | item 水平方向是否可以滑动                                                         | 否       | `boolean`               | 2.0       |
 | item_drag_max_distance   | 水平滑动距离，正值代表向左滑动，负值代表向右滑动                                  | 否       | `number`                | 2.0       |
-| snap_type               | 设置吸附模式（详见snap_type 吸附模式）                                           | 否       | `number`                | 4.0       |
+| snap_type               | 设置吸附模式（详见 snap_type 吸附模式）                                           | 否       | `number`                | 4.0       |
 | item_common_focus       | 公共焦点是否显示(按键模式下生效)                                                  | 否       | `boolean`               | 4.0       |
 | item_key_focus_change_func | 按键模式下的按键监听回调                                                         | 否       | `function`              | 4.0       |
 | enable_scroll_bar       | 创建页面指示器(arcScrollBar)                                                      | 否       | `boolean`               | 4.0       |
-| view_index              | 设置列表某Item到可视区域(备注: 圆屏：屏幕居中， 方屏：屏幕置顶）                  | 否       | `number`                | 4.0       |
+| view_index              | 设置列表某 Item 到可视区域（备注：圆屏：屏幕居中，方屏：屏幕置顶）                  | 否       | `number`                | 4.0       |
 
 ### ItemConfig: object
 
@@ -339,10 +341,7 @@ Page({
           type_id: 2
         }
       ],
-      data_type_config_count: 2,
-      snap_to_center: true,
-      item_enable_horizon_drag: true,
-      item_drag_max_distance: -112
+      data_type_config_count: 2
     })
 
     function updateConfig() {
@@ -364,6 +363,8 @@ Page({
 })
 ```
 ## 补充示例
+
+> API_LEVEL `4.0` 开始支持。
 
 ### 示例 1
 

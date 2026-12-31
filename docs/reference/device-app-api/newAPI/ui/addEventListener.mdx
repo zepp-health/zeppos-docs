@@ -7,18 +7,22 @@ sidebar_label: addEventListener
 
 Register a listener to the UI widget and the given callback function will be executed when the specified event is triggered.
 
+:::caution Single-listener limit
+Each widget supports only **one** listener per `eventId`. Calling `addEventListener` again for the same `eventId` **overwrites** the previously registered callback. If you need multiple handlers for the same event, dispatch them inside a single callback.
+:::
+
 ## Type
 
 ```ts
-(eventId: EventId, callback: (event: Event) => void) => void
+(eventId: EventId, callback: (event: Event) => void) => boolean
 ```
 
 ## Parameters
 
-| Parameter | Description                                         |   Type    |
-| --------- | --------------------------------------------------- | --------- |
-| eventId   | Event type. (e.g., `event.MOVE`, `event.CLICK_DOWN`, etc.) | `EventId` |
-| event     | Event details, refer to different events.           | `object` |
+| Parameter | Description                                                                                 | Type                     |
+| --------- | ------------------------------------------------------------------------------------------- | ------------------------ |
+| eventId   | Event type (e.g., `event.MOVE`, `event.CLICK_DOWN`, etc.)                                   | `EventId`                |
+| callback  | Event callback receiving the `event` object (event details depend on the event type)        | `(event: Event) => void` |
 
 ### EventId
 

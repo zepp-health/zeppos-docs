@@ -1,21 +1,33 @@
 ---
-title: Migration from version 1.0
-sidebar_label: Migration from version 1.0
+title: Migrating from 1.0 / 2.0 to v3+
+sidebar_label: Migrating from 1.0 / 2.0 to v3+
 ---
 
 ## Introduction
 
-This document is an migration guide for the Mini Program API from Zepp OS 1.0 to Zepp OS 2.0.
+This guide covers upgrading existing Zepp OS Mini Programs to **v3+ (`API_LEVEL 3.0+`)**.
 
 :::tip
-Before reading this document, it is recommended to finish reading [2.0 API Introduction](new-api.md). Especially the section on API_LEVEL compatibility!
+Before migrating, read [Selecting the appropriate API version](./version-choose.md) and [API_LEVEL Compatibility](../framework/device/compatibility.md) to confirm your target `minVersion`.
 :::
+
+## 1. Upgrading from 2.0 / 2.1 to v3+ (API_LEVEL 3.0+)
+
+If your project already uses `@zos/*` ESM modules (from 2.0 / 2.1), focus on these three modernization upgrades:
+
+1. **Manifest & Screen Adaptation (`configVersion: "v3"`)**: Upgrade `app.json` to `"configVersion": "v3"` and switch from per-model `targets` to screen-shape adaptation using `st` (square) / `sr` (round) directories. See [Screen Adaptation Specification](../framework/device/screen-adaption.md).
+2. **Companion Communication (`@zeppos/zml`)**: Instead of manually copying `/shared/message.js` and `device-polyfill`, adopt the official [`@zeppos/zml`](https://github.com/zepp-health/zml) package (`BasePage` / `BaseSideService`, recommended for `API_LEVEL >= 3.6`).
+3. **Background Execution & Modern UI**:
+   - Use [App Service](../framework/device/app-service.md) (`API_LEVEL 3.0+`) for headless background execution after the user leaves the Mini Program page.
+   - Use [Flex Layout](../framework/device/layout.md) (`API_LEVEL 4.0+`) for responsive UI layout and [LIST_VIEW](../../reference/device-app-api/newAPI/ui/widget/LIST_VIEW.mdx) (`API_LEVEL 5.0+`) for interactive composite lists.
+
+## 2. Migrating from 1.0 Global `hm*` APIs to `@zos/*` ESM Modules
 
 :::info
-To facilitate quick migration for developers, the Zepp OS team provides command line tools to improve migration efficiency [`@zeppos/zmt`](#MigrationTools).
+To facilitate quick migration from Zepp OS 1.0, the Zepp OS team provides the command line tool [`@zeppos/zmt`](#migration-tools).
 :::
 
-## Benefits of the Migration 2.0 API
+### Benefits of Migrating off 1.0 Global APIs
 
 - Access to the latest open capabilities of Zepp OS
 - The Zepp OS team guarantees API compatibility through `API_LEVEL` and ensures backward compatibility of `API_LEVEL` in subsequent version upgrades
@@ -62,7 +74,7 @@ Page({
 })
 ```
 
-Just add a quote in the form of an ESM in the header.
+Add an ESM import statement at the top of the file.
 
 ```js title="v2.0page.js"
 import * as hmUI from '@zos/ui'
@@ -216,12 +228,14 @@ const fd = hmFS.open('test_file.txt', hmFS.O_RDWR | hmFS.O_CREAT)
 Quickly complete the replacement against the table above, and against the 2.0 API documentation.
 
 ```js title="v2.0page.js"
-import { openSync, O_RDWR, O_CREAT } from '@zos/fs'
+import { openSync, closeSync, O_RDWR, O_CREAT } from '@zos/fs'
 
 const fd = openSync({
   path: 'test.txt',
   flag: O_RDWR | O_CREAT
 })
+
+closeSync({ fd })
 ```
 
 #### Case 5: Sensor Module
@@ -313,7 +327,7 @@ Or use the capabilities of [`LocalStorage`](../../reference/device-app-api/newAP
 
 In the Zepp OS 1.0 sample code, we provide the ability to communicate with Bluetooth via `/shared/message.js`.
 
-In Zepp OS 2.0, the device app needs to update `/shared/message.js` and the companion service still uses `/shared/message-side.js`.
+In Zepp OS 2.0, the device app needs to update `/shared/message.js` and the Side Service still uses `/shared/message-side.js`.
 
 Please refer to [Sample - ToDoList](../../samples/app/toDoList.md) for details.
 

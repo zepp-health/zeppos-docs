@@ -3,6 +3,75 @@ title: Settings Storage API
 sidebar_label: Settings Storage API
 ---
 
-import Content from '../side-service-api/settings-storage.mdx'
+In the Settings App (`setting/index.js`), access persistent storage through **`props.settingsStorage`** passed into `AppSettingsPage({ build(props) { ... } })`. There is no global `settingsStorage` variable in the Settings App runtime.
 
-<Content/>
+All stored values are **strings** (`string`). Serialize objects, arrays, numbers, and booleans with `JSON.stringify()` or `String()`, and guard `JSON.parse()` with `try / catch`.
+
+## Methods & Properties
+
+| Member | Type | Description |
+| :--- | :--- | :--- |
+| `setItem(key, value)` | `(key: string, value: string) => void` | Store or overwrite a string value for `key` and trigger a re-render |
+| `getItem(key)` | `(key: string) => string \| null` | Return the stored string for `key`, or `null` when missing |
+| `removeItem(key)` | `(key: string) => void` | Delete the entry for `key` and trigger a re-render |
+| `clear()` | `() => void` | Delete all stored entries and trigger a re-render |
+| `toObject()` | `() => Record<string, string>` | Return a plain object copy of all stored key-value pairs |
+| `length` | `number` | Number of stored entries |
+
+:::info Reactive Behavior & Side Service Sync
+`props.settingsStorage` in the Settings App does **not** expose `addListener`. Every `setItem`, `removeItem`, or `clear` call automatically re-runs `build(props)` and notifies the companion Side Service (`app-side`), where you subscribe via `settings.settingsStorage.addListener('change', ...)`. See [Side Service Settings Storage API](../side-service-api/settings-storage.mdx).
+:::
+
+## Example
+
+```js
+function parseJson(raw, fallback) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const config = parseJson(store.getItem('userPrefs'), {
+      unit: 'metric',
+      autoSync: true,
+    })
+    const keyCount = Object.keys(store.toObject()).length
+
+    const savePrefs = (patch) => {
+      store.setItem('userPrefs', JSON.stringify({ ...config, ...patch }))
+    }
+
+    return Section(
+      {
+        title: 'Preferences',
+        description: `Stored keys: ${keyCount}`,
+      },
+      [
+        Toggle({
+          label: 'Auto Sync',
+          value: Boolean(config.autoSync),
+          onChange: (autoSync) => savePrefs({ autoSync }),
+        }),
+        Button({
+          label: config.unit === 'metric' ? 'Switch to Imperial' : 'Switch to Metric',
+          onClick: () => {
+            savePrefs({ unit: config.unit === 'metric' ? 'imperial' : 'metric' })
+          },
+        }),
+        Button({
+          label: 'Reset Preferences',
+          onClick: () => {
+            store.removeItem('userPrefs')
+          },
+        }),
+      ],
+    )
+  },
+})
+```

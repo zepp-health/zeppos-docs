@@ -5,43 +5,39 @@ sidebar_label: App Service
 
 ## Introduction
 
-Before Zepp OS v3, when a user exits the Mini Program's "Device App" page on the watch, the entire Mini Program is destroyed, losing the opportunity to invoke Zepp OS's open capabilities.
+Before API_LEVEL 3.0, when a user exits the Mini Program's "Device App" page on the watch, the entire Mini Program is destroyed, losing the opportunity to invoke Zepp OS's open capabilities.
 
-In Zepp OS v3, Zepp OS Team have introduced a new feature "App Service".
+Starting from API_LEVEL 3.0, Zepp OS provides "App Service".
 
-The "App Service" runs in a no-UI manner and can still run after the user exits the Mini Program page.
+An "App Service" runs without a UI and can continue running after the user exits the Mini Program page.
 
-Due to the constraints of system resources and the feature of no UI, there are some limitations of "App Service" in terms of API calls, which will be explained in detail in [Limitations](#Limitations) later.
+Due to system resource constraints and the lack of a UI, some APIs have restrictions inside an "App Service", as detailed in [Limitations](#limitation) below.
 
-There are two types of usage for "App Service": "Single Execution" and "Continuous Running".
+There are two execution modes for "App Service": "Single Execution" and "Continuous Running".
 
 ### 1. Single Execution
 
-The "App Service" is invoked using the following method, and the "App Service" runs according to the "Single Execution" policy.
+When an "App Service" is invoked in any of the following ways, it runs under the "Single Execution" policy:
 
-- [@zos/alarm](../../../reference/device-app-api/newAPI/alarm/set.mdx) Alarm API
+- [`@zos/alarm`](../../../reference/device-app-api/newAPI/alarm/set.mdx) Alarm API
 - [`@zos/notification`](../../../reference/device-app-api/newAPI/notification/notify.mdx) Notification API
-- System Event
+- [System Events](./system-event.md)
 
-"Single Execution" means exiting the "App Service" as soon as the execution of the relevant code is completed.
+"Single Execution" exits the "App Service" immediately after the callback finishes (within the 600ms execution limit).
 
 :::tip
-"Single Execution" consumes less system resources and is more recommended.
+"Single Execution" consumes fewer system resources and is recommended whenever persistent execution is not required.
 :::
-
-<!-- // TODO: 补充一个监听系统事件的例子，图片 -->
 
 ### 2. Continuous Running
 
-You can start the "App Service" by using the [`@zos/app-service start API`](../../../reference/device-app-api/newAPI/app-service/start.mdx) method in the "Device App" to keep the service running.
+You can start a persistent "App Service" from the Device App using [`@zos/app-service start`](../../../reference/device-app-api/newAPI/app-service/start.mdx).
 
 :::info
-After starting the "App Service" with [`@zos/app-service start API`](../../../reference/device-app-api/newAPI/app-service/start.mdx), exit the "Device App" UI and the "App Service" will still be running. If the device reboots while the "App Service" is running, the "App Service" will follow the system reboot and keep running.
+After starting an "App Service" with [`@zos/app-service start`](../../../reference/device-app-api/newAPI/app-service/start.mdx), it remains active even after the user exits the Device App UI. If the device reboots while the service is running, the system restarts it automatically.
 
-The "App Service" will exit only when the exit service API is actively called or when system-related restrictions are triggered.
+The "App Service" stops only when the stop/exit API is called explicitly or when system restrictions stop it.
 :::
-
-<!-- // TODO: 补充一个服务的示例，图片 -->
 
 ## Using the "App Service"
 
@@ -79,8 +75,11 @@ Use the [`AppService`](../../../reference/device-app-api/newAPI/global/AppServic
 Look at a code example that uses [`Time`](../../../reference/device-app-api/newAPI/sensor/Time.mdx) sensor in the "App Service". The sensor prints the current time every minute.
 
 ```js
+import { log } from '@zos/utils'
 import { Time } from '@zos/sensor'
 
+const moduleName = 'Time Service'
+const logger = log.getLogger('time.service')
 const timeSensor = new Time()
 
 AppService({
@@ -103,23 +102,78 @@ AppService({
 
 #### Invoking single execution "App Service"
 
-There are currently the following ways to invoke a single execution of the "App Service"
+The following mechanisms trigger a single execution of an "App Service":
 
-- [@zos/alarm](../../../reference/device-app-api/newAPI/alarm/set.mdx) Alarm API
+- [`@zos/alarm`](../../../reference/device-app-api/newAPI/alarm/set.mdx) Alarm API
 - [`@zos/notification`](../../../reference/device-app-api/newAPI/notification/notify.mdx) Notification API
-- System Event
+- [System Events](./system-event.md) (configured via `module["app-event"]` in `app.json`)
 
-<!-- // TODO: 补充图片，单次执行 -->
+For example, a minimal system-event handler service receives the event payload in `onInit(e)` and exits once finished:
+
+```js
+import { log } from '@zos/utils'
+
+const logger = log.getLogger('system_event_service')
+
+AppService({
+  onInit(e) {
+    logger.log(`system event received: ${e}`)
+  },
+  onDestroy() {
+    logger.log('service destroyed')
+  }
+})
+```
 
 #### Managing Continuously Running "App Service"
 
-The "App Service" is managed in the "Device App" via [`@zos/app-service start API`](../../../reference/device-app-api/newAPI/app-service/start.mdx) and [`@zos/app-service stop API`](../../../reference/device-app-api/newAPI/app-service/stop.mdx).
+Manage a continuously running "App Service" from the Device App using [`start`](../../../reference/device-app-api/newAPI/app-service/start.mdx), [`stop`](../../../reference/device-app-api/newAPI/app-service/stop.mdx), and [`getAllAppServices`](../../../reference/device-app-api/newAPI/app-service/getAllAppServices.mdx) from `@zos/app-service`, and request `device:os.bg_service` via `@zos/app` first:
 
-Call [`@zos/app-service exit API`](../../../reference/device-app-api/newAPI/app-service/exit.mdx) in the "App Service" to exit the current "App Service".
+```js
+import { queryPermission, requestPermission } from '@zos/app'
+import * as appService from '@zos/app-service'
 
-<!-- // TODO: 补充代码示例 -->
+const serviceFile = 'app-service/demo_service'
+const permissions = ['device:os.bg_service']
 
-<!-- // TODO: 补充图片，持续运行 -->
+function startService() {
+  appService.start({
+    url: serviceFile,
+    param: `service=${serviceFile}&action=start`,
+    complete_func: (info) => {
+      console.log('start result:', info.result)
+    }
+  })
+}
+
+function ensureAndStart() {
+  const [status] = queryPermission({ permissions })
+  if (status === 2) {
+    startService()
+  } else if (status === 0) {
+    requestPermission({
+      permissions,
+      callback([nextStatus]) {
+        if (nextStatus === 2) {
+          startService()
+        }
+      }
+    })
+  }
+}
+
+function stopService() {
+  appService.stop({
+    url: serviceFile,
+    param: `service=${serviceFile}&action=stop`,
+    complete_func: (info) => {
+      console.log('stop result:', info.result)
+    }
+  })
+}
+```
+
+Inside the "App Service" itself, call [`@zos/app-service exit`](../../../reference/device-app-api/newAPI/app-service/exit.mdx) to terminate the service.
 
 ### System API Capabilities and Limitations
 
@@ -166,4 +220,4 @@ For a continuously running "App Service", the system ensures that only one insta
 
 ## Full Example
 
-A "Service App" demo is available in the Github Sample repository to demonstrate full functionality, see [3.0-feature](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/3.0-feature)
+- A continuous background service demo is also available in the GitHub samples repository; see [3.0-feature](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/3.0-feature).

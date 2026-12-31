@@ -24,14 +24,14 @@ Settings => Preferences => Widget => Add icon at the bottom of the interface
 :::
 
 :::caution
-Some devices do not support "SecondaryWidget". Check the support of SecondaryWidget in [Device Basic Information](../../../reference/related-resources/device-list.mdx).
+Negative Screen Shortcut Cards (`AppWidget` / `app-widget`) work across modern watches, whereas full-screen `SecondaryWidget` is supported on selected watch models. Check [Device Basic Information](../../../reference/related-resources/device-list.mdx) — newer models such as `Balance 3`, `T-Rex 3`, and `Active 3` report `NO`.
 :::
 
 ### Shortcut Cards
 
 Swipe right on the Watchface page to enter the "Negative Screen" page, which is a long vertical list containing a series of "Shortcut Cards".
 
-The following GIF shows the effect of the "Shorcut Cards"
+The following GIF shows the effect of the "Shortcut Cards"
 
 ![cards](/img/docs/guides/version_info/cards.gif)
 
@@ -220,7 +220,7 @@ Let's see a complete example
 
 ### Jump to main program
 
-As mentioned above, Widget and Shortcut cards can only respond to click events, and usually jump to the corresponding main application after clicking, which can be done directly using the [@router/push](../../../reference/device-app-api/newAPI/router/push.mdx) method, and can carry jump-related parameters.
+As mentioned above, Widget and Shortcut cards can only respond to click events, and usually jump to the corresponding main application after clicking, which can be done directly using the [`@zos/router push`](../../../reference/device-app-api/newAPI/router/push.mdx) method with optional navigation parameters.
 
 ### Debugging Tips
 
@@ -247,7 +247,7 @@ Refer to the data flow diagram below
 At present, the Widget and Shortcut cards cannot display some real-time data through Bluetooth connection, so we need to initialize the BLE-related connection such as MessageBuilder in Page.
 :::
 
-### i18n with and image resources
+### i18n and image resources
 
 i18n is used in the same way as the Mini Program page, and the i18n files are stored together in the /page/i18n directory.
 
@@ -281,7 +281,7 @@ The name of SecondaryWidget is configured in the `secondary-widget` field.
 },
 ```
 
-The name of Shorcut cards are configured in the root `i18n` field.
+The name of Shortcut Cards is configured in the root `i18n` field.
 
 ```json
 {
@@ -305,7 +305,7 @@ The name of Shorcut cards are configured in the root `i18n` field.
 
 When the `API_LEVEL` of Mini Program is greater than `3.0`, a preview image needs to be passed in, and the size requirements of the preview image refer to the design specifications at the end of the article.
 
-Configure the path of the preview image in `app.json`. The preview image also needs to support Internationalization. You need to prepare the `preview_en-US.png` and `preview_zh -CN.png` images.
+Configure the path of the preview image in `app.json`. The preview image also needs to support internationalization. You need to prepare `preview_en-US.png` and `preview_zh-CN.png` images.
 
 ```json
 "secondary-widget": {
@@ -331,7 +331,7 @@ Configure the path of the preview image in `app.json`. The preview image also ne
 
 ## Full example
 
-We added a Widget and Shortcut card based on the Mini Program sample calories, and put the source code on Github for your reference. [Calories](../../../samples/app/calories.md)
+- You can also inspect the legacy `calories` sample on GitHub: [Calories](../../../samples/app/calories.md).
 
 ![widget](/img/docs/guides/version_info/calorie_1.png)
 
@@ -339,5 +339,5 @@ We added a Widget and Shortcut card based on the Mini Program sample calories, a
 
 ## Design Specifications
 
-- [Widget Design Specifications](../../../designs/customization/widget.md)
-- [Shortcut Cards Design Specifications](../../../designs/customization/shortcut-cards.md)
+- [Widget Design Specifications](../../../designs/v5/customization/widget.md)
+- [Shortcut Cards Design Specifications](../../../designs/v5/customization/shortcut-cards.md)

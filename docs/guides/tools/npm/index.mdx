@@ -13,14 +13,14 @@ Compared to introducing third-party libraries in the code repository by pasting 
 
 ### Install npm
 
-The `package.json` file of the Zepp OS Mini Program that uses the npm package has the following fields. Taking [3.0-download](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/download) Mini Program as an example.
+The recommended `package.json` configuration for an `API_LEVEL 3.6+` Zepp OS Mini Program using npm packages is shown below (for a legacy `API_LEVEL 3.0` sample pinning `@zeppos/device-types` `^3.0.0` and `@zeppos/zml` `^0.0.9`, see [3.0-download](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/download)).
 
 ```json
 "devDependencies": {
-  "@zeppos/device-types": "^3.0.0"
+  "@zeppos/device-types": "^4.0.0"
 },
 "dependencies": {
-  "@zeppos/zml": "^0.0.9"
+  "@zeppos/zml": "^0.0.50"
 }
 ```
 
@@ -33,23 +33,27 @@ npm install
 npm i
 ```
 
-After installation is complete, you can use commands such as `zeus dev` emulator preview or `zeus preview` to preview the real machine.
+To install or upgrade `@zeppos/zml` directly, run `npm i @zeppos/zml` or `npm i @zeppos/zml@latest`.
 
-### Npm packages for the community
+After installation is complete, you can use commands such as `zeus dev` for simulator preview or `zeus preview` to preview on a real device.
 
-This is a collection of excellent npm packages from the community. Developers are welcome to contribute and recommend themselves in the community.
+:::tip Official Core Library: `@zeppos/zml`
+For companion communication, HTTP requests, and file transfer, the latest `@zeppos/zml` release (`0.0.50+`) requires `API_LEVEL >= 3.6`. For older `API_LEVEL` targets, use versioned plugin entry points—see the dedicated [`@zeppos/zml` Official Library](./zml.mdx) guide.
+:::
 
-- [ZML](https://github.com/zepp-health/zml)
-  - A mini development library for Zepp OS mini programs. Currently integrates network requests, communication and other functions
+### Community npm packages
+
+Here is a collection of useful npm packages from the community. Developers are welcome to contribute and recommend packages in the community.
+
 - [ZeppOS Visual Logger](https://github.com/silver-zepp/zeppos-visual-logger)
-  - On-Screen Logs on Your Device
+  - On-screen logs on your device
 - [AutoGUI](https://github.com/silver-zepp/zeppos-autogui)
-  - Rapid GUI Prototyping for Zepp OS
+  - Rapid GUI prototyping for Zepp OS
 - [easy-ble](https://github.com/silver-zepp/zeppos-easy-ble)
-  - Simple interaction with home Peripherals
+  - Simple interaction with Bluetooth peripherals
 
 ### How to develop npm packages for Zepp OS
 
-The npm package developed for Zepp OS can only use ES2015 syntax and Zepp OS JS API, and does not support environment APIs such as Node.js and browsers. After ensuring availability, it is necessary to add the `"zeppos": true` field in `package.json`, otherwise the zeus CLI tool will have a warning reminder during construction.
+npm packages developed for Zepp OS can only use ES2015 syntax and Zepp OS JS APIs; Node.js and browser environment APIs are not supported. After verifying compatibility, add `"zeppos": true` to `package.json`, otherwise Zeus CLI will emit a warning during build.
 
-Please refer to [npm official documentation](https://docs.npmjs.com/about-npm) for uploading npm packages.
+Please refer to [npm official documentation](https://docs.npmjs.com/about-npm) for publishing npm packages.

@@ -4,235 +4,252 @@ sidebar_label: Icons
 
 # Icons
 
-Icons are specific graphics that guide the user with information. Zepp OS provides various icon elements to suit applications in different scenarios. This specification lists the usage scenarios, icon composition, graphic modeling, icon size, resource output, and other rules to guide the use of icon elements.
+Zepp OS provides icon types for different scenarios. This section defines the usage scenarios, composition, styling, sizes, and asset export rules for icons.
 
 ## Design principles
 
-Zepp OS icons follow the "lightweight" and "friendly" design concepts. Use simple geometric configurations in modeling, simplify redundant details, ensure recognizability, and convey meanings clearly. Avoid straight edges and sharp corners in details, and use curves that are curvature continuous to convey natural beauty.
+Icons follow lightweight, friendly design principles. Use simple geometric forms, reduce irrelevant detail, and ensure they remain clear and recognizable at different sizes.
 
 ## Icon types
 
-- App icons
-- Common function icons
+- System app icons
+- Weather icons
+- General feature icons
 - Button icons
+- Sport icons
+- Third-party app icons
+- Emoji
 
-## App icons
+## System app icons
 
-An application icon should clearly and transparently convey its feature /brand/service information, and the design style should follow Zepp OS system application icons. Provide resources in multiple sizes based on the requirements of this specification to ensure that the icons are suitable for mobile devices, mobile application stores, and other scenarios.
+System app icons represent system features and typically serve as entry points into an app or feature.
 
-- The overall application icon is a perfect circle with a size of 248×248px, and a blank and transparent safe area should be reserved inside (4px on the top, bottom, left, and right).
+- Use a 124 × 124 px canvas for circular app icons. Leave a 2 px transparent margin on all sides.
 
-![Design](/img/design/app-icons_1.png)
+![Icons](/img/design/v6/30d42a2abb18.webp)
 
->① App icon content size
->
->② Transparent safe area
->
->③ App icon final size
+> ① App icon content size
+> 
+> ② Transparent safe area
+> 
+> ③ Final app icon size
 
-- The main graphic of an app list icon should not exceed the background image area.
+- An app icon consists of a main graphic and a backplate. Depending on visual expression needs, the backplate can serve as a color background or participate in the overall icon composition as a graphic element.
 
-![Design](/img/design/app-icons_2.png)
+![Icons](/img/design/v6/1d110defc2b8.webp)
 
->① The main graphic should not exceed the background image area.
+![Icons](/img/design/v6/dda8480b0e72.webp)
 
-- Avoid using a solid black background image, transparent areas, and transparency.
+> ① Backplate used as a color background
+> 
+> ② Backplate used as a graphic element in the overall composition
 
-![Design](/img/design/app-icons_3.png)
+**Design example:**
 
->① Do not use a solid black background image.
->
->② The background image should not contain transparent areas
->
->③ Do not use transparency
+![Icons](/img/design/v6/5fdb610f5de8.webp)
 
-- Do not use non-circular background images.
+> ① App icon content size
+> 
+> ② Transparent safe area
+> 
+> ③ Final app icon size
 
-![Design](/img/design/app-icons_4.png)
+**Usage example:**
 
->① Do not use non-circular background images.
+![Icons](/img/design/v6/025c65ab75ca.webp)
 
-- The icon resource should output an image in PNG format with a blank transparent safe area.
+> App icons in the app list.
 
-![Design](/img/design/app-icons_5.png)
+**Asset export:**
 
->① The background image should be surrounded by a blank and transparent safe area (2px on the top, bottom, left, and right).
->
->② The background image should be circular. Avoid using other shapes.
->
->③ The non-icon area should be kept blank and transparent.
+- Size reference table:
 
-- Design example
+<table><thead><tr><th><b>Device resolution</b></th><th><b>480 × 480 px</b></th><th><b>466 × 466 px</b></th><th><b>454 × 454 px</b></th><th><b>416 × 416 px</b></th><th><b>390 × 450 px</b></th></tr></thead><tbody><tr><td>Base design size</td><td colspan="5">124 × 124 px</td></tr><tr><td>Exported asset size</td><td colspan="5">124 × 124 px</td></tr><tr><td></td><td colspan="5">Note: Design icons on a 124 × 124 px canvas. You must leave a 2 px transparent margin on all sides. Export each icon at the sizes required for the target devices.</td></tr></tbody></table>
 
-![Design](/img/design/app-icons_6.png)
+- Format: PNG, with the surrounding blank areas transparent.
 
->① Icon content size is 240×240px
->
->② A 4px transparent safety zone around all four sides
->
->③ The final size of the application icon should be 248×248px
+## Weather icons
+Use familiar weather symbols for current conditions and forecasts. Weather icons come in large, regular, and small sizes. Minimize overlap in regular and small icons so they remain legible on the watch.
 
-- Actual use examples
+**Design example:**
 
-![Design](/img/design/app-icons_7.png)
+![Icons](/img/design/v6/e146b4b946e1.webp)
 
->① The application icon for "NetEase Music" in the enhanced grid view.
->
->② The application icon of "NetEase Music" in the list view.
+![Icons](/img/design/v6/3f6fce4a4c9b.webp)
 
-**Icon resource output**
+![Icons](/img/design/v6/0028ee5558fe.webp)
 
-- Size comparison:
+> ① Weather icon (large)
+> 
+> ② Weather icon (regular)
+> 
+> ③ Weather icon (small)
 
-<table>
-    <tr>
-        <th>Device resolution</th>
-        <th>480×480px</th>
-    </tr>
-    <tr>
-        <td>App icons</td>
-        <td>248×248px（The inside of the icon should contain a blank transparent safe area, 4px on the top, bottom, left, and right）</td>
-    </tr>
-    <tr>
-        <td>Store icons</td>
-        <td>240×240px</td>
-    </tr>
-</table>
+**Usage example:**
 
-- Format: a PNG image surrounded by a blank and transparent area.
+![Icons](/img/design/v6/0f0c34d6169a.webp)
 
-## Common function icons
+> ① Weather icon (large)
+> 
+> ② Weather icon (regular)
 
-Function icons are mainly used to communicate system or feature information and indicate status information. Common function icons support regular size, medium size, and ultra-small size.
+**Icon asset export:**
 
-**Usage examples:**
+- Size reference table:
 
-![Design](/img/design/general-feature-icons_1.png)
+<table><thead><tr><th><b>Device resolution</b></th><th><b>480 × 480 px</b></th><th><b>466 × 466 px</b></th><th><b>454 × 454 px</b></th><th><b>416 × 416 px</b></th><th><b>390 × 450 px</b></th></tr></thead><tbody><tr><td>Large</td><td>112 × 112 px</td><td>109 × 109 px</td><td>106 × 106 px</td><td>98 × 98 px</td><td>-</td></tr><tr><td>Regular</td><td>64 × 64 px</td><td>63 × 63 px</td><td>61 × 61 px</td><td>56 × 56 px</td><td>64 × 64 px</td></tr><tr><td>Small</td><td>-</td><td>-</td><td>-</td><td>-</td><td>52 × 52 px</td></tr><tr><td></td><td colspan="5">Note: Icons must include blank transparent safe area (2 px on each side).</td></tr></tbody></table>
 
-![Design](/img/design/general-feature-icons_2.png)
+- Format: PNG, with the surrounding blank areas transparent.
 
->① Settings page: List icon (regular size)
->
->② Temperature page: Thermometer icon (regular size)
+## General feature icons
 
-![Design](/img/design/53131af143a11a917a844fa935337c51.png)
+General feature icons convey features, states, or supporting information, and come in regular, medium, and extra-small sizes.
 
-![Design](/img/design/392f3fd895dd550a899ec76fb763a0d9.png)
+**Usage example:**
 
->① Sun and moon page: Moonrise/sunset time icons (medium size)
->
->② Pre-workout page: Heart rate icon (medium size)
+![Icons](/img/design/v6/aa0df5f233c2.webp)
 
-![Design](/img/design/general-feature-icons_3.png)
+![Icons](/img/design/v6/7222cdeeaf58.webp)
 
->① Call record card: Outgoing call icon (ultra-small size)
->
->② Event reminder card: location icon (ultra-small size)
+> ① Settings page: list icon (regular)
+> 
+> ② Temperature page: thermometer icon (regular)
 
-**Icon resource output:**
+![Icons](/img/design/v6/8c3a7f97c081.webp)
 
-- Size comparison:
+> ① Sun and Moon page: sunrise/sunset time icon (medium)
+> 
+> ② Training effect page: heart rate icon (medium)
 
-<table>
-    <tr>
-        <th>Device resolution</th>
-        <th>480×480px</th>
-    </tr>
-    <tr>
-        <td>Regular size</td>
-        <td>64×64px</td>
-    </tr>
-    <tr>
-        <td>Medium size</td>
-        <td>52×52px</td>
-    </tr>
-    <tr>
-        <td>Ultra-small size</td>
-        <td>32×32px</td>
-    </tr>
-    <tr>
-        <td colspan="5">Note: The icon needs to contain a blank and transparent safe area (2px on the top, bottom, left, and right).</td>
-    </tr>
-</table>
+**Icon asset export:**
 
-- Format: a PNG image surrounded by a blank and transparent area.
+- Size reference table:
+
+<table><thead><tr><th><b>Device resolution</b></th><th><b>480 × 480 px</b></th><th><b>466 × 466 px</b></th><th><b>454 × 454 px</b></th><th><b>416 × 416 px</b></th><th><b>390 × 450 px</b></th></tr></thead><tbody><tr><td>Regular</td><td>64 × 64 px</td><td>63 × 63 px</td><td>61 × 61 px</td><td>56 × 56 px</td><td>64 × 64 px</td></tr><tr><td>Medium</td><td>52 × 52 px</td><td>51 × 51 px</td><td>50 × 50 px</td><td>46 × 46 px</td><td>52 × 52 px</td></tr><tr><td>Extra-small</td><td>32 × 32 px</td><td>32 × 32 px</td><td>31 × 31 px</td><td>28 × 28 px</td><td>32 × 32 px</td></tr><tr><td></td><td colspan="5">Note: Icons must include blank transparent safe area (2 px on each side).</td></tr></tbody></table>
+
+- Format: PNG, with the surrounding blank areas transparent.
 
 ## Button icons
+Button icons represent the actions triggered by buttons, and come in regular, medium, small, and extra-small sizes.
 
-Button icons are used to represent actions and guidance for a specific operation button. Button icons support regular size, medium size, small size, and ultra-small size.
+**Usage example:**
 
-**Usage examples:**
+![Icons](/img/design/v6/d5f92058aeeb.webp)
 
-![Design](/img/design/button-icons_1.png)
+> ① Refresh button icon (regular)
+> 
+> ② Confirm button icon (medium)
 
->① Refresh button icon (regular size)
->
->② Confirm button icon (regular size)
->
->③ Backspace button icon (regular size)
+![Icons](/img/design/v6/d737a32a22f0.webp)
 
-![Design](/img/design/button-icons_2.png)
+> ① Add button icon on the right of a list (medium)
+> 
+> ② Download button (medium)
 
->① Delete button icon (regular size)
->
->② Hang Up button icon (regular size)
+![Icons](/img/design/v6/0a763667bbdc.webp)
 
-![Design](/img/design/button-icons_3.png)
+> Watch face edit button icon (small)
 
->① Add button icon on the right side of a list (medium size)
->
->② Download button (medium size)
+![Icons](/img/design/v6/d44a97d9c793.webp)
 
-![Design](/img/design/button-icons_4.png)
+> ① Explanation button icon after text information (extra-small)
 
->① Refresh button icon (regular size)
->
->② Confirm button icon (regular size)
->
->③ Backspace button icon (regular size)
+**Icon asset export:**
 
-![Design](/img/design/button-icons_5.png)
+- Size reference table:
 
-![Design](/img/design/button-icons_6.png)
+<table><thead><tr><th><b>Device resolution</b></th><th><b>480 × 480 px</b></th><th><b>466 × 466 px</b></th><th><b>454 × 454 px</b></th><th><b>416 × 416 px</b></th><th><b>390 × 450 px</b></th></tr></thead><tbody><tr><td>Regular</td><td>64 × 64 px</td><td>63 × 63 px</td><td>61 × 61 px</td><td>56 × 56 px</td><td>64 × 64 px</td></tr><tr><td>Medium</td><td>52 × 52 px</td><td>51 × 51 px</td><td>50 × 50 px</td><td>46 × 46 px</td><td>52 × 52 px</td></tr><tr><td>Small</td><td>40 × 40 px</td><td>39 × 39 px</td><td>38 × 38 px</td><td>35 × 35 px</td><td>40 × 40 px</td></tr><tr><td>Extra-small</td><td>32 × 32 px</td><td>32 × 32 px</td><td>31 × 31 px</td><td>28 × 28 px</td><td>32 × 32 px</td></tr><tr><td></td><td colspan="5">Note: Icon sizes must include blank transparent safe area (2 px on each side).</td></tr></tbody></table>
 
->① Watch face edit button icon (small size)
->
->② Explanation button icon at the bottom of a page (small size)
+- Format: PNG, with the surrounding blank areas transparent.
 
-![Design](/img/design/button-icons_7.png)
+## Sport icons
+Sport icons represent different sports. Use large icons for workout start buttons, medium icons in the workout list, and regular icons in the workout record list.
 
-![Design](/img/design/button-icons_8.png)
+![Icons](/img/design/v6/718a820eba29.webp)
 
->① Explanation button icon for after text information (ultra-small size)
+> ① Large
+> 
+> ② Medium
+> 
+> ③ Regular
 
-**Icon resource output:**
+**Usage example:**
 
-- Size comparison:
+![Icons](/img/design/v6/cb492b328b56.webp)
 
-<table>
-    <tr>
-        <th>Device resolution</th>
-        <th>480×480px</th>
-    </tr>
-    <tr>
-        <td>Regular size</td>
-        <td>64×64px</td>
-    </tr>
-    <tr>
-        <td>Medium size</td>
-        <td>52×52px</td>
-    </tr>
-     <tr>
-        <td>Small size</td>
-        <td>40×40px</td>
-    </tr>
-    <tr>
-        <td>Ultra-small size</td>
-        <td>32×32px</td>
-    </tr>
-    <tr>
-        <td colspan="5">Note: The icon size needs to contain a blank and transparent safe area (2px on the top, bottom, left, and right).</td>
-    </tr>
-</table>
+> ① Pre-workout page: large sport icon on the start button
+> 
+> ② Workout list: medium sport icons to the left of each item
+> 
+> ③ Workout record list page: regular sport icon on the left of list items
 
-- Format: a PNG image surrounded by a blank and transparent area.
+**Icon asset export:**
+
+- Size reference table:
+
+| Device resolution | 480 × 480 px | 466 × 466 px | 454 × 454 px | 416 × 416 px | 390 × 450 px |
+| --- | --- | --- | --- | --- | --- |
+| Large | 160 × 160 px | 156 × 156 px | 152 × 152 px | 139 × 139 px | 160 × 160 px |
+| Medium | 124 × 124 px | 120 × 120 px | 117 × 117 px | 107 × 107 px | 124 × 124 px |
+| Regular | 64 × 64 px | 63 × 63 px | 61 × 61 px | 56 × 56 px | 64 × 64 px |
+
+Note:
+
+1. Icon sizes must include blank transparent safe area (2 px on each side).
+2. Export icons in solid white (`#FFFFFF`) and apply each sport’s color in code. See [Color — Sport icon colors](./color.md#sport-icon-colors).
+
+- Format: PNG, with the surrounding blank areas transparent.
+
+## Third-party app icons {#app-icons}
+Third-party app icons should clearly convey the app's feature, brand, or service information, use a visual language consistent with Zepp OS system app icons, and provide size assets for both device and phone app stores as specified.
+
+Third-party app icons are full circles with blank transparent safe area reserved inside (2 px on each side), and the main graphic must not extend beyond the backplate area.
+
+![Icons](/img/design/v6/9878ddd58c03.webp)
+
+> ① The main content should not extend beyond the backplate area
+
+Icons should avoid pure-black backplates and should not contain transparent areas or opacity.
+
+![Icons](/img/design/v6/dd9c0f297a5c.webp)
+
+> ① Do not use a pure-black backplate
+> 
+> ② Do not include transparent areas in the backplate
+> 
+> ③ Do not include opacity
+
+Icon assets should be exported as PNG images that include blank transparent safe area.
+
+![Icons](/img/design/v6/9738bf070d8f.webp)
+
+> ① Add 2 px of blank transparent safe area around the backplate
+> 
+> ② The backplate should be circular; avoid other shapes
+> 
+> ③ Non-icon areas should remain blank and transparent
+
+**Icon asset export:**
+
+- **Size reference table:**
+
+<table><thead><tr><th><b>Device resolution</b></th><th><b>480 × 480 px</b></th><th><b>466 × 466 px</b></th><th><b>454 × 454 px</b></th><th><b>416 × 416 px</b></th><th><b>390 × 450 px</b></th></tr></thead><tbody><tr><td>Base design size</td><td colspan="5">124 × 124 px</td></tr><tr><td>App icon</td><td>248 × 248 px</td><td>248 × 248 px</td><td>248 × 248 px</td><td>124 × 124 px</td><td>248 × 248 px</td></tr><tr><td>App store icon</td><td>240 × 240 px</td><td>240 × 240 px</td><td>240 × 240 px</td><td>240 × 240 px</td><td>240 × 240 px</td></tr><tr><td></td><td colspan="5">Note:<ol><li>Design icons on a 124 × 124 px canvas. You must leave a 2 px transparent margin on all sides. Export each icon at the sizes required for the target devices.</li><li>Provide both device icons and large icons for display in app stores.</li></ol></td></tr></tbody></table>
+
+- **Format: PNG, with the surrounding blank areas transparent.**
+
+## Emoji
+Emoji complement text by conveying emotion, tone, or meaning. Zepp OS uses Google’s [Noto Emoji](https://github.com/googlefonts/noto-emoji). Check the license terms before using these assets.
+
+**Usage example:**
+
+![Icons](/img/design/v6/3fb519f01762.webp)
+
+> ① Emoji picker interface
+
+**Icon asset export:**
+
+- **Size reference table:**
+
+<table><thead><tr><th><b>Device resolution</b></th><th><b>480 × 480 px</b></th><th><b>466 × 466 px</b></th><th><b>454 × 454 px</b></th><th><b>416 × 416 px</b></th><th><b>390 × 450 px</b></th></tr></thead><tbody><tr><td>Emoji</td><td>64 × 64 px</td><td>63 × 63 px</td><td>61 × 61 px</td><td>56 × 56 px</td><td>64 × 64 px</td></tr><tr><td></td><td colspan="5"><b>Note: Icon sizes must include blank transparent safe area (2 px on each side).</b></td></tr></tbody></table>
+
+- **Format: PNG, with the surrounding blank areas transparent.**

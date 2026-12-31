@@ -64,11 +64,14 @@ assets
 For example, you need to access `raw/data.txt`.
 
 ```js title="page.js"
-Page({
-  build() {
-    const fileId = hmFS.open_asset('raw/data.txt', hmFS.O_RDONLY)
-  }
+import { openAssetsSync, closeSync, O_RDONLY } from '@zos/fs'
+
+const fd = openAssetsSync({
+  path: 'raw/data.txt',
+  flag: O_RDONLY
 })
+
+closeSync({ fd })
 ```
 
 :::tip
@@ -93,7 +96,11 @@ data
     └── world.png
 ```
 
-| Resource Directory | Prefix      | Readonly | Example                     |
-| ------------------ | ----------- | -------- | --------------------------- |
-| `/assets`          | `assets://` | YES       | `assets://images/hello.png` |
-| `/data`            | `data://`   | NO       | `data://download/world.png` |
+| Resource Directory | Prefix | Readonly | Example |
+| --- | --- | --- | --- |
+| `/assets` | `assets://` | YES | `assets://image/hello.png` |
+| `/data` | `data://` | NO | `data://download/world.png` |
+
+:::tip
+For `configVersion: "v3"` projects (`API_LEVEL 3.0+`), place screen-type resources under `assets/common.r/`, `assets/common.s/`, or `assets/common.b/` (and shared raw assets under `assets/raw/`) instead of legacy per-model directories.
+:::

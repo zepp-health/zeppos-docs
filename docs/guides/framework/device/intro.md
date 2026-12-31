@@ -18,12 +18,12 @@ SecondaryWidget and Shortcut Cards refer to [Register SecondaryWidget and Shortc
 ## Zepp OS Open Capabilities
 
 :::caution
-Mini Program developed using the Zepp OS 2.0 API will not run on devices with Zepp OS version 1.0.
+Mini Programs developed with modular `@zos/*` APIs (`API_LEVEL 2.0+`) will not run on `API_LEVEL 1.0` devices.
 
-To develop a Mini Program for Zepp OS version 1.0 devices, please switch to v1.0 by clicking the version switch button in the upper right corner of the document.
+To develop a Mini Program for `API_LEVEL 1.0` devices, click the version switcher in the top-left corner of the documentation site and switch to `1.0`.
 
-- To check the Zepp OS version on your device, please refer to [List of Devices with Zepp OS](../../../reference/related-resources/device-list.mdx)
-- Please refer to [API_LEVEL (Compatibility)](../device/compatibility.md) for more information about compatibility
+- To check the `API_LEVEL` of each device, please refer to [List of Devices with Zepp OS](../../../reference/related-resources/device-list.mdx)
+- Please refer to [API_LEVEL Compatibility](../device/compatibility.md) for more information about compatibility
 :::
 
 The Zepp OS 2.0 API provides a more granular view of the system's open capabilities, breaking down the API into more than a dozen modules.

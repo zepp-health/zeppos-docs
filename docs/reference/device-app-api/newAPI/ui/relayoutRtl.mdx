@@ -8,11 +8,10 @@ sidebar_label: relayoutRtl
 Apply RTL layout to the widget based on the current system language.
 
 :::note
-After calling this method, the current system language will be queried. If it is an RTL language, RTL layout adjustments will be made to all widgets on the current calling page. If there are widgets on the current page that do not need to be flipped, you need to organize the calling timing of `relayoutRtl()` and widget creation
-
+After calling this method, the current system language is checked. If it is an RTL language, RTL layout adjustments are applied to all widgets on the current page. If certain widgets should not be flipped, order widget creation appropriately relative to `relayoutRtl()`.
 :::
 
-Design specification reference [Design Specifications - Internationalization - Interface layouts](../../../../designs/internationalization/interface-layouts.md)
+Design specification: [Design Specifications - Internationalization - Interface layouts](../../../../designs/internationalization/interface-layouts.md)
 
 ## Type
 
@@ -26,7 +25,7 @@ Design specification reference [Design Specifications - Internationalization - I
 | ------------------------------- | --------- |
 | Call result, `true` succeeds, `false` fails | `boolean` |
 
-## 代码示例
+## Code example
 
 ```js
 import { relayoutRtl } from '@zos/ui'

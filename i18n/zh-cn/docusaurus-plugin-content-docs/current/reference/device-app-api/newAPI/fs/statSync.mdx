@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地获取小程序 `/data` 目录下的文件信息。
+同步地获取小程序文件或目录信息。默认操作 `/data` 目录（可读写，对应 `data://`）；查询 `/assets` 打包只读资源请使用 `statAssetsSync`。自 API_LEVEL 5.2 起支持逻辑路径前缀 `private://` 与 `protected://`（文件无加密且随应用卸载删除）。
 
 ## 类型
 
@@ -26,9 +26,12 @@ function statSync(option: Option): Result
 
 ### FSStat
 
-| 属性 | 类型                | 说明                   | API_LEVEL |
-| ---- | ------------------- | ---------------------- | --------- |
-| size | <code>number</code> | 文件大小（单位为字节） | 2.0       |
+| 属性    | 类型                 | 说明                   | API_LEVEL |
+| ------- | -------------------- | ---------------------- | --------- |
+| size    | <code>number</code>  | 文件大小（单位为字节） | 2.0       |
+| mtimeMs | <code>number</code>  | 最后修改时间戳（毫秒） | 2.0       |
+| isDir   | <code>boolean</code> | 是否为目录             | 2.0       |
+| isFile  | <code>boolean</code> | 是否为普通文件         | 2.0       |
 
 ## 代码示例
 
@@ -40,7 +43,7 @@ const result = statSync({
 })
 
 if (result) {
-  const { size } = result
-  console.log(size)
+  const { size, mtimeMs, isDir, isFile } = result
+  console.log(size, mtimeMs, isDir, isFile)
 }
 ```

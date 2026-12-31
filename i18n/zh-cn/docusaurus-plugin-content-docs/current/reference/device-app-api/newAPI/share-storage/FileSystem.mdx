@@ -60,40 +60,47 @@ readSync(options: {
 读取完整文件内容；指定 encoding 时返回字符串，否则返回 ArrayBuffer
 
 ```ts
-readFileSync(options: {
-      path: string
-      options?: { encoding?: string }
-    }): string | ArrayBuffer
+readFileSync(options: { path: string; options?: { encoding?: string } }): string | ArrayBuffer
 ```
 
 ## 代码示例
 
 ```js
-// ==================== Application A (data provider) ====================
+// Application A (data provider)
 import { writeFileSync } from '@zos/fs'
 
-const path = 'shared.json'
+const filePath = 'shared.json'
 writeFileSync({
-  path,
+  path: filePath,
   data: JSON.stringify({ theme: 'dark' }),
   options: { encoding: 'utf8' },
 })
+```
 
-// ==================== Application B (data consumer) ====================
+```js
+// Application B (data consumer): use application A's appId
 import { FileSystem } from '@zos/share-storage'
 
-const fs = new FileSystem(100001) // 100001 is application A's appId
-const stat = fs.statSync({ path })
+const filePath = 'shared.json'
+const fs = new FileSystem(100001)
+const stat = fs.statSync({ path: filePath })
 
 if (stat && stat.isFile) {
-  const fd = fs.openSync({ path })
-  const buffer = new ArrayBuffer(stat.size)
-  fs.readSync({ fd, buffer })
-  fs.closeSync(fd)
+  const fd = fs.openSync({ path: filePath })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      fs.readSync({ fd, buffer })
+      console.log('bytes read:', buffer.byteLength)
+    } finally {
+      fs.closeSync(fd)
+    }
+  }
 }
 
 const content = fs.readFileSync({
-  path,
+  path: filePath,
   options: { encoding: 'utf8' },
 })
+console.log(content)
 ```

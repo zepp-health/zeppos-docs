@@ -11,39 +11,39 @@ EventBus is a utility class that provides event publishing/subscribing, an imple
 
 ### on
 
-Adds the listener function to the end of the listeners array for the event named eventName
+Adds the listener function to the end of the listeners array for the event named `eventName`
 
 ```ts
-on(eventName: string, listener: (...args: any[]) => void): void
+on(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### off
 
-Removes the specified listener from the listener array for the event named eventName
+Removes the specified listener from the listener array for the event named `eventName`
 
 ```ts
-off(eventName: string, listener: (...args: any[]) => void): void
+off(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### emit
 
-Triggers the listener functions for the event named eventName
+Triggers the listener functions for the event named `eventName`
 
 ```ts
-emit(eventName: string, ...args: any[]): void
+emit(eventName: string, ...args: unknown[]): void
 ```
 
 ### once
 
-Adds a one-time listener function for the event named eventName
+Adds a one-time listener function for the event named `eventName`
 
 ```ts
-once(eventName: string, listener: (...args: any[]) => void): void
+once(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### clear
 
-Removes all listeners, or those of the specified eventName
+Removes all registered event listeners
 
 ```ts
 clear(): void

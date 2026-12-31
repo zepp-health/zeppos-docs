@@ -3,47 +3,57 @@ title: Messaging API
 sidebar_label: Messaging API
 ---
 
-伴生服务通过 `Messaging API` 模块使用 Zepp 蓝牙通信的能力，与设备应用进行通信。
+伴生服务（`app-side`）通过 `messaging.peerSocket` 与设备应用进行 BLE 通信。
 
-> 目前只支持二进制数据，需要开发者自行转换数据结构
+> 该底层接口仅支持传输二进制数据（`ArrayBuffer` / 类型化数组），开发者需要自行完成分帧与序列化。
 
-:::tip
-蓝牙通信完整示例请参考 [蓝牙通信](../../guides/best-practice/bluetooth-communication.mdx)
+:::tip `API_LEVEL 3.6+` 推荐方案
+新建 `API_LEVEL 3.6+`（以及绝大多数 `3.0+`）项目推荐直接使用官方 [`@zeppos/zml`](https://github.com/zepp-health/zml)（`BaseApp` + `BasePage` + `BaseSideService`），而非直调 `messaging.peerSocket` 或拷贝旧版 `MessageBuilder` / `device-polyfill`。详见 [ToDoList](../../samples/app/toDoList.md)、[FetchAPI](../../samples/app/fetchAPI.md) 与 [蓝牙通信](../../guides/best-practice/bluetooth-communication.mdx)。
 :::
 
 ## addListener
 
-对消息进行监听
+监听来自设备端的二进制消息（并在 `onDestroy()` 中移除监听）。
 
 ### 代码示例
 
 ```js
-messaging.peerSocket.addListener('message', (payload) => {
-  // 此处的 Buffer 做了 polyfill
-  const message = JSON.parse(Buffer.from(payload).toString('utf-8'))
-
-  if (message.type === 'command') {
-    switch (message.name) {
-      case GET_NOTE_LIST:
-        const notes = settings.settingsStorage.getItem('notes')
-        const noteBuffer = Buffer.from(notes)
-        messaging.peerSocket.send(noteBuffer.buffer)
-        break
-    }
+function onMessage(payload) {
+  let message
+  try {
+    message = JSON.parse(Buffer.from(payload).toString('utf-8'))
+  } catch (err) {
+    console.log('invalid payload', err)
+    return
   }
+
+  if (message.type === 'command' && message.name === 'GET_NOTE_LIST') {
+    const rawNotes = settings.settingsStorage.getItem('notes') || '[]'
+    const noteBuffer = Buffer.from(rawNotes, 'utf-8')
+    messaging.peerSocket.send(noteBuffer.buffer)
+  }
+}
+
+AppSideService({
+  onInit() {
+    messaging.peerSocket.addListener('message', onMessage)
+  },
+  onDestroy() {
+    messaging.peerSocket.removeListener('message', onMessage)
+  },
 })
 ```
 
 ## send
 
-建立连接之后，发送消息
+连接建立后，将非空数据序列化为 `ArrayBuffer` 并发送给设备应用。
 
 ### 代码示例
 
 ```js
-if (key === 'notes') {
-  const notes = settings.settingsStorage.getItem('notes')
-  const noteBuffer = Buffer.from(notes)
+function sendNotesUpdate() {
+  const rawNotes = settings.settingsStorage.getItem('notes') || '[]'
+  const noteBuffer = Buffer.from(rawNotes, 'utf-8')
   messaging.peerSocket.send(noteBuffer.buffer)
 }
 ```

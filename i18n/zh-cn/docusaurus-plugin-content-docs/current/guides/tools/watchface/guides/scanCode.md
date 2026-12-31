@@ -5,7 +5,7 @@ sidebar_label: 扫码安装
 
 # 扫码安装
 
-### 生成二维码
+## 生成二维码
 
 首先我们在表盘工具中选择一个制作好的表盘，点击右上角“安装”按钮
 
@@ -15,7 +15,7 @@ sidebar_label: 扫码安装
 
 ![installPcQr.png](/img/zh-cn/docs/watchface/lesson/install_pc_qr.png)
 
-### 进行安装
+## 进行安装
 
 1. 打开 Zepp App，前往“我的”
 
@@ -29,7 +29,7 @@ sidebar_label: 扫码安装
 ![installAppDone.png](/img/zh-cn/docs/watchface/lesson/install_app_done.png)
 
 
-### 注意事项
+## 注意事项
 
 1. 当前制作的表盘需要支持 Zepp App 内绑定的设备
 

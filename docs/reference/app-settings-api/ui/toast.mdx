@@ -1,21 +1,53 @@
 ---
-title: Toast 
-sidebar_label: Toast 
+title: Toast
+sidebar_label: Toast
 ---
 
 ## Type
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-|    Name    |                       Description                           | Required |    Type    | Default |
-| ---------- | ----------------------------------------------------------- |   ----   | ---------- | -------- |
-|  duration  |               Duration of the popup prompt                  |    NO    |   number   | `2000` |
-| horizontal |              Horizontal position of the Toast               |    NO    |  `string`  | `center` |
-|   message  |                 The message to display                      |    NO    |  `string`  | - |
-|   vertical |               The vertical position of the Toast            |    NO    |  `string`  | `top` |
-|   visible  |               If true, the Toast is visible                 |    NO    |  `boolean` | - |
-|   onClose  | Triggers a callback when the component requests to be closed |   NO    | `function` | - |
+| Name       | Description                                                 | Required | Type       | Default  |
+| ---------- | ----------------------------------------------------------- | -------- | ---------- | -------- |
+| duration   | Duration of the popup prompt (ms)                           | NO       | `number`   | `2000`   |
+| horizontal | Horizontal position (`'left'`, `'center'`, `'right'`)       | NO       | `string`   | `center` |
+| message    | The message to display                                      | NO       | `string`   | -        |
+| vertical   | Vertical position (`'top'`, `'bottom'`)                     | NO       | `string`   | `top`    |
+| visible    | If `true`, the Toast is visible                             | NO       | `boolean`  | -        |
+| onClose    | Triggers a callback when the component requests to be closed | NO       | `function` | -        |
+
+:::info
+`Toast` does not accept a `style` prop. Control placement with `vertical` (`'top'` \| `'bottom'`) and `horizontal` (`'left'` \| `'center'` \| `'right'`).
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build(props) {
+    const showSaved = props.settingsStorage.getItem('toastVisible') === 'true'
+    return Section({ title: 'Feedback' }, [
+      Button({
+        label: 'Save Settings',
+        onClick: () => {
+          props.settingsStorage.setItem('toastVisible', 'true')
+        },
+      }),
+      Toast({
+        message: 'Saved',
+        visible: showSaved,
+        duration: 2000,
+        vertical: 'top',
+        horizontal: 'center',
+        onClose: () => {
+          props.settingsStorage.setItem('toastVisible', 'false')
+        },
+      }),
+    ])
+  },
+})
+```

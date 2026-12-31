@@ -5,7 +5,7 @@ sidebar_label: Screen adaptation Specification
 
 ## Introduction
 
-In Zepp OS v3, we introduced a new screen adaptation scheme that abstracts screen features into square, round and band screens.
+Starting from API_LEVEL 3.0, Zepp OS provides a screen adaptation scheme that abstracts screen features into square, round and band screens.
 
 By coding according to the screen adaptation specification and maintaining a resource file for each screen type, the code can run on all devices with the same type of screen without having to be adapted individually for a particular device.
 
@@ -20,6 +20,10 @@ We recommend that developers refer to benchmark sizes for UI design on different
 1. Round screen design benchmark: 480 x 480 px
 2. Square screen design benchmark: 390 x 450 px
 3. Band screen design benchmark: 194 x 368 px
+
+:::tip Design Specifications (Zepp OS 6.0)
+For screen margins, safe areas, page structures, and status bars across round and rectangular screens, see [Interface Framework](../../../designs/structure/interface-framework.md), [Page Types](../../../designs/structure/page-types.md), and [Status Bars](../../../designs/elements/status-bars.md).
+:::
 
 ## Screen Adaptation Specification
 
@@ -66,7 +70,7 @@ An example:
 | s          | Square screen        |
 | b          | Band screen |
 
-The full name `sr` stands for Screen Resolution in the format `w<width>`, where width stands for the width of the screen, e.g. `w480`.
+`sr` stands for Screen Resolution in the format `w<width>`, where `width` is the screen width in pixels (e.g. `w480`).
 
 Back to the case, this configuration means that the Mini Program is adapted for 4 screen characteristics: round screen, square screen, band screen, and square screen devices with a screen width of 320px.
 
@@ -169,7 +173,7 @@ import { layout } from 'zosLoader:./[name].[pf].layout.js'
 
 This statement is used to build the Mini Program to automatically import the layout file based on the screen characteristics of the model.
 
-For example, if the Mini Program is built on a square screen device, this statement will be parsed as `import { layout } from 'index.s.layout.js'`. This eliminates the need for the developer to determine the shape and size of the screen and simply organizes the files according to the convention and uses `zosLoader:`.
+For example, if the Mini Program is built on a square screen device, this statement will be parsed as `import { layout } from 'index.s.layout.js'`. This eliminates the need for the developer to determine the shape and size of the screen and organizes the files according to the convention and uses `zosLoader:`.
 
 :::tip
 The layout file directory corresponding to the page file is the same as the directory where the page file is stored.

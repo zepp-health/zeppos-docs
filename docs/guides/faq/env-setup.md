@@ -2,10 +2,8 @@
 
 ## Failed to install zeus-cli in Chinese mainland
 
-Due to network access restrictions in the Chinese mainland, there may be installation failures when executing `npm i @zeppos/zeus-cli -g`. Try the following command to install.
+Make sure you have Node.js >= 18.0.0 (LTS) installed (`node -v`). Due to network access restrictions in the Chinese mainland, if `npm i @zeppos/zeus-cli -g` fails, try installing with the npmmirror registry:
 
 ```sh
-npm config set sharp_binary_host "https://npmmirror.com/mirrors/sharp"
-npm config set sharp_libvips_binary_host "https://npmmirror.com/mirrors/sharp-libvips"
-npm i @zeppos/zeus-cli -g --registry "https://registry.npmmirror.com"
+npm i @zeppos/zeus-cli -g --registry=https://registry.npmmirror.com
 ```

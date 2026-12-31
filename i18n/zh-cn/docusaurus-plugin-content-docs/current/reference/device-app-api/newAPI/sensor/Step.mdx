@@ -50,15 +50,29 @@ offChange(callback: () => void): void
 ```js
 import { Step } from '@zos/sensor'
 
-const step = new Step()
-const current = step.getCurrent()
-const target = step.getTarget()
-const callback = () => {
-  console.log(step.getCurrent())
-}
+Page({
+  state: {
+    step: null,
+    onStepChange: null,
+  },
+  onInit() {
+    const step = new Step()
+    const current = step.getCurrent()
+    const target = step.getTarget()
+    console.log('steps:', current, '/', target)
 
-step.onChange(callback)
-
-// When not needed for use
-step.offChange(callback)
+    const onStepChange = () => {
+      console.log('updated steps:', step.getCurrent())
+    }
+    this.state.step = step
+    this.state.onStepChange = onStepChange
+    step.onChange(onStepChange)
+  },
+  onDestroy() {
+    if (this.state.step && this.state.onStepChange) {
+      this.state.step.offChange(this.state.onStepChange)
+      this.state.onStepChange = null
+    }
+  },
+})
 ```

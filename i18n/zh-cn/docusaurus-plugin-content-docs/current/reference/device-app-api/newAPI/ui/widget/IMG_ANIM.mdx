@@ -30,6 +30,7 @@ const imgAnim = createWidget(widget.IMG_ANIM, Param)
 | anim_ext           | 图片扩展名                                                                                       | 是       | `string`   |
 | anim_fps           | 动画帧数                                                                                         | 是       | `number`   |
 | repeat_count       | 动画重复次数，可设置 `0`：无限重复、`1`: 单次重复                                                | 是       | `number`   |
+| anim_repeat        | 是否重复播放；当 `repeat_count` 为 `0` 时该值为 `true`                                           | 否       | `boolean`  |
 | anim_size          | 图片数量                                                                                         | 是       | `number`   |
 | anim_status        | 动画状态，参考 `anim_status`                                                                     | 是       | `number`   |
 | anim_complete_call | 动画完成回调，动画执行成功后会回调此函数 `repeat_count` 为 `0` 时无效 参数 `anim` 创建动画的实例 | 否       | `function` |
@@ -86,7 +87,7 @@ const imgAnim = createWidget(widget.IMG_ANIM, Param)
 // 资源存放目录
 .
 └── assets
-        └── gtr-3
+        └── <target>
                 └── anim
                         ├── animation_0.png
                         ├── animation_1.png

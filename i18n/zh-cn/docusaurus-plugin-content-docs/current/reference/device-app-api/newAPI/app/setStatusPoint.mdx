@@ -1,0 +1,47 @@
+# setStatusPoint
+
+> API_LEVEL `5.2` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
+
+设置或更新当前应用在表盘顶部和状态中心展示的状态点，用于提示正在运行的后台长服务并提供快捷回跳入口。
+
+![表盘状态点与状态中心示意图](/img/zh-cn/docs/reference/device-app-api/newAPI/app/set-status-point.png)
+
+- **生效前提**：可在页面、App 或 AppService 中调用，但当前应用须有正在启动或运行的长服务；建议在服务 `onInit` 中首次配置（启动期间仅缓存，启动成功后自动激活）。
+- **增量更新**：每次长服务运行期最多维护一个状态点，后续调用省略的字段保持不变。
+- **自动清理**：服务停止、启动失败、应用运行时销毁或卸载时自动清除。
+
+## 类型
+
+```ts
+function setStatusPoint(option: Option): Result
+```
+
+## 参数
+
+### Option
+
+| 属性   | 类型                          | 必填 | 默认值 | 说明                                                                                                                                                                                                                                                                                                | API_LEVEL |
+| ------ | ----------------------------- | ---- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| type   | <code>string</code>           | 否   | -      | 状态点业务类型。支持 `general`（通用后台任务，默认类型）、`stopwatch`（正计时）、`countdown`（倒计时）、`playback`（后台媒体播放）、`workout`（运动过程）、`capture`（音视频或相机录制）；首次省略时默认 `general`，未知非空名称也回退 `general`。可在隐藏状态下修改，或与 `enable: false` 同次修改 | 5.2       |
+| icon   | <code>string</code>           | 否   | -      | 自定义图标的应用 assets 相对路径。首次省略时使用应用图标；后续省略时保持当前图标，传空字符串恢复应用图标。显示时由系统自动缩放，建议提供圆形图标                                                                                                                                                    | 5.2       |
+| file   | <code>string&#124;null</code> | 否   | -      | 点击状态点后进入的页面。首次省略、传 `null` 或空字符串时启动应用默认首页；后续省略时保持当前页面，传 `null` 或空字符串恢复默认首页。拉起页面时附带 `launch_mode=status_point`，可用于识别启动场景                                                                                                   | 5.2       |
+| enable | <code>boolean</code>          | 否   | -      | 是否显示状态点。仅当字段明确传入时才更新可见性；首次未传时默认为 `true`                                                                                                                                                                                                                             | 5.2       |
+| status | <code>string&#124;null</code> | 否   | -      | 状态中心列表的状态文案，最多 63 个 UTF-8 字节，不能包含控制字符。传 `null` 或空字符串时，回退到 `type` 的系统默认文案                                                                                                                                                                               | 5.2       |
+
+### Result
+
+| 类型                 | 说明                                                                                                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>boolean</code> | `true` 表示配置已保存；若长服务已运行，状态点已注册或更新。`false` 表示参数不合法、应用没有正在启动或运行的长服务、可见状态下非法切换 `type`，或系统注册/更新失败 |
+
+## 代码示例
+
+```js
+import { setStatusPoint } from '@zos/app'
+
+// Call from any module while an app service is starting or running.
+setStatusPoint({ type: 'playback', file: 'page/index' })
+setStatusPoint({ enable: false })
+setStatusPoint({ enable: true })
+setStatusPoint({ icon: 'images/status_point.png', status: 'Playing' })
+```

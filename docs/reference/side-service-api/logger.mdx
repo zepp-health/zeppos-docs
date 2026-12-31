@@ -1,0 +1,68 @@
+---
+title: Logger
+sidebar_label: Logger
+---
+
+The global `Logger` object is injected into the Side Service (`app-side`) runtime (no `import` is required). It automatically tags log records with the current Side Service app scope (app name, `appId`, device ID, and launch ID) and applies built-in rate limiting.
+
+## Methods
+
+### Logger.log / debug / info / warn
+
+Write structured diagnostic messages at the corresponding level.
+
+#### Types
+
+```ts
+Logger.log(...args: unknown[]): void
+Logger.debug(...args: unknown[]): void
+Logger.info(...args: unknown[]): void
+Logger.warn(...args: unknown[]): void
+```
+
+### Logger.error / fatal
+
+Write error or fatal records. When an `Error` instance is passed as the first argument, its stack trace is formatted automatically.
+
+#### Types
+
+```ts
+Logger.error(error: Error, message?: string, ...extras: unknown[]): void
+Logger.error(message: string, ...extras: unknown[]): void
+Logger.fatal(error: Error, message?: string, ...extras: unknown[]): void
+Logger.fatal(message: string, ...extras: unknown[]): void
+```
+
+### Logger.getLogger
+
+Create or retrieve a child logger bound to the same Side Service scope with a custom sub-module name.
+
+#### Types
+
+```ts
+Logger.getLogger(key: string, opts?: { name?: string }): SideLogger
+```
+
+#### Parameters
+
+| Property  | Description                          | Required | Type     |
+| --------- | ------------------------------------ | -------- | -------- |
+| key       | Child logger identifier              | YES      | `string` |
+| opts      | Optional logger configuration        | NO       | `object` |
+| opts.name | Display name override (defaults to `key`) | NO  | `string` |
+
+## Code Example
+
+```js
+const syncLogger = Logger.getLogger('sync-service')
+
+AppSideService({
+  onInit() {
+    Logger.info('side service initialized')
+    syncLogger.debug('waiting for device message')
+  },
+  onError(error) {
+    Logger.error(error, 'unhandled side service error')
+  },
+})
+```

@@ -4,16 +4,20 @@ sidebar_label: PAGE_INDICATOR 页面指示器
 ---
 
 > API_LEVEL `2.1` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+>
+> 设计规范参考（Zepp OS 6.0）：[页面指示器](../../../../../designs/elements/page-indicators.md)。
 
-页面指示器，指示当前页面位置。
+当页面通过 `@zos/page` `setScrollMode` 设置为 Swiper 滚动模式时，可在页面创建指示器控件，用于指示页面总数和当前停留页面。
 
 ## 创建 UI 控件
 
 ```js
 import { createWidget, widget } from '@zos/ui'
 
-const scrollBar = createWidget(widget.PAGE_INDICATOR, Param)
+const pageIndicator = createWidget(widget.PAGE_INDICATOR, Param)
 ```
+
+## 类型
 
 ### Param: object
 
@@ -23,11 +27,11 @@ const scrollBar = createWidget(widget.PAGE_INDICATOR, Param)
 | y            | 控件 y 坐标                                        | 是       | `number`  | 2.1       |
 | w            | 控件宽度                                           | 是       | `number`  | 2.1       |
 | h            | 控件高度                                           | 是       | `number`  | 2.1       |
-| align_h      | 水平对齐方式                                       | 否       | `number`  | 2.1       |
+| align_h      | 水平对齐方式（取值见 `ALIGN`）                     | 否       | `ALIGN`   | 2.1       |
 | h_space      | 水平间距                                           | 否       | `number`  | 2.1       |
 | v_space      | 垂直间距                                           | 否       | `number`  | 3.0       |
-| select_src   | 指示器当前高亮图标路径                             | 是       | `string`  | 2.1       |
-| unselect_src | 指示器未选中图标路径                               | 是       | `string`  | 2.1       |
+| select_src   | 指示器当前高亮图标路径，资源存放路径参考[目录结构](../../../../../guides/architecture/folder-structure.mdx) | 是       | `string`  | 2.1       |
+| unselect_src | 指示器未选中图标路径，资源存放路径参考[目录结构](../../../../../guides/architecture/folder-structure.mdx) | 是       | `string`  | 2.1       |
 | horizontal   | 是否水平布局，默认 `true`，设置 `false` 为垂直布局 | 否       | `boolean` | 3.0       |
 | use_color    | 是否用颜色来配置指示点                             | 否       | `boolean` | 4.0       |
 | select_color | 选中颜色配置                                       | 否       | `number`  | 4.0       |
@@ -35,20 +39,60 @@ const scrollBar = createWidget(widget.PAGE_INDICATOR, Param)
 | element_height | 页面显示器元素的宽                                | 否       | `number`  | 4.0       |
 | element_radius | 页面显示器元素的高                                | 否       | `number`  | 4.0       |
 
-## 完整示例
+### ALIGN 对齐方式
+
+| 值             | 说明           |
+| -------------- | -------------- |
+| align.LEFT     | 水平轴左对齐   |
+| align.RIGHT    | 水平轴右对齐   |
+| align.CENTER_H | 水平轴居中对齐 |
+
+## 代码示例
 
 ```js
 import { createWidget, widget, align } from '@zos/ui'
+import { setScrollMode, SCROLL_MODE_SWIPER_HORIZONTAL } from '@zos/page'
+import { px } from '@zos/utils'
 
-const pageIndicator = createWidget(widget.PAGE_INDICATOR, {
-  x: 0,
-  y: 470,
-  w: 480,
-  h: 100,
-  align_h: align.CENTER_H,
-  h_space: 8,
-  select_src: 'images/test/select/select.png',
-  unselect_src: 'images/test/select/unselect.png'
+Page({
+  build() {
+    const itemCount = 10
+    const pageSize = px(480)
+
+    setScrollMode({
+      mode: SCROLL_MODE_SWIPER_HORIZONTAL,
+      options: {
+        height: pageSize,
+        count: itemCount
+      }
+    })
+
+    const pageIndicator = createWidget(widget.PAGE_INDICATOR, {
+      x: 0,
+      y: px(470),
+      w: px(480),
+      h: px(10),
+      align_h: align.CENTER_H,
+      h_space: 8,
+      select_src: 'images/test/select/select.png',
+      unselect_src: 'images/test/select/unselect.png'
+    })
+
+    for (let i = 0; i < itemCount; i++) {
+      let xPos = 0
+      let yPos = px(400) + pageSize * i
+      createWidget(widget.TEXT, {
+        x: xPos,
+        y: yPos,
+        w: px(480),
+        h: px(120),
+        text_size: 35,
+        color: 0xffffff,
+        align_h: align.CENTER_H,
+        text: `PAGE ${i}`
+      })
+    }
+  }
 })
 ```
 ## 补充示例

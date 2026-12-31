@@ -9,10 +9,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 API_LEVEL 4.2 enhances existing API capabilities, with new features mainly focused on custom keyboards and Workout sports
 
-:::info
-Still being organized and improved, frequent updates expected in the near future, stay tuned
-:::
-
 ## Custom Keyboard
 
 For details, refer to [Custom Keyboard - Introduction](../../guides/keyboard/intro.mdx)

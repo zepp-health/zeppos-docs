@@ -1,0 +1,59 @@
+---
+title: IMG_FILL
+sidebar_label: IMG_FILL
+---
+
+> Supported on devices with `API_LEVEL 2.0` and above. Watchface development uses `hmUI` / `hmSensor` watchface APIs rather than Mini Program `API_LEVEL 2.0+` `@zos/*` module syntax.
+
+Stitches and tiles an array of images inside a clipped viewport with configurable horizontal or vertical scroll offset.
+
+## Create UI widget
+
+```js
+const imgFill = hmUI.createWidget(hmUI.widget.IMG_FILL, Param)
+```
+
+## Type
+
+### Param: object
+
+| Properties   | Description | Required | Type |
+| ------------ | ----------- | -------- | ---- |
+| x            | x-coordinate of the viewport | YES | `number` |
+| y            | y-coordinate of the viewport | YES | `number` |
+| w            | Width of the viewport | YES | `number` |
+| h            | Height of the viewport | YES | `number` |
+| pos_x        | Horizontal offset of the stitched image content (default `0`) | NO | `number` |
+| pos_y        | Vertical offset of the stitched image content (default `0`) | NO | `number` |
+| image_array  | Array of image resource paths | YES | `Array<string>` |
+| image_length | Number of images in `image_array` | NO | `number` |
+| loop         | Whether to wrap images seamlessly when scrolling (default `false`) | NO | `boolean` |
+| direction    | Layout direction: `0` (horizontal, default) or `1` (vertical) | NO | `number` |
+| show_level   | Display level (`hmUI.show_level.ONLY_NORMAL`, `ONLY_AOD`, `ONLY_EDIT`) | NO | `number` |
+
+## Dynamic offset updates
+
+Update the displayed offset at runtime via `setProperty`:
+
+- `imgFill.setProperty(hmUI.prop.POS_X, offset)`
+- `imgFill.setProperty(hmUI.prop.POS_Y, offset)`
+
+## Code example
+
+```js
+const imgFill = hmUI.createWidget(hmUI.widget.IMG_FILL, {
+  x: 40,
+  y: 120,
+  w: 400,
+  h: 120,
+  pos_x: 0,
+  pos_y: 0,
+  image_array: ['strip_1.png', 'strip_2.png', 'strip_3.png'],
+  image_length: 3,
+  loop: true,
+  direction: 0,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+
+imgFill.setProperty(hmUI.prop.POS_X, 60)
+```

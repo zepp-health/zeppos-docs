@@ -14,45 +14,45 @@ function getSettings(): Result
 
 ### Result
 
-| Property | Type                    | Required | DefaultValue | Description                     | API_LEVEL |
-| -------- | ----------------------- | -------- | ------------ | ------------------------------- | --------- |
-| screen   | <code>ScreenObj</code>  | Y        | -            | Screen Status                   | 3.0       |
-| wrist    | <code>WristObj</code>   | Y        | -            | Lift wrist to view info setting | 3.0       |
-| standby  | <code>StandbyObj</code> | Y        | -            | Rest screen display settings    | 3.0       |
+| Property | Type                    | Description                      | API_LEVEL |
+| -------- | ----------------------- | -------------------------------- | --------- |
+| screen   | <code>ScreenObj</code>  | Screen Status                    | 3.0       |
+| wrist    | <code>WristObj</code>   | Lift wrist to view info setting  | 3.0       |
+| standby  | <code>StandbyObj</code> | Always-On Display (AOD) settings | 3.0       |
 
 ### ScreenObj
 
-| Property | Type                | Required | DefaultValue | Description                              | API_LEVEL |
-| -------- | ------------------- | -------- | ------------ | ---------------------------------------- | --------- |
-| status   | <code>number</code> | Y        | -            | Current screen status, `1`: On, `2`: Off | 3.0       |
-| duration | <code>number</code> | Y        | -            | Screen light-up time, in seconds         | 3.0       |
+| Property | Type                | Description                              | API_LEVEL |
+| -------- | ------------------- | ---------------------------------------- | --------- |
+| status   | <code>number</code> | Current screen status, `1`: On, `2`: Off | 3.0       |
+| duration | <code>number</code> | Screen light-up time, in seconds         | 3.0       |
 
 ### WristObj
 
-| Property  | Type                | Required | DefaultValue | Description                                                   | API_LEVEL |
-| --------- | ------------------- | -------- | ------------ | ------------------------------------------------------------- | --------- |
-| speed     | <code>number</code> | Y        | -            | Response speed                                                | 3.0       |
-| model     | <code>number</code> | Y        | -            | Mode, see `model` for value                                   | 3.0       |
-| startTime | <code>number</code> | Y        | -            | Start time, based on the number of minutes at 0:00 of the day | 3.0       |
-| endTime   | <code>number</code> | Y        | -            | End time, based on the number of minutes at 0:00 of the day   | 3.0       |
+| Property  | Type                | Required | DefaultValue | Description                                 | API_LEVEL |
+| --------- | ------------------- | -------- | ------------ | ------------------------------------------- | --------- |
+| speed     | <code>number</code> | Y        | -            | Response speed                              | 3.0       |
+| model     | <code>number</code> | Y        | -            | Mode, see `model` for value                 | 3.0       |
+| startTime | <code>number</code> | Y        | -            | Start time in minutes since 0:00 of the day | 3.0       |
+| endTime   | <code>number</code> | Y        | -            | End time in minutes since 0:00 of the day   | 3.0       |
 
 ### StandbyObj
 
-| Property  | Type                | Required | DefaultValue | Description                                                                    | API_LEVEL |
-| --------- | ------------------- | -------- | ------------ | ------------------------------------------------------------------------------ | --------- |
-| style     | <code>number</code> | Y        | -            | Rest screen Watchface style, `0`: system default, `1`: follow the current dial | 3.0       |
-| model     | <code>number</code> | Y        | -            | Mode, see `model` for value                                                    | 3.0       |
-| startTime | <code>number</code> | Y        | -            | Start time, based on the number of minutes at 0:00 of the day                  | 3.0       |
-| endTime   | <code>number</code> | Y        | -            | End time, based on the number of minutes at 0:00 of the day                    | 3.0       |
+| Property  | Type                | Required | DefaultValue | Description                                                                 | API_LEVEL |
+| --------- | ------------------- | -------- | ------------ | --------------------------------------------------------------------------- | --------- |
+| style     | <code>number</code> | Y        | -            | AOD watchface style, `0`: system default, `1`: follow the current watchface | 3.0       |
+| model     | <code>number</code> | Y        | -            | Mode, see `model` for value                                                 | 3.0       |
+| startTime | <code>number</code> | Y        | -            | Start time in minutes since 0:00 of the day                                 | 3.0       |
+| endTime   | <code>number</code> | Y        | -            | End time in minutes since 0:00 of the day                                   | 3.0       |
 
 ### mode
 
-| Value | Type                | Description         | API_LEVEL |
-| ----- | ------------------- | ------------------- | --------- |
-| 0     | <code>number</code> | Measurement invalid | 3.0       |
-| 1     | <code>number</code> | Measurement invalid | 3.0       |
-| 2     | <code>number</code> | Measurement invalid | 3.0       |
-| 3     | <code>number</code> | Measurement invalid | 3.0       |
+| Value | Type                | Description | API_LEVEL |
+| ----- | ------------------- | ----------- | --------- |
+| 0     | <code>number</code> | Off         | 3.0       |
+| 1     | <code>number</code> | Scheduled   | 3.0       |
+| 2     | <code>number</code> | All day     | 3.0       |
+| 3     | <code>number</code> | Smart       | 3.0       |
 
 ## Example
 

@@ -163,6 +163,18 @@
     "message": "这是 Zepp OS {versionLabel} 版本文档。",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
+  "theme.docs.versions.v1DeviceBanner": {
+    "message": "这是 {versionLabel} 版本文档（API_LEVEL 1.0，旧版 hm* 全局 API），适用于 Amazfit GTR 3 / Amazfit GTR 3 Pro / Amazfit GTS 3 / Amazfit Band 7 / Amazfit GTS 4 mini。",
+    "description": "Banner shown on v1.0 docs clarifying legacy API scope and applicable device models"
+  },
+  "theme.docs.versions.v2DeviceBanner": {
+    "message": "独立的 {versionLabel} 文档版本已废弃（仅为兼容历史链接保留）。最新版文档已包含 API_LEVEL 2.0+（@zos/*）部分，直接查阅最新版文档即可。",
+    "description": "Banner shown on v2 docs clarifying legacy API scope and applicable device models"
+  },
+  "theme.docs.versions.v3DeviceSuggestionLabel": {
+    "message": "API_LEVEL 2.0+（@zos/*）小程序、表盘与最新设计规范，请直接查阅 {latestVersionLink}（{versionLabel}）。",
+    "description": "Suggestion linking v1.0/v2 readers to v3+ docs for API_LEVEL 3.0+ (@zos/*) devices"
+  },
   "theme.docs.versions.latestVersionSuggestionLabel": {
     "message": "要查看最新文档, 请参阅 {latestVersionLink} ({versionLabel})。",
     "description": "The label used to tell the user to check the latest version"
@@ -196,8 +208,12 @@
     "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Versions",
+    "message": "文档版本",
     "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.navbar.versionGuideLink": {
+    "message": "如何选择版本",
+    "description": "Link inside the docs version dropdown pointing to the documentation version description page"
   },
   "theme.common.skipToMainContent": {
     "message": "Skip to main content",
@@ -214,5 +230,41 @@
   "theme.tags.tagsPageTitle": {
     "message": "Tags",
     "description": "The title of the tag list page"
+  },
+  "theme.Mermaid.expandLabel": {
+    "message": "放大",
+    "description": "Visible label on the Mermaid diagram expand button"
+  },
+  "theme.Mermaid.expandAriaLabel": {
+    "message": "放大查看图表",
+    "description": "Accessible label for the Mermaid diagram expand button"
+  },
+  "theme.Mermaid.dialogAriaLabel": {
+    "message": "图表放大预览",
+    "description": "Accessible label for the expanded Mermaid diagram dialog"
+  },
+  "theme.Mermaid.controlsHint": {
+    "message": "拖拽平移 · 滚轮缩放 · 双击切换",
+    "description": "Short usage hint shown in the Mermaid lightbox toolbar"
+  },
+  "theme.Mermaid.zoomOut": {
+    "message": "缩小",
+    "description": "Label for the zoom out button in the Mermaid lightbox"
+  },
+  "theme.Mermaid.zoomIn": {
+    "message": "放大",
+    "description": "Label for the zoom in button in the Mermaid lightbox"
+  },
+  "theme.Mermaid.zoomActual": {
+    "message": "100%",
+    "description": "Label for resetting Mermaid diagram zoom to 100%"
+  },
+  "theme.Mermaid.zoomReset": {
+    "message": "适应",
+    "description": "Label for fitting the Mermaid diagram to the viewport"
+  },
+  "theme.Mermaid.close": {
+    "message": "关闭",
+    "description": "Label for the close button in the Mermaid lightbox"
   }
 }

@@ -1,0 +1,145 @@
+---
+title: LocalTransferFile
+sidebar_label: LocalTransferFile
+---
+
+> API_LEVEL `5.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
+
+本地文件传输（仅支持伴生端 `app-side` 的 `localTransferFile.outbox` 向手表端单向传输大文件）。
+
+使用前请注意：
+
+- **无进度回调**：设备端 `inbox` 仅支持 `'offline'`、`'newfile'`、`'file'`、`'ready'`、`'error'`、`'stop'` 事件，不提供传输进度事件。
+- **先监听再初始化**：离线恢复时 `'offline'` 会在 `inbox.init(params)` 内同步触发，请先注册所有监听再调用 `init()`。
+- **保持单例且只初始化一次**：重复调用 `inbox.init(params)` 会重复注册底层监听，且部分固件下 `stop()` / `dispose()` 可能为空操作。
+- **安全读取与清理**：设备端 `fileObj.cancel()` 未实现；仅在 `readyState === 'transferred'` 时读取 `fileObj.filePath`，并在 `onDestroy` 中通过 `inbox.off(...)` 解除监听。
+
+## 方法
+
+### getInbox
+
+获取接收箱对象
+
+```ts
+getInbox(): Inbox
+```
+
+#### ReceiveFileState
+
+| 类型                                                                                                                    | 说明           |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------- |
+| <code>&#124; 'pending' &#124;'attaching' &#124;'transferring' &#124;'transferred' &#124;'error' &#124;'canceled'</code> | 传输文件状态值 |
+
+#### InboxEventName
+
+| 类型                                                                                    | 说明             |
+| --------------------------------------------------------------------------------------- | ---------------- |
+| <code>'newfile'&#124;'file'&#124;'offline'&#124;'ready'&#124;'error'&#124;'stop'</code> | 接收队列事件名称 |
+
+#### ChangeEvent
+
+| 属性      | 类型                                                                                | 说明                                                          | API_LEVEL |
+| --------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- | --------- |
+| type      | <code>'readyStateChanged'</code>                                                    | 事件类型，值为 `readyStateChanged`                            | 5.0       |
+| target    | <code>FileObject</code>                                                             | 触发事件的文件对象                                            | 5.0       |
+| data      | <code>&#123; readyState: ReceiveFileState; oldState: ReceiveFileState &#125;</code> | 状态变化数据，包含最新状态 `readyState` 与上一状态 `oldState` | 5.0       |
+| timestamp | <code>number</code>                                                                 | 事件发生时的 UTC 时间戳（毫秒）                               | 5.0       |
+
+#### FileObject
+
+| 属性       | 类型                                                                                               | 说明                                                         | API_LEVEL |
+| ---------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------- |
+| sessionId  | <code>number</code>                                                                                | 传输任务会话标识（离线恢复或未分配会话时可能为 `undefined`） | 5.0       |
+| type       | <code>'sender'&#124;'receiver'&#124;'unknown'</code>                                               | 传输任务方向类型                                             | 5.0       |
+| code       | <code>number</code>                                                                                | 状态或错误码（`0` 表示成功）                                 | 5.0       |
+| errMsg     | <code>string</code>                                                                                | 错误描述信息                                                 | 5.0       |
+| fileName   | <code>string</code>                                                                                | 文件名                                                       | 5.0       |
+| filePath   | <code>string</code>                                                                                | 接收完成后的文件路径                                         | 5.0       |
+| metaPath   | <code>string</code>                                                                                | 元数据文件路径                                               | 5.0       |
+| params     | <code>Record&#60;string, unknown&#62;</code>                                                       | 伴生端附带的自定义 JSON 参数                                 | 5.0       |
+| readyState | <code>ReceiveFileState</code>                                                                      | 当前传输状态                                                 | 5.0       |
+| remove     | <code>() =&#62; void</code>                                                                        | 删除接收到的文件及其元数据文件                               | 5.0       |
+| on         | <code>(eventName: 'change', callback: (event: ChangeEvent) =&#62; void) =&#62; FileObject</code>   | 监听文件对象状态变化事件                                     | 5.0       |
+| once       | <code>(eventName: 'change', callback: (event: ChangeEvent) =&#62; void) =&#62; FileObject</code>   | 监听一次文件对象状态变化事件                                 | 5.0       |
+| off        | <code>(eventName?: 'change', callback?: (event: ChangeEvent) =&#62; void) =&#62; FileObject</code> | 移除文件对象事件监听                                         | 5.0       |
+
+#### Inbox
+
+| 属性               | 类型                                                                                               | 说明                                                                                           | API_LEVEL |
+| ------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
+| init               | <code>(launchOpts?: string) =&#62; boolean</code>                                                  | 初始化接收箱并挂载底层文件传输监听；可传入页面启动参数 `launchOpts` 以恢复离线期间已完成的文件 | 5.0       |
+| getNextFile        | <code>() =&#62; FileObject&#124;undefined</code>                                                   | 从接收队列取出下一个已完成的文件对象                                                           | 5.0       |
+| remove             | <code>(fileObject: FileObject) =&#62; void</code>                                                  | 删除指定文件对象对应的本地文件与元数据文件                                                     | 5.0       |
+| getCurrentTransfer | <code>() =&#62; FileObject&#124;null</code>                                                        | 获取当前正在进行中的传输任务对象                                                               | 5.0       |
+| isInitialized      | <code>() =&#62; boolean</code>                                                                     | 查询接收箱是否已完成初始化                                                                     | 5.0       |
+| isReceiving        | <code>() =&#62; boolean</code>                                                                     | 查询当前是否正在接收文件                                                                       | 5.0       |
+| stop               | <code>() =&#62; void</code>                                                                        | 停止接收监听并清理内部状态                                                                     | 5.0       |
+| on                 | <code>(eventName: InboxEventName, callback: (payload?: unknown) =&#62; void) =&#62; Inbox</code>   | 监听接收箱事件（`'newfile'` / `'file'` / `'offline'` / `'ready'` / `'error'` / `'stop'`）      | 5.0       |
+| once               | <code>(eventName: InboxEventName, callback: (payload?: unknown) =&#62; void) =&#62; Inbox</code>   | 监听一次接收箱事件                                                                             | 5.0       |
+| off                | <code>(eventName?: InboxEventName, callback?: (payload?: unknown) =&#62; void) =&#62; Inbox</code> | 移除接收箱事件监听                                                                             | 5.0       |
+
+### dispose
+
+释放本地文件传输实例并停止接收监听
+
+```ts
+dispose(): void
+```
+
+## 代码示例
+
+```js
+import { LocalTransferFile } from '@zos/ble'
+
+// Keep a single instance so inbox.init() is invoked only once
+const localTransfer = new LocalTransferFile()
+const inbox = localTransfer.getInbox()
+let initialized = false
+
+Page({
+  state: {
+    listeners: [],
+  },
+  onInit(params) {
+    const handleCompleted = (fileObj) => {
+      if (!fileObj) return
+      if (fileObj.readyState === 'transferred' && fileObj.filePath) {
+        console.log('received:', fileObj.fileName, fileObj.filePath, fileObj.params)
+      } else {
+        console.log('transfer ended:', fileObj.readyState, fileObj.code, fileObj.errMsg)
+      }
+    }
+
+    this.state.listeners = [
+      ['offline', handleCompleted],
+      [
+        'newfile',
+        (fileObj) => {
+          if (fileObj) {
+            console.log('incoming:', fileObj.fileName, fileObj.readyState)
+          }
+        },
+      ],
+      ['file', handleCompleted],
+      [
+        'error',
+        (errEvent) => {
+          console.log('inbox error:', errEvent)
+        },
+      ],
+    ]
+
+    // Register all listeners BEFORE calling init() because 'offline' fires synchronously
+    this.state.listeners.forEach(([event, handler]) => inbox.on(event, handler))
+
+    if (!initialized) {
+      initialized = true
+      inbox.init(params)
+    }
+  },
+  onDestroy() {
+    this.state.listeners.forEach(([event, handler]) => inbox.off(event, handler))
+    this.state.listeners = []
+  },
+})
+```

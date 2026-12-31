@@ -91,7 +91,7 @@ Canvas 可以带来更灵活的视图呈现，为构建复杂 UI 提供了基础
 
 ## 完整示例
 
-我们在 Github Sample 仓库中提供了展示 Zepp OS v3 能力的多个小程序，请参考
+我们在 Github Sample 仓库中提供了展示 API_LEVEL 3.0 能力的多个小程序，请参考
 
 - [3.0-feature](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/3.0-feature)
 - [notification](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/notification)

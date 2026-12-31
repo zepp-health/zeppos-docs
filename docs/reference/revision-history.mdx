@@ -3,6 +3,200 @@ title: Revision History
 sidebar_label: Revision History
 ---
 
+## December 31, 2026
+
+### AI-Assisted Development & Machine-Readable Contracts
+
+- Published machine-readable contracts ([`/devices.json`](pathname:///devices.json), [`/schemas/app.schema.json`](pathname:///schemas/app.schema.json), [`/typings/app-side.d.ts`](pathname:///typings/app-side.d.ts), [`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)), renaming the `API_LEVEL 2.0 / 2.1` `paradigmTier` in [`/devices.json`](pathname:///devices.json) to `2.0-2.1-zos-v2` (modular `@zos/*` ESM without `3.0+` `AppService`)
+- Regenerated [`/llms.txt`](pathname:///llms.txt), [`/llms-full.txt`](pathname:///llms-full.txt), and all `/llms/*.md` slices (including [`/llms/design-guidelines.md`](pathname:///llms/design-guidelines.md), [`/llms/samples-golden-projects.md`](pathname:///llms/samples-golden-projects.md), and [`/llms/watchface-guides.md`](pathname:///llms/watchface-guides.md)) with updated `2.0-2.1-zos-v2` and `@zeppos/zml` (`0.0.50`+) routing
+- Updated the [Zepp OS Skills](../guides/tools/zeppos-skills.md) guide and `static/llms/kit/` mirror aligned with published samples: clarified `AppWidget` as a framework/design guide (no standalone `main` sample folder), normalized non-interactive `zeus create` commands in [Quick Start](../guides/quick-start.mdx) and [Zeus CLI](../guides/tools/cli/index.md) to lowercase `app` / `watchface` / `workout_extension` via `--appType` / `--apptype` aliases with `--template Hello_World` / `Empty` (workout extensions use `--apilevel 3.5`), and added concise App Settings, ZML, physical keys, Workout Extension, and notification rules
+
+### API_LEVEL 5.2, New Device APIs & Device Matrix
+
+- Published [API_LEVEL 5.2 New Features](../guides/version-info/new-features-52.md) and documented `vibrate: false` (custom vibration) and `silence: true` (silent Notification Center storage) on [`notification.notify`](../reference/device-app-api/newAPI/notification/notify.mdx)
+- Added `API_LEVEL 5.0 / 5.2 / 3.7` references ([`setStatusPoint`](../reference/device-app-api/newAPI/app/setStatusPoint.mdx), [`LocalTransferFile`](../reference/device-app-api/newAPI/ble/LocalTransferFile.mdx), [`getFontSizeInfo`](../reference/device-app-api/newAPI/settings/getFontSizeInfo.mdx), [`LIST_VIEW`](../reference/device-app-api/newAPI/ui/widget/LIST_VIEW.mdx)) and updated `Amazfit Active Max` and `Amazfit Bip Max` public `API_LEVEL` to `5.0` in [Device Basic Information](./related-resources/device-list.mdx) and [`/devices.json`](pathname:///devices.json)
+- Expanded [Physical keys](./related-resources/physical-keys.mdx) to cover 0–5 physical keys (`3key.png` / `5key.png` diagrams and `getDeviceInfo().keyType`), added [Physical Keys, Digital Crown, and Button Mode](../guides/framework/device/physical-keys-and-button-mode.md) distinguishing System Button Mode (`getSystemMode().button`, 2/3-key crown watches only) from native 4/5-key watches (no System Button Mode setting), synced `@zos/interaction` / `@zos/device` / `@zos/settings` references (`KEY_MIDDLE`), and cross-linked from [Code Adaptations for New Devices](../guides/best-practice/code-adaptations-for-new-devices.mdx), [Simulator Guide](../guides/tools/simulator/index.md), and [API_LEVEL 5.0 New Features](../guides/version-info/new-features-50.md)
+- Added `v1.0` / `v2` device version banners and updated [Version Choice](../guides/version-info/version-choose.md)
+
+### Companion Side Service, App Settings & `@zeppos/zml`
+
+- Updated [npm packages](../guides/tools/npm/index.mdx) and [`@zeppos/zml`](../guides/tools/npm/zml.mdx) guides to `@zeppos/device-types` `^4.0.0` and `@zeppos/zml` `0.0.50`+ (`npm i @zeppos/zml@latest`, `API_LEVEL >= 3.6`), documenting that the watch initiates the first `this.request()` / `this.call()`, `npx @zeppos/zml --skill` and bundled `zml.d.ts`, `@zeppos/zml/file-pipeline/{page,side}`, `@zeppos/zml/metrics`, and `Disposable`
+- Updated [Bluetooth Communication](../guides/best-practice/bluetooth-communication.mdx) to reflect the `offFile(cb)` single-listener fix (`@zeppos/zml` `0.0.44+`, published on npm from `0.0.50`), `BasePage` auto-cleanup on destroy, ignoring unknown methods in `onRequest`, and the `10000ms` default `httpRequest` timeout
+- Overhauled Side Service references ([Fetch API](../reference/side-service-api/fetch.mdx), [`TransferFile`](../reference/side-service-api/transfer-file.mdx), [`LocalTransferFile`](../reference/side-service-api/local-transfer-file.mdx), [Settings Storage](../reference/side-service-api/settings-storage.mdx), [Messaging API](../reference/side-service-api/messaging.mdx), [Download File](../reference/side-service-api/download-file.mdx), [Image Convert](../reference/side-service-api/image-convert.mdx), and [File System](../reference/side-service-api/fs.mdx))
+- Overhauled [Auth OAUTH](../reference/app-settings-api/ui/auth.mdx) (official redirect URI, complete runtime props, `pkce: plain`, `onAccessToken` / `onReturn` notes) and [Introduction to UI Components](../guides/framework/app-settings/ui-intro.md) (4 container components `View` / `Section` / `Text` / `Link`, leaf `Auth`, composite `Select` `style`, CSS style matrix, and `Pending sync` label), aligned with [`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)
+
+### Workout Extension, BLE Central & High-Frequency API Fixes
+
+- Expanded [Workout Extension](../guides/workout-extension/quick-start.mdx) with the 3-end `DataWidget(BasePage) + BaseSideService + AppSettingsPage` architecture, firmware-aligned `200+` real-time metrics (`getSportData` / `SPORT_DATA` / `subType`), `module.page` coexistence note, and `onPause()` / `onDestroy()` cleanup guidance
+- Rewrote [BLE Central](../guides/framework/device/ble-central.md) with `API_LEVEL` milestones, core GATT concepts, Central vs Peripheral comparison table, vertical Mermaid diagrams, and 4-step `onDestroy()` cleanup order
+- Fixed high-frequency API documentation pitfalls: renamed [`notification.cancel`](../reference/device-app-api/newAPI/notification/cancel.mdx) parameter to `notificationId`, documented structured fields for [`getPackageInfo`](../reference/device-app-api/newAPI/app/getPackageInfo.mdx) and [`getPackageInfoById`](../reference/device-app-api/newAPI/app/getPackageInfoById.mdx), clarified single-listener overwrite behavior in [`addEventListener`](../reference/device-app-api/newAPI/ui/addEventListener.mdx), aligned [`getProperty`](../reference/device-app-api/newAPI/ui/getProperty.mdx) overloads and `prop.*` keys, detailed [`TEXT.line_space`](../reference/device-app-api/newAPI/ui/widget/TEXT.mdx) and [`px`](../reference/device-app-api/newAPI/utils/px.mdx) / `unscaled` behavior in [Layout](../guides/framework/device/layout.md), and tightened [FetchAPI sample](../samples/app/fetchAPI.md) wording
+- Synced refreshed Device App API code examples across `alarm`, `app-access`, `app-service`, `ble` (incl. `LocalTransferFile`), `fs`, `interaction`, `media`, `notification`, `page`, `router`, `sensor`, `settings`, `share-storage`, `storage`, `timer`, and `transfer-file`, and fixed the unclosed code fence in [`SCROLL_LIST`](../reference/device-app-api/newAPI/ui/widget/SCROLL_LIST.mdx)
+
+### Zepp OS 6.0 Design Specifications & Watchface Updates
+
+- Published Zepp OS 6.0 [Design Specifications](../designs/index.md), including [Shortcut Cards](../designs/customization/shortcut-cards.md) with `14 px` padding and updated height limits
+- Removed Figma design template links from [Design Downloads](../designs/download.md) and [Shortcut Cards](../designs/customization/shortcut-cards.md), keeping downloadable font resources and updating [Design Specifications](../designs/index.md), [Zepp OS 5.0 Design Specifications](../designs/v5/index.md), and [Design Resources](./related-resources/design-resources.mdx)
+- Added and updated Watchface references ([`IMG_FILL`](../watchface/api/hmUI/widget/IMG_FILL.mdx), [`IMG_GROUP`](../watchface/api/hmUI/widget/IMG_GROUP.mdx), [`LINE_PROGRESS`](../watchface/api/hmUI/widget/LINE_PROGRESS.mdx), `IMG_ANIM`, `IMG_STATUS`), `API_LEVEL` scopes, and AOD `show_level` guidelines
+
+### Developer Onboarding, Distribution & Site Experience
+
+- Added [Become a Zepp OS Developer](../guides/become-developer.md), grouping [Enterprise Developer Certification](../distribute/enterprise-developer.md) and [Open Platform Data Access](../distribute/open-platform.md) in the sidebar, and organized [Samples](../samples/index.md) separately under the **App** and **Watchface** sidebars
+- Upgraded local search with a 61-term Zepp OS Chinese user dictionary (`config/zh-user-dict.txt`), retained English stop words (`on`, `get`, etc.), `explicitSearchResultPath: true`, `indexPages: false`, `searchResultLimits: 12`, bilingual frontmatter `keywords` across key guides and references, and submit-only GA4 `site_search` tracking (excluding raw typing and `@` strings)
+
+## December 29, 2026
+
+- Updated [Simulator Downloads](../guides/tools/simulator/download.md) to `v2.1.4` (fixes missing files during package extraction)
+
+## December 15, 2026
+
+- Added [`Vibrator.start`](../reference/device-app-api/newAPI/sensor/Vibrator.mdx) custom vibration sequence examples and fixed [`Weather.getForecast`](../reference/device-app-api/newAPI/sensor/Weather.mdx) method reference
+
+## December 4, 2026
+
+- Updated [Simulator Downloads](../guides/tools/simulator/download.md) to `v2.1.3`
+- Refined Watchface `show_level` AOD, `data_type`, and `edit_watchface` API references
+
+## October 15, 2026
+
+- Published [API_LEVEL 5.0 New Features](../guides/version-info/new-features-50.md)
+- Added [`getRandomValues`](../reference/device-app-api/newAPI/crypto/getRandomValues.mdx), [`getDataDiskInfo`](../reference/device-app-api/newAPI/device/getDataDiskInfo.mdx), updated [`getDiskInfo`](../reference/device-app-api/newAPI/device/getDiskInfo.mdx), and documented cross-app `ShareStorage` updates
+
+## July 17, 2026
+
+- Added `@zos/crypto` APIs: [`AESCrypto`](../reference/device-app-api/newAPI/crypto/AESCrypto.mdx), [`CRCCrypto`](../reference/device-app-api/newAPI/crypto/CRCCrypto.mdx), [`DigestCrypto`](../reference/device-app-api/newAPI/crypto/DigestCrypto.mdx), [`ECDSACrypto`](../reference/device-app-api/newAPI/crypto/ECDSACrypto.mdx), and [`encryptKey`](../reference/device-app-api/newAPI/crypto/encryptKey.mdx)
+- Added Watchface Maker [Editable Components](../guides/tools/watchface/guides/editable-component.md) tutorial
+
+## June 26, 2026
+
+- Updated [Font Design Specifications](../designs/visual/font.md)
+- Added `Amazfit Bip Max` device info and [Screen Adaptation](../guides/framework/device/screen-adaption.md) details
+- Refreshed UI widget code examples
+
+## June 5, 2026
+
+- Introduced initial `llms.txt` and `llms-full.txt` AI documentation support
+- Updated [`VIEW_CONTAINER`](../reference/device-app-api/newAPI/ui/widget/VIEW_CONTAINER.mdx) properties and added Ubuntu instructions to [Simulator FAQ](../guides/faq/simulator-faq.md)
+- Added `Amazfit Balance 3`, `Amazfit Balance Ultra`, `Amazfit Cheetah 2 Ultra`, and `Cheetah 2 Pro` to [Device Basic Information](../reference/related-resources/device-list.mdx)
+
+## May 9, 2026
+
+- Expanded [`getDeviceInfo`](../reference/device-app-api/newAPI/device/getDeviceInfo.mdx) (`bleAddr`, `btAddr`, `keyType`)
+- Updated [Environmental Preparation](../guides/quick-start/environment.mdx) with `fnm` setup instructions
+
+## March 13, 2026
+
+- Added `Active 3 Premium`, `Amazfit T-Rex Ultra 2`, and `Amazfit Active Max` to [Device Basic Information](../reference/related-resources/device-list.mdx)
+
+## December 31, 2025
+
+- Added [`TIME_PICKER`](../reference/device-app-api/newAPI/ui/widget/TIME_PICKER.mdx) widget
+- Added [`VIEW_CONTAINER`](../reference/device-app-api/newAPI/ui/widget/VIEW_CONTAINER.mdx) + `setScrollMode` usage example
+
+## November 4, 2025
+
+- Published [API_LEVEL 4.2 New Features](../guides/version-info/new-features-42.md)
+- Completed [Custom Keyboard](../guides/keyboard/intro.mdx) guides and design recommendations
+- Documented `@zos/media` `seek` support
+
+## October 27, 2025
+
+- Added [Custom Keyboard](../guides/keyboard/intro.mdx) (`SYSTEM_KEYBOARD` and `keyboard` API)
+- Added `Amazfit T-Rex 3 Pro` (`48mm` / `44mm`) to [Device Basic Information](../reference/related-resources/device-list.mdx)
+
+## August 5, 2025
+
+- Added Watchface [`DELEGATE`](../watchface/api/hmUI/widget/DELEGATE.mdx) widget
+- Added watch screenshot instructions in [Zepp App](../guides/tools/zepp-app.mdx), plus `TIME_POINTER` and AQI regional restriction notes
+- Refined [`SCROLL_LIST`](../reference/device-app-api/newAPI/ui/widget/SCROLL_LIST.mdx), `alarm.set`, `onKey`, and `notify` documentation
+
+## July 1, 2025
+
+- Added `Amazfit Active 2 (Square)` to [Device Basic Information](../reference/related-resources/device-list.mdx)
+
+## May 22, 2025
+
+- Added `Amazfit Balance 2` device specs and updated `Amazfit Bip 6` OS version in [Device Basic Information](../reference/related-resources/device-list.mdx)
+- Refined [`Layout`](../guides/framework/device/layout.md), [`VIRTUAL_CONTAINER`](../reference/device-app-api/newAPI/ui/widget/VIRTUAL_CONTAINER.mdx), and [`SMART_KEYBOARD`](../reference/device-app-api/newAPI/ui/widget/KEYBOARD.mdx) documentation
+
+## April 9, 2025
+
+- Added `Amazfit Bip 6` to [Device Basic Information](../reference/related-resources/device-list.mdx)
+
+## March 27, 2025
+
+- Published [API_LEVEL 4.0 New Features](../guides/version-info/new-features-40.md)
+- Added [`Layout`](../guides/framework/device/layout.md) engine guide and [`getPackageInfoById`](../reference/device-app-api/newAPI/app/getPackageInfoById.mdx)
+- Updated [Screen-Off (AOD) Design Specifications](../designs/customization/screen-off-mode.md)
+
+## January 17, 2025
+
+- Added `Amazfit Active 2` to [Device Basic Information](../reference/related-resources/device-list.mdx)
+
+## December 18, 2024
+
+- Updated [Zepp App](../guides/tools/zepp-app.mdx) `9.x` Developer Mode preview screenshots
+- Added [`DIALOG`](../reference/device-app-api/newAPI/ui/widget/DIALOG.mdx) widget usage notes
+
+## November 21, 2024
+
+- Added [Submitting Paid Mini Programs or Watchfaces](../guides/faq/paid-app.md) and [Converting `.opus` Audio Files](../guides/faq/opus-to-mp3.md) FAQs
+- Added [`Vibrator`](../reference/device-app-api/newAPI/sensor/Vibrator.mdx) examples and updated Watchface `data_type` fields
+
+## October 14, 2024
+
+- Updated [Workout Extension](../guides/workout-extension/intro.mdx) supported devices
+- Clarified 7-day data descriptions for `Pai`, `Sleep`, and `Stress` sensors
+
+## September 14, 2024
+
+- Added `Amazfit T-Rex 3` to [Device Basic Information](../reference/related-resources/device-list.mdx)
+- Added [Simulator Third-Party Login FAQ](../guides/faq/third-party-login.md) and [`Widget Animations`](../reference/device-app-api/newAPI/ui/widgetAnimations.mdx) `anim_repeat` documentation
+
+## August 20, 2024
+
+- Migrated official community channel to Discord ([Developer Community](../guides/community.md))
+- Added [Simulator FAQ](../guides/faq/simulator-faq.md) and expanded [Debug Mini Program](../guides/best-practice/debug.mdx)
+
+## July 18, 2024
+
+- Added [`Buzzer`](../reference/device-app-api/newAPI/sensor/Buzzer.mdx) and [`checkSensor`](../reference/device-app-api/newAPI/sensor/checkSensor.mdx) APIs
+- Added GNSS fields in [`Geolocation`](../reference/device-app-api/newAPI/sensor/Geolocation.mdx) and [`DataWidget`](../reference/device-app-api/newAPI/global/DataWidget.mdx), plus `API_LEVEL` query instructions
+
+## June 14, 2024
+
+- Published [API_LEVEL 3.6 (Zepp OS 3.5) New Features](../guides/version-info/new-features-35.md)
+- Launched [Workout Extension](../guides/workout-extension/intro.mdx) documentation (`DataWidget`, [`getSportData`](../reference/device-app-api/newAPI/app-access/getSportData.mdx), and [publishing guide](../guides/workout-extension/distribute.mdx))
+
+## May 17, 2024
+
+- Added [Secondary Widget](../designs/v5/customization/widget.md) and [Shortcut Cards](../designs/v5/customization/shortcut-cards.md) design specifications
+- Fixed Settings App UI component documentation
+
+## April 25, 2024
+
+- Added [Officially Recommended npm Packages](../guides/tools/npm/officially-recommended.mdx)
+- Added [`getTextLayout`](../reference/device-app-api/newAPI/ui/getTextLayout.mdx) return values, `app.json` Secondary Widget preview config, and `Amazfit Bip 5 Unity` device specs
+
+## February 29, 2024
+
+- Added [Environment Setup FAQ](../guides/faq/env-setup.md), [Preview Error FAQ](../guides/faq/preview-error.md), and [Upload Logs FAQ](../guides/faq/upload-log.md)
+- Cleaned up unsupported widgets from Watchface API documentation
+
+## January 24, 2024
+
+- Added [Using npm in Mini Programs](../guides/tools/npm/index.mdx) and [`setAlpha`](../reference/device-app-api/newAPI/ui/setAlpha.mdx) widget API
+- Added design icon library downloads and updated `Amazfit GTR 4` for Zepp OS 3.0
+
+## December 20, 2023
+
+- Added [`setEnable`](../reference/device-app-api/newAPI/ui/setEnable.mdx) widget API and [Content Layout Design Specifications](../designs/template/content-layout.md)
+- Updated Secondary Widget device support matrix and added `Accelerometer` / `Gyroscope` coordinate diagrams
+
+## December 8, 2023
+
+- Refactored [Overall Architecture](../guides/architecture/arc.mdx) documentation
+- Added `Accelerometer` / `Gyroscope` `freqMode` examples, Secondary Widget i18n notes, and `GROUP` widget restrictions
+
 ## November 8, 2023
 
 - Fixing parameter errors [emitCustomSystemEvent](../reference/device-app-api/newAPI/app/emitCustomSystemEvent.mdx)
@@ -13,6 +207,10 @@ sidebar_label: Revision History
 
 - All-new [Quick Start](../guides/quick-start.mdx)
 - Add [Developer Community](../guides/community.md)
+
+## September 1, 2023
+
+- Released Zepp OS 3.0 documentation; see [Zepp OS 3.0 New Features](../guides/version-info/new-features-30.md)
 
 ## August 22, 2023
 
@@ -44,7 +242,7 @@ sidebar_label: Revision History
 
 ## April 25, 2023
 
-- Update Zepp OS 2.1 version, refer to [Zepp OS 2.1 New Features](https://docs.zepp.com/zh-cn/docs/v2/guides/version-info/new-features-21/)
+- Update Zepp OS 2.1 version, refer to [Zepp OS 2.1 New Features](../guides/version-info/new-features-21.md)
 
 ## April 21, 2023
 
@@ -66,7 +264,7 @@ sidebar_label: Revision History
 ## March 10, 2023
 
 - Widget animation add status [Widget Animation](../reference/device-app-api/newAPI/ui/widgetAnimations.mdx)
-- Simulator add digital crown simulation instructions [Introduction for using the simulator](../guides/tools/simulator/index.md#use-the-keyboard-to-simulate-the-physical-keys-of-the-real-machine)
+- Simulator add digital crown simulation instructions [Introduction for using the simulator](../guides/tools/simulator/index.md#use-the-keyboard-to-simulate-the-physical-keys-of-the-real-device)
 
 ## March 3, 2023
 
@@ -87,7 +285,7 @@ sidebar_label: Revision History
 ## January 5, 2023
 
 - Add sensor and fs module descriptions
-- Add Simulator Keyboard Simulation Key Descriptions [Introduction for using the simulator](../guides/tools/simulator/index.md#use-the-keyboard-to-simulate-the-physical-keys-of-the-real-machine)
+- Add Simulator Keyboard Simulation Key Descriptions [Introduction for using the simulator](../guides/tools/simulator/index.md#use-the-keyboard-to-simulate-the-physical-keys-of-the-real-device)
 
 ## December 16, 2022
 
@@ -106,7 +304,7 @@ sidebar_label: Revision History
 ## October 28, 2022
 
 - Add [Introduction to Mini Program File System](../guides/framework/device/fs.md)
-- Add [Selecting the right API version](https://docs.zepp.com/zh-cn/docs/v2/guides/version-info/version-choose/)
+- Add [Selecting the right API version](../guides/version-info/version-choose.md)
 
 ## October 21, 2022
 
@@ -435,7 +633,7 @@ sidebar_label: Revision History
 - `hmUI.getProperty`
   - Remove error code example
 
-## March 18,2022
+## March 18, 2022
 
 - Add `hmUI.getTextLayout()` to calculate the height and width of the target text after the layout is completed, and does not actually render it, only performs the layout calculation.
 - `hmSetting.getUserData`

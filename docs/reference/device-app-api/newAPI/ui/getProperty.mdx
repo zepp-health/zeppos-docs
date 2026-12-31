@@ -1,23 +1,43 @@
 ---
-title: widget.getProperty(key)
+title: widget.getProperty(propertyId, val?)
 sidebar_label: getProperty
 ---
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Get the UI widget properties, use `widget.getProperty(prop.MORE, {})` to get all the properties of the widget.
+Get UI widget property value(s). Pass a single property constant (such as `prop.H` or `prop.DATASET`), or pass `prop.MORE` with an optional `{}` object to read multiple properties at once.
 
 ## Type
 
 ```ts
-(key: any) => result
+(propertyId: PropertyId, val?: any) => any
 ```
 
 ## Parameters
 
-| Parameter | Description            | Type |
-| --------- | ---------------------- | ----- |
-| key       | The value of property. | `any` |
+| Parameter  | Description                                                                                                                   | Type         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| propertyId | Property id (`prop.*` constant)                                                                                               | `PropertyId` |
+| val        | Optional extra argument. Pass `{}` when reading multiple properties with `prop.MORE`; omit for single-property reads (`prop.H`, `prop.ID`, `prop.DATASET`) | `any`        |
+
+### PropertyId (prop.*)
+
+Common public property constants (check each widget page's Property Access Support List for widget-specific read/write support):
+
+| Constant       | Description                                                            |
+| -------------- | ---------------------------------------------------------------------- |
+| `prop.MORE`    | Combined properties; pass optional `{}` to read the property object    |
+| `prop.X`       | Widget x coordinate                                                    |
+| `prop.Y`       | Widget y coordinate                                                    |
+| `prop.W`       | Widget width                                                           |
+| `prop.H`       | Widget height                                                          |
+| `prop.TEXT`    | Text content                                                           |
+| `prop.COLOR`   | Widget color                                                           |
+| `prop.SRC`     | Image resource path                                                    |
+| `prop.VISIBLE` | Widget visibility                                                      |
+| `prop.ID`      | Widget id                                                              |
+| `prop.DATASET` | Custom data written via `setProperty(prop.DATASET, ...)`               |
+| `prop.ANGLE`   | Rotation angle                                                         |
 
 ## Code example
 
@@ -32,15 +52,16 @@ const imgHeight = img_bkg.getProperty(prop.H)
 ```
 
 :::caution
-At this stage, some widgets do not support property acquisition, it is recommended to try to get first, if you can not get the value, you can refer to the following code snippet, manually maintain a variable in the current page to record the corresponding property changes
+Some widgets do not yet support reading every property. Try reading the property first; if it cannot be retrieved, maintain a state variable on the current page to track property updates, as shown below.
 :::
 
 ```js
 import { createWidget, widget } from '@zos/ui'
+import { showToast } from '@zos/interaction'
 
 Page({
   state: {
-    buttonY: 0
+    buttonY: 0,
   },
   build() {
     this.state.buttonY = 300
@@ -51,8 +72,8 @@ Page({
     })
 
     showToast({
-      text: this.state.buttonY
+      text: String(this.state.buttonY),
     })
-  }
+  },
 })
 ```

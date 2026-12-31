@@ -18,12 +18,12 @@ Zepp OS 小程序为开发者提供了 JavaScript 运行环境，来实现 UI �
 ## Zepp OS 开放能力
 
 :::caution
-使用 Zepp OS 2.0 API 开发的小程序无法在搭载 Zepp OS 1.0 版本的设备上运行。
+使用 `@zos/*` 模块化 API（`API_LEVEL 2.0+`）开发的小程序无法在 `API_LEVEL 1.0` 设备上运行。
 
-如果要为 Zepp OS 1.0 版本的设备开发小程序，请点击文档右上角版本切换按钮切换至 v1.0 版本。
+如果要为 `API_LEVEL 1.0` 设备开发小程序，请点击文档左上角版本切换菜单切换至 `1.0` 版本。
 
-- 查询设备搭载的 Zepp OS 版本，请参考 [《搭载 Zepp OS 设备列表》](../../../reference/related-resources/device-list.mdx)。
-- 更多关于兼容性的信息请参考 [《API_LEVEL（兼容性）》](../device/compatibility.md)。
+- 查询设备对应的 `API_LEVEL`，请参考 [《搭载 Zepp OS 设备列表》](../../../reference/related-resources/device-list.mdx)。
+- 更多关于兼容性的信息请参考 [《API_LEVEL 兼容性说明》](../device/compatibility.md)。
 :::
 
 Zepp OS 2.0 API 对系统的开放能力进行了更为细化的梳理，将 API 细分到十余个模块中：

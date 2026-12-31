@@ -1,4 +1,4 @@
-# Unable to preview Mini Program in Simulator or real machine
+# Unable to preview Mini Program in Simulator or on a real device
 
 The problem of not being able to preview the Mini Program correctly usually occurs when previewing sample Mini Program projects.
 
@@ -21,17 +21,17 @@ The following configuration is taken from [calories - 2.0 app.json](https://gith
 ],
 ```
 
-Query `7995648` and `7995649` in the [Device Basic Information](../../reference/related-resources/device-list.mdx) document to learn that this Mini Program is compatible with Amazfit GTS 4 devices. We can only preview this Mini Program on Amazfit GTS 4 emulator or real devices. Otherwise, we need to add more supported models in the `app.json`.
+Query `7995648` and `7995649` in the [Device Basic Information](../../reference/related-resources/device-list.mdx) document to learn that this Mini Program is compatible with Amazfit GTS 4 devices. It can only be previewed on an Amazfit GTS 4 simulator or real device. Otherwise, add more supported models in `app.json`.
 
-If `app.json` does not find `deviceSource` string, try searching for `st` and `sr` strings. If there are search results, it indicates that this Mini Program follows the [Screen adaptation Specification](../framework/device/screen-adaption.md). For details, please refer to the specification content.
+If `app.json` does not contain a `deviceSource` field, check for `st` and `sr` fields instead, which indicate that the Mini Program follows the [Screen adaptation Specification](../framework/device/screen-adaption.md).
 
 ## Notes on previewing in Simulator
 
-Start the Simulator, run the `zeus dev` command, and the Mini Program will be displayed in the emulator list, and the supported device models will be displayed. We only need to start the emulator of the corresponding model to preview the Mini Program correctly.
+Start the Simulator, run `zeus dev`, and the Mini Program appears in the simulator list along with its supported device models. Launch the matching device simulator to preview the Mini Program.
 
 ![simulator](/img/docs/guides/faq/simulator_devicesource.jpg)
 
-## Common errors in real machine preview
+## Common errors in real device preview
 
 According to the previous prompt, check the Mini Program configuration `app.json` and confirm that the supported models are correct. If you still cannot preview the Mini Program by scanning the code, it is most likely due to the occupation of the transmission channel.
 

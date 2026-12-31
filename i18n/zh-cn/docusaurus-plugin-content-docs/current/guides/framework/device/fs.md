@@ -64,12 +64,14 @@ assets
 相关 `assets` 目录操作的 API 路径参照上图写即可，比如需要访问 `raw/data.txt`。
 
 ```js title="page.js"
-import { openAssetsSync, O_RDONLY } from '@zos/fs'
+import { openAssetsSync, closeSync, O_RDONLY } from '@zos/fs'
 
 const fd = openAssetsSync({
   path: 'raw/data.txt',
   flag: O_RDONLY
 })
+
+closeSync({ fd })
 ```
 
 :::tip
@@ -94,7 +96,11 @@ data
     └── world.png
 ```
 
-| 资源目录  | 前缀        | 只读 | 示例                        |
-| --------- | ----------- | ---- | --------------------------- |
-| `/assets` | `assets://` | 是   | `assets://images/hello.png` |
-| `/data`   | `data://`   | 否   | `data://download/world.png` |
+| 资源目录 | 前缀 | 只读 | 示例 |
+| --- | --- | --- | --- |
+| `/assets` | `assets://` | 是 | `assets://image/hello.png` |
+| `/data` | `data://` | 否 | `data://download/world.png` |
+
+:::tip
+在 `configVersion: "v3"` 项目（`API_LEVEL 3.0+`）中，推荐将不同屏幕形态资源放在 `assets/common.r/`、`assets/common.s/` 或 `assets/common.b/`（通用原始资源放在 `assets/raw/`），而非旧版按机型目录。
+:::

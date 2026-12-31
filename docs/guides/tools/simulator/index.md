@@ -48,15 +48,13 @@ After completing the download, the available models will appear in the "Device S
 
 After successfully enabling the Device Simulator, the [Zeus CLI `dev` Compile Preview](../cli/index.md#zeus-dev-compilation-preview-simulator) command will be able to connect to the simulator successfully and preview the project automatically.
 
-:::caution
-If "Device Simulator" does not pop up successfully after clicking the "Device Simulator" open button, please check the installation process carefully for any omissions, refer to [Simulator - Installation and launch](./setup.md).
-
-Typically, this phenomenon occurs on Windows and MacOS platforms because the virtual network card has not been successfully installed and configured correctly.
+:::tip
+If "Device Simulator" does not pop up after clicking the open button, make sure you are running Simulator v2+ from [Simulator Download](./download.md) and check [Simulator FAQ](../../faq/simulator-faq.md) for OS-specific troubleshooting.
 :::
 
-#### Use the keyboard to simulate the physical keys of the real machine
+#### Use the keyboard to simulate the physical keys of the real device
 
-When the window is focused on "Device Simulator", the keys on the keyboard can simulate the physical keys of the real machine.
+When the window is focused on "Device Simulator", the keyboard keys simulate the watch's physical keys.
 
 Watch key name|Keyboard keys|Description
 ---|---|---
@@ -69,32 +67,37 @@ Watch key name|Keyboard keys|Description
 
 Use the mouse wheel to simulate the rotation of the digital crown.
 
+:::info Five-key watches & Button Mode
+- Trigger `KEY_MIDDLE` using the device bezel button in Simulator models that include five physical keys (no separate default desktop shortcut is mapped).
+- See [Physical Keys, Digital Crown, and Button Mode](../../framework/device/physical-keys-and-button-mode.md) for the difference between System Button Mode (`getSystemMode().button`) on 2/3-key crown watches and native 4/5-key watches.
+:::
+
 ### Apps
 
 Mini Program development history, manage connected Mini Programs.
 
-![applist.png](/img/simulator/1.png)
+![Simulator Apps panel showing Mini Program connection history](/img/simulator/1.png)
 
 ### Sensors
 
 Sensor settings, you can mock the value of the sensor.
 
-![applist.png](/img/simulator/2.png)
+![Simulator Sensors panel for mocking sensor values](/img/simulator/2.png)
 
 ### Display
 
 Customized settings.
 
-![applist.png](/img/simulator/3.png)
+![Simulator Display panel for custom display settings](/img/simulator/3.png)
 
 ### User
 
 Mock the value of user settings.
 
-![applist.png](/img/simulator/4.png)
+![Simulator User panel for mocking user profile settings](/img/simulator/4.png)
 
 ### Console
 
 You can view the logs of device applications and provide filtering capabilities.
 
-![applist.png](/img/simulator/5.png)
+![Simulator Console panel for viewing and filtering device logs](/img/simulator/5.png)

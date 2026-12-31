@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地关闭文件句柄。
+同步地关闭文件句柄；建议始终在 `try/finally` 中配对调用 `closeSync` 以避免句柄泄漏。
 
 ## 类型
 
@@ -39,11 +39,14 @@ const fd = openSync({
   path: 'test.txt',
   flag: O_RDONLY,
 })
-const result = closeSync({
-  fd,
-})
-
-if (result === 0) {
-  console.log('file descriptor closed')
+if (fd >= 0) {
+  try {
+    console.log('opened fd:', fd)
+  } finally {
+    const result = closeSync({ fd })
+    if (result === 0) {
+      console.log('file descriptor closed')
+    }
+  }
 }
 ```

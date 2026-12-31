@@ -6,7 +6,17 @@ sidebar_label: 发布应用
 
 ## 操作流程
 
-![app_process](/img/docs/distribute/app_process.png)
+```mermaid
+flowchart LR
+  Onboarding["成为开发者"] --> Register["应用登记（获取 appId）"]
+  Register --> Build["构建 .zab 安装包与准备素材"]
+  Build --> Configure["配置发布信息"]
+  Configure --> Submit["提交审核"]
+```
+
+:::info
+在登记应用前，请先阅读 [《成为 Zepp OS 开发者》](../guides/become-developer.md)，完成账号准备与开发者入驻。提交审核前，请先阅读 [《应用审核规范》](./review-guidelines.md)，并对照 [Zepp OS 6.0 设计自查清单](../designs/self-checklist.md) 与 [图标设计规范](../designs/visual/icons.md) 完成检查。
+:::
 
 ## 应用登记
 
@@ -100,9 +110,11 @@ appId 为应用的唯一标识，在应用登记时自动分配
 ### 应用介绍截图
 
 - 应用截图的图片输出尺寸为 360×360 px，格式：PNG
-- 图片背景保证透明无填充
-- 需要保证手表界面在方形的图片区域中最大化展示
-- 展示图建议提供3张以上的图片
+- 请使用提交版本的应用内实际界面截图
+- 圆形屏幕须保持透明背景与圆形轮廓；方形/矩形屏幕提供有效的 360×360 px PNG 即可（商店侧会自动处理方屏展示效果，建议将完整界面居中展示）
+- 展示图建议提供 3 张以上的图片
+
+完整要求请见 [《应用审核规范 — 应用介绍预览图》](./review-guidelines.md#screenshots)。
 
 圆形屏幕：
 
@@ -117,12 +129,11 @@ appId 为应用的唯一标识，在应用登记时自动分配
 ![app_preview_square](/img/docs/distribute/app_preview_square.png)
 
 - ① 应用界面截图
-- ② 360 x 360 px 尺寸的方形透明背景
-- ③ 应用介绍截图：应用界面截图放在方形的透明背景中间，上下左右无边距
+- ② 360 x 360 px PNG 画布（商店侧会自动处理方屏展示效果，建议将完整界面居中展示）
 
 ### 应用 icon
 
-此处的 icon 仅用于在管理中心上传，在应用市场展示
+此处的 icon 仅用于在开发者控制台上传，在应用市场展示
 
 - icon 尺寸大小：240×240 px，图片格式：PNG
 - icon 为背景透明的圆形图标，保证四周无填充

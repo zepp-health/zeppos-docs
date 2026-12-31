@@ -27,7 +27,11 @@ function mstReadCharacteristic(profile: Profile, uuid: UUID): void
 ## Example
 
 ```js
-import { mstReadCharacteristic } from '@zos/ble'
+import { mstGetProfileInstance, mstReadCharacteristic } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstReadCharacteristic(profile, CHAR_UUID)
+}
 ```

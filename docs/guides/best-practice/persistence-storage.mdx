@@ -5,7 +5,7 @@ sidebar_label: Data Persistence
 
 ## Introduction
 
-In some cases, we want to be able to store a part of the data state of an Mini Program persistently.
+In some cases, we want to persist part of a Mini Program's state across launches.
 
 In simple terms, persistence means saving data to a storage device that can be saved permanently. Take a look at a practical Mini Program with an example.
 
@@ -13,7 +13,7 @@ The sample Mini Program [calories](./../../samples/app/calories.md) reads the co
 
 ## Thinking
 
-Data persistence in Mini Programs can be achieved with the help of file system related APIs, i.e. reading and writing files. However, this is more tedious and can be done with the help of [`localStorage` API](../../reference/device-app-api/newAPI/storage/localStorage.mdx).
+Data persistence in Mini Programs can be achieved with file-system APIs ([`@zos/fs`](../framework/device/fs.md), e.g. `readFileSync` / `writeFileSync` under `data://`) for structured or larger files. For lightweight key-value state, use [`LocalStorage`](../../reference/device-app-api/newAPI/storage/localStorage.mdx) from `@zos/storage`:
 
 ```js title="page.js"
 import { LocalStorage } from '@zos/storage'

@@ -6,20 +6,21 @@ sidebar_label: Select 选择框
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ### Props: object
 
-| 名称     | 说明                           | 必填 | 类型                        | 默认值  |
-| -------- | ------------------------------ | ---- | --------------------------- | ------- |
-| label    | 选择标签                       | 否   | `string`                    | -       |
-| options  | 选择选项                       | 否   | `Array<SelectOption>`       | -       |
-| multiple | 多选设置                       | 否   | `boolean`                   | `false` |
-| value    | 选定值                         | 否   | `string` 或 `Array<string>` | -       |
-| onChange | `(value: SelectValue) => void` | 否   | `function`                  | -       |
-| title    | 标题                           | 否   | `string`                    | -       |
-| settingsKey    | Settings Storage API 中存储值的 key                           | 否   | `string`                    | -       |
+| 名称        | 说明                                                                                                              | 必填 | 类型                        | 默认值  |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- | ---- | --------------------------- | ------- |
+| label       | 选择标签                                                                                                          | 否   | `string`                    | -       |
+| options     | 选择选项                                                                                                          | 否   | `Array<SelectOption>`       | -       |
+| multiple    | 是否多选                                                                                                          | 否   | `boolean`                   | `false` |
+| value       | 选定值（运行时需配合 `settingsKey` 才会回显）                                                                     | 否   | `string` 或 `Array<string>` | -       |
+| onChange    | `(value: string \| Array<string>) => void`                                                                        | 否   | `function`                  | -       |
+| title       | 显示在选择框上方的标题                                                                                            | 否   | `string`                    | -       |
+| settingsKey | 在 Settings Storage API 中回显并持久化选中值的 key                                                                | 否   | `string`                    | -       |
+| style       | 复合小驼峰 CSS 样式对象：顶层属性作用于外层容器，子键 `title`、`label`、`select`、`option` 分别作用于对应子节点 | 否   | `object`                    | -       |
 
 ### SelectOption: object
 
@@ -27,3 +28,39 @@ sidebar_label: Select 选择框
 | ----- | -------- | ---- | -------- | ------ |
 | name  | 选项名称 | 否   | `string` | -      |
 | value | 选项值   | 否   | `string` | -      |
+
+:::info
+请通过 `settingsKey` 绑定存储键名，以在页面重新打开时自动回显并持久化已选项。单独传入 `value` 而不传 `settingsKey` 时，运行时不会用 `value` 初始化当前选中项。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build(props) {
+    return Section({ title: '运动指标' }, [
+      Select({
+        title: '主指标',
+        label: '显示模式',
+        settingsKey: 'metricMode',
+        options: [
+          { name: '心率', value: 'hr' },
+          { name: '配速', value: 'pace' },
+          { name: '功率', value: 'power' },
+        ],
+        style: {
+          width: '100%',
+          maxWidth: '100%',
+          title: { fontSize: '15px', fontWeight: 'bold', color: '#111827' },
+          label: { fontSize: '12px', color: '#6b7280', marginTop: '4px' },
+          select: { marginTop: '6px', backgroundColor: '#f9fafb' },
+          option: { fontSize: '14px' },
+        },
+        onChange: (next) => {
+          console.log('Selected metric mode:', next)
+        },
+      }),
+    ])
+  },
+})
+```

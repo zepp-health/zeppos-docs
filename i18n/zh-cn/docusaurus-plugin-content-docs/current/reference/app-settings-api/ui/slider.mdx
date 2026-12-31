@@ -6,7 +6,7 @@ sidebar_label: Slider 滑块
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
@@ -14,9 +14,44 @@ sidebar_label: Slider 滑块
 | 名称        | 说明                                | 必填 | 类型       | 默认值 |
 | ----------- | ----------------------------------- | ---- | ---------- | ------ |
 | label       | 滑块标签文本                        | 否   | `string`   | -      |
-| max         | 最大值                              | 否   | `number`   | -      |
-| min         | 最小值                              | 否   | `number`   | -      |
-| step        | 步长                                | 否   | `number`   | -      |
-| value       | 值                                  | 否   | `number`   | -      |
-| onChange    | `(value: SelectValue) => void`      | 否   | `function` | -      |
+| max         | 最大值                              | 否   | `number`   | `100`  |
+| min         | 最小值                              | 否   | `number`   | `0`    |
+| step        | 步长                                | 否   | `number`   | `1`    |
+| value       | 当前值                              | 否   | `number`   | -      |
+| onChange    | `(value: number) => void`           | 否   | `function` | -      |
 | settingsKey | Settings Storage API 中存储值的 key | 否   | `string`   | -      |
+
+:::info
+`Slider` 不支持 `style` 属性。外层卡片边框、内边距或背景请通过 `View({ style })` 包裹实现。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build(props) {
+    const targetHr = Number(props.settingsStorage.getItem('targetHr') || '150')
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 16px',
+        },
+      },
+      [
+        Slider({
+          label: `目标心率：${targetHr} bpm`,
+          min: 100,
+          max: 200,
+          step: 5,
+          value: targetHr,
+          onChange: (val) => {
+            props.settingsStorage.setItem('targetHr', String(val))
+          },
+        }),
+      ],
+    )
+  },
+})
+```

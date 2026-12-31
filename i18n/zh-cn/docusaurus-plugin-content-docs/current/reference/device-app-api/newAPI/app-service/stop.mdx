@@ -40,4 +40,11 @@ function stop(option: Option): Result
 
 ```js
 import { stop } from '@zos/app-service'
+
+stop({
+  file: 'app-service/index',
+  complete_func: (info) => {
+    console.log('service stopped:', info.file, info.result)
+  },
+})
 ```

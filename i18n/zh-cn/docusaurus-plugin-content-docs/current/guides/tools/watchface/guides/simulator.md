@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 ## 模拟器安装
 
-请参考[模拟器安装](../../simulator/setup.md)
+请参考 [模拟器下载](../../simulator/download.md)
 
 ## 模拟器使用
 

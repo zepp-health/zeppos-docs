@@ -4,109 +4,148 @@ sidebar_label: Buttons
 
 # Buttons
 
-A button is an interactive element that indicates a specific action. It triggers functionality, guides user actions, and supports user cognitive actions.
+A button triggers a specific action; its icon or label should help users anticipate the result.
 
 ## Design principles
+- Buttons should be clear and easy to understand, helping users quickly grasp their intent.
+- Provide feedback for button interactions to reduce unnecessary actions and improve efficiency.
+- Give buttons an adequate touch target. If a button looks small, you can enlarge its touch target. It must not overlap adjacent controls.
+- Avoid using too many buttons. Control the number of buttons on a page, focus on the most important actions, and manage priority and complexity.
+- Keep button order consistent across similar pages and adapt it to the reading direction of the interface language.
 
-- Write button labels that clearly explain what each button does, so that users can quickly understand its action.
-- Provide feedback for button interactions, reduce unnecessary user operations, and enhance usage efficiency.
-- Ensure the tappable area of the button. Due to the screen size limitation of wearable devices, for smaller buttons, expand the tappable area of the button to ensure the accuracy of user operations.
-- Avoid using too many buttons. Be sure to control the number of buttons on the page, consider the most important actions, and control the priority and complexity of buttons.
-- Pay attention to the order of buttons. The order of buttons on the page should follow the directional principle, which is in line with the user's interaction habits. Ensure that the buttons are in the same order to help the user improve operation efficiency and reduce the likelihood of user operation errors.
+## Button types
+Different button types have distinct styles to suit information delivery and action guidance needs in different scenarios. The main types are:
 
-## Floating buttons
+- Arc button
+- Pill button
+- Circular button
+- Icon button
+- Text button
 
-Fixed buttons contain highly informative features. They float on the top layer of a page and do not slide with the page.
+## Arc button
+An arc button floats fixed at the bottom of the screen and does not move with page scrolling; it has a strong informational role. Note: Arc buttons apply only to round screens.
 
-![Design](/img/design/f8b8a043408d2ee489d71795593c4ca2.png)
+![Buttons](/img/design/v6/83d65cb4394e.webp)
 
-![Design](/img/design/9db22be976265dd72d7c6ff097f8b149.png)
+> ① The arc button floats above the interface content
+> 
+> ② Example: an arc button with a single action, used to inform in a dialog.
+> 
+> ③ Example: an arc button with two actions, used on a confirmation page.
 
-## Capsule buttons
+## Pill button
+Pill buttons carry general actions and, by usage scenario, are divided into ① standard, ② emphasized, and ③ ④ warning buttons. When a page needs to offer multiple action options at once, pill buttons are recommended.
 
-As a common button style displayed on pages, capsule buttons slide with the interface. Based on the usage scenario, they are divided into ➀ default buttons, ② emphasis buttons, and ③ warning buttons.
+![Buttons](/img/design/v6/f42e03fba022.webp)
 
-![Design](/img/design/821e6b022c6c057855294a465fe88224.png)
+> ① Standard button
+> 
+> ② Emphasized button
+> 
+> ③ Warning button (standard)
+> 
+> ④ Warning button (emphasized)
 
-## Circular buttons
+- Use text or icons to represent the action or function a button carries. For common, easily understood, unambiguous meanings, an icon may be used; for more complex or uncommon actions, text is recommended.
 
-Circular buttons use graphics to visualize the button content and display more content in a relatively small screen space. Limit the number of circular buttons of different sizes on the page.
+![Buttons](/img/design/v6/1e71d18abd13.webp)
 
-![Design](/img/design/88c02b58be7a502f9f6d0186f57f01b6.png)
+> ① Standard button (icon type)
+> 
+> ② Emphasized button (text type)
+> 
+> ③ Warning button (text type)
 
-## Icon buttons
+- A pill button can stay fixed in place or scroll with the page.
 
-Compared with circular buttons, icon buttons offer a more lightweight visual hierarchy as they can save more interface space. Avoid using icon buttons to express complex meanings.
+![Buttons](/img/design/v6/82fe2578c4a1.webp)
 
-![Design](/img/design/8cb66d7c277e8bd138fef75a7ebbfc6f.png)
+## Circular button
+Circular buttons suit smaller screen spaces. Use an icon to represent the action; avoid text inside a circular button. Circular buttons come in multiple sizes—choose a size based on the action's level in the page information to emphasize or de-emphasize it.
 
-## Text buttons
+![Buttons](/img/design/v6/b66400683e13.webp)
 
-Because text buttons don't have a visible container, they don't distract from nearby content and are less visually appealing. Text buttons have a low level of emphasis to less important actions.
+![Buttons](/img/design/v6/a356fb815e6b.webp)
 
-![Design](/img/design/454dc39d-ddc0-466f-8f3b-ab5206865e0a.png)
+> ① Circular buttons of different sizes
+> 
+> ② Circular buttons of the same size on round screens
+> 
+> ③ Circular buttons of the same size on rectangular screens
 
-## Rules for use
+## Icon button
+An icon button uses an icon to represent an action and suits space-constrained scenarios with clear meaning; keep it clearly distinct from non-interactive icons.
 
-- Choose an appropriate button style based on the current level of button interaction behavior, and take into account both the screen space size and the overall layout.
-- Keep the button text concise. The length limit of the capsule button text is two lines.
+![Buttons](/img/design/v6/6e09cc17df0f.webp)
 
-![Design](/img/design/f0a1b035e4ab0e0c592731b0ad0cd22f.png)
+![Buttons](/img/design/v6/51a3135cf7df.webp)
 
-- The maximum number of characters in the two lines of the button copy should be controlled within 26 characters (take the "A" character as an example), and text that cannot be displayed beyond two lines should be omitted with "..." at the end.
+## Text button
+A text button is typically used for actions that need to be de-emphasized, such as information entry points or secondary actions.
 
-![Design](/img/design/buttons-rules-for-use.png)
+![Buttons](/img/design/v6/02b7cc0f5554.webp)
 
->① Indication of limit number of characters
->
->② Display style of ultra-long characters  
-  
+> ① Example: a text button
+> 
+> ② Example: a pill button
+> 
+> ③ Example: a circular button
 
-- Avoid all caps to increase the level of visual perception.  
+## Usage guidelines
+- Choose the appropriate button form based on the level of the action, taking into account screen space and interface layout.
+- For common, easily understood, unambiguous meanings, prefer an icon; for more complex or uncommon actions, text is recommended.
+- When a page contains actions at multiple levels, different button types may be combined.
+- By usage scenario, buttons are divided into standard, emphasized, and warning types, each with a distinct color scheme.
 
-![Design](/img/design/avoid-all-caps.png)
+![Buttons](/img/design/v6/a3613a68ab0b.webp)
 
-- Add key colors to the button to inform the user of progress and status. For example: to use offline voice commands to set an alarm, we recommend using a floating button and clearly informing the user of countdown progress.
+> ① ② Standard button examples
+> 
+> ③ ④ Emphasized button examples
+> 
+> ⑤ ⑥ Warning button examples
 
-![Design](/img/design/4c7538d6c0dddb75dc43234b7c6b45b2.png)
+- Except for text buttons, limit button labels to two lines. Shorten the label first. If it still doesn’t fit, truncate it with an ellipsis (…).
+
+![Buttons](/img/design/v6/a9ead13a6770.webp)
+
+> ① Illustration of the maximum character count
+> 
+> ② Truncated display style
 
 ## Visual specifications
+- Keep button labels on one line whenever possible. Use no more than two lines. Truncate overflowing text with an ellipsis (…).
 
-Buttons on square screens and round screens have different specifications. Call the button components in the corresponding component library as required. For more details about specification differences, see the examples below:
+![Buttons](/img/design/v6/76264672b3ad.webp)
 
-- Floating button styles on square screen and round screen devices
+> ① Do: Single-line button text
+> 
+> ② Do: Two-line button text
+> 
+> ③ Don't: Button text exceeding 2 lines
 
-![Design](/img/design/9168f0921543809043346ba7042e02ed.png)
+![Buttons](/img/design/v6/449be8744638.webp)
 
-- The size of a capsule button on a square device is different from that on a round screen device
+> ① Example: button text content
+> 
+> ② Correct: truncate text exceeding 2 lines with an ellipsis at the end
+> 
+> ③ Incorrect: showing 3 lines of text on a button
 
-![Design](/img/design/3d41fd78e3e8e24dc7420aa817cc5e58.png)
+- If a feature defines a theme color, set the background of the emphasized button to that theme color.
 
->① Round screen device  
->
->② Rectangular screen device
+![Buttons](/img/design/v6/e9a5b4fefdac.webp)
 
-- Circular buttons are available in six sizes. When a specific circular button is used, its size remains the same in circular screen devices and rectangular screen devices. When drawing slices, please follow the corresponding size specification of the icon (we recommend expanding the tappable area for smaller icon buttons, and the size of the drawing area should not be less than 64px).
+> ① The measure button of the blood oxygen feature uses the feature's theme red
+> 
+> ② The snooze button of the alarm feature uses the feature's theme blue-green
 
-![Design](/img/design/c5e786bdd6c3832b798ece0176b7f866.png)
+- Buttons have three interaction states: default, disabled, and pressed.
 
-- Set the button state and color value definition based on the corresponding specifications.
+![Buttons](/img/design/v6/8081cc4aaf3a.webp)
 
-![Design](/img/design/15cf2e946c828842927ec9439f9c9a2b.png)
-
->➀ Default button background color: color_sys_item bg Text/icon: color_text_button
->
->② Emphasis button background color: color_sys_key Text/icon: color_text_button
->
->③ Define the color value of a button with a special attribute based on the color specifications, such as the incoming call button and the delete button
-
-![Design](/img/design/7714d6ffd05a28508360a921b16f4a7b.png)
-
->④ Text button color value: color_text_link
-
-- When a tap action is triggered, the overall color brightness of the button is reduced by 28.6%.
-
-![Design](/img/design/424672ce8de01374da6b5fb21374099c.png)
-
->➀ Default state and tapped state of a colored button ② Default state and tapped state of a colorless button
-
+> ① Pill button in default state
+> 
+> ② Pill button in disabled state
+> 
+> ③ Pill button in pressed state

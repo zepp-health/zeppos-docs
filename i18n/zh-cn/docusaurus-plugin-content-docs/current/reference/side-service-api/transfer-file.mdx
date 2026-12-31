@@ -3,16 +3,18 @@ title: TransferFile 文件传输
 sidebar_label: TransferFile 文件传输
 ---
 
-`TransferFile` 文件传输模块可以将文件从小程序的「伴生服务」传递到「设备应用」
+`TransferFile` 文件传输模块用于在小程序的「伴生服务（`app-side`）」与「设备应用」之间传输文件。
 
-## getOnbox
+在「伴生服务」运行时中，`transferFile` 是由框架全局注入的单例对象。请直接调用 `transferFile.getOutbox()` 和 `transferFile.getInbox()`，不要在 `app-side` 中导入 `@zos/*` 模块，也不要使用 `new TransferFile()`。
 
-返回 `Onbox` 对象，用于发送文件。
+## getOutbox
+
+返回 `Outbox` 对象，用于向设备应用发送文件。
 
 ### 类型
 
 ```ts
-() => Onbox
+() => Outbox
 ```
 
 ### 示例
@@ -21,32 +23,49 @@ sidebar_label: TransferFile 文件传输
 const outbox = transferFile.getOutbox()
 ```
 
-### `Onbox` 对象
+### `Outbox` 对象
 
-#### enqueFile
+#### enqueueFile
 
 ##### 类型
 
 ```ts
-(fileName: string, params: object) => FileObject
+(fileName: string, params?: object, opts?: OutboxOptions) => FileObject
 ```
 
-| 属性     | 说明                     | 是否必须 | 类型     |
-| -------- | ------------------------ | -------- | -------- |
-| fileName | 文件路径                 | 否       | `string` |
-| params   | 传递给「设备应用」的参数 | 否       | `object` |
+| 属性     | 说明                                                               | 是否必须 | 类型     |
+| -------- | ------------------------------------------------------------------ | -------- | -------- |
+| fileName | 文件路径（如 `'data://download/test.png'`）                        | 是       | `string` |
+| params   | 传递给「设备应用」的自定义参数                                     | 否       | `object` |
+| opts     | 可选传输配置（`{ appId?: number, compress?: boolean }`）           | 否       | `object` |
 
-`FileObject` 类型参考 [`FileObject` 类型定义](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject)
+`FileObject` 类型参考 [`FileObject` 类型定义](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject)。伴生服务 `Outbox` 的事件负载差异如下：
+
+- `sessionId` 为 UUID `string`（与设备端数值型 `sessionId` 不同）。
+- 伴生服务 `Outbox` 的 `'progress'` 事件负载为 `{ type: 'fileTransferProgress', target: 'outbox', data: { progress }, timestamp }`，其中 `event.data.progress` 为百分比数值。
+- `'change'` 事件负载为 `{ type: 'readyStateChanged', target, data: { readyState }, timestamp }`，**不包含 `progress` 字段**——请仅在 `'progress'` 回调中读取进度。
+- 设备端 `Inbox` 在 `'newfile'` 触发时即入队（此时 `filePath` 尚未就绪），请在 `readyState === 'transferred'` 后再读取 `file.filePath`。
 
 ##### 代码示例
 
 ```js
-const fileObject = onbox.enqueueFile('data://download/test.png', { type: 'image', name: 'fdsa' })
+const outbox = transferFile.getOutbox()
+const fileObject = outbox.enqueueFile('data://download/test.png', { type: 'image', name: 'demo.png' })
+```
+
+#### cancel
+
+取消发送文件任务。
+
+##### 类型
+
+```ts
+(fileObject: FileObject) => boolean
 ```
 
 ## getInbox
 
-返回 `Inbox` 对象，用于接收文件。
+返回 `Inbox` 对象，用于接收设备应用发来的文件。
 
 ### 类型
 
@@ -67,38 +86,124 @@ const inbox = transferFile.getInbox()
 ##### 类型
 
 ```ts
-() => FileObject
+() => FileObject | undefined
 ```
 
-`FileObject` 类型参考 [`FileObject` 类型定义](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject)
+`FileObject` 类型参考 [`FileObject` 类型定义](../../reference/device-app-api/newAPI/transfer-file/TransferFile.mdx#fileobject)。
+
+:::info
+伴生服务 `Inbox` 在文件接收完成时触发 `'file'` 事件（不存在 `'newfile'` 事件），待处理队列上限为 **64** 项（超出时丢弃最早文件）。如果伴生服务是由接收文件冷启动拉起的（`launchType === 'fileTransfer'`，即 `sideService.launchReasons.fileTransfer` 为 `true`），首个文件已入队但**不会**再触发 `'file'` 事件，请在 `onInit()` 中主动调用 `inbox.getNextFile()` 排空队列。
+:::
 
 ##### 代码示例
 
 ```js
-const fileObject = onbox.enqueueFile('data://download/test.png', { type: 'image', name: 'fdsa' })
+const inbox = transferFile.getInbox()
+
+const onFile = () => {
+  const fileObject = inbox.getNextFile()
+  if (!fileObject) return
+  console.log('received file', fileObject.fileName, fileObject.filePath, fileObject.params)
+}
+
+inbox.on('file', onFile)
+```
+
+#### on / off
+
+注册或注销伴生服务收件箱监听（`'file'`）。
+
+##### 类型
+
+```ts
+on(eventName: 'file', callback: (file?: FileObject) => void): void
+off(eventName: 'file', callback?: (file?: FileObject) => void): void
 ```
 
 ## 完整示例
 
+### 向设备应用发送文件
+
 ```js
-const outbox = transferFile.getOutBox()
+const outbox = transferFile.getOutbox()
+let sendTask = null
+let onProgress = null
+let onChange = null
+
+function cleanupSendTask() {
+  if (!sendTask) return
+  if (onProgress) sendTask.off('progress', onProgress)
+  if (onChange) sendTask.off('change', onChange)
+  sendTask = null
+  onProgress = null
+  onChange = null
+}
 
 AppSideService({
   onInit() {
-    const fileObject = outbox.enqueueFile('data://download/1.png', {type: "image", name: "fdsa"})
+    onProgress = (event) => {
+      console.log('transfer progress', event.data.progress)
+    }
 
-    file.on('progress', (event) => {
-        console.log("progress total size",  event.data.fileSize)
-        console.log("progress total size",  event.data.loadedSize)
-    })
+    onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred') {
+        console.log('transferred file success')
+        cleanupSendTask()
+      } else if (state === 'error' || state === 'canceled') {
+        console.log('transfer stopped:', state)
+        cleanupSendTask()
+      }
+    }
 
-    file.on('change', (event) => {
-        if (event.data.readyState === 'transferred') {
-          console.log('transfered file success')
-        } else (event.data.readyState === 'error') {
-          console.log('error')
-        }
-    })
-  }
+    sendTask = outbox.enqueueFile('data://download/pack.json', { type: 'pack', name: 'pack.json' })
+    sendTask.on('progress', onProgress)
+    sendTask.on('change', onChange)
+  },
+  onRun() {},
+  onDestroy() {
+    cleanupSendTask()
+  },
 })
 ```
+
+### 接收设备应用发来的文件
+
+```js
+const inbox = transferFile.getInbox()
+let onInboxFile = null
+
+function handleIncomingFile(fileObject) {
+  if (!fileObject) return
+  console.log('received file', fileObject.fileName, fileObject.filePath, fileObject.params)
+}
+
+function drainInbox() {
+  let queued = inbox.getNextFile()
+  while (queued) {
+    handleIncomingFile(queued)
+    queued = inbox.getNextFile()
+  }
+}
+
+AppSideService({
+  onInit() {
+    onInboxFile = () => {
+      drainInbox()
+    }
+    inbox.on('file', onInboxFile)
+
+    if (typeof sideService !== 'undefined' && sideService.launchReasons.fileTransfer) {
+      drainInbox()
+    }
+  },
+  onRun() {},
+  onDestroy() {
+    if (onInboxFile) {
+      inbox.off('file', onInboxFile)
+      onInboxFile = null
+    }
+  },
+})
+```
+

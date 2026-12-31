@@ -33,7 +33,16 @@ function mstOnServiceChangeBegin(callback: Callback): Result
 ## 代码示例
 
 ```js
-import { mstOnServiceChangeBegin } from '@zos/ble'
+import { mstOnServiceChangeBegin, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnServiceChangeBegin((profile) => {
+      console.log('service change started for profile:', profile)
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

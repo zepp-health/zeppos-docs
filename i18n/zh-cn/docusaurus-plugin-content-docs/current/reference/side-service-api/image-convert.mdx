@@ -47,20 +47,30 @@ AppSideService({
   onInit() {
     image
       .convert({
-        filePath: 'data://download/test.png'
+        filePath: 'data://download/test.png',
       })
       .then((result) => {
-        console.log(reslut.targetFilePath) // data://download/test.png_converted
+        console.log(result.targetFilePath) // data://download/test.png_converted
+      })
+      .catch((err) => {
+        console.log('image convert failed:', err)
       })
 
     image
       .convert({
         filePath: 'data://download/test.png',
-        targetFilePath: 'data://download/converted_test.png'
+        targetFilePath: 'data://download/converted_test.png',
       })
       .then((result) => {
-        console.log(reslut.targetFilePath) // data://download/converted_test.pang
+        console.log(result.targetFilePath) // data://download/converted_test.png
       })
-  }
+      .catch((err) => {
+        console.log('image convert failed:', err)
+      })
+  },
 })
 ```
+
+:::tip 提示
+转换完成后，可通过 [`TransferFile`](./transfer-file.mdx)（或 `API_LEVEL 5.0+` 下的 [`LocalTransferFile`](./local-transfer-file.mdx)）将 `result.targetFilePath` 发送至手表端。
+:::

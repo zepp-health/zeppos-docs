@@ -13,7 +13,12 @@ function disConnect(): void
 ## 代码示例
 
 ```js
-import { disConnect } from '@zos/ble'
+import { createConnect, disConnect } from '@zos/ble'
 
-// ...
+createConnect((index, data, size) => {
+  console.log('packet received:', index, size, data)
+})
+
+// Call when BLE messaging session is no longer needed
+disConnect()
 ```

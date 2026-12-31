@@ -3,24 +3,169 @@ title: Auth OAUTH 授权
 sidebar_label: Auth OAUTH 授权
 ---
 
+`Auth` 组件用于在 `AppSettingsPage`（`setting/index.js`）中渲染 OAuth 2.0 授权登录入口。Zepp App 会通过官方回调桥接页接收授权重定向：
+
+```text
+https://zepp-os.zepp.com/app-settings/redirect.html
+```
+
+请在 OAuth 2.0 服务商的应用配置中将该完整地址注册为 **Callback / Redirect URI**。
+
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| 名称            | 说明                                                                                                                                      | 必填 | 类型       | 默认值 |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---------- | ------ |
-| title           | OAuth 组件的标题                                                                                                                          | 否   | `string`   | -      |
-| label           | OAuth 组件的标签文本                                                                                                                      | 否   | `string`   | -      |
-| description     | OAuth 组件的描述                                                                                                                          | 否   | `string`   | -      |
-| authorizeUrl    | 请求用户对 Token 进行授权的 Url                                                                                                           | 否   | `string`   | -      |
-| requestTokenUrl | 获取未授权的 Token 的 Url                                                                                                                 | 否   | `string`   | -      |
-| clientId        | 在授权提供商帐户上指定的客户 ID                                                                                                           | 否   | `string`   | -      |
-| clientSecret    | 授权提供商帐户上指定客户 ID 对应的密码                                                                                                    | 否   | `string`   | -      |
-| scope           | 正在请求的范围                                                                                                                            | 否   | `string`   | -      |
-| pkce            | 保护授权代码授权。这其实是通过一种密码学手段确保恶意第三方即使截获 Authorization Code 或者其他密钥，也无法向认证服务器交换 Access Token。 | 否   | `boolean`  | -      |
-| onAccessToken   | 接收 accessToken 和 OAuth 提供的任何内容（如刷新令牌和过期时间）的函数                                                                    | 否   | `function` | -      |
-| onReturn        | 接收 oauthCode 的函数                                                                                                                     | 否   | `function` | -      |
+| 名称 | 说明 | 必填 | 类型 | 默认值 |
+| :--- | :--- | :---: | :--- | :--- |
+| `title` | OAuth 组件上方显示的标题 | 否 | `string` | - |
+| `label` | OAuth 组件按钮或列表项的标签文本 | 否 | `string` | - |
+| `description` | 显示在标题下方的辅助说明 | 否 | `string` | - |
+| `status` | 显示在组件行内的状态文案（例如 `'Not connected'` 或 `'Connected'`） | 否 | `string` | - |
+| `authorizeUrl` | 在 Webview 中打开的授权服务商授权端点 URL | 否 | `string` | - |
+| `requestTokenUrl` | 未传入 `onReturn` 时，运行时内置 `fetch()` 调用的换取 Token 端点 URL | 否 | `string` | - |
+| `requestTokenHeader` | 换取 Token 请求的可选鉴权头模式；传入 `'basic'` 时发送 HTTP Basic 鉴权（`clientId:clientSecret`） | 否 | `'basic'` | - |
+| `clientId` | 授权服务商分配的 OAuth 2.0 客户端 ID | 否 | `string` | - |
+| `clientSecret` | 与 `clientId` 对应的客户端密钥（公共 PKCE 客户端应省略，避免在分发包中硬编码敏感密钥） | 否 | `string` | - |
+| `scope` | 向授权服务商申请的空格分隔权限范围 | 否 | `string` | - |
+| `state` | 可选的防 CSRF `state` 参数，会附加到授权 URL 上 | 否 | `string` | - |
+| `pkce` | 开启授权码流程的 PKCE 保护。运行时使用 `code_challenge_method: 'plain'`（请确认服务商允许 `plain`；若仅允许 `S256`，请改用 `onReturn` 配合 `app-side` 或服务端完成交换）。 | 否 | `boolean` | - |
+| `oAuthParams` | 附加到 `authorizeUrl` 的额外查询参数键值对（例如 `{ access_type: 'offline' }`） | 否 | `Record<string, any>` | - |
+| `settingsKey` | 可选的 `settingsStorage` 绑定键名 | 否 | `string` | - |
+| `onAccessToken` | 接收 `requestTokenUrl` 返回的 JSON 解析对象的回调函数（含 `access_token`、`refresh_token`、`expires_in` 等）。**必须校验 `data && typeof data.access_token === 'string'`**——运行时不会校验 `response.ok`，且组件**没有** `onError` 属性。 | 否 | `(data: Record<string, any>) => void` | - |
+| `onReturn` | 接收解析后回调查询参数对象的回调函数（`{ code, state, ... }`，旧版本客户端可能为原始字符串）。传入该属性后，运行时会**在内置换取 Token `fetch()` 之前提前返回**——适合存在 CORS 限制的服务商、`S256` PKCE 或在 `app-side` / 服务端交换授权码的场景。 | 否 | `(oauthParams: Record<string, string> \| string) => void` | - |
+
+## 运行时注意事项
+
+:::caution 无 `onError` 属性且不校验 `response.ok`
+- `Auth` 组件**没有** `onError` 回调属性。
+- 未传入 `onReturn` 时，运行时请求 `requestTokenUrl` 后会直接把 `response.json()` 传给 `onAccessToken`，**不会检查 `response.ok`**。HTTP `4xx`/`5xx` 的 JSON 错误响应仍会触发 `onAccessToken`，因此写入令牌前需校验 `data && typeof data.access_token === 'string' && data.access_token.trim() !== ''`。
+:::
+
+:::caution `onReturn` 与 `onAccessToken` 的互斥关系
+- 一旦传入 `onReturn`，运行时会跳过内置 Token 交换并提前返回，不再请求 `requestTokenUrl`。
+- 若希望由 `Auth` 自动换取 Token 并触发 `onAccessToken`，请勿传入 `onReturn`；若服务商阻止浏览器端 CORS 请求、要求 `code_challenge_method: 'S256'`，或希望由 `app-side` / 后端服务交换授权码，请改用 `onReturn`。
+:::
+
+:::caution PKCE 默认使用 `code_challenge_method: 'plain'`
+设置 `pkce: true` 会发送 `code_challenge_method: 'plain'`。若目标服务商强制要求 `S256`，请通过 `onReturn` 将授权码移交给 `app-side` 或后端代理自行完成 PKCE 与 Token 交换。
+:::
+
+## 示例
+
+### 直接换取 Token（`onAccessToken`）
+
+```js
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const isConnected = Boolean(store.getItem('auth_access_token'))
+
+    return Section(
+      {
+        title: 'Account Connection',
+        description: 'Redirect URI: https://zepp-os.zepp.com/app-settings/redirect.html',
+      },
+      [
+        Auth({
+          title: 'Connect Account',
+          label: isConnected ? 'Reconnect OAuth 2.0' : 'Sign in with OAuth 2.0',
+          description: 'PKCE uses plain challenge mode; validate access_token before saving.',
+          status: store.getItem('auth_status_message') || (isConnected ? 'Connected' : 'Not connected'),
+          authorizeUrl: 'https://example.com/oauth/authorize',
+          requestTokenUrl: 'https://api.example.com/oauth/token',
+          clientId: 'YOUR_OAUTH_CLIENT_ID',
+          scope: 'profile:read',
+          pkce: true,
+          oAuthParams: { access_type: 'offline' },
+          onAccessToken: (data) => {
+            if (!data || typeof data.access_token !== 'string' || !data.access_token.trim()) {
+              store.setItem('auth_status_message', 'OAuth response missing valid access_token')
+              return
+            }
+            if (typeof data.refresh_token === 'string' && data.refresh_token.trim()) {
+              store.setItem('auth_refresh_token', data.refresh_token.trim())
+            }
+            store.setItem('auth_status_message', 'Connected via OAuth 2.0')
+            store.setItem('auth_access_token', data.access_token.trim())
+          },
+        }),
+      ],
+    )
+  },
+})
+```
+
+### CORS 受限或 `app-side` 交换授权码（`onReturn`）
+
+```js
+function decodeQueryComponent(value) {
+  try {
+    return decodeURIComponent(value.replace(/\+/g, ' '))
+  } catch {
+    return value
+  }
+}
+
+function extractAuthCode(oauthParams) {
+  if (oauthParams && typeof oauthParams === 'object' && typeof oauthParams.code === 'string') {
+    return oauthParams.code.trim()
+  }
+  if (typeof oauthParams !== 'string') {
+    return ''
+  }
+  const trimmed = oauthParams.trim()
+  if (!trimmed) {
+    return ''
+  }
+  const hasQueryDelimiters =
+    trimmed.startsWith('?') || trimmed.startsWith('#') || trimmed.includes('=') || trimmed.includes('&')
+  if (hasQueryDelimiters) {
+    const qIdx = trimmed.indexOf('?')
+    const queryWithHash = qIdx >= 0 ? trimmed.slice(qIdx + 1) : trimmed.replace(/^[?#]+/, '')
+    const hIdx = queryWithHash.indexOf('#')
+    const query = qIdx >= 0 && hIdx >= 0 ? queryWithHash.slice(0, hIdx) : queryWithHash
+    const pairs = query.split('&')
+    for (let i = 0; i < pairs.length; i++) {
+      const part = pairs[i]
+      if (!part) continue
+      const eqIdx = part.indexOf('=')
+      if (eqIdx < 0) continue
+      const key = decodeQueryComponent(part.slice(0, eqIdx)).trim()
+      if (key === 'code') {
+        return decodeQueryComponent(part.slice(eqIdx + 1)).trim()
+      }
+    }
+    return ''
+  }
+  return trimmed
+}
+
+Auth({
+  title: 'Connect Account',
+  label: 'Sign in with OAuth 2.0',
+  authorizeUrl: 'https://example.com/oauth/authorize',
+  clientId: 'YOUR_OAUTH_CLIENT_ID',
+  scope: 'profile:read',
+  state: 'opaque-csrf-token',
+  oAuthParams: { access_type: 'offline' },
+  // 使用 onReturn 时省略 onAccessToken——运行时会在内置 Token fetch() 前提前返回。
+  onReturn: (oauthParams) => {
+    const code = extractAuthCode(oauthParams)
+    if (!code) {
+      props.settingsStorage.setItem('auth_status_message', 'Missing authorization code')
+      return
+    }
+    props.settingsStorage.setItem('auth_pending_code', code)
+  },
+})
+```
+
+## 安全最佳实践
+
+- **令牌仅保留在手机端**：仅在手机端 `settingsStorage` 中保存 `access_token` 与 `refresh_token`，向手表端只下发精简后的展示数据，严禁通过 BLE 明文传输原始令牌。
+- **避免硬编码长期密钥**：对于公共客户端或支持后端交换的服务商，建议通过 `onReturn` 将授权码移交给自有后端处理，避免在设置页打包代码中写入 `clientSecret`。
+- **在 `app-side` 严格校验 `res.ok` 与 `res.body`**：使用 `fetch()` 交换或刷新令牌时，请遵循 [Fetch API](../../side-service-api/fetch.mdx) 中的安全响应处理规范。

@@ -6,6 +6,8 @@ sidebar_label: SYSTEM_KEYBOARD
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
 > Start from API_LEVEL `4.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
+>
+> Design specification (Zepp OS 6.0): [Keyboard](../../../../../designs/input/keyboard.md).
 
 <img src={useBaseUrl('/img/api/smart_keyboard.jpg')} width="50%" title="smart_keyboard" />
 
@@ -41,6 +43,8 @@ const keyboard = createKeyboard({
 | onComplete | Callback when user confirms input                      | YES      | `function` | 4.0     |
 | onCancel   | Callback when user swipes right or presses back button | YES      | `function` | 4.0     |
 | text       | Initial text for editing                               | NO       | `string`   | 4.0     |
+| minCnt     | Minimum number of input characters (default `0`)       | NO       | `number`   | 5.2     |
+| maxCnt     | Maximum number of input characters (default `490`)     | NO       | `number`   | 5.2     |
 | onClick    | Click event callback (Not available yet)               | NO       | `function` | 4.0     |
 | selection  | Quick reply options (Not available yet)                | NO       | `array`    | 4.0     |
 

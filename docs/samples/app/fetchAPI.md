@@ -7,7 +7,7 @@ The [FetchAPI - https://github.com/zepp-health/zeppos-samples/tree/main/applicat
 :::caution
 This Mini Program shows the whole process of completing a network request. The return value of the network request is simulated using `Promise` and the real interface is not requested.
 
-Developers can easily request real network data by slightly adjusting the commented code in the Side Service and passing in the relevant parameters of the fetch API.
+Developers can request real network data by updating the commented code in the Side Service and passing in the relevant parameters of the fetch API.
 :::
 
 :::tip

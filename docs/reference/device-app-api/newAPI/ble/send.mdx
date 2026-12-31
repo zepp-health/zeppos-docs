@@ -13,7 +13,12 @@ function send(data: object, size: number): void
 ## Example
 
 ```js
-import { send } from '@zos/ble'
+import { connectStatus, send } from '@zos/ble'
 
-// ...
+if (connectStatus()) {
+  const payload = new Uint8Array([0x01, 0x02, 0x03, 0x04])
+  send(payload.buffer, payload.byteLength)
+} else {
+  console.log('BLE is not connected')
+}
 ```

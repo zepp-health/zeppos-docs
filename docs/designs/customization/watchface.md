@@ -1,217 +1,277 @@
 ---
-sidebar_label: Watchface
+sidebar_label: Watch faces
 ---
-# Watchface
 
-The Watchface is the core experience element of smart wearable devices and the most frequently used feature. The Watchface has the time display feature of traditional watches and is also capable of displaying different types of data. The design of Watchfaces needs to adapt to the individual requirements of users and match different scenarios.  
+# Watch faces
 
-For watchface design and production documentation, please refer to: [Watchface configuration | ZeppOS Developers Documentation](../../watchface/app-json.md)
+The watch face is the primary screen for checking the time and key data. Balance legibility with personal expression and the needs of different activities.
 
-## Design Principles  
+For design and production details, see [Watch face configuration](../../watchface/app-json.md) in the Zepp OS developer documentation.
 
-**Distinctiveness**: The data is presented clearly, with distinct visual hierarchy and a harmonious color combination that allows users to efficiently and accurately read the information.  
+## Design principles
 
-**Diversity**: Ensure the diversity of dials from different dimensions such as dial functions, design styles, and data display, providing users with more choices.  
+Legibility: Make the time and key data easy to find through a clear visual hierarchy.
 
-**Interactivity**: Make good use of the interactive features of smart wearable devices, combine with the crown, gyroscope, gestures and other interactions to enhance the playability of the watch dial.
-## Composition
+Variety: Offer different layouts, styles, and combinations of data.
+
+Interaction: Use the crown, gestures, and sensors supported by the device where they serve a purpose.
+
+## Anatomy
+
+### Analog faces
+
+Minimal classic: Combine a watchface background, data fields, and hands. Use simple shapes to keep the face functional.
+
+![Watch faces](/img/design/v6/a2c4eb8a6756.webp)
+
+Realistic classic: Use light, shadow, and material textures to give the watchface background, data fields, and hands an elegant finish.
+
+![Watch faces](/img/design/v6/2a0f15e9309e.webp)
+
+Realistic sport: Use prominent hands, clean lines, and a range of data fields against the watchface background to create an athletic look.
+
+![Watch faces](/img/design/v6/e9ca0265d466.webp)
+
+Data-focused: Combine a watchface background, hands, and data fields with large charts that make watch metrics easy to read.
+
+![Watch faces](/img/design/v6/23c2c6968f7c.webp)
+
+Illustrated background: Add a playful image behind the watchface, hands, and data fields.
+
+![Watch faces](/img/design/v6/4fee023817f1.webp)
+
+### Digital faces
+
+Realistic: Use familiar materials, textures, light, and shadow to give the digital face a tactile appearance.
+
+![Watch faces](/img/design/v6/9a89c77b5bd0.webp)
+
+Illustrated: Use illustrations or photographs to set the mood and add visual interest.
+
+![Watch faces](/img/design/v6/f440c2363b90.webp)
+
+Typographic: Make the time the focal point with expressive numeral styles.
+
+![Watch faces](/img/design/v6/d9cc1b662410.webp)
+
+Data-rich: Group several metrics so users can find important information at a glance.
+
+![Watch faces](/img/design/v6/777efcfd5ed5.webp)
+
 ### Time
 
 **Hours, minutes, and seconds**
 
-- Numbers, pointers.
-- Digits (negative picture-spacing values are supported to achieve cascading effects) and hands.
-- The display order of the watch hands: the second hand is on the top, the minute hand is in the middle, and the hour hand is at the bottom.
+- Numerals or hands.
+- To overlap numeral images, use negative spacing.
+- Stack the second hand above the minute hand and the hour hand below both.
 
-![Design](/img/design/customization_1.png)
+![Watch faces](/img/design/v6/4f17eea358c8.webp)
 
-**AM/PM**
+**AM and PM**
+
 - Text.
- 
-**Week**
-- Icons, digits, pointer, and progress.
 
-![Design](/img/design/customization_2.png)
+**Day of the week**
 
-**Year/month/day**
-- Icons, digits, pointer, and progress.
-- If the Watchface displays the year, it must be displayed in the year/month/day format. Separate display of the year is not supported.
+- Text, hand, or progress indicator.
 
-![Design](/img/design/customization_3.png)
- 
+![Watch faces](/img/design/v6/17d4fc047a4a.webp)
 
+**Year, month, and day**
 
-### Workouts
+- Numerals, hand, or progress indicator.
+- Always show the month and day with the year. Displaying the year alone is not supported. Use the date order for the target locale.
+
+![Watch faces](/img/design/v6/c6f2b39859a7.webp)
+
+### Activity
 
 **Steps**
 
-- Icons, pictures, digits, hands, and progress.
-- Digital display of steps: up to 5 characters. For example, "00000".
-- Digital display of target steps: up to 5 characters. For example, "00000".
-- Empty state: "0"
+- Icon, numerals, hand, and progress indicator.
+- Step count: Up to five digits, for example “00000”.
+- Step goal: Up to five digits, for example “00000”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-![Design](/img/design/customization_4.png)
+![Watch faces](/img/design/v6/2f4db638c9aa.webp)
 
 **Distance**
 
-- Icons and digits.
-- Digital display of distance: up to 4 characters. For example, "0.00", "00.0".
-- Empty state: "0"
+- Icon and numerals.
+- Distance: Up to three digits, for example “0.00” or “00.0”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-![Design](/img/design/customization_5.png)
+![Watch faces](/img/design/v6/b58381f4f448.webp)
 
-**Calories**
+**Energy expenditure**
 
-- Icons, pictures, digits, hands, and progress.
-- Digital display of calorie consumption: up to 4 characters. For example, "0000".
-- Empty state: "0"
+- Icon, numerals, hand, and progress indicator.
+- Energy expenditure: Up to four digits, for example “0000”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-![Design](/img/design/customization_6.png)
+![Watch faces](/img/design/v6/3e62e6bfb640.webp)
 
 **Standing**
 
-- Icons, pictures, digits, hands, and progress.
-- Digital display of current standing times: up to 2 characters. For example, "00".
-- Digital display of the standing times within 12 hours.
-- Empty state: "0"
+- Icon, numerals, hand, and progress indicator.
+- Standing hours: Up to two digits, for example “00”.
+- Standing goal: Fixed at 12 hours.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-![Design](/img/design/customization_7.png)
+![Watch faces](/img/design/v6/4c4c28e57968.webp)
 
 ### Health
+
 **Heart rate**
-- Consists of icons, pictures, digits, hands, and progress.
-- Digital display of heart rate: up to 3 characters. For example, "000".
-- Empty state: "- -"
 
-![Design](/img/design/customization_8.png)
+- Icon, numerals, hand, and progress indicator.
+- Heart rate: Up to three digits, for example “000”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-**PAI**
-- Icons, pictures, digits, hands, and progress.
-- Digital display of PAI: up to 3 characters. For example, "000".
-- Empty state: "0"
+![Watch faces](/img/design/v6/c98f8ecf311f.webp)
 
-![Design](/img/design/customization_9.png)
+**PAI** 
+
+- Icon, numerals, hand, and progress indicator.
+- PAI: Up to three digits, for example “000”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
+
+![Watch faces](/img/design/v6/4af2be710dda.webp)
 
 **Weight**
-- Icons, numbers, pointers, progress.
-- Weight: Up to 3 characters, display example: "000".
-- Empty state: "--"
 
-![Design](/img/design/customization_10.png)
+- Icon, numerals, hand, and progress indicator.
+- Weight: Up to three digits, for example “000”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-**Exercise load**
-- Icons, numbers, pointers, progress.
-- Exercise load: up to 4 characters, displayed as "0000".
-- Empty state: "--"
+![Watch faces](/img/design/v6/915bba892bca.webp)
 
-![Design](/img/design/customization_11.png)
+**Training load**
 
-**Readiness**
-- Icons, numbers, pointers, progress.
-- Readiness: up to 3 characters, display example: "000".
-- Empty state: "--"
+- Icon, numerals, hand, and progress indicator.
+- Training load: Up to four digits, for example “0000”.
+- Show “--” if no data is available. Show 0 if the measured or accumulated value is zero.
 
-![Design](/img/design/customization_12.png)
+![Watch faces](/img/design/v6/06c417a85c84.webp)
 
 ### Weather
+
 **Temperature**
-- Icons, pictures, digits, hands, and progress.
-- Digital display of real-time temperature: up to 5 characters. For example, "-000°".
-- Digital display of lowest temperature: up to 5 characters. For example, "-000°".
-- Digital display of highest temperature: up to 5 characters. For example, "-000°".
-- Empty state: "- -"
 
-![Design](/img/design/customization_13.png)
+- Icon, numerals, hand, and progress indicator.
+- Current temperature: Up to three digits, for example “-000°”.
+- Low temperature: Up to three digits, for example “-000°”.
+- High temperature: Up to three digits, for example “-000°”.
+- Show “--” if no data is available.
 
-**UV ray**
-- Icons, pictures, digits, hands, and progress
-- Digital display of UV ray level: up to 2 characters. For example, "00".
-- Empty state: "- -"
+![Watch faces](/img/design/v6/d57bd3340ed6.webp)
 
-![Design](/img/design/customization_14.png)
+**UV index**
+
+- Icon, numerals, hand, and progress indicator.
+- UV level: Up to two digits, for example “00”.
+- Show “--” if no data is available.
+
+![Watch faces](/img/design/v6/cfe0fdc7f8eb.webp)
 
 **Humidity**
-- Icons, pictures, digits, hands, and progress
-- Digital display of humidity: up to 4 characters. For example, "000%".
-- Empty state: "- -"
 
-![Design](/img/design/customization_15.png)
+- Icon, numerals, hand, and progress indicator.
+- Humidity: Up to three digits, for example “000%”.
+- Show “--” if no data is available.
+
+![Watch faces](/img/design/v6/2728b30ac94c.webp)
 
 **Air quality**
-- Icons, pictures, digits, hands, and progress.
-- Digital display of air quality: up to 3 characters. For example, "000".
-- Air quality display is not supported in regions outside China. Replace it with humidity.
-- Empty state: "- -"
 
-![Design](/img/design/customization_16.png)
+- Icon, numerals, hand, and progress indicator.
+- Air quality: Up to three digits, for example “000”.
+- Show humidity instead in regions where air quality data is unavailable.
+- Show “--” if no data is available.
 
-**Sunrise and Sunset**
-- Icons, pictures, digits, hands, and progress.
-- Current time display: up to 5 characters. For example, "00:00".
-- Sunrise time display: up to 5 characters. For example, "00:00".
-- Sunset time display: up to 5 characters. For example, "00:00".
-- Empty state: "- -"
+![Watch faces](/img/design/v6/e561bce3e8ac.webp)
 
-![Design](/img/design/customization_17.png)
+**Sunrise and sunset**
+
+- Icon, numerals, hand, and progress indicator.
+- Current time: Up to four digits, for example “00:00”.
+- Sunrise: Up to four digits, for example “00:00”.
+- Sunset: Up to four digits, for example “00:00”.
+- Show “--” if no data is available.
+
+![Watch faces](/img/design/v6/80db25d5995f.webp)
 
 **Moon phase**
-- 7/13/30 Moon phase images
 
-![Design](/img/design/customization_18.png)
+- Use a set of 7, 13, or 30 moon phase images.
+
+![Watch faces](/img/design/v6/bcaaacdbc681.webp)
 
 **Air pressure**
-- Icons, pictures, digits, hands, and progress.
-- Air pressure display: up to 5 characters. For example, "00000".
-- Empty state: "- -"
 
-![Design](/img/design/customization_19.png)
+- Icon, numerals, hand, and progress indicator.
+- Air pressure: Up to five digits, for example “00000”.
+- Show “--” if no data is available.
+
+![Watch faces](/img/design/v6/5f7d45227b61.webp)
 
 ### System
+
 **Battery level**
-- Icons, pictures, digits, hands, and progress.
-- Digital display of battery level: up to 4 characters. For example, "100%".
 
-![Design](/img/design/customization_20.png)
+- Icon, numerals, hand, and progress indicator.
+- Battery level: Up to three digits, for example “100%”.
 
-### System status
-**Icons**
-- Switch status is required for DND, Bluetooth, screen lock, and alarm clock.
+![Watch faces](/img/design/v6/5ea5ea772b61.webp)
 
-![Design](/img/design/customization_21.png)
+**System status**
 
-**Compass**  
+Icon.
 
-Display the current direction pointed by the watch.  
+- Provide distinct icons for Do Not Disturb, Bluetooth, lock, and alarm states. Show the actual state, such as whether Bluetooth is connected or an alarm is set.
 
-Display current angle and direction.
+![Watch faces](/img/design/v6/5f4878519c27.webp)
 
-![Design](/img/design/customization_22.png)
+**Compass**
 
-**Alarm clock**
+Show the direction the watch is pointing.
+
+Display the heading in degrees and as a compass direction.
+
+![Watch faces](/img/design/v6/7882ec0e8747.webp)
+
+**Alarm**
+
 - Icon.
-- Next alarm time: Display in system 12/24 hour format, for example: "08:00", "12:00".
-- Empty state: "--".
+- Show the next alarm using the system’s 12- or 24-hour setting, for example “08:00” or “12:00”.
+- Show “--” if no data is available.
 
-![Design](/img/design/customization_23.png)
+![Watch faces](/img/design/v6/a368fecd1c24.webp)
 
-**Breathing**
-- Icon
+Breathing
 
-![Design](/img/design/customization_24.png)
+Icon.
 
-**Countdown**
-- Consists of icons, numbers, pointers, and progress.
-- Display the current countdown timer, for example: "00:36".
-- Empty state: "- -".
+![Watch faces](/img/design/v6/0f15aeabd5e2.webp)
 
-![Design](/img/design/customization_25.png)
+**Countdown timer**
 
-## Visual Guidelines
-- Time information is a necessary element of every Watchface, and it can be designed by choosing pointer time, digital time, or a combination of pointer and digital time.
-- The minimum font size is 22px and the line thickness of the dial elements must be ≥1px.
-- Leave a 2px safe distance on the edge. The display area for status points and offline voice is reserved at the top and bottom, and important information is not placed.
+- Icon, numerals, hand, and progress indicator.
+- Show the current countdown, for example “00:36”.
+- Show “--” if no data is available.
 
-![Design](/img/design/customization_26.png)
+![Watch faces](/img/design/v6/e50716773824.webp)
 
-- Multi-language support: The Watchface must support three languages: English, Traditional Chinese, and Simplified Chinese. When the watch is switched to a language that is not supported by the Watchface, English will be displayed.
-- The time data in the preview image of the Watchface must display 10:09, and the rest of the data should comply with the specifications and basic knowledge.
+## Visual specifications
+
+- Every watch face must display the time. Use hands, numerals, or both.
+- Reference sizes are 480 × 480 px for round screens and 390 × 450 px for rectangular screens. The minimum font size is 22 px. Lines must be at least 1 px thick.
+- Leave 2 px of clearance around the edge of the watch face. The status dot measures 34 px and sits 8 px from the top. New Launcher briefly displays status messages on the watch face. Even after they disappear, keep key information out of the status area at the top and the voice prompt area at the bottom, as shown below.
+
+![Watch faces](/img/design/v6/0101b4ec7699.webp)
+
+- Support English, Simplified Chinese, and Traditional Chinese. Fall back to English when the device language is not supported by the face.
+- Watch face previews must show 10:09. Use plausible values for other data and follow the relevant display rules.
+
+For low-power display requirements, see [Always-on display (AOD)](./screen-off-mode.md).

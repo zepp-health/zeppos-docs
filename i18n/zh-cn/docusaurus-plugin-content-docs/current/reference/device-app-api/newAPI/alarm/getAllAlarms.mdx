@@ -2,7 +2,7 @@
 
 > API_LEVEL `3.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-获取当前小程序所有已创建的定时器 alarmId 数组, 包括支持持久化的定时器。
+获取当前小程序所有已创建的定时器 alarmId 数组，包括支持持久化的定时器。
 
 :::info
 权限代码： `device:os.alarm`
@@ -19,5 +19,6 @@ function getAllAlarms(): Array<number>
 ```js
 import { getAllAlarms } from '@zos/alarm'
 
-getAllAlarms()
+const alarms = getAllAlarms()
+console.log('scheduled alarm count:', alarms.length, alarms)
 ```

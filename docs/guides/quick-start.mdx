@@ -1,11 +1,93 @@
 ---
 title: Quick Start
 sidebar_label: Quick Start
+keywords:
+  - zeppos quick start
+  - zeus create
+  - zeppos-skills
+  - AI prompt
+  - simulator preview
+  - watch preview
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl'
+import QuickStartAi from '@site/src/components/QuickStartAi';
+import LlmDigest from '@site/src/components/LlmDigest';
 
-The quick start tutorial is divided into the following sections:
+:::info
+Before you begin, see [Become a Zepp OS Developer](./become-developer.md) to set up your unified Zepp account and enable Developer Mode.
+:::
+
+Build your first Zepp OS Mini Program, Workout Extension, or Watchface with AI in three steps: **install the CLI and official skills in one command**, **copy a tailored prompt into your AI coding assistant**, and **preview on your watch or simulator**.
+
+:::tip Watchface Development Modes
+Watchfaces support **two modes**: design visually with zero code in the online [Watchface Maker](./tools/watchface/index.md), or develop custom JS watchfaces with code (`WatchFace()` + Zeus CLI) below.
+:::
+
+## 1. Install CLI & AI Skills in One Command
+
+Run this command in your terminal to install `@zeppos/zeus-cli` and the official Zepp OS Agent Skills:
+
+```sh
+npm i -g @zeppos/zeus-cli && npx skills add zepp-health/zeppos-skills
+```
+
+This installs the Zeus build CLI (`zeus`) along with the four official skills (`zeppos-mini-program`, `zeppos-workout-extension`, `zeppos-watchface-code`, and `zeppos-bridge`). If you only need the CLI or are in a restricted network environment, run `npm i -g @zeppos/zeus-cli` — the prompts in Step 2 link directly to [`/llms.txt`](pathname:///llms.txt) and [`/devices.json`](pathname:///devices.json) so any AI assistant works out of the box.
+
+<details>
+<summary>Don't have Node.js installed yet? (Requires Node.js &gt;= 18)</summary>
+
+Install the latest LTS release from [nodejs.org](https://nodejs.org/), or use `fnm` on macOS/Linux:
+
+```sh
+curl -o- https://fnm.vercel.app/install | bash
+fnm install 24
+node -v && npm -v
+```
+
+After installing Zeus CLI, confirm both versions:
+
+```sh
+node -v && zeus -v
+```
+
+For troubleshooting installation issues, see the [Environment Setup FAQ](./faq/env-setup.md).
+
+</details>
+
+## 2. Copy AI Prompt & Build
+
+Select a development track, pick or enter your target watch model, and paste the generated prompt into Cursor, Claude Code, Codex, Trae, Windsurf, or GitHub Copilot.
+
+<QuickStartAi locale="en" />
+
+<LlmDigest>
+
+**Deterministic AI Build Workflow**
+
+AI coding assistants should follow four steps for any Zepp OS starter project:
+
+1. **Check environment**: verify `Node.js >= 18` (`node -v`) and `zeus -v` (`npm i -g @zeppos/zeus-cli` if missing).
+2. **Resolve device truth**: fetch [`/devices.json`](pathname:///devices.json) to look up the watch model's `deviceSource`, screen shape/resolution, and exact `API_LEVEL`:
+   - **Mini Program**: `API_LEVEL >= 3.6` uses `@zos/*` + `@zeppos/zml` (`minVersion: "3.0.0"` standalone, `"3.6.0"` if companion); `3.0 ~ 3.5` uses modular `@zos/*`; `2.0 / 2.1` uses modular `@zos/*` ESM (no `App Service` or `configVersion: "v3"` `st/sr` adaptation); `1.0` uses legacy `hm*` globals (never mix `hm*` and `@zos/*`).
+   - **Workout Extension (`data-widget`)**: requires `API_LEVEL >= 3.6` (`minVersion: "3.6.0"`).
+   - **JS Watchface**: uses verified `WatchFace()` + `hmUI` + explicit 3-state `show_level` (`ONLY_NORMAL` / `ONLY_AOD`) + `hmSensor.id.TIME` (avoid `createTimer` polling and unconfirmed `@zos/*` watchface imports).
+3. **Load official contracts**: read [`/llms.txt`](pathname:///llms.txt) (and matching track `.md` slices), validate `app.json` against [`/schemas/app.schema.json`](pathname:///schemas/app.schema.json), and reference [`/typings/app-side.d.ts`](pathname:///typings/app-side.d.ts) or [`/typings/setting.d.ts`](pathname:///typings/setting.d.ts) when building companion Side Service or Settings UI.
+4. **Non-interactive scaffold & verify build**:
+   - Mini Program (`v3+`): `zeus create my-zepp-app --appType app --apilevel 4.0 --template Hello_World`
+   - Workout Extension: `zeus create my-workout-ext --appType workout_extension --template Empty` (update `runtime.apiVersion` to `3.6.0` and configure `data-widget` per `app.schema.json`)
+   - JS Watchface: generate `app.json` (`appType: "watchface"`) and `watchface/index.js` directly for the target device's `deviceSource` and resolution
+   - Verify every project builds cleanly with `zeus build` producing a `.zab` package.
+
+</LlmDigest>
+
+## 3. Preview on Watch or Simulator
+
+- **Option A — Real Watch QR Preview (Recommended, no Simulator download required)**: Enable Developer Mode in the Zepp App, then run `zeus login` and `zeus preview` in your project directory and scan the QR code in the Zepp App. See [Preview on a Watch](./quick-start/preview.mdx).
+- **Option B — Desktop Simulator**: If you don't have a physical watch handy, install [Zepp OS Simulator](./tools/simulator/download.md), download a virtual device image, and run `zeus dev`. See [Running Simulator](./quick-start/simulator-dev.mdx).
+
+## Manual Step-by-Step Guide
+
+Prefer walking through each step manually? Use the traditional tutorial series below:
 
 1. [Environmental Preparation](./quick-start/environment.mdx)
 2. [Creating a Project](./quick-start/create.mdx)
@@ -13,7 +95,7 @@ The quick start tutorial is divided into the following sections:
 4. [Coding and Debugging](./quick-start/development.mdx)
 5. [Preview on a Watch](./quick-start/preview.mdx)
 
-Zepp OS team also provide video tutorials for this section, please refer to the [Youtube - Zepp OS Program Environment Setup and Development Beginner's Guide](https://www.youtube.com/watch?v=RPyTge0kjWQ)
+The Zepp OS team also provides a video tutorial: [YouTube - Zepp OS Program Environment Setup and Development Beginner's Guide](https://www.youtube.com/watch?v=RPyTge0kjWQ).
 
 ```mdx-code-block
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';

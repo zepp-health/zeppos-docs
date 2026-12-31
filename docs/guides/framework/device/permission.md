@@ -9,13 +9,13 @@ Zepp OS always puts the protection of user information and private data in the f
 
 Zepp OS 2.0 introduces the API permission control function. If the Mini Program uses some APIs that require authorization, a dialog box will pop up when the user installs the Mini Program to request the user's consent, and the Mini Program will be installed successfully only after the user agrees.
 
-:::caution
-The production version of the firmware does not include the dynamic privileges section that requires user authorization at this time.
+:::info
+Since Zepp OS 3.0+, runtime permission authorization is supported for permissions such as `device:os.bg_service`. In addition to declaring the permission in `app.json`, use `queryPermission` and `requestPermission` from `@zos/app` at runtime before calling those APIs.
 :::
 
 ## How to use the Authorization Required API
 
-All APIs that require authorization are documented with the required permissions, e.g. [getProfile](../../../reference/device-app-api/newAPI/user/getProfile.mdx)：
+All APIs that require authorization are documented with the required permissions, e.g. [getProfile](../../../reference/device-app-api/newAPI/user/getProfile.mdx):
 
 ![getProfile](/img/docs/guides/framework/getProfile.jpg)
 
@@ -46,4 +46,4 @@ You need to add the corresponding permissions code `data:user.info` to the `perm
 }
 ```
 
-After modifying the configuration of `app.json`, the permission request is completed at the same time.
+After updating `permissions` in `app.json`, static declaration is complete. For permissions that also require runtime user consent (such as `device:os.bg_service`), check and request authorization using `queryPermission` and `requestPermission` from `@zos/app`.

@@ -4,7 +4,7 @@ title: Install through scanning QR code
 
 # Install through scanning QR code
 
-### Generate QR code
+## Generate QR code
 
 First we select a Watchface in the tool, click the "Install" button in the upper right corner
 
@@ -14,7 +14,7 @@ wait for the QR code to be generated
 
 ![installPcQr.png](/img/docs/watchface/lesson/install_pc_qr.png)
 
-### Installation
+## Installation
 
 1. Open the Zepp App and go to "Profile"
 
@@ -27,7 +27,7 @@ wait for the QR code to be generated
 ![installAppScanCode.png](/img/docs/watchface/lesson/install_app_scan_code.jpg)
 ![installAppDone.png](/img/docs/watchface/lesson/install_app_done.png)
 
-### Caution
+## Caution
 
 1. The currently created Watchface need to support the devices paired within the Zepp App
 

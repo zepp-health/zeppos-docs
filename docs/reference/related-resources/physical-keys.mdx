@@ -3,32 +3,102 @@ title: Physical keys
 sidebar_label: Physical keys
 ---
 
-Wearable devices with Zepp OS usually have physical keys, you can find the key layout and key names in this document
+Zepp OS wearable devices ship with 0 to 5 physical keys depending on the model, and some models include a rotatable digital crown. This reference lists key layouts, `@zos/interaction` key constants, digital crown hardware presence, and `getDeviceInfo().keyType` encodings.
 
-## Single Key
+:::tip Event handling & Button Mode guide
+For the 1–5 key visual overview diagram, the distinction between System Button Mode (`getSystemMode().button`, 2/3-key crown watches only) and native 4/5-key watches (no System Button Mode setting), key event timing definitions, and `@zos/*` code examples, see [Physical Keys, Digital Crown, and Button Mode](../../guides/framework/device/physical-keys-and-button-mode.md).
+:::
+
+## Keyless Devices (`keyNumber: 0`)
+
+Band-style devices (for example, Amazfit Band 7) have no physical side keys and rely on touchscreen gestures. Keep primary navigation and confirmation flows accessible via touch.
+
+## Single Key (`keyNumber: 1`)
 
 ![1 key](/img/docs/guides/related-resources/1key.png)
 
-Location|Name|Digital Crown
----|--|--
-1|HOME|YES
+| Location | Name / Constant | Digital Crown | Representative Models & Notes |
+| --- | --- | --- | --- |
+| 1 | `HOME` (`KEY_HOME`) | See models on the right | **With crown (`normal_11`)**: Amazfit GTS 4.<br/>**Standard key (`normal_10`)**: Amazfit Bip 5, Amazfit Bip 5 Unity, Amazfit GTS 4 mini, Amazfit Active, Amazfit GTR Mini. |
 
-## Double Key
+## Double Key (`keyNumber: 2`)
 
 ![2 key](/img/docs/guides/related-resources/2key.png)
 
-Location|Name|Digital Crown
----|--|--
-1|HOME|YES
-2|SHORTCUT|NO
+| Location | Name / Constant | Digital Crown | Representative Models & Notes |
+| --- | --- | --- | --- |
+| 1 | `HOME` (`KEY_HOME`) | See models on the right | **With crown (`normal_21` / `sport_21`)**: Amazfit GTR 4, Amazfit Balance, Amazfit Balance 2, Amazfit Cheetah (Round), Amazfit Cheetah Pro. Remapped to `KEY_SELECT` when System Button Mode is enabled.<br/>**Standard key (`normal_20`)**: Amazfit Active 2 (Round), Amazfit Active 2 (Square), Amazfit Bip 6. |
+| 2 | `SHORTCUT` (`KEY_SHORTCUT`) | No | Remapped to `KEY_BACK` when System Button Mode is enabled on supported crown models. |
 
-## Four Key
+## Three Key (`keyNumber: 3`)
+
+![3 key](/img/docs/guides/related-resources/3key.png)
+
+Representative model: Amazfit Cheetah (Square) (`normal_31` / `sport_31`). All three keys are on the right side from top to bottom.
+
+| Location | Name / Constant | Digital Crown | Notes |
+| --- | --- | --- | --- |
+| 1 | Workout shortcut key | No | Handled globally by the system to launch workouts; does not dispatch an independent key constant to Mini Program `onKey`. |
+| 2 | `HOME` (`KEY_HOME`) | Yes | Press or rotate. Remapped to `KEY_SELECT` when System Button Mode is enabled. |
+| 3 | `SHORTCUT` (`KEY_SHORTCUT`) | No | Remapped to `KEY_BACK` when System Button Mode is enabled. |
+
+## Four Key (`keyNumber: 4`)
 
 ![4 key](/img/docs/guides/related-resources/4key.png)
 
-Location|Name|Digital Crown
----|--|--
-1|UP|NO
-2|DOWN|NO
-3|SELECT|NO
-4|BACK|NO
+Representative models: Amazfit T-Rex 2, Amazfit T-Rex Ultra, Amazfit T-Rex 3, Amazfit T-Rex 3 Pro (44mm), Amazfit T-Rex 3 Pro (48mm), Amazfit T-Rex Ultra 2, Amazfit Falcon, Amazfit Active Edge, Active 3 Premium, Cheetah 2 Pro, Amazfit Cheetah 2 Ultra (`sport_40`).
+
+| Location | Name / Constant | Digital Crown | Notes |
+| --- | --- | --- | --- |
+| 1 | `UP` (`KEY_UP`) | No | Upper-left key. |
+| 2 | `DOWN` (`KEY_DOWN`) | No | Lower-left key. |
+| 3 | `SELECT` (`KEY_SELECT`) | No | Upper-right key. |
+| 4 | `BACK` (`KEY_BACK`) | No | Lower-right key. |
+
+## Five Key (`keyNumber: 5`, `API_LEVEL 5.0+`)
+
+![5 key](/img/docs/guides/related-resources/5key.png)
+
+Representative models: Amazfit Balance 3, Amazfit Balance Ultra (`sport_51`). Three keys sit on the left side and two sit on the right side.
+
+| Location | Name / Constant | Digital Crown | Notes |
+| --- | --- | --- | --- |
+| 1 | `UP` (`KEY_UP`) | No | Upper-left key. |
+| 2 | `MIDDLE` (`KEY_MIDDLE`) | No | Left-middle key (9 o'clock position). Added in `API_LEVEL 5.0`; system default is quick launch (1 s long press locks/unlocks the device). |
+| 3 | `DOWN` (`KEY_DOWN`) | No | Lower-left key. |
+| 4 | `SELECT` (`KEY_SELECT`) | Yes | Upper-right rotatable crown and pressable button. Pressing emits `KEY_SELECT` in `onKey`. |
+| 5 | `BACK` (`KEY_BACK`) | No | Lower-right key. |
+
+## `keyType` Encoding Reference
+
+`getDeviceInfo()` (from `@zos/device`, requires `data:os.device.info` permission) returns both `keyNumber` and `keyType`. The `keyType` string follows the format:
+
+```text
+{mode}_{keyNumber}{hasCrown}
+```
+
+- `mode`: `normal` (standard layout) or `sport` (sport / full-key navigation prefix: native four-key/five-key watches have no System Button Mode toggle and report `sport_` out of the box; only supported two-key/three-key crown watches such as Balance 2 and GTR 4 switch from `normal_` to `sport_` when System Button Mode is enabled)
+- `keyNumber`: number of physical keys (`1`, `2`, `3`, `4`, or `5`; keyless bands report `keyNumber: 0`)
+- `hasCrown`: `1` (equipped with a digital crown) or `0` (no digital crown)
+
+| `keyType` | Key Count | Digital Crown | Mode | Notes |
+| --- | --- | --- | --- | --- |
+| `normal_10` | 1 | No | Standard | Single-key watch without crown |
+| `normal_11` | 1 | Yes | Standard | Single-key watch with digital crown |
+| `normal_20` | 2 | No | Standard | Two-key watch without crown |
+| `normal_21` | 2 | Yes | Standard | Two-key crown watch with System Button Mode off |
+| `sport_20` | 2 | No | Sport prefix | Two-key watch without crown (legacy `sport` prefix) |
+| `sport_21` | 2 | Yes | System Button Mode ON | Two-key crown watch (e.g., Balance 2, GTR 4) with System Button Mode enabled |
+| `normal_31` | 3 | Yes | Standard | Three-key crown watch with System Button Mode off |
+| `sport_31` | 3 | Yes | System Button Mode ON | Three-key crown watch with System Button Mode enabled |
+| `sport_40` | 4 | No | Native full-key (`sport`) | Four-key watch (native full four-key layout, no System Button Mode setting) |
+| `sport_51` | 5 | Yes | Native full-key (`sport`) | Five-key watch (native full five-key layout, no System Button Mode setting; includes `KEY_MIDDLE` and `SELECT` digital crown, `API_LEVEL 5.0+`) |
+
+## Related Documentation
+
+- [Physical Keys, Digital Crown, and Button Mode](../../guides/framework/device/physical-keys-and-button-mode.md)
+- [Device Basic Information](./device-list.mdx)
+- [`onKey`](../device-app-api/newAPI/interaction/onKey.mdx)
+- [`onDigitalCrown`](../device-app-api/newAPI/interaction/onDigitalCrown.mdx)
+- [`getDeviceInfo`](../device-app-api/newAPI/device/getDeviceInfo.mdx)
+- [`getSystemMode`](../device-app-api/newAPI/settings/getSystemMode.mdx)

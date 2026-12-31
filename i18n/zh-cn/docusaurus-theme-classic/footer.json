@@ -30,5 +30,9 @@
   "link.item.label.Zepp OS Developer": {
     "message": "Zepp OS 开发者官网",
     "description": "The label of footer link with label=Guides linking to /docs/guides/index"
+  },
+  "link.item.label.Email: developer@zepp.com": {
+    "message": "联系邮箱：developer@zepp.com",
+    "description": "The label of footer link with label=Email: developer@zepp.com linking to mailto:developer@zepp.com"
   }
 }

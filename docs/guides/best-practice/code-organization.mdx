@@ -17,9 +17,9 @@ It is recommended to continue to do some fine-grained splitting of a `page.js`, 
 
 ## How to improve development efficiency
 
-Under the existing development process, each code change needs to be previewed in the simulator or on the real machine, which is a time-consuming process. However, the pure JavaScript part of the Mini Program is not dependent on the runtime environment, and this part of the code can be developed by running it on a testing framework, such as [Jest](https://jestjs.io/).
+Under the existing development workflow, previewing every change in the simulator or on a real device takes time. However, pure JavaScript logic inside a Mini Program does not depend on the watch runtime environment and can be tested directly with a framework such as [Jest](https://jestjs.io/).
 
-The `class.js` (logic-related classes) in our code and the tool functions in the `/utils` directory can be run in the test framework, which saves a lot of time when writing pure JavaScript parts without relying on a simulator or a real machine, and allows us to debug the code in the test framework, thus improving development efficiency.
+The `class.js` logic classes and utility functions under `/utils` can run in a test framework, saving significant time compared to running every change on a simulator or real device.
 
 While the test framework brings convenience, it also places higher requirements on the "testability" of our code, such as using as many "pure functions" as possible for tool functions.
 

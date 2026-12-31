@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-By default, the system will off the screen in one page of the Mini Program, and the system will exit the Mini Program after 10s, and enter the dial page when the watch is woken up again. If `relaunch` is set to `true`, the Mini Program will reopen and enter the corresponding page when the watch is woken up again.
+By default, when the system turns off the screen on a Mini Program page, the system exits the Mini Program after 10s and returns to the watchface page when the watch wakes up again. If `relaunch` is set to `true`, the Mini Program reopens directly to the corresponding page when the watch wakes up again.
 
 ## Type
 
@@ -20,15 +20,15 @@ function setWakeUpRelaunch(relaunch: boolean): void
 
 ### Option
 
-| Type                              | Description                                                                    |
-| --------------------------------- | ------------------------------------------------------------------------------ |
-| <code>Options&#124;boolean</code> | `true` - auto-brightness is set to on, `false` - auto-brightness is set to off |
+| Type                              | Description                                                       |
+| --------------------------------- | ----------------------------------------------------------------- |
+| <code>Options&#124;boolean</code> | If `boolean`, specifies `relaunch`; otherwise an `Options` object |
 
 ### Options
 
-| Property | Type                 | Required | DefaultValue | Description                                                                             | API_LEVEL |
-| -------- | -------------------- | -------- | ------------ | --------------------------------------------------------------------------------------- | --------- |
-| relaunch | <code>boolean</code> | Y        | -            | Whether to reopen the Mini Program after waking up the watch again after a screen break | 2.0       |
+| Property | Type                 | Required | DefaultValue | Description                                                                           | API_LEVEL |
+| -------- | -------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- | --------- |
+| relaunch | <code>boolean</code> | Y        | -            | Whether to reopen the Mini Program when the watch wakes up after the screen turns off | 2.0       |
 
 ## Example
 

@@ -5,16 +5,21 @@ sidebar_label: Recorder
 
 > Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-The media recorder controller records audio to a file in the mini program `data` directory..
+The media recorder controller records audio to a file in the mini program `data` directory, or streams recorded audio chunks into memory via the `RECDATA` event callback when `target_file` is omitted.
+
+:::info
+permission code: `device:os.mic`
+:::
 
 ## Properties
 
 ### event
 
-| Property | Type                | Required | DefaultValue | Description                            | API_LEVEL |
-| -------- | ------------------- | -------- | ------------ | -------------------------------------- | --------- |
-| START    | <code>number</code> | Y        | -            | Result reported after recording starts | 3.0       |
-| STOP     | <code>number</code> | Y        | -            | Recording stopped                      | 3.0       |
+| Property | Type                | Required | DefaultValue | Description                                                                                                                                                          | API_LEVEL |
+| -------- | ------------------- | -------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RECDATA  | <code>number</code> | Y        | -            | Triggered when `setFormat` omits `target_file` to record to buffer; delivers `{ data: ArrayBuffer, time: number }` (`data` is audio bytes, `time` is duration in ms) | 3.0       |
+| START    | <code>number</code> | Y        | -            | Result reported after recording starts (success or failure)                                                                                                          | 3.0       |
+| STOP     | <code>number</code> | Y        | -            | Recording stopped, or interrupted due to resource preemption                                                                                                         | 3.0       |
 
 ### state
 
@@ -29,10 +34,10 @@ The media recorder controller records audio to a file in the mini program `data`
 
 ### setFormat
 
-Set the recording format and output file. Use a value from `codec`; `codec.OPUS` is currently supported. `options.target_file` specifies the output path in the mini program `data` directory, for example `data://record_file.opus`
+Set the recording format and output target. Set `codecValue` to a value from `codec`; `codec.OPUS` is currently supported. Pass `options.target_file` to record to a file in the Mini Program `data` directory (for example `data://record_file.opus`), or omit `target_file` to record to an in-memory buffer and receive audio chunks via `recorder.event.RECDATA`
 
 ```ts
-setFormat(codecValue: typeof codec.OPUS, options: { target_file: string }): void
+setFormat(codecValue: typeof codec.OPUS, options?: { target_file?: string }): void
 ```
 
 ### start
@@ -61,28 +66,79 @@ getStatus(): number
 
 ### addEventListener
 
-Listen for recorder state changes; `callback` is triggered when the state changes
+Listen for recorder state changes (`START` / `STOP`) or real-time audio data callbacks (`RECDATA`). For `RECDATA`, the callback receives `{ data: ArrayBuffer, time: number }`, where `data` is the recorded audio bytes and `time` is the chunk duration in milliseconds
 
 ```ts
-addEventListener(event: number, callback: (result: boolean | undefined) => void): void
+addEventListener(
+      event: number,
+      callback: (result: boolean | { data: ArrayBuffer; time: number } | undefined) => void,
+    ): void
 ```
 
 ## Example
 
 ```js
+// Record to a file (requires device:os.mic permission)
 import { codec, create, id } from '@zos/media'
 
-const recorder = create(id.RECORDER)
-recorder.addEventListener(recorder.event.START, (result) => {
-  if (result) console.log('recording started')
+Page({
+  state: {
+    recorder: null,
+  },
+  onInit() {
+    const recorder = create(id.RECORDER)
+    this.state.recorder = recorder
+
+    recorder.addEventListener(recorder.event.START, (result) => {
+      if (result) {
+        console.log('recording started, status:', recorder.getStatus())
+      } else {
+        console.log('recording failed to start')
+      }
+    })
+    recorder.addEventListener(recorder.event.STOP, () => {
+      console.log('recording stopped')
+    })
+
+    recorder.setFormat(codec.OPUS, {
+      target_file: 'data://record.opus',
+    })
+    recorder.start()
+  },
+  onDestroy() {
+    if (this.state.recorder) {
+      this.state.recorder.stop()
+      this.state.recorder = null
+    }
+  },
 })
-recorder.addEventListener(recorder.event.STOP, () => {
-  console.log('recording stopped')
+```
+
+```js
+// Stream audio data via RECDATA callback (record to buffer)
+import { codec, create, id } from '@zos/media'
+
+Page({
+  state: {
+    streamRecorder: null,
+  },
+  onInit() {
+    const streamRecorder = create(id.RECORDER)
+    this.state.streamRecorder = streamRecorder
+
+    streamRecorder.setFormat(codec.OPUS, {})
+    streamRecorder.addEventListener(streamRecorder.event.RECDATA, (result) => {
+      if (result && typeof result === 'object' && result.data) {
+        console.log('recv audio chunk:', result.time, 'ms,', result.data.byteLength, 'bytes')
+      }
+    })
+    streamRecorder.start()
+  },
+  onDestroy() {
+    if (this.state.streamRecorder) {
+      this.state.streamRecorder.stop()
+      this.state.streamRecorder = null
+    }
+  },
 })
-recorder.setFormat(codec.OPUS, {
-  target_file: 'data://record.opus',
-})
-recorder.start()
-recorder.getStatus()
-recorder.stop()
 ```

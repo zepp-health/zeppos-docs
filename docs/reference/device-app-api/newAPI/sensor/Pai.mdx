@@ -31,10 +31,30 @@ getToday(): number
 
 ### getLastWeek
 
-Get the PAI data for the past 7 days, the return value is an array of length `7`, the position of index `0` is the PAI value of today, the position of index `1` is the PAI value of the previous day, and so on
+Get the PAI data for the past `7` days. The return value is an array of length `7`, where index `0` is today's PAI value, index `1` is the previous day's, and so on
 
 ```ts
 getLastWeek(): Array<number>
+```
+
+### getWeekDaily
+
+> Start from API_LEVEL `5.2`
+
+Get the PAI obtained each day over the last 7 days, ordered from today to six days ago, with index `0` for today and index `6` for six days ago, consistent with `getLastWeek`. Returns an empty array `[]` when weekly data is unavailable; if a record is missing for an individual day, that position is `0` and other indices remain unchanged
+
+```ts
+getWeekDaily(): Array<number>
+```
+
+### getWeekTotal
+
+> Start from API_LEVEL `5.2`
+
+Get the cumulative PAI for each day over the last 7 days, where each item is the 7-day cumulative value up to that day, matching the system PAI app bar chart. The returned array is ordered from today to six days ago, with index `0` for today and index `6` for six days ago, consistent with `getLastWeek`; reverse the array if you need the six-days-ago-to-today order for the system bar chart. Returns an empty array `[]` when weekly data is unavailable; if a record is missing for an individual day, that position is `0` and other indices remain unchanged
+
+```ts
+getWeekTotal(): Array<number>
 ```
 
 ## Example
@@ -46,4 +66,13 @@ const pai = new Pai()
 const total = pai.getTotal()
 const today = pai.getToday()
 const lastWeek = pai.getLastWeek()
+console.log('PAI total:', total, 'today:', today, 'lastWeek:', lastWeek)
+
+// API_LEVEL 5.2+
+const weekDaily = pai.getWeekDaily()
+const weekTotal = pai.getWeekTotal()
+if (weekDaily.length > 0 && weekTotal.length > 0) {
+  console.log('daily (today->-6d):', weekDaily)
+  console.log('cumulative (today->-6d):', weekTotal)
+}
 ```

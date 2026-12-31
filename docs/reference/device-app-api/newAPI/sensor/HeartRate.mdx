@@ -15,7 +15,7 @@ permission code: `data:user.hd.heart_rate`
 
 ### getCurrent
 
-Get the current heart rate measurement, this method needs to be used in the `onCurrentChange` callback function
+Get the latest continuous heart rate measurement. Use this method inside the `onCurrentChange` callback; registering `onCurrentChange` starts continuous heart rate measurement and updates the value periodically
 
 ```ts
 getCurrent(): number
@@ -162,15 +162,28 @@ offRestingChange(callback: () => void): void
 ```js
 import { HeartRate } from '@zos/sensor'
 
-const heartRate = new HeartRate()
-const lastValue = heartRate.getLast()
+Page({
+  state: {
+    heartRate: null,
+    onHrChange: null,
+  },
+  onInit() {
+    const heartRate = new HeartRate()
+    const lastValue = heartRate.getLast()
+    console.log('last heart rate:', lastValue)
 
-const callback = () => {
-  console.log(heartRate.getCurrent())
-}
-
-heartRate.onCurrentChange(callback)
-
-// When not needed for use
-heartRate.offCurrentChange(callback)
+    const onHrChange = () => {
+      console.log('current heart rate:', heartRate.getCurrent())
+    }
+    this.state.heartRate = heartRate
+    this.state.onHrChange = onHrChange
+    heartRate.onCurrentChange(onHrChange)
+  },
+  onDestroy() {
+    if (this.state.heartRate && this.state.onHrChange) {
+      this.state.heartRate.offCurrentChange(this.state.onHrChange)
+      this.state.onHrChange = null
+    }
+  },
+})
 ```

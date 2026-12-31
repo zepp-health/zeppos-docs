@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zepp OS Mini Program"
+  short_description: "Scaffold, build, and pre-publish check Zepp OS 1.0-5.2 Mini Programs"
+  default_prompt: "Use $zeppos-mini-program to inspect app.json, route to the exact API_LEVEL tier, implement the feature, and run pre_publish_check.mjs."

@@ -15,5 +15,6 @@ function connectStatus(): boolean
 ```js
 import { connectStatus } from '@zos/ble'
 
-// ...
+const isConnected = connectStatus()
+console.log('BLE connected:', isConnected)
 ```

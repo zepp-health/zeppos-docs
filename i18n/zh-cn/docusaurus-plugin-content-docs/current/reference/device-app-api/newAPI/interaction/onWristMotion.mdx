@@ -40,13 +40,15 @@ function onWristMotion(option: Option): void
 ```js
 import { onWristMotion, WRIST_MOTION_LIFT } from '@zos/interaction'
 
-onWristMotion({
-  callback: (result) => {
-    const { type, motion } = result
-
-    if (type === 3) {
-      console.log(motion === WRIST_MOTION_LIFT)
-    }
+Page({
+  onInit() {
+    onWristMotion({
+      callback: (result) => {
+        if (result.type === 3 && result.motion === WRIST_MOTION_LIFT) {
+          console.log('wrist lifted')
+        }
+      },
+    })
   },
 })
 ```

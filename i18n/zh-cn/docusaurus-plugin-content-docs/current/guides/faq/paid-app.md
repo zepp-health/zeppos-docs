@@ -4,10 +4,10 @@ Zepp OS 对于付费小程序或表盘的提交有严格的限制。
 
 ## Zepp Store 官方付费通道
 
-只有中国大陆地区通过认证的的企业开发者，可以在 Zepp Store 中提交付费小程序或表盘，作品可以在全球非中国大陆地区的 Zepp Store 中上架。
+只有中国大陆地区通过认证的企业开发者，可以在 Zepp Store 中提交付费小程序或表盘，作品可以在全球非中国大陆地区的 Zepp Store 中上架。
 
 :::info
-认证成为企业开发者请在 [开发者社区](../community.md) 中联系 Zepp OS 的工作人员。
+**付费小程序**企业开发者入驻目前正常开放；**付费表盘**企业入驻当前暂停开放（免费表盘仍可通过个人开发者账号提交）。前期沟通通过**飞书社区**（[开发者社区](../community.md)）进行，进入正式流程后，后续流程按照官方邮箱 [`developer@zepp.com`](mailto:developer@zepp.com) 的邮件指引进行（包括何时在开发者控制台提交申请）。认证通过后我们将拉建专门的飞书技术与财务支持群。完整三步流程、预计时效、支持银行、产品价值审核重点及合作原则请查阅 [《企业开发者认证》](../../distribute/enterprise-developer.md)。（如需接入 Zepp 服务端运动与健康数据，请走 [《开放平台运动与健康数据接入》](../../distribute/open-platform.md) 与 [Zepp Open Platform 文档](https://devopen.zepp.com/docs/getting-started/introduction)。）
 :::
 
 全球非中国大陆地区的用户通过 Apple Store 或者 Google Play 完成支付后，即可下载作品。
@@ -20,7 +20,7 @@ Zepp OS 对于付费小程序或表盘的提交有严格的限制。
 | 2.99 档 | $2.99 | €2.99 |
 | 3.99 档 | $3.99 | €3.99 |
 
-Zepp Health 对开发者的服务费为 15%，扣除 Apple 或 Google 对 App 内产生的消费的 30% 佣金，开发者可以获取的收益为 100% - 15% - 30% = 55%。
+扣除 Apple Store 和 Google Play 对应用内消费收取的 30% 佣金，以及 15% 的 Zepp OS 平台服务费后，开发者实得收益为 100% - 30% - 15% = 55%。
 
 ## 小程序的应用内付费
 

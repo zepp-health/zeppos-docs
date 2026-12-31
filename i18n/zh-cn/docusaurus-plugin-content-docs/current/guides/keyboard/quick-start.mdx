@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 - **设备要求**：「自定义键盘」功能需要 API_LEVEL 4.2 及以上的设备支持
 - **技术架构**：输入功能通过「键盘 Widget」实现，「键盘 Widget」必须依附于小程序主体（详见[整体架构](#整体架构)）
-- **API 限制**：「键盘 Widget」拥有大多数 JS API 能力，但存在部分限制（详见[API 限制](#api-限制)）
+- **API 限制**：「键盘 Widget」拥有大多数 JS API 能力，但存在部分限制（详见 [API 限制](#api-限制)）
 
 :::
 
@@ -138,7 +138,7 @@ flowchart TD
 :::
 
 :::warning
-Amazfit Active 2 (Round), Amazfit Active 2 (Suqare), Amazfit Bip 6 的真机固件暂时缺失这部分的三个 API，预计在 2025 年底的 OTA 可以修复，如果在这之前上架作品，需要做一下 API 的存在性判断，如果不存在 API，建议每次进入小程序主体程序，都展示键盘的启用引导和键盘切换引导界面
+Amazfit Active 2 (Round)、Amazfit Active 2 (Square)、Amazfit Bip 6 的早期固件版本缺少这部分的三个 API，建议在运行时做 API 存在性判断；若 API 不存在，则在每次进入小程序主体时展示键盘启用引导和键盘切换引导界面。
 :::
 
 ### API 限制

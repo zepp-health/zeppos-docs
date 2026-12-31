@@ -1,26 +1,34 @@
 ---
-sidebar_label: Switching pages
+sidebar_label: Page relationships and transitions
 ---
 
-# Switching pages
+# Page relationships and transitions
 
-## Same-level pages
+## Peer pages
 
-Refers to switching between pages of the same priority level, such as horizontal movement between widgets, horizontal movement between motion pages, and vertical movement between content pages.
+Peer pages share a navigation level. Examples include moving horizontally between workout pages and vertically between content pages.
 
-![Design](/img/design/same-level-pages.gif)
+![Peer page transition](/img/design/v6/transition-peer.webp)
 
-## Parent-child pages
+## Parent and child pages
 
-- Access deeper levels of content in the app's hierarchy by going from parent pages(high-level) to child pages (lower-level).
-- Go through an ordered process page, such as setting height and weight.
-- Go from one page to any other page in the app, such as from a Watchface to a page within an app.
-- Return from a child page to the parent page.
+- Open a child page to explore content one level deeper.
+- Going back from a child page returns to its parent.
 
-![Design](/img/design/parent-child-pages.gif)
+## Sequential flows
+
+Move forward or back through a fixed sequence of steps, such as setting height and then weight.
+
+## Navigating across levels
+
+Users can go directly to a page at another navigation level. Unless otherwise specified, going back returns to the starting page. For example, if users open a specific app page from the watch face, going back returns to the watch face.
+
+- Unless otherwise specified, going back returns directly to the watch face when users touch and hold a control in Control Center to open a page or open a page that supports going back from the status list. Neither Control Center nor the status list reopens.
+
+![Parent-child page transition](/img/design/v6/transition-parent-child.webp)
 
 ## Overlay pages
 
-This is how a permanent page appears.
+The example below shows how a persistent page appears over the current page.
 
-![Design](/img/design/overlay-pages.gif)
+![Overlay page entry transition](/img/design/v6/transition-overlay.webp)

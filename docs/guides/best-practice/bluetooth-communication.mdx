@@ -1,7 +1,81 @@
 ---
-title: MessageBuilder Bluetooth Communication
-sidebar_label: MessageBuilder Bluetooth Communication
+title: Bluetooth Communication (@zeppos/zml & MessageBuilder)
+sidebar_label: Bluetooth Communication (@zeppos/zml & MessageBuilder)
 ---
+
+:::tip Recommended for API_LEVEL 3.0+ / 3.6+
+For new projects, use the official [`@zeppos/zml`](https://github.com/zepp-health/zml) package (`BaseApp`, `BasePage`, and `BaseSideService`, recommended for `API_LEVEL >= 3.6`) instead of manually copying `/shared/message.js` and `device-polyfill`. The `MessageBuilder` walkthrough below is kept for low-level encapsulation reference or maintaining existing projects.
+:::
+
+## Recommended Quick Start: `@zeppos/zml` (`API_LEVEL 3.6+`)
+
+Install `@zeppos/zml` (`npm i @zeppos/zml`) and wire the three entry points:
+
+```js title=app.js
+import { BaseApp } from '@zeppos/zml/base-app'
+
+App(
+  BaseApp({
+    globalData: {},
+  }),
+)
+```
+
+```js title=page/index.js
+import { BasePage } from '@zeppos/zml/base-page'
+
+Page(
+  BasePage({
+    state: { destroyed: false },
+    build() {
+      this.state.destroyed = false
+      if (!this.connectStatus()) return
+
+      this.request({ method: 'GET_STATUS' })
+        .then((res) => {
+          if (this.state.destroyed) return
+          console.log('status', res)
+        })
+        .catch((err) => {
+          if (this.state.destroyed) return
+          console.log('request failed', err)
+        })
+    },
+    onDestroy() {
+      this.state.destroyed = true
+    },
+  }),
+)
+```
+
+```js title=app-side/index.js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(
+  BaseSideService({
+    onRequest(req, res) {
+      switch (req.method) {
+        case 'GET_STATUS':
+          res(null, { ok: true })
+          break
+        default:
+          // Ignore unknown methods so built-in plugins (http.request, file-pipeline, kpay) handle theirs.
+          break
+      }
+    },
+  }),
+)
+```
+
+:::caution Key `@zeppos/zml` runtime notes
+- **Only reply to owned methods in `onRequest(req, res)`**: Built-in `@zeppos/zml` plugins (`http.request`, `file-pipeline`, `kpay`) handle their own methods first (`registerRequestMethod`). Always call `res(...)` inside every branch for methods you own so requests do not hang until timeout (`60000ms`), and ignore unknown methods for forward compatibility with built-in plugins. Use `this.call(...)` for fire-and-forget messages.
+- **`httpRequest` timeout**: `@zeppos/zml`'s `httpRequest` overrides `fetch`'s default timeout from `60000ms` to **`10000ms`**. Slim payloads in `app-side` before replying over BLE (`3518` bytes/chunk).
+- **Listener cleanup (`offFile`)**: In `@zeppos/zml` `0.0.44+` (published on npm from `0.0.50`), `offFile(cb)` detaches only the specified callback `cb` (calling `offFile()` with no arguments clears all listeners), and `BasePage` automatically detaches `onReceivedFile` when the page is destroyed. Pass the exact callback reference when detaching manual listeners.
+- See samples: [FetchAPI](../../samples/app/fetchAPI.md) and [ToDoList](../../samples/app/toDoList.md).
+- To connect the watch directly to external BLE peripherals as a Central, see [BLE Central](../framework/device/ble-central.md).
+:::
+
+## Legacy Reference: `MessageBuilder`
 
 First, let's review the [Overall Architecture](../architecture/arc.mdx) of the Zepp OS Mini Program.
 
@@ -9,7 +83,7 @@ Communication between "Device App" and "Side Service" is carried out via Bluetoo
 
 The "Device App" uses Bluetooth capabilities through the [`ble` API](../../reference/device-app-api/newAPI/ble/send.mdx) and the "Side Service" uses Bluetooth capabilities through the `Messaging API`, both of which can currently only manipulate binary data and are cumbersome for developers to organize data structures.
 
-Refer to the example [ToDoList](../../samples/app/toDoList.md), where `/shared/message.js` encapsulates the Bluetooth communication process, making it easier for developers to develop applications.
+Refer to the example [ToDoList](../../samples/app/toDoList.md), where `/shared/message.js` previously encapsulated the Bluetooth communication process, making it easier for developers to develop applications.
 
 This article shares the experience of using `MessageBuilder`, i.e. `message.js`, to complete the communication between "Device App" and "Side Service"
 
@@ -57,7 +131,7 @@ App({
   },
   onDestroy(options) {
     console.log('app on destroy invoke')
-    messageBuilder.disConnect()
+    this.globalData.messageBuilder && this.globalData.messageBuilder.disConnect()
   }
 })
 ```

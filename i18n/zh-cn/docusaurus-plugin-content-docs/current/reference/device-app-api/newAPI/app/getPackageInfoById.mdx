@@ -2,12 +2,12 @@
 
 > API_LEVEL `4.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-根据小程序 ID 获取小程序配置 `app.json` 中的部分字段。
+根据小程序 ID 获取指定小程序的基础信息；未找到或获取失败时返回 `undefined`。
 
 ## 类型
 
 ```ts
-function getPackageInfoById(option: Option): Result
+function getPackageInfoById(option: Option): Result | undefined
 ```
 
 ## 参数
@@ -20,9 +20,14 @@ function getPackageInfoById(option: Option): Result
 
 ### Result
 
-| 类型                | 说明                                     |
-| ------------------- | ---------------------------------------- |
-| <code>object</code> | 此处不一一列举，请参考 `app.json` 中字段 |
+| 属性        | 类型                | 说明                                          | API_LEVEL |
+| ----------- | ------------------- | --------------------------------------------- | --------- |
+| appId       | <code>number</code> | 小程序 ID                                     | 4.0       |
+| name        | <code>string</code> | 小程序名称                                    | 4.0       |
+| type        | <code>string</code> | 应用类型，如 `'app'`                          | 4.0       |
+| version     | <code>string</code> | 版本名称，对应 `app.json` 中的 `version.name` | 4.0       |
+| versionCode | <code>number</code> | 版本号，对应 `app.json` 中的 `version.code`   | 4.0       |
+| vender      | <code>string</code> | 开发者名称，对应 `app.json` 中的 `vender`     | 4.0       |
 
 ## 代码示例
 
@@ -30,5 +35,7 @@ function getPackageInfoById(option: Option): Result
 import { getPackageInfoById } from '@zos/app'
 
 const packageInfo = getPackageInfoById({ appId: 1001 })
-console.log(packageInfo.name)
+if (packageInfo) {
+  console.log(packageInfo.name, packageInfo.version)
+}
 ```

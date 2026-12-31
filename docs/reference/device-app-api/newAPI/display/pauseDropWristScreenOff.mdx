@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.1` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Suspension of wrist resting behavior.
+Pause wrist-drop screen-off behavior.
 
 ## Type
 
@@ -14,9 +14,9 @@ function pauseDropWristScreenOff(option: Option): Result
 
 ### Option
 
-| Property | Type                | Required | DefaultValue       | Description                                                                                                               | API_LEVEL |
-| -------- | ------------------- | -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------- | --------- |
-| duration | <code>number</code> | N        | <code>30000</code> | Duration (milliseconds), if `0` is passed, the wrist rest behavior will be suspended until `resetPalmScreenOff` is called | 2.1       |
+| Property | Type                | Required | DefaultValue       | Description                                                                                                                         | API_LEVEL |
+| -------- | ------------------- | -------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| duration | <code>number</code> | N        | <code>30000</code> | Duration in milliseconds. If `0` is passed, wrist-drop screen-off behavior remains paused until `resetDropWristScreenOff` is called | 2.1       |
 
 ### Result
 

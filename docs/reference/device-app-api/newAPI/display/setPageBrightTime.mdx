@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Set the current page screen lighting time, this setting will follow the page destruction to do reset.
+Set the screen-on duration for the current page; this setting resets when the page is destroyed.
 
 ## Type
 
@@ -14,9 +14,9 @@ function setPageBrightTime(option: Option): Result
 
 ### Option
 
-| Property   | Type                | Required | DefaultValue       | Description                                                    | API_LEVEL |
-| ---------- | ------------------- | -------- | ------------------ | -------------------------------------------------------------- | --------- |
-| brightTime | <code>number</code> | N        | <code>10000</code> | Screen lighting time (milliseconds), range [1000 - 2147483000] | 2.0       |
+| Property   | Type                | Required | DefaultValue       | Description                                                   | API_LEVEL |
+| ---------- | ------------------- | -------- | ------------------ | ------------------------------------------------------------- | --------- |
+| brightTime | <code>number</code> | N        | <code>10000</code> | Screen-on duration in milliseconds, range [1000 - 2147483000] | 2.0       |
 
 ### Result
 

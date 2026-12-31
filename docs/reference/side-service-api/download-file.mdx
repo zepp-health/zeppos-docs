@@ -3,7 +3,7 @@ title: Download File
 sidebar_label: Download File
 ---
 
-The file download module `network.downloader` can download network files to a Side Service.
+The file download module is exposed under the Side Service global `network` object as `network.downloader` and downloads network files to a Side Service (no separate `network` API module needs to be imported).
 
 ## network.downloader module
 
@@ -174,13 +174,56 @@ This callback function is called regardless of the success of the download task.
 
 ```js
 const downloadTask = network.downloader.downloadFile({
-  url: 'https://docs.zepp.com/zh-cn/img/logo.png',
+  url: 'https://api.example.com/assets/pack.json',
   headers: {},
   timeout: 60000,
-  filePath: 'data://download/1.png'
+  filePath: 'data://download/pack.json',
 })
 
 downloadTask.onComplete = () => {
-  console.log('do something when success or fail')
+  console.log('download finished (success or failure)')
 }
 ```
+
+## Complete Example: Download & Forward via `TransferFile`
+
+Validate `event.statusCode` before forwarding the downloaded file to the watch, and clean up listeners plus temporary files on completion.
+
+```js
+const outbox = transferFile.getOutbox()
+
+function downloadAndSend(url, fileName) {
+  const task = network.downloader.downloadFile({
+    url,
+    headers: {},
+    timeout: 30000,
+    filePath: `data://download/${fileName}`,
+  })
+
+  task.onSuccess = (event) => {
+    if (event.statusCode < 200 || event.statusCode >= 300) {
+      console.log('unexpected HTTP status:', event.statusCode)
+      return
+    }
+    const localPath = event.filePath || event.tempFilePath
+    const transferTask = outbox.enqueueFile(localPath, { name: fileName })
+
+    const onChange = (ev) => {
+      const state = ev.data.readyState
+      if (state === 'transferred' || state === 'error' || state === 'canceled') {
+        transferTask.off('change', onChange)
+        if (state === 'transferred') {
+          fs.removeFile(localPath).catch(() => {})
+        }
+      }
+    }
+
+    transferTask.on('change', onChange)
+  }
+
+  task.onFail = (event) => {
+    console.log('download failed:', event.code, event.message)
+  }
+}
+```
+

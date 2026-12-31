@@ -6,78 +6,78 @@ sidebar_label: Text
 
 ## Design principles
 
-**Meaningful**: The text should help the user make a choice, take an action, or understand the current state.
+**Meaningful**: Text should help users make a choice, take action, or understand the current state.
 
-**Concise and comfortable**: The text should be simple, user-friendly, and relevant. Keep the user focused on the task and make the user feel good.
+**Concise and natural**: Use short, accurate, context-appropriate text to help users understand information and complete tasks.
 
-## Title
+## Titles
 
-### Main titles
+### Main title
 
-- The main title is used to indicate or summarize the current page's content/function.
+- The main title summarizes the content or function of the current page.
 
-![Design](/img/design/main-titles_1.png)
+![Text](/img/design/v6/e39b625d1306.webp)
 
-- It is recommended that the text of the main title in the page title bar follows the Title Case text rule, where the first letter of each major word is capitalized.
+- Main page titles in English use title case: capitalize the first letter of major words; retain the standard spelling of proper nouns.
 
-![Design](/img/design/30_text_2.png)
+![Text](/img/design/v6/016814d3d77a.webp)
 
->① For round-screen devices, the text in the page title bar.
->
->② For square-screen devices, the text in the top status bar.
+> ① Title bar text on a round screen
+> 
+> ② Top status bar text on a rectangular screen
 
-### Subtitles
+### Subtitle
 
-- When the main title cannot fully convey the content, add subtitles to supplement the information.
+- When the main title alone does not fully describe the page, add a subtitle to provide additional information.
 
-![Design](/img/design/8acd9a289a70f4c643afac7b007b5955.png)
+![Text](/img/design/v6/767b6ba824b9.webp)
 
->① The subtitle should have a lower-level style than the main title to show the page hierarchy.
+> ① The subtitle should be styled at a lower level than the main title to distinguish the information hierarchy
 
-- The subtitle text in the page title bar should follow the sentence case text rule, meaning the first letter of the first word and all proper nouns are capitalized.
+- English subtitles use sentence case: capitalize the first word and retain the standard spelling of proper nouns.
 
-![Design](/img/design/30_text_4.png)
+![Text](/img/design/v6/c9cf23950bae.webp)
 
->① Regular words.
->
->② Proper nouns.
+> ① Regular words
+> 
+> ② Proper nouns
 
 ## Body text
 
-The body text should show the full text without omission.
+Explanatory and instructional body text should be displayed in full; when space is limited, wrapping or scrolling is allowed. Summary content such as message previews may be truncated according to the corresponding template, with an entry point for viewing the full content.
 
-- Description text and introductions.
+- Descriptive text, introduction.
 
-![Design](/img/design/4f3d136ef97663a8dc4ef9d7b7026405.png)
+![Text](/img/design/v6/1f28046834ff.webp)
 
-- Message content.
+- Message content
 
-![Design](/img/design/message-content.png)
+![Text](/img/design/v6/d089a6318547.webp)
 
-## Label text
+### Label text
 
-- It is recommended that label text adheres to the "sentence case" text display rule, where the first letter of the first word and all proper nouns are capitalized. Care should be taken to avoid using all caps, as it can reduce readability speed.
+- English label text uses sentence case: capitalize the first word and retain the standard spelling of proper nouns; avoid unnecessary all-caps.
 
-![Design](/img/design/30_text_label_text_1.png)
+![Text](/img/design/v6/19c5598c528c.webp)
 
-![Design](/img/design/30_text_label_text_2.png)
+![Text](/img/design/v6/b90b980894ca.webp)
 
-## Auxiliary text
+## Supporting text
 
-- For more information about time, date, day of week, and unit, refer to: [International textual usage](../internationalization/regional-standards.md).
+- For the formatting of times, dates, weekdays, and units, see [Internationalization](../internationalization/index.md).
+- For chart labels, see [Charts](./charts.md).
 
-- For more information about charts, refer to: [Charts](charts.md).
-## Copywriting principles
+## Writing principles
 
-Provide simple, direct, clear, and context-appropriate copywriting to avoid confusion.
+Copy should be concise, accurate, and appropriate to the context. Keep names, states, and action wording consistent for the same feature.
 
-|             Rules                                                 | Preferred                                                    | Incorrect                                                    |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Using the fewest possible words without sacrificing accuracy | Save changes?                                                | Do you want to save your changes?                            |
-| Express key points to be communicated in the current situation | Your phone is connecting with us. This may take up to 5 minutes. | Your phone needs to connect with our servers before you can log in to your account. This may take up to 5 minutes. |
-| Avoid jargons                                                | Generating record...                                         | Buffering…                                                   |
-| Use Arabic numerals                                          | You have 3 messages.                                         | You have three messages.                                     |
-| Clearly define the user and don't describe the same person using both first-person and second-person pronouns | Change preferences in "**My** Account".                      | In "**My** Account", you can change **your** preferences.    |
-| Use the correct tense and voice                              | Message sent.                                                | Send message.                                                |
-| Describe goals and methods                                   | To delete a photo from this album, drag it to the recycle bin. | Drag photos to the recycle bin to remove them from this album. |
-| For text on buttons or switches, do not describe the type of element or control, and avoid repetition. | Tap Continue.                                                | Tap the Continue button.                                     |
+| **Rule** | **Good example** | **Poor example** |
+|-|-|-|
+| Use as few words as possible while remaining accurate | Save changes? | Do you want to save your changes? |
+| Express the key point that needs to be conveyed | Signing in, please wait. | Your phone needs to communicate with our server to sign in to your account. This may take up to 5 minutes. |
+| Use words familiar to users | Generating record… | Buffering… |
+| Use numerals | You have 3 messages | You have three messages |
+| Keep forms of address and narrative point of view consistent. | Change preferences in 'My Account' | You can change your preferences in your account |
+| State the task status accurately | Message sent | Message sending |
+| State the goal and the method | To delete a photo from this album, drag it to the trash | Drag the photo to the trash to delete it from this album |
+| Button labels state the action directly without repeating the control type; when instructional text references a button, use the same name as shown in the interface. | Tap 'Continue' | Tap the 'Continue' button |

@@ -27,21 +27,21 @@ const img = createWidget(widget.IMG, Param)
 
 ### Param: object
 
-| Properties         | Description                                                                                                                                                      | Required | Type      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
-| src                | The path of the image. Reference [folder-structure structure](../../../../../guides/architecture/folder-structure.mdx)                                           | YES      | `string`  |
-| w                  | The width of the widget.If not passed then set the width of the image itself                                                                                     | NO       | `number`  |
-| h                  | The height of the widget.If not passed then set the height of the image itself                                                                                   | NO       | `number`  |
-| x                  | The x-axis coordinate of the widget.                                                                                                                             | YES      | `number`  |
-| y                  | The y-axis coordinate of the widget.                                                                                                                             | YES      | `number`  |
-| pos_x              | Relative coordinates.Horizontal offset of the image relative to the widget coordinates.                                                                                               | NO       | `number`  |
-| pos_y              | Relative coordinates.Vertical offset of the image relative to the widget coordinates.                                                                                                 | NO       | `number`  |
-| angle              | The rotation angle of the picture (the 12-point direction is 0 degrees).                                                                                         | NO       | `number`  |
-| center_x           | The rotation center of the picture.                                                                                                                              | NO       | `number`  |
-| center_y           | The rotation center of the picture.                                                                                                                              | NO       | `number`  |
-| alpha              | Transparency, 0 - 255, default value is 255 for opaque, 0 for full transparency                                                                                  | NO       | `number`  |
-| auto_scale         | Whether the image scales with the widget width and height, the default image area size is the size of the resource file itself                                   | NO       | `boolean` |
-| auto_scale_obj_fit | This field takes effect only when `auto_scale` is `true`, indicating whether the image fills the entire widget area (without maintaining the image aspect ratio) | NO       | `boolean` |
+| Properties         | Description                                                                                                                                                    | Required | Type      | Version |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- | ------- |
+| src                | Image path. See [folder structure](../../../../../guides/architecture/folder-structure.mdx).                                                                   | YES      | `string`  | -       |
+| x                  | The x-axis coordinate of the widget.                                                                                                                           | YES      | `number`  | -       |
+| y                  | The y-axis coordinate of the widget.                                                                                                                           | YES      | `number`  | -       |
+| w                  | The width of the widget. If omitted, defaults to the image's native width.                                                                                     | NO       | `number`  | -       |
+| h                  | The height of the widget. If omitted, defaults to the image's native height.                                                                                   | NO       | `number`  | -       |
+| pos_x              | Relative coordinates. Horizontal offset of the image relative to the widget coordinates.                                                                       | NO       | `number`  | -       |
+| pos_y              | Relative coordinates. Vertical offset of the image relative to the widget coordinates.                                                                         | NO       | `number`  | -       |
+| angle              | The rotation angle of the image (0 degrees is at the 12 o'clock position).                                                                                     | NO       | `number`  | -       |
+| center_x           | Horizontal coordinate of the image rotation center.                                                                                                            | NO       | `number`  | -       |
+| center_y           | Vertical coordinate of the image rotation center.                                                                                                              | NO       | `number`  | -       |
+| alpha              | Transparency, 0 - 255; default is 255 (opaque), 0 is fully transparent.                                                                                        | NO       | `number`  | -       |
+| auto_scale         | Whether the image scales with the widget width and height. By default, the image area matches the resource file's native dimensions.                           | NO       | `boolean` | -       |
+| auto_scale_obj_fit | Takes effect only when `auto_scale` is `true`; indicates whether the image fills the entire widget area (without preserving aspect ratio).                     | NO       | `boolean` | -       |
 
 ## Image example
 
@@ -52,6 +52,25 @@ const img = createWidget(widget.IMG, Param)
 ![axis](/img/api/img_pos.jpg)
 
 ![rotate](/img/api/img_angle.jpg)
+
+## Property Access Support List
+
+| Property           | setProperty | getProperty | [setter](../gettersetter.mdx) | [getter](../gettersetter.mdx) |
+| ------------------ | ----------- | ----------- | ----------------------------- | ----------------------------- |
+| x                  | Y           | Y           | Y                             | Y                             |
+| y                  | Y           | Y           | Y                             | Y                             |
+| w                  | Y           | Y           | Y                             | Y                             |
+| h                  | Y           | Y           | Y                             | Y                             |
+| src                | Y           | Y           | Y                             | Y                             |
+| alpha              | Y           | Y           | Y                             | Y                             |
+| corner_radius      | N           | Y           | Y                             | Y                             |
+| auto_scale         | Y           | Y           | Y                             | Y                             |
+| auto_scale_obj_fit | Y           | Y           | Y                             | Y                             |
+| pos_x              | Y           | Y           | Y                             | Y                             |
+| pos_y              | Y           | Y           | Y                             | Y                             |
+| center_x           | Y           | Y           | Y                             | Y                             |
+| center_y           | Y           | Y           | Y                             | Y                             |
+| angle              | Y           | Y           | Y                             | Y                             |
 
 ## Code example
 

@@ -4,6 +4,8 @@ sidebar_label: CYCLE_LIST
 ---
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
+>
+> Design specification (Zepp OS 6.0): [Lists](../../../../../designs/template/list.md).
 
 ![cycle_list_sample](/img/api/cycle_list_sample.jpg)
 
@@ -43,7 +45,7 @@ const cycleList = createWidget(widget.CYCLE_LIST, Param)
 | Properties | Type     | Notes                      |
 | ---------- | -------- | -------------------------- |
 |  cycleList | `object` | The instance of cycleList.  |
-|  index     | `number` | Clicked item index.Starting from 0. |
+|  index     | `number` | Clicked item index (0-based). |
 
 ### ItemFocusChangeFunc: function
 
@@ -51,11 +53,26 @@ const cycleList = createWidget(widget.CYCLE_LIST, Param)
 (cycleList: CycleList, index: number, isFocus: boolean) => void
 ```
 
-| 参数      | 说明                       | 类型     |
-| --------- | -------------------------- | -------- |
-| cycleList | The instance of cycleList.             | `object` |
-| index     | Losing/getting the index of the focus item. | `number` |
-| isFocus     | Whether to get the focus. | `boolean` |
+| Parameter | Description                                 | Type      |
+| --------- | ------------------------------------------- | --------- |
+| cycleList | The instance of `cycleList`.                | `object`  |
+| index     | Index of the item losing/gaining focus.     | `number`  |
+| isFocus   | Whether the item gained focus.              | `boolean` |
+
+## Property Access Support List
+
+| Property               | setProperty | getProperty | [setter](../gettersetter.mdx) | [getter](../gettersetter.mdx) |
+| ---------------------- | ----------- | ----------- | ----------------------------- | ----------------------------- |
+| x                      | Y           | Y           | Y                             | Y                             |
+| y                      | Y           | Y           | Y                             | Y                             |
+| w                      | Y           | Y           | Y                             | Y                             |
+| h                      | Y           | Y           | Y                             | Y                             |
+| data_array             | N           | N           | N                             | Y                             |
+| data_size              | N           | N           | N                             | Y                             |
+| item_bg_color          | N           | N           | N                             | Y                             |
+| item_height            | N           | N           | N                             | Y                             |
+| item_click_func        | N           | N           | Y                             | Y                             |
+| item_focus_change_func | N           | N           | Y                             | Y                             |
 
 ## Code example
 

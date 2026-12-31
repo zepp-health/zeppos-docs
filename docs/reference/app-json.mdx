@@ -1,6 +1,20 @@
 ---
 title: Mini Program Configuration
 sidebar_label: Mini Program Configuration
+keywords:
+  - app.json
+  - configVersion
+  - deviceSource
+  - appType
+  - extType
+  - permissions
+  - targets
+  - shortcut
+  - app-widget
+  - secondary-widget
+  - data-widget
+  - app-service
+  - configuration
 ---
 
 The `app.json` file in the root of the Mini Program provides global configuration of the whole program.
@@ -9,7 +23,7 @@ The `app.json` file in the root of the Mini Program provides global configuratio
 
 | Properties      | Type            | Required | Description                                                                                                                                                                                                         | Minimum Version |
 | --------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| configVersion   | `string`        | YES      | Configuration file version number, supports the following values: `v3` currently , `v1` deprecated used. All features labeled v3 in this article require the v3 version of app.json to work properly.               | -               |
+| configVersion   | `string`        | YES      | Configuration file version number, supports the following values: `v3` (current) and `v1` (deprecated). All features labeled `v3` in this article require `configVersion: "v3"` to work properly. | -               |
 | app             | `object`        | YES      | Mini Program configuration information.                                                                                                                                                                             | -               |
 | runtime         | `object`        | YES      | Mini Program runtime settings.                                                                                                                                                                                      | -               |
 | permissions     | `Array<string>` | YES      | List of Mini Program permissions.                                                                                                                                                                                   | -               |
@@ -22,7 +36,7 @@ The `app.json` file in the root of the Mini Program provides global configuratio
 
 configVersion is the version of the JSON file and is used for parsing distinctions. The format is lowercase v + a number, e.g., v3.
 
-Examples are as follows：
+Examples are as follows:
 
 ```js
 {
@@ -38,12 +52,13 @@ Examples are as follows：
 | ----------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | appId       | `number`        | YES      | The Mini Program "id", "id" is the unique identification of the Mini Program.                                                                                | v2              |
 | appName     | `string`        | YES      | Mini Program Name.                                                                                                                                           | v2              |
-| appType     | `string`        | YES      | Mini Program type. The following values are supported: `app` Mini Program; `watchface` dial.                                                                 | v2              |
+| appType     | `string`        | YES      | Mini Program type. Supported values: `app` (Mini Program) and `watchface` (watchface).                                                                       | v2              |
+| extType     | `string`        | NO       | Extension package classification. Set `"workout"` for Workout Extension packages so the Developer Console automatically assigns the Workout Extensions category (default `"none"`). | v3              |
 | version     | `object`        | YES      | Mini Program version information.                                                                                                                            | v2              |
-| icon        | `string`        | NO       | The path to the Mini Program icon. Reference [Design Specifications - app icons](../designs/visual/icons.md#app-icons). If not passed, use the default icon. | v2              |
+| icon        | `string`        | NO       | The path to the Mini Program icon. See [Design Specifications - app icons](../designs/visual/icons.md#app-icons). If omitted, the default icon is used.      | v2              |
 | vender      | `string`        | YES      | Developer Name.                                                                                                                                              | v2              |
 | venderId    | `number`        | NO       | Developer id.                                                                                                                                                | -               |
-| cover       | `Array<string>` | NO       | Matching images for Mini Program display. In general, dials are used.                                                                                        | -               |
+| cover       | `Array<string>` | NO       | Preview images for Mini Program display. Typically used for watchfaces.                                                                                      | -               |
 | description | `string`        | YES      | Short description of the Mini Program.                                                                                                                       | v2              |
 
 #### version: object
@@ -52,7 +67,7 @@ Examples are as follows：
 
 | Properties | Type     | Required | Description                                                                                                                                                        | Minimum Version |
 | ---------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| code       | `number` | YES      | Mini Program program version number. The default starts from `1`. Note: Each version should be larger than the previous one. For example: `12`, `13`, `2001`, etc. | -               |
+| code       | `number` | YES      | Mini Program version number. Starts from `1` by default. Note: Each version should be larger than the previous one (for example, `12`, `13`, `2001`). | -               |
 | name       | `string` | YES      | Semantic version of the Mini Program. It is recommended that versions be recorded in the format x.x.x. For example: `1.0.1`.                                       | -               |
 
 Examples are as follows:
@@ -81,7 +96,7 @@ Examples are as follows:
 | Properties | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Minimum Version |
 | ---------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | apiVersion | `object` | YES      | Runtime API Versions.                                                                                                                                                                                                                                                                                                                                                                                                                                                        | v2              |
-| type       | `number` | NO       | The loader type for loading Mini Programs at runtime, supporting the following values: `0` Current value YES Default value. It indicates that the Mini Program is loaded with the loader of the QuickJS-js interpreter, with the suffix .js, `1` indicates that the Mini Program is loaded with the loader of the C interpreter, with the suffix .c, `2` indicates that the Mini Program is loaded with the loader of the QuickJS-bytecode interpreter, with the suffix .bin | v2              |
+| type       | `number` | NO       | The loader type for loading Mini Programs at runtime, supporting the following values: `0` Current value and default value. It indicates that the Mini Program is loaded with the JS engine interpreter, with the suffix `.js`; `1` indicates that the Mini Program is loaded with the C interpreter, with the suffix `.c`; `2` indicates that the Mini Program is loaded with the JS engine bytecode interpreter, with the suffix `.bin`; `3` is reserved by the system (do not use in third-party apps). | v2              |
 
 #### apiVersion: object
 
@@ -91,7 +106,7 @@ When the APP-side Mini Program installs or upgrades the device-side Mini Program
 
 | Properties | Type     | Required | Description                                                                                                                                                           | Minimum Version |
 | ---------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| minVersion | `string` | YES      | Runtime requirements, this field YES is required to determine the current runtime requirements of the Mini Program; `v <= minVersion`, cannot be upgraded or installed. | v2              |
+| minVersion | `string` | YES      | Minimum required runtime version (required). Determines the minimum runtime API version the Mini Program needs; if `v <= minVersion`, it cannot be upgraded or installed. | v2              |
 | compatible | `string` | NO       | Compatible version, optional.                                                                                                                                         | v2              |
 | target     | `string` | NO       | This is the version of the target SDK, runtime, optionally.                                                                                                           | v2              |
 
@@ -101,11 +116,11 @@ Examples are as follows:
 {
   "runtime": {
     "apiVersion": {
-      "compatible": "1.0.0",
-      "target": "1.0.1",
-      "minVersion": "1.0.0"
-    }，
-  "type": "0"
+      "compatible": "3.0.0",
+      "target": "5.0.0",
+      "minVersion": "3.0.0"
+    },
+    "type": 0
   }
 }
 ```
@@ -134,26 +149,26 @@ The key name of the targets object is the name of the subdirectory in the /asset
 | platforms   | `Array<object>` | YES      | Mini Program running platform device selection.                                                              | v2              |
 | designWidth | `number`        | YES      | The design width of the current view, adjusted using the px runtime; this value depends on the design drafts | v2              |
 
-As the latest known device names are as follows：
+You can name each key in `targets` freely. Using device names is recommended so each target has its own build configuration:
 
 ```js
 {
   "targets": {
-    "gtr-3-pro": {
+    "balance-2": {
       "module": {
         // ...
       }
     },
-    "gtr-3": {
+    "active-2-round": {
       "module": {
         // ...
       }
     },
-    "gts-3": {
+    "bip-6": {
       "module": {
         // ...
       }
-    },
+    }
   }
 }
 ```
@@ -163,15 +178,16 @@ As the latest known device names are as follows：
 | Properties       | Type     | Required                                     | Description                                      | Minimum Version |
 | ---------------- | -------- | -------------------------------------------- | ------------------------------------------------ | --------------- |
 | shortcut         | `object` | NO, only valid if `appType` is `app`.        | The description of jumping to the Mini Program.  | v2              |
-| page             | `object` | YES, required when `appType` is `app`.       | The configuration of page in Device App module . | v2              |
-| app-widget       | `object` | NO                                           | The configuration of Shortcut Cards.             | v2              |
+| page             | `object` | YES for standard Mini Programs when `appType` is `app` (unless using `shortcut` or a standalone `data-widget` Workout Extension). | The configuration of page in Device App module . | v2              |
+| app-widget       | `object` | NO                                           | Deprecated on 3.0+; prefer `secondary-widget`. The configuration of Shortcut Cards. | v2              |
 | secondary-widget | `object` | NO                                           | The configuration of SecondaryWidget.            | v2              |
 | watch-widget     | `object` | NO                                           | The configuration of watchface component module. | v2              |
 | watchface        | `object` | YES, required when `appType` is `watchface`. | The configuration of watchface module.           | v2              |
-| app-side         | `object` | NO                                           | The configuration of companion module.           | v2              |
+| app-side         | `object` | NO                                           | The configuration of the Side Service (`app-side`) module. | v2              |
 | setting          | `object` | NO                                           | The configuration of Settings App module.        | v2              |
 | app-service      | `object` | NO                                           | The configuration of Background Service.         | v3              |
-| app-event        | `object` | NO                                           | The configuration of System Event Listening.     | v3              |
+| app-event        | `object` | NO                                           | Deprecated; use `app-service` instead. The configuration of System Event Listening. | v3              |
+| data-widget      | `object` | NO                                           | The configuration of Workout Extension and system feature extension modules (`API_LEVEL 3.6+`; see [Workout Extension](../guides/workout-extension/quick-start.mdx) and [Custom Keyboard](../guides/keyboard/quick-start.mdx)). | v3              |
 
 Examples are as follows:
 
@@ -179,7 +195,7 @@ Examples are as follows:
 {
   "module": {
     "page": {
-      "pages": ["page/gtr-3-pro/loading"]
+      "pages": ["page/balance-2/index"]
     },
     "app-side": {
       "path": "app-side/index"
@@ -280,6 +296,24 @@ The `app-widget` represents a third-party App component.
 | ---------- | -------- | -------- | ------------------------- | --------------- |
 | path       | `string` | YES      | The path of Settings App. | v2              |
 
+#### data-widget: object
+
+`data-widget` configures system extension modules such as Workout Extensions (`API_LEVEL 3.6+`) and Custom Keyboards (`API_LEVEL 4.2+`).
+
+| Properties | Type            | Required | Description                                                                                                  | Minimum Version |
+| ---------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
+| widgets    | `Array<object>` | YES      | Array of extension widget manifests (currently max length `1` per `appId`).                                  | v3              |
+
+Each item in `widgets` supports:
+
+| Properties      | Type            | Required | Description                                                                                                                                    |
+| --------------- | --------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| path            | `string`        | YES      | Entry script path of the `DataWidget`, e.g. `"data-widget/common/index"`.                                                                      |
+| name            | `string`        | YES      | Display name of the extension (or language key for Custom Keyboard). Localized via `i18n.<locale>["data-widget"].widgets[0].name`.             |
+| icon            | `string`        | YES      | Extension icon path.                                                                                                                           |
+| window.isPinned | `number`        | NO       | Workout Extension floating top time/battery bar toggle: `0` shows the floating bar; `1` hides it for full-screen drawing.                      |
+| runtime.ability | `Array<object>` | YES      | Capability bindings. Each object specifies `type` (`1`: Workout Extension, `2`: Custom Keyboard), `subType` (`Array<number>`, `[]` = all), and optional `name`. |
+
 #### platforms: object
 
 `platforms` indicates the target platform selection. Need to follow the developer to choose the type: `target.platforms` specification to take the value specification.
@@ -289,21 +323,28 @@ The value reference of `deviceSource` [List of ZeppOS-enabled Devices](./related
 | Properties   | Type     | Required   | Description                                                                                                                                                                                                 | Minimum Version |
 | ------------ | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | name         | `string` | NO         | Device description, named by the developer.                                                                                                                                                                 | v2              |
-| deviceSource | `number` | YES, v3 NO | Number of the equipment.                                                                                                                                                                                    | v2              |
+| deviceSource | `number` | YES, v3 NO | Device identifier (`deviceSource`).                                                                                                                                                                          | v2              |
 | st           | `string` | NO         | Screen shape, support `s`, `r`, `b`, Refer to [Screen Adaptation](../guides/framework/device/screen-adaption.md) for details                                                                                | v3              |
 | sr           | `string` | NO         | The resolution of the screen, the format is `w` + number, such as `w480` means the screen width 480 px, for details refer to [Screen Adaptation](../guides/framework/device/screen-adaption.md) for details | v3              |
 
-Examples are as follows：
+Examples are as follows:
 
 ```js
 {
-  "platforms": [{
-    "name": "gts-3",
-    "deviceSource": 229
-  }, {
-    "name": "gts-3",
-    "deviceSource": 230
-  }]
+  "platforms": [
+    {
+      "name": "balance-2",
+      "deviceSource": 9568512,
+      "st": "r",
+      "sr": "w480"
+    },
+    {
+      "name": "balance-2",
+      "deviceSource": 9568513,
+      "st": "r",
+      "sr": "w480"
+    }
+  ]
 }
 ```
 
@@ -331,7 +372,7 @@ Examples are as follows:
     "en-US": {
       "appName": "······"
     },
-    "en-ES": {
+    "es-ES": {
       "appName": "······"
     }
   }
@@ -344,7 +385,7 @@ Examples are as follows:
 
 ```js
 {
-  "defaultLanguage": "zh-cn"
+  "defaultLanguage": "zh-CN"
 }
 ```
 
@@ -353,14 +394,14 @@ Examples are as follows:
 Take the `app.json` of the sample application Calories as an example:
 
 :::caution
-This example only configures `deviceSource` for Amazfit GTR 3 Pro, Amazfit GTR 3 and Amazfit GTS 3 devices.
+This example uses `configVersion: "v3"` and configures `deviceSource` entries for Amazfit Balance 2, Amazfit Active 2 (Round), and Amazfit Bip 6.
 
-If you want to support the rest of the devices, please refer to the configuration of the targets field and add them yourself.
+To support additional devices, add matching `targets` entries (or use `st` / `sr` screen-spec matching) using the values in [Device Basic Information](./related-resources/device-list.mdx).
 :::
 
 ```js
 {
-  "configVersion": "v2",
+  "configVersion": "v3",
   "app": {
     "appId": 1000000,
     "appName": "Calories",
@@ -370,70 +411,109 @@ If you want to support the rest of the devices, please refer to the configuratio
       "name": "1.0.0"
     },
     "icon": "icon.png",
-    "vender": "huami",
+    "vender": "Zepp Health",
     "description": ""
   },
   "permissions": [],
   "runtime": {
     "apiVersion": {
-      "compatible": "1.0.0",
-      "target": "1.0.1",
-      "minVersion": "1.0.0"
+      "compatible": "3.0.0",
+      "target": "5.0.0",
+      "minVersion": "3.0.0"
     }
   },
   "targets": {
-    "gtr-3-pro": {
+    "balance-2": {
       "module": {
         "page": {
           "pages": [
-            "page/gtr-3/index",
-            "page/gtr-3/foodList"
+            "page/r/index",
+            "page/r/foodList"
           ]
         }
       },
-      "platforms": [{
-        "name": "gtr3pro",
-        "deviceSource": 229
-      }, {
-        "name": "gtr3pro",
-        "deviceSource": 230
-      }],
+      "platforms": [
+        {
+          "name": "balance-2",
+          "deviceSource": 9568512,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "balance-2",
+          "deviceSource": 9568513,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "balance-2",
+          "deviceSource": 9568515,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
       "designWidth": 480
     },
-    "gtr-3": {
+    "active-2-round": {
       "module": {
         "page": {
           "pages": [
-            "page/gtr-3/index",
-            "page/gtr-3/foodList"
+            "page/r/index",
+            "page/r/foodList"
           ]
         }
       },
-      "platforms": [{
-        "name": "gtr3",
-        "deviceSource": 226
-      }, {
-        "name": "gtr3",
-        "deviceSource": 227
-      }],
+      "platforms": [
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913152,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913153,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913155,
+          "st": "r",
+          "sr": "w466"
+        }
+      ],
       "designWidth": 480
     },
-    "gts-3": {
+    "bip-6": {
       "module": {
         "page": {
           "pages": [
-            "page/gts-3/index",
-            "page/gts-3/foodList"
+            "page/s/index",
+            "page/s/foodList"
           ]
         }
       },
-      "platforms": [{
-        "name": "gts3",
-        "deviceSource": 224
-      }, {
-        "name": "gts3",
-        "deviceSource": 225
-      }],
+      "platforms": [
+        {
+          "name": "bip-6",
+          "deviceSource": 9765120,
+          "st": "s",
+          "sr": "w390"
+        },
+        {
+          "name": "bip-6",
+          "deviceSource": 9765121,
+          "st": "s",
+          "sr": "w390"
+        },
+        {
+          "name": "bip-6",
+          "deviceSource": 10158337,
+          "st": "s",
+          "sr": "w390"
+        }
+      ],
       "designWidth": 390
     }
   },

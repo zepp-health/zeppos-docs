@@ -13,18 +13,18 @@ Here's a simple Watchface, "Art Ideas-Hi", with the following effects:
 ## Preparations
 
 1. A computer with an internet browser ([Google Chrome](https://www.google.com/chrome))
-2. Download the design resource files <a href="https://upload-cdn.huami.com/20211103/6fd50ae2ff34fde02c996d5b8602007e.zip" target="_self" download>Resource.zip</a>
-3. Go to the [Watchface maker interface](https://watchface.zepp.com) and complete developer registration.
-4. Login
+2. Prepare your sliced design assets (see [Watchface Design Resources](../../../../watchface/design-resources.md) or templates in [Watchface Maker](https://watchface.zepp.com/))
+3. Go to [Watchface Maker](https://watchface.zepp.com/) and complete developer registration
+4. Sign in
 
 ## Start
 
 ### 1. Create a new Watchface
 
-1. Visit [https://watchface.zepp.com](https://watchface.zepp.com)
-2. Click the New button in the navigation bar at the top to jump to the creating page
-3. Enter the name of Watchface in the create page, select the Watchface type, resolution（[Device Resolution Information](../../../../../reference/related-resources/device-list)）, support language and other information, upload the preview images by support languages
-4. Click the Create button. When you're done creating, you'll be taken to the Watchface details page.
+1. Visit [https://watchface.zepp.com/](https://watchface.zepp.com/)
+2. Click the **New** button in the top navigation bar to open the creation page
+3. Enter the watchface name, select the watchface type, resolution ([Device Resolution Information](../../../../reference/related-resources/device-list.mdx)), and supported languages, and upload preview images for each supported language
+4. Click **Create**. You will be taken to the watchface editor page.
 
 ![create.png](/img/docs/guides/tools/watchface/create.png)
 
@@ -38,9 +38,9 @@ Here's a simple Watchface, "Art Ideas-Hi", with the following effects:
 
 ### 3. Add heart rate
 
-1. Select "Workout & Health" - "Heart Rate" and add the Heart Rate module
-2. Configure the Data Empty picture (the default picture that appears when the data is not available) and 10 digital tangents (0 - 9) in the configuration panel on the right
-3. You can see the display of the digital picture in the preview area of the center of the interface, adjusting the position of the picture to (110, 80) and alignment to center left and right
+1. Select **Workout & Health** -> **Heart Rate** to add the Heart Rate module
+2. Configure the no-data placeholder image (shown when no data is available) and 10 digit images (`0`–`9`) in the right configuration panel
+3. Preview the digits in the center canvas, set position to `(110, 80)`, and align horizontally to center
 
 ![addHr.png](/img/docs/guides/tools/watchface/add_hr.png)
 
@@ -48,8 +48,8 @@ Here's a simple Watchface, "Art Ideas-Hi", with the following effects:
 
 ### 4. Add pointer time
 
-1. Click "Time" to select "Pointer Time" in the pop-up drop-down menu
-2. Click "Pointer Time" - "Hour hand" in the left panel to add a time-hand picture (pointer/hour.png in the design resource files) in the right-most configuration panel
+1. Click **Time** and select **Pointer Time** from the drop-down menu
+2. Click **Pointer Time** -> **Hour Hand** in the left panel, then upload the hour hand image (e.g., `pointer/hour.png` from your asset pack) in the right configuration panel
 3. Enter the following coordinate information in the configuration panel on the right:
 
 - Center of Watchface rotation - The center point of the entire Watchface, the current Watchface resolution is 454 x 454, so the center coordinate of the Watchface rotation is (227, 227)

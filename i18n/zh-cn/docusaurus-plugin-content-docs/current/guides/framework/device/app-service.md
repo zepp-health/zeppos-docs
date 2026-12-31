@@ -5,9 +5,9 @@ sidebar_label: 设备应用服务
 
 ## 介绍
 
-在 Zepp OS v3 版本之前，用户在手表退出小程序「设备应用」 页面，整个小程序被销毁，失去调用 Zepp OS 开放能力的机会。
+在 API_LEVEL 3.0 之前，用户在手表退出小程序「设备应用」 页面，整个小程序被销毁，失去调用 Zepp OS 开放能力的机会。
 
-我们在 Zepp OS v3 中推出了重磅功能「设备应用服务」。
+从 API_LEVEL 3.0 起，Zepp OS 新增了「设备应用服务」。
 
 「设备应用服务」以无 UI 的方式运行，在用户退出小程序页面后，仍然可以运行。
 
@@ -26,22 +26,18 @@ sidebar_label: 设备应用服务
 「单次执行」即在相关代码执行完成后，立即退出「设备应用服务」。
 
 :::tip
-「单次执行」对系统资源消耗较少，是更为推荐的使用方式
+「单次执行」对系统资源消耗较少，是更为推荐的使用方式。
 :::
-
-<!-- // TODO: 补充一个监听系统事件的例子，图片 -->
 
 ### 2. 持续运行
 
-在「设备应用」中通过 [`@zos/app-service start API`](../../../reference/device-app-api/newAPI/app-service/start.mdx) 方法可以启动「设备应用服务」，做到服务持续运行。
+在「设备应用」中通过 [`@zos/app-service start`](../../../reference/device-app-api/newAPI/app-service/start.mdx) 方法可以启动「设备应用服务」，做到服务持续运行。
 
 :::info
-使用 [`@zos/app-service start API`](../../../reference/device-app-api/newAPI/app-service/start.mdx) 启动「设备应用服务」之后，退出「设备应用」UI 界面，「设备应用服务」仍然保持运行。如果在「设备应用服务」运行途中进行设备重启操作，「设备应用服务」会跟随系统重新启动，并保持运行状态。
+使用 [`@zos/app-service start`](../../../reference/device-app-api/newAPI/app-service/start.mdx) 启动「设备应用服务」之后，退出「设备应用」UI 界面，「设备应用服务」仍然保持运行。如果在「设备应用服务」运行途中进行设备重启操作，「设备应用服务」会跟随系统重新启动，并保持运行状态。
 
 只有当主动调用退出服务 API，或触发了系统相关限制后，「设备应用服务」才会退出。
 :::
-
-<!-- // TODO: 补充一个服务的示例，图片 -->
 
 ## 使用「设备应用服务」
 
@@ -79,8 +75,11 @@ sidebar_label: 设备应用服务
 看一个代码示例，「设备应用服务」中使用 [`Time`](../../../reference/device-app-api/newAPI/sensor/Time.mdx) 传感器每分钟打印一次当前时间。
 
 ```js
+import { log } from '@zos/utils'
 import { Time } from '@zos/sensor'
 
+const moduleName = 'Time Service'
+const logger = log.getLogger('time.service')
 const timeSensor = new Time()
 
 AppService({
@@ -103,23 +102,78 @@ AppService({
 
 #### 唤起单次执行的「设备应用服务」
 
-目前有以下方式可以唤起单次执行的「设备应用服务」
+目前有以下方式可以唤起单次执行的「设备应用服务」：
 
-- [@zos/alarm](../../../reference/device-app-api/newAPI/alarm/set.mdx) 定时器 API
+- [`@zos/alarm`](../../../reference/device-app-api/newAPI/alarm/set.mdx) 定时器 API
 - [`@zos/notification`](../../../reference/device-app-api/newAPI/notification/notify.mdx) 系统通知 API
-- 系统事件
+- [系统事件](./system-event.md)（在 `app.json` 中通过 `module["app-event"]` 配置）
 
-<!-- // TODO: 补充图片，单次执行 -->
+例如，监听系统事件的最小服务在 `onInit(e)` 中接收事件参数，执行完毕后即退出：
+
+```js
+import { log } from '@zos/utils'
+
+const logger = log.getLogger('system_event_service')
+
+AppService({
+  onInit(e) {
+    logger.log(`system event received: ${e}`)
+  },
+  onDestroy() {
+    logger.log('service destroyed')
+  }
+})
+```
 
 #### 管理持续运行的「设备应用服务」
 
-在「设备应用」中通过 [`@zos/app-service start API`](../../../reference/device-app-api/newAPI/app-service/start.mdx) 和 [`@zos/app-service stop API`](../../../reference/device-app-api/newAPI/app-service/stop.mdx) 来管理「设备应用服务」。
+在「设备应用」中先通过 `@zos/app` 申请 `device:os.bg_service` 权限，再使用 `@zos/app-service` 的 [`start`](../../../reference/device-app-api/newAPI/app-service/start.mdx)、[`stop`](../../../reference/device-app-api/newAPI/app-service/stop.mdx) 和 [`getAllAppServices`](../../../reference/device-app-api/newAPI/app-service/getAllAppServices.mdx) 管理「设备应用服务」：
 
-在「设备应用服务」中调用 [`@zos/app-service exit API`](../../../reference/device-app-api/newAPI/app-service/exit.mdx) 来退出当前「设备应用服务」。
+```js
+import { queryPermission, requestPermission } from '@zos/app'
+import * as appService from '@zos/app-service'
 
-<!-- // TODO: 补充代码示例 -->
+const serviceFile = 'app-service/demo_service'
+const permissions = ['device:os.bg_service']
 
-<!-- // TODO: 补充图片，持续运行 -->
+function startService() {
+  appService.start({
+    url: serviceFile,
+    param: `service=${serviceFile}&action=start`,
+    complete_func: (info) => {
+      console.log('start result:', info.result)
+    }
+  })
+}
+
+function ensureAndStart() {
+  const [status] = queryPermission({ permissions })
+  if (status === 2) {
+    startService()
+  } else if (status === 0) {
+    requestPermission({
+      permissions,
+      callback([nextStatus]) {
+        if (nextStatus === 2) {
+          startService()
+        }
+      }
+    })
+  }
+}
+
+function stopService() {
+  appService.stop({
+    url: serviceFile,
+    param: `service=${serviceFile}&action=stop`,
+    complete_func: (info) => {
+      console.log('stop result:', info.result)
+    }
+  })
+}
+```
+
+在「设备应用服务」内部调用 [`@zos/app-service exit`](../../../reference/device-app-api/newAPI/app-service/exit.mdx) 退出当前「设备应用服务」。
 
 ### 系统 API 能力与限制
 
@@ -158,7 +212,7 @@ AppService({
 
 ### 系统限制
 
-对于单次执行的「设备应用服务」，系统限制其执行时间在 600ms 内。
+对于单次执行的「设备应用服务」，系统限制其执行时间在 600 ms 内。
 
 对于持续运行的「设备应用服务」，系统限制同一时间只能运行一个「设备应用服务」，如果遇到服务冲突，会弹出交互界面，由用户指定运行哪一个「设备应用服务」。
 
@@ -166,4 +220,4 @@ AppService({
 
 ## 完整示例
 
-Github Sample 仓库中提供了一个后台服务 demo 用于演示完整功能，请参考 [3.0-feature](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/3.0-feature)
+- GitHub Sample 仓库中还提供了一个持续运行后台服务 demo，请参考 [3.0-feature](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/3.0-feature)。

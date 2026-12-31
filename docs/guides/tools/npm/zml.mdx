@@ -1,0 +1,220 @@
+---
+title: "@zeppos/zml Official Library"
+sidebar_label: "@zeppos/zml"
+keywords:
+  - zeppos zml
+  - BaseApp
+  - BasePage
+  - BaseSideService
+  - httpRequest
+  - file-pipeline
+  - companion messaging
+  - zml.d.ts
+---
+
+# `@zeppos/zml` Official Development Library
+
+`@zeppos/zml` is the **officially maintained lightweight development library** for Zepp OS Mini Programs. It replaces manual `MessageBuilder` + `device-polyfill` setup with out-of-the-box HTTP requests, Device ↔ Side Service messaging, file transfer helpers, settings storage helpers, and `.use()` plugin extensibility.
+
+:::tip Recommended Default for Companion Mini Programs
+For all new Mini Programs that communicate with a phone Side Service or call network APIs, install `@zeppos/zml` instead of copying legacy `MessageBuilder` boilerplate.
+:::
+
+## `API_LEVEL` Requirements & Installation
+
+- **Recommended version**: Install the latest release (`@zeppos/zml` **`0.0.50`+**, which requires **`API_LEVEL >= 3.6`**; set `"minVersion": "3.6.0"` in `app.json`).
+- **Legacy targets**: For `API_LEVEL 3.0 ~ 3.5` or `1.0 / 2.0` targets, combine `@zeppos/zml/base/base-{app,page,side}` with the versioned plugin entry points provided by the installed package (such as `@zeppos/zml/<level>/module/messaging/plugin/<app|page|side>`).
+
+Install or upgrade to the latest release from npm in your Mini Program project root:
+
+```sh
+npm i @zeppos/zml
+# or explicitly pull the latest tag
+npm i @zeppos/zml@latest
+```
+
+Running this command installs the latest release from npm and records it under `dependencies` in `package.json`.
+
+:::important The watch must initiate the connection
+On initial connection and after every disconnect/reconnect, the watch **must** send the first message using `this.request()` or `this.call()`. Messages sent by the phone Side Service before the connection is established cannot reach the watch.
+:::
+
+### AI Agent Skill & TypeScript Support
+
+`@zeppos/zml` ships both an agent skill and bundled TypeScript declarations (`zml.d.ts`):
+
+- **Agent Skill**: Run `npx @zeppos/zml --skill` to print the bundled `SKILL.md` (also available at [SKILL.md](https://raw.githubusercontent.com/zepp-health/zml/main/SKILL.md)).
+- **TypeScript (`zml.d.ts`)**: Strict type declarations are bundled directly in the npm package (`"typings": "./zml.d.ts"`). Run `tsc --noEmit` to catch host mismatches, invalid options, or missing callback signatures.
+
+## Three Entry Points
+
+| Entry Module | Export | Runtime | Purpose |
+| ------------ | ------ | ------- | ------- |
+| `@zeppos/zml/base-app` | `BaseApp` | Device (`app.js`) | Initializes shared `globalData.messaging` and lifecycle wiring |
+| `@zeppos/zml/base-page` | `BasePage` | Device (`page/*.js`) | Adds `httpRequest`, `request`, `call`, `sendFile`, `onRequest`, `onCall`, and `onReceivedFile` to pages |
+| `@zeppos/zml/base-side` | `BaseSideService`, `settingsLib`, `convertLib` | Phone (`app-side/index.js`) | Adds `fetch`, `download`, `request`, `call`, `sendFile`, `onRequest`, `onCall`, `onReceivedFile`, and `onSettingsChange`, plus settings/conversion helpers |
+
+## Quick Start: Direct HTTP Requests (`httpRequest`)
+
+### `app.js`
+
+```js
+import { BaseApp } from '@zeppos/zml/base-app'
+
+App(
+  BaseApp({
+    globalData: {},
+    onCreate() {},
+    onDestroy() {},
+  }),
+)
+```
+
+### `page/index.js`
+
+```js
+import { BasePage } from '@zeppos/zml/base-page'
+
+Page(
+  BasePage({
+    state: {},
+    build() {},
+    onInit() {
+      this.getYourData()
+    },
+    getYourData() {
+      return this.httpRequest({
+        method: 'GET',
+        url: 'https://example.com/data.json',
+      })
+        .then((result) => {
+          console.log('status', result.status, result.statusText)
+          console.log('headers', result.headers)
+          console.log('body', result.body)
+        })
+        .catch((error) => {
+          console.error('httpRequest error', error)
+        })
+    },
+    onDestroy() {},
+  }),
+)
+```
+
+### `app-side/index.js`
+
+```js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(BaseSideService({}))
+```
+
+## Device ↔ Side Service Messaging
+
+Use `request` / `onRequest` for request-response RPC calls (with Node-style `res(error, data)` callback), and `call` / `onCall` for one-way notifications without a reply.
+
+### `page/index.js`
+
+```js
+import { BasePage } from '@zeppos/zml/base-page'
+
+Page(
+  BasePage({
+    build() {},
+    onInit() {
+      this.getDataFromMobile()
+    },
+    getDataFromMobile() {
+      return this.request({
+        method: 'your.method1',
+        params: { param1: 'value1' },
+      })
+        .then((result) => {
+          console.log('result', result)
+        })
+        .catch((error) => {
+          console.error('error', error)
+        })
+    },
+    notifyMobile() {
+      this.call({
+        method: 'your.method3',
+        params: { param1: 'value1' },
+      })
+    },
+    onRequest(req, res) {
+      if (req.method === 'your.method2') {
+        console.log('req', JSON.stringify(req))
+        res(null, { test: 1 })
+      }
+      // Ignore unknown methods so built-in plugins (httpRequest, file-pipeline, kpay) can handle theirs.
+    },
+    onCall(data) {
+      if (data.method === 'your.method4') {
+        console.log('data', JSON.stringify(data))
+      }
+    },
+    onDestroy() {},
+  }),
+)
+```
+
+### `app-side/index.js`
+
+```js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(
+  BaseSideService({
+    onInit() {},
+    onRun() {},
+    getDataFromDevice() {
+      return this.request({
+        method: 'your.method2',
+        params: { param1: 'value1' },
+      })
+        .then((result) => {
+          console.log('result', result)
+        })
+        .catch((error) => {
+          console.error('error', error)
+        })
+    },
+    notifyDevice() {
+      this.call({
+        method: 'your.method4',
+        params: { param1: 'value1' },
+      })
+    },
+    onRequest(req, res) {
+      if (req.method === 'your.method1') {
+        res(null, { test: 1 })
+      }
+      // Ignore unknown methods so built-in plugins (httpRequest, file-pipeline, kpay) can handle theirs.
+    },
+    onCall(data) {
+      if (data.method === 'your.method3') {
+        console.log('data', JSON.stringify(data))
+      }
+    },
+    onDestroy() {},
+  }),
+)
+```
+
+## File Transfer, Settings, Helpers & Plugins
+
+- **File transfer**: Use `sendFile(path, opts)` and `onReceivedFile(fileObj)` on both device pages and Side Service, plus `download(url, opts)` and `fetch(data)` in Side Service. In `@zeppos/zml` `0.0.50`, `BasePage` automatically detaches `onReceivedFile` when destroyed, and `offFile(cb)` removes only the specified callback.
+- **File pipeline (`@zeppos/zml/file-pipeline/{page,side}`)**: Register `pagePlugin` from `@zeppos/zml/file-pipeline/page` and `sidePlugin` from `@zeppos/zml/file-pipeline/side` before calling `Page(BasePage(...))` / `AppSideService(BaseSideService(...))` to use `this.downloadFile(url, { convertImage?, timeout? })`. It resolves to a watch-local file path once `transferred`; guard it as optional in strict TypeScript and delete owned files with `rmSync` from `@zos/fs`.
+- **Responsive metrics (`@zeppos/zml/metrics`)**: Import `dp` and `sp` from `@zeppos/zml/metrics` for device-scaled dimensions and font sizes.
+- **Resource cleanup (`Disposable`)**: With the device Disposable plugins (`@zeppos/zml/3.0/module/disposable/plugin/app` and `@zeppos/zml/3.0/module/disposable/plugin/page`), use `Disposable.create(...)`, `getAppDisposer()`, and `getModuleDisposer()` to release timers and listeners deterministically on teardown.
+- **Settings & conversion helpers**: Handle Settings App updates with `onSettingsChange(({ key, newValue, oldValue }) => {})` in `BaseSideService` (`key` may be `null`), use `settingsLib` (`getItem`, `setItem`, `removeItem`, `clear`, `getAll`) for persistence, and use `convertLib` (`convert(opts)`) for media/data conversion.
+- **Plugins**: Extend instances via `BaseApp.use(plugin)`, `BasePage.use(plugin)`, or `BaseSideService.use(plugin)` before invoking `App` / `Page` / `AppSideService`.
+
+## Related Resources & Samples
+
+- [GitHub Repository: `zepp-health/zml`](https://github.com/zepp-health/zml)
+- [npm Package: `@zeppos/zml`](https://www.npmjs.com/package/@zeppos/zml)
+- [FetchAPI Sample](../../../samples/app/fetchAPI.md)
+- [ToDoList Sample](../../../samples/app/toDoList.md)
+- [MessageBuilder Bluetooth Communication (Legacy Reference)](../../best-practice/bluetooth-communication.mdx)

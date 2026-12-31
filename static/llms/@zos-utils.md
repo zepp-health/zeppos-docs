@@ -1,4 +1,14 @@
+> **[Context]** Runtime: Device (`@zos/utils`) | App Kind: Mini Program / Watchface | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/utils`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/utils
+
+Utils
+
+## Constants
+
+| Constant | Description | API_LEVEL |
+|----------|-------------|-----------|
+| `log` | — | — |
 
 ## EventBus
 
@@ -11,21 +21,19 @@ import { EventBus } from '@zos/utils'
 ### Typings
 
 - Description: EventBus is a utility class that provides event publishing/subscribing, an implementation of the publish-subscribe pattern
-- Example:
 
-```js
-import { EventBus } from '@zos/utils'
+### Methods
 
-const eventBus = new EventBus()
+| Method | Signature | Description | API_LEVEL | Permission |
+|--------|-----------|-------------|-----------|------------|
+| `on` | `on(eventName: string, listener: (...args: unknown[]) => void): void` | Adds the listener function to the end of the listeners array for the event named `eventName` | — | — |
+| `off` | `off(eventName: string, listener: (...args: unknown[]) => void): void` | Removes the specified listener from the listener array for the event named `eventName` | — | — |
+| `emit` | `emit(eventName: string, ...args: unknown[]): void` | Triggers the listener functions for the event named `eventName` | — | — |
+| `once` | `once(eventName: string, listener: (...args: unknown[]) => void): void` | Adds a one-time listener function for the event named `eventName` | — | — |
+| `clear` | `clear(): void` | Removes all registered event listeners | — | — |
+| `count` | `count(eventName?: string): number` | Gets the number of registered event listeners corresponding to `eventName`. If `eventName` is not passed, get the number of registered `eventName` types | — | — |
 
-eventBus.on('data', (data) => {
- console.log(data)
-})
-
-eventBus.emit('data', 'Hello Zepp OS!')
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 EventBus is a utility class that provides event publishing/subscribing, an implementation of the publish-subscribe pattern.
 
@@ -33,39 +41,39 @@ EventBus is a utility class that provides event publishing/subscribing, an imple
 
 ### on
 
-Adds the listener function to the end of the listeners array for the event named eventName
+Adds the listener function to the end of the listeners array for the event named `eventName`
 
 ```ts
-on(eventName: string, listener: (...args: any[]) => void): void
+on(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### off
 
-Removes the specified listener from the listener array for the event named eventName
+Removes the specified listener from the listener array for the event named `eventName`
 
 ```ts
-off(eventName: string, listener: (...args: any[]) => void): void
+off(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### emit
 
-Triggers the listener functions for the event named eventName
+Triggers the listener functions for the event named `eventName`
 
 ```ts
-emit(eventName: string, ...args: any[]): void
+emit(eventName: string, ...args: unknown[]): void
 ```
 
 ### once
 
-Adds a one-time listener function for the event named eventName
+Adds a one-time listener function for the event named `eventName`
 
 ```ts
-once(eventName: string, listener: (...args: any[]) => void): void
+once(eventName: string, listener: (...args: unknown[]) => void): void
 ```
 
 ### clear
 
-Removes all listeners, or those of the specified eventName
+Removes all registered event listeners
 
 ```ts
 clear(): void
@@ -82,6 +90,7 @@ count(eventName?: string): number
 ## Example
 
 ```js
+import { EventBus } from '@zos/utils'
 
 const eventBus = new EventBus()
 
@@ -104,22 +113,12 @@ import { assets } from '@zos/utils'
 
 ### Typings
 
-- Description: Used to handle resource file paths, splice `basePath`. and can pass in parameters for rtl path conversion of images, for RTL adaptation of Mini Program
-- Example:
+- Description: Used to resolve resource file paths by prepending `basePath`, with optional RTL image path conversion for Mini Program RTL adaptation
+- Signature: `function assets(basePath: assets.BasePath): assets.AssetsPathFunc`
 
-```js
-import { assets } from '@zos/utils'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-const imagePath = 'zeppos-logo.png'
-const assetsPathFunc = assets('img')
-
-console.log(assetsPathFunc(imagePath)) // img/zeppos-logo.png
-console.log(assetsPathFunc(imagePath, true)) // img/zeppos-logo@rtl.png
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Used to handle resource file paths, splice `basePath`. and can pass in parameters for rtl path conversion of images, for RTL adaptation of Mini Program.
+Used to resolve resource file paths by prepending `basePath`, with optional RTL image path conversion for Mini Program RTL adaptation.
 
 ## Type
 
@@ -131,9 +130,9 @@ function assets(basePath: BasePath): AssetsPathFunc
 
 ### BasePath
 
-| Type                | Description                                                        |
-| ------------------- | ------------------------------------------------------------------ |
-| `string` | The base path, which will be spliced before the resource file path |
+| Type                | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| `string` | The base path prepended to the resource file path |
 
 ### AssetsPathFunc
 
@@ -149,9 +148,9 @@ function assets(basePath: BasePath): AssetsPathFunc
 
 ### IsRtl
 
-| Type                 | Description                    |
-| -------------------- | ------------------------------ |
-| `boolean` | Whether to splice the rtl path |
+| Type                 | Description                               |
+| -------------------- | ----------------------------------------- |
+| `boolean` | Whether to construct an RTL resource path |
 
 ### ResultPath
 
@@ -162,6 +161,7 @@ function assets(basePath: BasePath): AssetsPathFunc
 ## Example
 
 ```js
+import { assets } from '@zos/utils'
 
 const imagePath = 'zeppos-logo.png'
 const assetsPathFunc = assets('img')
@@ -184,15 +184,9 @@ import { bufferToString } from '@zos/utils'
 
 - Description: Convert `ArrayBuffer` type to string type
 - API_LEVEL: 4.0
-- Example:
+- Signature: `function bufferToString(buffer: bufferToString.InputBuffer): bufferToString.Result`
 
-```js
-import { bufferToString } from '@zos/utils'
-
-const str = bufferToString(buffer)
-```
-
-> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Convert `ArrayBuffer` type to string type.
 
@@ -219,8 +213,165 @@ function bufferToString(buffer: InputBuffer): Result
 ## Example
 
 ```js
+import { bufferToString } from '@zos/utils'
 
 const str = bufferToString(buffer)
+```
+
+---
+
+## bufferToValue
+
+### Import
+
+```js
+import { valueToBuffer, bufferToValue } from '@zos/utils'
+```
+
+### Typings
+
+- Description: Restores a JS value from an `ArrayBuffer` produced by `valueToBuffer`, using a stable, reliable, and efficient method built into the JS engine
+- API_LEVEL: 5.0
+- Signature: `function bufferToValue(buffer: bufferToValue.InputBuffer): bufferToValue.Result`
+
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+
+Restores a JS value from an `ArrayBuffer` produced by `valueToBuffer`, using a stable, reliable, and efficient method built into the JS engine.
+
+## Type
+
+```ts
+function bufferToValue(buffer: InputBuffer): Result
+```
+
+## Parameters
+
+### InputBuffer
+
+| Type                     | Description                       |
+| ------------------------ | --------------------------------- |
+| `ArrayBuffer` | The `ArrayBuffer` to be converted |
+
+### Result
+
+| Type                 | Description            |
+| -------------------- | ---------------------- |
+| `unknown` | The converted JS value |
+
+## Example
+
+```js
+import { valueToBuffer, bufferToValue } from '@zos/utils'
+
+const buffer = valueToBuffer({ enabled: true, count: 3 })
+const value = bufferToValue(buffer)
+console.log(value)
+```
+
+---
+
+## cborDecode
+
+### Import
+
+```js
+import { cborEncode, cborDecode } from '@zos/utils'
+```
+
+### Typings
+
+- Description: Decodes a CBOR `ArrayBuffer` to a JS value
+- API_LEVEL: 5.0
+- Signature: `function cborDecode(buffer: cborDecode.InputBuffer): cborDecode.Result`
+
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+
+Decodes a CBOR `ArrayBuffer` to a JS value.
+
+## Type
+
+```ts
+function cborDecode(buffer: InputBuffer): Result
+```
+
+## Parameters
+
+### InputBuffer
+
+| Type                     | Description                      |
+| ------------------------ | -------------------------------- |
+| `ArrayBuffer` | The CBOR `ArrayBuffer` to decode |
+
+### Result
+
+| Type                 | Description          |
+| -------------------- | -------------------- |
+| `unknown` | The decoded JS value |
+
+## Example
+
+```js
+import { cborEncode, cborDecode } from '@zos/utils'
+
+const buffer = cborEncode({ enabled: true, count: 3 })
+const value = cborDecode(buffer)
+console.log(value)
+```
+
+---
+
+## cborEncode
+
+### Import
+
+```js
+import { cborEncode, cborDecode } from '@zos/utils'
+```
+
+### Typings
+
+- Description: Encodes a JS value to a CBOR `ArrayBuffer` for data exchange that requires CBOR. For application-local persistence, prefer `valueToBuffer`, a stable, reliable, and efficient method built into the JS engine that requires no buffer size estimate
+- API_LEVEL: 5.0
+- Signature: `function cborEncode( value: cborEncode.InputValue, estimatedSize?: cborEncode.EstimatedSize, ): cborEncode.Result`
+
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+
+Encodes a JS value to a CBOR `ArrayBuffer` for data exchange that requires CBOR. For application-local persistence, prefer `valueToBuffer`, a stable, reliable, and efficient method built into the JS engine that requires no buffer size estimate.
+
+## Type
+
+```ts
+function cborEncode(value: InputValue, estimatedSize?: EstimatedSize): Result
+```
+
+## Parameters
+
+### InputValue
+
+| Type                 | Description            |
+| -------------------- | ---------------------- |
+| `unknown` | The JS value to encode |
+
+### EstimatedSize
+
+| Type                | Description                                                                                                                                                                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `number` | Estimated encoded binary size in bytes. Optional; the native default is 2 KB (2048 bytes), with a maximum of 32 KB (32768 bytes). The estimate should cover the encoded size without being excessively large; a poor estimate can affect performance |
+
+### Result
+
+| Type                     | Description                    |
+| ------------------------ | ------------------------------ |
+| `ArrayBuffer` | The CBOR-encoded `ArrayBuffer` |
+
+## Example
+
+```js
+import { cborEncode, cborDecode } from '@zos/utils'
+
+const value = { enabled: true, count: 3 }
+const buffer = cborEncode(value, 2 * 1024)
+console.log(cborDecode(buffer))
 ```
 
 ---
@@ -233,7 +384,7 @@ const str = bufferToString(buffer)
 import { log } from '@zos/utils'
 ```
 
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 The `log` instance is used for log printing and has multiple levels of logging methods for easy filtering in the console.
 
@@ -290,6 +441,7 @@ info(...args: string[]): void
 ## Example
 
 ```js
+import { log } from '@zos/utils'
 
 const pageLogger = log.getLogger('page')
 
@@ -309,18 +461,12 @@ import { px } from '@zos/utils'
 
 ### Typings
 
-- Description: Pixel scaling calculation. The `designWidth` of each model in the `targets` object in the `app.json` is used as the base.
-- Example:
+- Description: Scales a pixel value proportionally based on the `designWidth` configured under `targets` in `app.json`. Do not wrap physical screen dimensions returned by `getDeviceInfo()` with `px()`. In API_LEVEL 4.0+ Flex layout (`layout` property), `px` units are also scaled by `designWidth`—use `unscaled(...)` or `tags: 'unscaled'` when unscaled physical pixels are required
+- Signature: `function px(value: px.PxValue): px.Result`
 
-```js
-import { px } from '@zos/utils'
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-px(480)
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Pixel scaling calculation. The `designWidth` of each model in the `targets` object in the `app.json` is used as the base..
+Scales a pixel value proportionally based on the `designWidth` configured under `targets` in `app.json`. Do not wrap physical screen dimensions returned by `getDeviceInfo()` with `px()`. In API_LEVEL 4.0+ Flex layout (`layout` property), `px` units are also scaled by `designWidth`—use `unscaled(...)` or `tags: 'unscaled'` when unscaled physical pixels are required.
 
 ## Type
 
@@ -345,8 +491,10 @@ function px(value: PxValue): Result
 ## Example
 
 ```js
+import { px } from '@zos/utils'
 
-px(480)
+const width = px(480)
+console.log(width)
 ```
 
 ---
@@ -363,15 +511,9 @@ import { stringToBuffer } from '@zos/utils'
 
 - Description: Convert string type to `ArrayBuffer` type
 - API_LEVEL: 4.0
-- Example:
+- Signature: `function stringToBuffer(str: stringToBuffer.InputString): stringToBuffer.Result`
 
-```js
-import { stringToBuffer } from '@zos/utils'
-
-const buffer = stringToBuffer('Hello Zepp OS')
-```
-
-> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Convert string type to `ArrayBuffer` type.
 
@@ -398,9 +540,59 @@ function stringToBuffer(str: InputString): Result
 ## Example
 
 ```js
+import { stringToBuffer } from '@zos/utils'
 
 const buffer = stringToBuffer('Hello Zepp OS')
 ```
 
 ---
 
+## valueToBuffer
+
+### Import
+
+```js
+import { valueToBuffer, bufferToValue } from '@zos/utils'
+```
+
+### Typings
+
+- Description: Serializes a JS value to an `ArrayBuffer` using a stable, reliable, and efficient method built into the JS engine. Recommended for application-local persistence; no buffer size estimate is needed
+- API_LEVEL: 5.0
+- Signature: `function valueToBuffer(value: valueToBuffer.InputValue): valueToBuffer.Result`
+
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+
+Serializes a JS value to an `ArrayBuffer` using a stable, reliable, and efficient method built into the JS engine. Recommended for application-local persistence; no buffer size estimate is needed.
+
+## Type
+
+```ts
+function valueToBuffer(value: InputValue): Result
+```
+
+## Parameters
+
+### InputValue
+
+| Type                 | Description                  |
+| -------------------- | ---------------------------- |
+| `unknown` | The JS value to be converted |
+
+### Result
+
+| Type                     | Description                 |
+| ------------------------ | --------------------------- |
+| `ArrayBuffer` | The converted `ArrayBuffer` |
+
+## Example
+
+```js
+import { valueToBuffer, bufferToValue } from '@zos/utils'
+
+const buffer = valueToBuffer({ enabled: true, count: 3 })
+const restored = bufferToValue(buffer)
+console.log(restored)
+```
+
+---

@@ -1,0 +1,47 @@
+# setStatusPoint
+
+> Start from API_LEVEL `5.2` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
+
+Configure or update the status point shown at the top of the watchface and in the Status Center for an active background AppService, giving users a quick entry back into your app.
+
+![Watchface status point and Status Center overview](/img/docs/reference/device-app-api/newAPI/app/set-status-point.png)
+
+- **Prerequisite**: Callable from a page, App, or AppService only while an AppService is starting or running. Configure it in `onInit` (cached during startup and activated once the service starts).
+- **Incremental updates**: Each AppService run keeps at most one status point; omitted fields remain unchanged on subsequent calls.
+- **Automatic cleanup**: Automatically removed when the service stops, fails to start, the app runtime is destroyed, or the app is uninstalled.
+
+## Type
+
+```ts
+function setStatusPoint(option: Option): Result
+```
+
+## Parameters
+
+### Option
+
+| Property | Type                          | Required | DefaultValue | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                 | API_LEVEL |
+| -------- | ----------------------------- | -------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| type     | <code>string</code>           | N        | -            | Status point business type. Supported values: `general` (generic background task, default), `stopwatch` (count-up), `countdown` (countdown), `playback` (background media playback), `workout` (workout session), `capture` (audio, video, or camera recording). Defaults to `general` when omitted on first configuration, and unknown non-empty names also fall back to `general`. It can be changed while hidden, or in the same call as `enable: false` | 5.2       |
+| icon     | <code>string</code>           | N        | -            | Relative path in the app assets for a custom icon. Defaults to the app icon when omitted on first configuration; omitted on updates keeps the current icon, and an empty string restores the app icon. Automatically scaled by the system when displayed; a circular icon is recommended                                                                                                                                                                    | 5.2       |
+| file     | <code>string&#124;null</code> | N        | -            | Page opened after tapping the status point. On first configuration, omitting it, passing `null`, or passing an empty string launches the app default home page; on updates, omitting it keeps the current page, while `null` or an empty string restores the default home page. When launching the page, `launch_mode=status_point` is appended to identify the launch scenario                                                                             | 5.2       |
+| enable   | <code>boolean</code>          | N        | -            | Whether the status point is visible. Visibility is updated only when this field is explicitly provided; defaults to `true` when omitted on first configuration                                                                                                                                                                                                                                                                                              | 5.2       |
+| status   | <code>string&#124;null</code> | N        | -            | Status text shown in the status center list, at most 63 UTF-8 bytes, with no control characters. Passing `null` or an empty string falls back to the system default text for `type`                                                                                                                                                                                                                                                                         | 5.2       |
+
+### Result
+
+| Type                 | Description                                                                                                                                                                                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>boolean</code> | `true` if the configuration was saved and, when the app service is already running, the status point was registered or updated. `false` for invalid parameters, no starting or running app service, illegal `type` switch while visible, or a system registration/update failure |
+
+## Example
+
+```js
+import { setStatusPoint } from '@zos/app'
+
+// Call from any module while an app service is starting or running.
+setStatusPoint({ type: 'playback', file: 'page/index' })
+setStatusPoint({ enable: false })
+setStatusPoint({ enable: true })
+setStatusPoint({ icon: 'images/status_point.png', status: 'Playing' })
+```

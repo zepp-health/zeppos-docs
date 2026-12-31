@@ -35,5 +35,11 @@ function mstGetProfileInstance(profileName: ProfileName, connectId: ConnectId): 
 ```js
 import { mstGetProfileInstance } from '@zos/ble'
 
-// ...
+const connectId = 1
+const profile = mstGetProfileInstance('hr_profile', connectId)
+if (typeof profile === 'number') {
+  console.log('profile pointer:', profile)
+} else {
+  console.log('profile instance not found')
+}
 ```

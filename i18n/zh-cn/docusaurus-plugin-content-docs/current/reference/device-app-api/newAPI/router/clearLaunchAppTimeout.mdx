@@ -26,22 +26,31 @@ function clearLaunchAppTimeout(timeoutId: number): void
 
 ### Result
 
-| 类型                | 说明                                                                    |
-| ------------------- | ----------------------------------------------------------------------- |
-| <code>number</code> | 表示定时器的编号，这个值可以传递给 `clearLaunchAppTimeout` 来取消定时器 |
+| 类型                | 说明                                                                                                     |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | 表示定时器的编号，这个值可以传递给 `clearLaunchAppTimeout` 来取消定时器（由 `setLaunchAppTimeout` 返回） |
 
 ## 代码示例
 
 ```js
 import { setLaunchAppTimeout, clearLaunchAppTimeout } from '@zos/router'
 
-const timeoutId = setLaunchAppTimeout({
-  url: 'pages/js_widget_sample',
-  appId: 1000001,
-  delay: 10000,
-})
-
-clearLaunchAppTimeout({
-  timeoutId,
+Page({
+  state: {
+    timeoutId: null,
+  },
+  onInit() {
+    this.state.timeoutId = setLaunchAppTimeout({
+      url: 'pages/index',
+      appId: 1000001,
+      delay: 10000,
+    })
+  },
+  onDestroy() {
+    if (this.state.timeoutId !== null) {
+      clearLaunchAppTimeout(this.state.timeoutId)
+      this.state.timeoutId = null
+    }
+  },
 })
 ```

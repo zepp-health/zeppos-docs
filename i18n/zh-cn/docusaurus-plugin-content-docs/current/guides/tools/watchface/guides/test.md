@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 ## 准备工作
 
-1. 开启 Developer Bridge 模式，版本要求及开启步骤见 [Developer Bridge模式](guides/faq/developer-bridge-mode.md)
+1. 开启 Developer Bridge 模式，版本要求及开启步骤见 [Developer Bridge 模式](guides/faq/developer-bridge-mode.md)
    
 2. 表盘工具、模拟器、Zepp APP 内登录**相同账号**
 
@@ -36,7 +36,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 ![simulatorRun.png](/img/docs/guides/tools/watchface/simulator_run.png)
 
-在模拟器内，可参考[Debugger](../../../tools/simulator/index.md#sensors)进行心率、电量等参数的配置
+在模拟器内，可参考 [Debugger](../../../tools/simulator/index.md#sensors) 进行心率、电量等参数的配置
 
 ### 设备测试
 
@@ -61,6 +61,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 ## 注意事项
 
-1. 如模拟器或 APP 连接失败，或无设备、模拟器可供连接，请参考 [Developer Bridge模式](guides/faq/developer-bridge-mode.md) 配置
+1. 如模拟器或 APP 连接失败，或无设备、模拟器可供连接，请参考 [Developer Bridge 模式](guides/faq/developer-bridge-mode.md) 配置
 
 2. 更多模拟器相关可参考[模拟器](guides/tools/simulator/index.md)

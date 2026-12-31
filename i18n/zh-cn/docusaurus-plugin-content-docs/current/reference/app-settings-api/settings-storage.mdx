@@ -3,6 +3,75 @@ title: Settings Storage API
 sidebar_label: Settings Storage API
 ---
 
-import Content from '../side-service-api/settings-storage.mdx'
+在设置应用（`setting/index.js`）中，需要通过 `AppSettingsPage({ build(props) { ... } })` 传入的 **`props.settingsStorage`** 访问持久化存储。设置页运行环境中不存在全局 `settingsStorage` 变量。
 
-<Content/>
+存储的值均为**字符串**（`string`）。写入对象、数组、数字或布尔值时请先使用 `JSON.stringify()` 或 `String()` 序列化，读取 `JSON.parse()` 时请包裹 `try / catch`。
+
+## 方法与属性
+
+| 成员 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| `setItem(key, value)` | `(key: string, value: string) => void` | 写入或覆盖 `key` 对应的字符串值，并自动触发重绘 |
+| `getItem(key)` | `(key: string) => string \| null` | 获取 `key` 对应的字符串值，不存在时返回 `null` |
+| `removeItem(key)` | `(key: string) => void` | 删除 `key` 对应的存储项，并自动触发重绘 |
+| `clear()` | `() => void` | 清空全部存储项，并自动触发重绘 |
+| `toObject()` | `() => Record<string, string>` | 返回包含全部键值对的普通对象副本 |
+| `length` | `number` | 当前存储的键值对数量 |
+
+:::info 响应式机制与伴生服务同步
+设置应用中的 `props.settingsStorage` **没有** `addListener` 方法。每次调用 `setItem`、`removeItem` 或 `clear` 都会自动重新执行 `build(props)`，并同步通知伴生服务（`app-side`）；伴生服务侧通过 `settings.settingsStorage.addListener('change', ...)` 监听变更，详见[伴生服务 Settings Storage API](../side-service-api/settings-storage.mdx)。
+:::
+
+## 示例
+
+```js
+function parseJson(raw, fallback) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const config = parseJson(store.getItem('userPrefs'), {
+      unit: 'metric',
+      autoSync: true,
+    })
+    const keyCount = Object.keys(store.toObject()).length
+
+    const savePrefs = (patch) => {
+      store.setItem('userPrefs', JSON.stringify({ ...config, ...patch }))
+    }
+
+    return Section(
+      {
+        title: '偏好设置',
+        description: `已存储键数量：${keyCount}`,
+      },
+      [
+        Toggle({
+          label: '自动同步',
+          value: Boolean(config.autoSync),
+          onChange: (autoSync) => savePrefs({ autoSync }),
+        }),
+        Button({
+          label: config.unit === 'metric' ? '切换为英制' : '切换为公制',
+          onClick: () => {
+            savePrefs({ unit: config.unit === 'metric' ? 'imperial' : 'metric' })
+          },
+        }),
+        Button({
+          label: '重置偏好',
+          onClick: () => {
+            store.removeItem('userPrefs')
+          },
+        }),
+      ],
+    )
+  },
+})
+```

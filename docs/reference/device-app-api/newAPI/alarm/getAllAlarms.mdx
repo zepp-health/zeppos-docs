@@ -19,5 +19,6 @@ function getAllAlarms(): Array<number>
 ```js
 import { getAllAlarms } from '@zos/alarm'
 
-getAllAlarms()
+const alarms = getAllAlarms()
+console.log('scheduled alarm count:', alarms.length, alarms)
 ```

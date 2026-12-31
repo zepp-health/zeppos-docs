@@ -1,24 +1,27 @@
 ---
 title: Zeus CLI 命令行工具
-sidebar_label: 使用说明
+sidebar_label: Zeus CLI
 ---
 
 ## 介绍
 
 Zeus CLI 是一个命令行工具集，主要有如下功能：
 
-- `zeus create` 创建 Zepp OS 小程序或表盘项目
-  - 命令行交互式问答的形式，体验更友好
+- `zeus init` 在当前目录初始化新项目
+- `zeus create <projectName>` 创建 Zepp OS 小程序、表盘或运动扩展项目
+  - 支持命令行交互式问答或非交互参数创建
   - 多种项目模版可以选择
 - `zeus dev` 编译预览
   - 连接模拟器，预览项目
   - 监听项目代码改动，自动刷新
-- `zeus preview` 生成二维码，可通过 Zepp APP 扫码安装到设备
-- `zeus build` 构建应用 zab 包
+- `zeus preview` 生成二维码，可通过 Zepp App 扫码安装到设备
+- `zeus build` 构建应用 `.zab` 包
+- `zeus prune` 清理构建产物中的中间文件
+- `zeus cache` 清理或更新本地设备缓存
 
 ## 环境准备
 
-Zeus CLI 依赖 Node.js >= 14.0.0，Node.js 的安装请参考 [基础环境搭建 - 安装 Node.js](../../best-practice/Basic-environment-construction.mdx#安装-nodejs)。
+Zeus CLI 依赖 Node.js >= 18.0.0 (LTS)，可执行 `node -v` 检查当前版本。Node.js 的安装请参考 [1. 环境准备](../../quick-start/environment.mdx)。
 
 ## 安装 Zeus CLI
 
@@ -33,7 +36,9 @@ yarn global add @zeppos/zeus-cli
 ```
 
 :::tip
-安装过程中遇到问题请查看 [环境安装常见问题](../../faq/env-setup.md)
+安装过程中遇到问题请查看 [环境安装常见问题](../../faq/env-setup.md)。
+
+如果使用 Agent 工具（如 Claude Code、Codex）辅助开发，可顺手安装官方 [zepp-health/zeppos-skills](https://github.com/zepp-health/zeppos-skills)（`npx skills add zepp-health/zeppos-skills`），获取 `zeppos-bridge` 及各赛道工作流，直接驱动 `zeus dev`、`zeus preview`、`zeus bridge` 与发布前检查。
 :::
 
 ## `zeus create` 创建项目
@@ -48,40 +53,42 @@ zeus create hello-world
 `hello-world` 为创建的项目名称，可以自行修改
 :::
 
-按照如下选择，生成项目：
+按照如下选择生成项目（默认面向 `API_LEVEL 3.0+` 设备；如需兼容旧设备可传入 `--apilevel 1.0`）：
 
 ```sh
-? Which kind of template application need to created? Empty
+? Which kind of template application needs to be created? Empty
 ? What type of application should be created? APP
-? Should this application contain a app-side component? Yes
+? Should this application contain an app-side component? Yes
 ? Should this application contain a settings component? Yes
-? Which platforms should this application be built for? GTR3 Pro, GTR3
+? Which platforms should this application be built for? Amazfit Balance
 ```
 
-完成项目创建，`hello-world` 项目目录结构如下：
+### 非交互参数（`zeus v1.10.8`）
 
-```tree
-└── hello-world
-    ├── app-side
-    │   ├── i18n
-    │   │   └── en-US.po
-    │   └── index.js
-    ├── app.js
-    ├── app.json
-    ├── assets
-    │   ├── 436x436-gtr-3
-    │   └── 480x480-gtr-3-pro
-    ├── pages
-    │   ├── example
-    │   │   └── index.js
-    │   ├── i18n
-    │   │   └── en-US.po
-    │   └── index.js
-    └── setting
-        ├── i18n
-        │   └── en-US.po
-        └── index.js
+也可以直接传入参数跳过交互式问答：
+
+| 参数 | 说明 |
+| ---- | ---- |
+| `--APILevel`, `--apilevel` | 目标 API Level，可选值：`1.0`、`2.0`、`3.0`、`3.5`、`4.0` |
+| `--appType`, `--apptype` | 应用类型（CLI 参数请使用小写取值），可选值：`app`、`watchface`、`workout_extension` |
+| `--withAppSide`, `--withappside` | 是否包含伴生服务组件（`boolean`） |
+| `--withSettings`, `--withsettings` | 是否包含设置应用组件（`boolean`） |
+| `--template` | 项目模版名称（`string`） |
+| `--shape` | 屏幕形状（`string`） |
+
+示例：
+
+```sh
+zeus create hello-world --apilevel 3.0 --apptype app --template Empty --withappside --withsettings
 ```
+
+如需在当前目录直接初始化项目（而非新建子目录），可执行：
+
+```sh
+zeus init
+```
+
+完成项目创建后，具体目录结构随所选 `API_LEVEL` 与模版有所不同，通常包含 `app.js`、`app.json`、`assets/`、`page/`（或 `pages/`），以及可选的 `app-side/` 和 `setting/` 目录。
 
 ## `zeus dev` 编译预览（模拟器）
 
@@ -89,7 +96,7 @@ zeus create hello-world
 
 预览需要启动模拟器，并开启「设备模拟器」：
 
-- 模拟器安装与启动请参考 [模拟器安装与启动](../simulator/setup.md)
+- 模拟器安装与启动请参考 [模拟器下载](../simulator/download.md)
 - 「设备模拟器」下载与开启请参考 [安装并开启「设备模拟器」](../simulator/index.md#安装并开启设备模拟器)
 
 Zeus CLI 连接模拟器，自动预览项目，同时监听项目代码改动，自动编译并预览最新内容。
@@ -100,11 +107,20 @@ cd hello-world
 
 # 启动编译预览
 zeus dev
+
+# 直接指定预览目标
+zeus dev -t "<target>"
 ```
 
-## `zeus login` 登录
+参数说明：
 
-执行 `zeus login`，自动跳转登录界面，输入开放平台账户/密码即可登录，登录后可使用部分与账户关联的功能，如 `zeus preview`。
+- `-t, --target "<target>"`：直接指定预览目标。
+
+## `zeus login` / `zeus logout` 登录与登出
+
+执行 `zeus login`，自动跳转登录界面，输入开放平台账户/密码即可登录，登录后可使用部分与账户关联的功能，如 `zeus preview`。如需退出当前账号，可执行 `zeus logout`。
+
+若尚未注册 Zepp 开发者账号（或使用第三方授权登录），请先阅读 [《成为 Zepp OS 开发者》](../../become-developer.md)。
 
 :::caution
 部分需要登录的命令执行前会进行登录检查，如果未登录状态则会强制进行登录
@@ -117,17 +133,26 @@ zeus dev
 ```sh
 # 编译预览（真机）
 zeus preview
+
+# 直接指定预览目标，或启用设备选择模式
+zeus preview -t "<target>"
+zeus preview -s
 ```
+
+参数说明：
+
+- `-t, --target "<target>"`：直接指定预览目标。
+- `-s, --select`：启用设备选择模式。
 
 根据命令行提示选择编译选项。
 
 ```sh
 ? Which target would like you to build?
-> 480x480-gtr-3-pro
-  454x454-gtr-3
+> amazfit-balance
+  amazfit-active-2
 
 
-? Which target would like you to build? 480x480-gtr-3-pro
+? Which target would like you to build? amazfit-balance
 begin generate qrcode
 ```
 
@@ -150,14 +175,39 @@ Zepp App 开发者模式扫一扫操作路径
 ```sh
 # 启动项目包构建
 zeus build
+
+# 直接指定构建目标，或启用设备选择模式
+zeus build -t "<target>"
+zeus build -s
 ```
+
+参数说明：
+
+- `-t, --target "<target>"`：直接指定构建目标。
+- `-s, --select`：启用设备选择模式。
 
 构建完成后，在项目 `dist/` 目录中可获取应用的安装包。
 
+## `zeus prune` 清理构建中间产物
+
+执行 `zeus prune` 清理构建产物中的中间文件。
+
+```sh
+zeus prune
+```
+
+## `zeus cache` 管理设备缓存
+
+执行 `zeus cache` 清理或更新本地设备缓存。
+
+```sh
+zeus cache
+```
+
 ## `zeus config` 配置相关
 
-- `zeus config list`
-  - 查看当前所有配置
+- `zeus config list [--json]`
+  - 查看当前所有配置（传入 `--json` 输出 JSON 格式）
 - `zeus config set <key>=<value>`
   - 新增配置
   - 多个配置间用空格分隔
@@ -170,7 +220,7 @@ zeus build
 
 在项目根目录执行 `zeus bridge`，进入 Developer Bridge 模式。
 
-通过 Developer Bridge 模式可与运行环境建立连接。详细信息请查看 [Developer Bridge 模式](guides/faq/developer-bridge-mode.md)。
+通过 Developer Bridge 模式可与运行环境建立连接。详细信息请查看 [Developer Bridge 模式](../../faq/developer-bridge-mode.md)。
 
 ## `zeus status` 查看相关状态
 

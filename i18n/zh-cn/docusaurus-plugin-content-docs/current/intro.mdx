@@ -1,26 +1,67 @@
 ---
 title: Zepp OS 简介
 sidebar_label: Zepp OS 简介
+hide_title: true
+hide_table_of_contents: true
 ---
 
-![welcome image](/img/welcome.png)
+import IntroLanding from '@site/src/components/IntroLanding';
+import LlmDigest from '@site/src/components/LlmDigest';
 
-Zepp OS 是为智能穿戴设备打造的健康管理系统，围绕「给用户创造健康价值」来创造产品和用户体验；同时在操作系统上层，通过「轻量化」开发框架，支持表盘和小程序的开发。
+<IntroLanding locale="zh-cn" />
 
-在这里，跟随文档的引导可以快速地为搭载 Zepp OS 的设备（如 Amazfit Active 2、Amazfit T-Rex 3、Amazfit Balance）构建小程序及表盘。
+<LlmDigest>
+
+Zepp OS 是面向智能穿戴设备的健康管理操作系统，上层提供轻量级 JavaScript 开发框架。跟随本文档，你可以为搭载 Zepp OS 的设备（如 Amazfit Balance 3、Amazfit T-Rex 3、Amazfit Active 2 等）构建小程序、表盘、运动扩展与自定义键盘。
+
+- **1,000+** Amazfit Balance 3 可用小程序（截至 2026 年末）
+- **5,000+** 表盘生态（截至 2026 年末）
+- **61M+** 小程序累计下载（FY2025 年报）
 
 :::tip
-API_LEVEL 4.2 重磅推出，点击了解 [《API_LEVEL 4.2 新特性》](./guides/version-info/new-features-42.md)
+API_LEVEL 5.2 现已发布，点击了解 [《API_LEVEL 5.2 新特性》](./guides/version-info/new-features-52.md)。
 :::
 
-:::info
-快速上手 Zepp OS 小程序请参考: [《快速上手》](./guides/quick-start.mdx)
-:::
+## AI 辅助开发
 
-:::info
-获取更多社区支持，请参考 [《开发者社区》](./guides/community.md)
-:::
+官方已在 GitHub 开源 Agent Skills（[zepp-health/zeppos-skills](https://github.com/zepp-health/zeppos-skills)），包含 `zeppos-mini-program`、`zeppos-workout-extension`、`zeppos-watchface-code` 与 `zeppos-bridge` 四个 Skill，可一条命令安装：
 
-:::info
-查询搭载 Zepp OS 的设备信息请参考 [设备基本信息](./reference/related-resources/device-list.mdx)
-:::
+```sh
+npx skills add zepp-health/zeppos-skills
+```
+
+同时，本站支持 `llms.txt` 规范并提供结构化 Schema、设备矩阵与类型声明，可直接提供给 Agent 工具（如 Claude Code、Codex）检索 `@zos/*` 接口与机型参数，避免新旧版本 API 混用：
+
+- **[`/llms.txt`](pathname:///llms.txt)**：全站索引，按赛道与模块拆分的纯净 Markdown 文件（覆盖设备端 `@zos/*` API、伴生服务、设置应用、ZML、表盘、运动扩展、自定义键盘与上架指南）。
+- **[`/llms-full.txt`](pathname:///llms-full.txt)**：小程序全栈单文件汇总（设备端 `@zos/*`、伴生/设置页、ZML、运动扩展与示例；表盘资料由独立切片提供）。
+- **[`/schemas/app.schema.json`](pathname:///schemas/app.schema.json)**：`app.json` 官方 JSON Schema（校验与编辑器补全）。
+- **[`/devices.json`](pathname:///devices.json)**：已发布机型 `deviceSource`、屏幕形态/分辨率、`API_LEVEL` 与推荐 `minVersion` 矩阵。
+- **[`/typings/app-side.d.ts`](pathname:///typings/app-side.d.ts)** 与 **[`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)**：伴生服务与设置应用独立 TypeScript 类型声明。
+
+## 开发形态
+
+- **小程序（`API_LEVEL 3.0+` · `@zos/*`）**：调用腕上传感器、界面控件与通信能力（官方示例含 Osmo Action 蓝牙遥控、ToDoList、Calories）。参考 [《快速上手》](./guides/quick-start.mdx)、[官方示例](./samples/index.md) 与 [《app.json 配置》](./reference/app-json.mdx)。
+- **表盘**：使用 [Watchface Maker](./guides/tools/watchface/index.md) 可视化设计导出，或通过 `WatchFace()` 代码定制（官方示例含 Timer、Color World）。参考 [《表盘快速开始》](./watchface/watchface-quick-start.mdx) 与 [《表盘设计规范》](./designs/customization/watchface.md)。
+- **运动扩展（`API_LEVEL 3.6+` · `data-widget`）**：向系统原生「运动」应用添加实时运动指标视图。参考 [《功能介绍》](./guides/workout-extension/intro.mdx) 与 [《快速开始》](./guides/workout-extension/quick-start.mdx)。
+- **自定义键盘（`API_LEVEL 4.2+`）**：开发集成至系统输入法菜单的自定义键盘控件（官方 T9 Keyboard 示例）。参考 [《功能介绍》](./guides/keyboard/intro.mdx) 与 [《快速开始》](./guides/keyboard/quick-start.mdx)。
+
+## 连接蓝牙与网络服务
+
+- **连接蓝牙外设（`Bluetooth LE`）**：手表端通过 `@zos/ble`（BLE Central）扫描并直连心率带、温湿度传感器、运动相机等兼容低功耗蓝牙外设。参考 [BLE 蓝牙外设指南](./guides/framework/device/ble-central.md) 与 [`mstStartScan` 接口参考](./reference/device-app-api/newAPI/ble/mstStartScan.mdx)。
+- **访问网络服务（`Side Service` 与 `@zeppos/zml`）**：手表端经由手机 Zepp App 内的伴生服务调用 `Fetch API` 请求 HTTPS 服务，并与设置应用同步数据与配置。参考 [《小程序整体架构》](./guides/architecture/arc.mdx)、[《伴生服务介绍》](./guides/framework/side-service/intro.md) 与 [Fetch API 参考](./reference/side-service-api/fetch.mdx)。
+
+## 入驻、工具链与发布
+
+- **账号与入驻**：先阅读 [《成为 Zepp OS 开发者》](./guides/become-developer.md)，完成统一账号准备、开启 Zepp App 开发者模式并配置开发与调试工具（**企业开发者认证目前仅限中国大陆**；个人开发者可全球免费注册）。
+- **版本选型与设备列表**：参考 [《版本说明》](./intro/version.mdx)、[《选择合适的 API 版本》](./guides/version-info/version-choose.md) 与 [设备基本信息](./reference/related-resources/device-list.mdx)。
+- **跨平台工具链（Windows / macOS / Linux）**：[Zeus CLI](./guides/tools/cli/index.md)、[Zepp OS 模拟器](./guides/tools/simulator/index.md)、[真机预览](./guides/quick-start/preview.mdx) 与 [开发者控制台](https://console.zepp.com/)。
+- **发布与社区**：[小程序发布流程](./distribute/index.md)、[表盘发布流程](./distribute/watchface.md)、[《开发者社区》](./guides/community.md)、[《设计规范》](./designs/index.md) 与 [常见问题 FAQ](./guides/faq/index.md)。
+
+## 接入 Zepp 用户健康与运动数据
+
+如果外部应用、平台或服务端业务需要获取用户在 Zepp 服务端的健康与运动数据（运动与活动记录、睡眠、心率、HRV、血氧 SpO₂ 等，区别于手表本地实时传感器读取），可通过 **Zepp Open Platform**（`devopen.zepp.com`）申请接入。数据经用户 OAuth 2.0 授权后，通过 REST API 与 Webhook 提供。
+
+- 接入流程：`1. 注册开发者账号 → 2. 完成企业认证 → 3. 创建应用 → 4. 申请数据权限 → 5. 获取 API 凭证`
+- [开放平台接入说明](./distribute/open-platform.md) · [Zepp Open Platform 介绍](https://devopen.zepp.com/docs/getting-started/introduction) · [合作伙伴接入指南](https://devopen.zepp.com/docs/getting-started/partner-onboarding) · [OAuth 2.0 授权说明](https://devopen.zepp.com/docs/authentication/oauth2-overview) · `open-api-support@zepp.com`
+
+</LlmDigest>

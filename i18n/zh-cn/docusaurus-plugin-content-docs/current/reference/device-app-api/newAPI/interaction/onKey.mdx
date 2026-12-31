@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-监听按键事件，只允许注册一个事件，如果多次注册会导致上一次注册的事件失效。
+监听按键事件，只允许注册一个事件，如果多次注册会导致上一次注册的事件失效。在双键/三键表冠设备开启系统「按键模式」后，表冠旋转会转为 `KEY_UP`/`KEY_DOWN` 点击事件，且 `KEY_HOME`/`KEY_SHORTCUT` 会分别重映射为 `KEY_SELECT`/`KEY_BACK`。
 
 ## 类型
 
@@ -38,44 +38,74 @@ function onKey(callback: (key: Key, event: KeyEvent) => PreventDefault): void
 
 ### PreventDefault
 
-| 类型                 | 说明                                                  |
-| -------------------- | ----------------------------------------------------- |
-| <code>boolean</code> | 是否跳过默认按键行为，`true` - 跳过，`false` - 不跳过 |
+| 类型                 | 说明                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| <code>boolean</code> | 是否跳过默认按键行为，`true` - 跳过，`false` - 不跳过。未处理的按键请返回 `false`，以保留 `KEY_BACK` 返回上一页等系统默认行为 |
 
 ## 常量
 
 ### 按键名常量
 
-| 常量           | 说明          | API_LEVEL |
-| -------------- | ------------- | --------- |
-| `KEY_BACK`     | BACK 按键     | 2.0       |
-| `KEY_SELECT`   | SELECT 按键   | 2.0       |
-| `KEY_HOME`     | HOME 按键     | 2.0       |
-| `KEY_UP`       | UP 按键       | 2.0       |
-| `KEY_DOWN`     | DOWN 按键     | 2.0       |
-| `KEY_SHORTCUT` | SHORTCUT 按键 | 2.0       |
+| 常量           | 说明                                                                                                                                     | API_LEVEL |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `KEY_BACK`     | BACK 按键（在四按键/五按键设备上为物理 BACK 键；在双键/三键表冠设备开启系统按键模式后，下键 `KEY_SHORTCUT` 会重映射为 `KEY_BACK`）       | 2.0       |
+| `KEY_SELECT`   | SELECT 按键（在四按键/五按键设备上为物理 SELECT 键；在双键/三键表冠设备开启系统按键模式后，表冠按压 `KEY_HOME` 会重映射为 `KEY_SELECT`） | 2.0       |
+| `KEY_HOME`     | HOME 按键（单键/双键/三键设备的表冠或主按键；在支持系统按键模式的双键/三键表冠设备上开启按键模式后重映射为 `KEY_SELECT`）                | 2.0       |
+| `KEY_UP`       | UP 按键（四按键/五按键设备物理 UP 键；在双键/三键表冠设备开启系统按键模式后，向上旋转数字表冠也会触发 `KEY_UP`）                         | 2.0       |
+| `KEY_DOWN`     | DOWN 按键（四按键/五按键设备物理 DOWN 键；在双键/三键表冠设备开启系统按键模式后，向下旋转数字表冠也会触发 `KEY_DOWN`）                   | 2.0       |
+| `KEY_SHORTCUT` | SHORTCUT 按键（双键/三键设备的下侧按键；在支持系统按键模式的双键/三键表冠设备上开启按键模式后重映射为 `KEY_BACK`）                       | 2.0       |
+| `KEY_MIDDLE`   | MIDDLE 按键（五按键设备左侧中间按键）                                                                                                    | 5.0       |
 
 ### 按键事件名常量
 
-| 常量                     | 说明                                                                                                | API_LEVEL |
-| ------------------------ | --------------------------------------------------------------------------------------------------- | --------- |
-| `KEY_EVENT_CLICK`        | 按键点击事件                                                                                        | 2.0       |
-| `KEY_EVENT_LONG_PRESS`   | 按键长按事件                                                                                        | 2.0       |
-| `KEY_EVENT_DOUBLE_CLICK` | 按键双击事件                                                                                        | 2.0       |
-| `KEY_EVENT_PRESS`        | 按键按下事件，只要是按下按键就会触发，如一次 CLICK 事件一共会触发三次事件 PRESS -> RELEASE -> CLICK | 2.0       |
-| `KEY_EVENT_RELEASE`      | 按键释放事件                                                                                        | 2.0       |
+| 常量                     | 说明                                                                                                                         | API_LEVEL |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `KEY_EVENT_CLICK`        | 按键单击事件。按下并在 800 ms 以内松开后触发；一次短按依次触发 `KEY_EVENT_PRESS` -> `KEY_EVENT_RELEASE` -> `KEY_EVENT_CLICK` | 2.0       |
+| `KEY_EVENT_LONG_PRESS`   | 按键长按事件。持续按住达到 800 ms 时直接触发（无需等待松开）；随后松开时触发 `KEY_EVENT_RELEASE`，不再触发 `KEY_EVENT_CLICK` | 2.0       |
+| `KEY_EVENT_DOUBLE_CLICK` | 按键双击事件。上报支持情况随设备与固件版本而定；跨机型实现双击交互建议通过记录两次 `KEY_EVENT_CLICK` 的时间间隔自行判断      | 2.0       |
+| `KEY_EVENT_PRESS`        | 按键按下事件。按下物理按键瞬间立即触发（每次按键必然触发）                                                                   | 2.0       |
+| `KEY_EVENT_RELEASE`      | 按键释放事件。松开物理按键瞬间立即触发（每次按键必然触发，且在 `KEY_EVENT_CLICK` 等判定事件之前到达）                        | 2.0       |
 
 ## 代码示例
 
 ```js
-import { onKey, KEY_UP, KEY_EVENT_CLICK } from '@zos/interaction'
+import {
+  onKey,
+  offKey,
+  KEY_UP,
+  KEY_DOWN,
+  KEY_SELECT,
+  KEY_HOME,
+  KEY_MIDDLE,
+  KEY_EVENT_CLICK,
+} from '@zos/interaction'
 
-onKey({
-  callback: (key, keyEvent) => {
-    if (key === KEY_UP && keyEvent === KEY_EVENT_CLICK) {
-      console.log('up click')
-    }
-    return true
+Page({
+  onInit() {
+    onKey({
+      callback: (key, keyEvent) => {
+        if (keyEvent !== KEY_EVENT_CLICK) {
+          return false
+        }
+        if (key === KEY_UP || key === KEY_DOWN) {
+          console.log(key === KEY_UP ? 'up' : 'down')
+          return true
+        }
+        if (key === KEY_SELECT || key === KEY_HOME) {
+          console.log('confirm')
+          return true
+        }
+        if (typeof KEY_MIDDLE === 'number' && key === KEY_MIDDLE) {
+          console.log('five-key middle click')
+          return true
+        }
+        // Preserve default behavior such as KEY_BACK navigation
+        return false
+      },
+    })
+  },
+  onDestroy() {
+    offKey()
   },
 })
 ```

@@ -1,6 +1,6 @@
 ---
-title: API_LEVEL（兼容性）
-sidebar_label: API_LEVEL（兼容性）
+title: API_LEVEL 兼容性说明
+sidebar_label: API_LEVEL 兼容性说明
 ---
 
 ## 介绍
@@ -45,30 +45,28 @@ Zepp OS 的开放能力（JS API）会不断扩充，同时能力也会不断增
 
 ### 如何查看当前固件版本的 `API_LEVEL`
 
-截至目前，所有搭载 Zepp OS 2.0 设备的固件版本的 `API_LEVEL` 都是 `2.0`，后续 `API_LEVEL` 更新，会提供相关查询接口。
+查询各设备的 Zepp OS 版本与 `API_LEVEL`，请参考 [搭载 Zepp OS 设备列表](../../../reference/related-resources/device-list.mdx)。运行时可在 `API_LEVEL 3.0+` 设备上通过 `@zos/device` 的 `getSystemInfo()` 读取当前 `API_LEVEL`。
 
-查询设备的 Zepp OS 版本，请参考 [搭载 Zepp OS 设备列表](../../../reference/related-resources/device-list.mdx)
-
-查询设备的 API_LEVEL，请参考 [查询设备 API_LEVEL](../../../guides/tools/zepp-app.mdx#查询设备-api_level)
+查询真机设备的 `API_LEVEL`，请参考 [查询设备 API_LEVEL](../../../guides/tools/zepp-app.mdx#查询设备-api_level)。
 
 :::caution
-搭载 Zepp OS 1.0 版本的设备不支持 `API_LEVEL`，为 Zepp OS 1.0 设备开发小程序请查看 v1.0 版本的开发者文档
+搭载 Zepp OS 1.0 版本的设备不支持 `API_LEVEL`，为 Zepp OS 1.0 设备开发小程序请在文档左上角版本切换器中切至 `1.0`。
 :::
 
 ### 兼容性保证
 
-自从 Zepp OS 2.0 JS API 发布，Zepp OS 1.0 JS API 将进入维护阶段，原则上只做 bug 修复，不再提供新的能力。
+自模块化 JS API（`API_LEVEL 2.0+`，目前已覆盖 `2.0 ~ 5.2+`）发布后，Zepp OS 1.0 JS API（`hm*`）进入维护阶段，原则上只做 bug 修复，不再提供新的能力。
 
-使用 Zepp OS 1.0 JS API 开发的小程序仍然可以在搭载 Zepp OS 2.0 版本的固件上正常运行。
+使用 Zepp OS 1.0 JS API 开发的小程序仍可在兼容的新版本固件上正常运行。
 
 :::tip
 如果在后续某一 Zepp OS 版本出现对 Zepp OS 1.0 JS API 不兼容的情况，会提前告知开发者。
 
-为了能够用到 Zepp OS 不断开放的最新能力，我们鼓励开发者进行 1.0 -> 2.0 的 API 迁移，详情参考 [《从 1.0 版本升级》](https://docs.zepp.com/zh-cn/docs/v2/guides/version-info/migration-guide/)
+为了使用 Zepp OS 持续开放的最新能力，建议迁移至 `API_LEVEL 3.0+`，详情参考 [迁移指南](../../version-info/migration-guide.md)。
 :::
 
 :::caution
-由于 Zepp OS 1.0 版本的固件不支持 `API_LEVEL`，所以使用 Zepp OS 2.0 JS API 开发的小程序无法在 Zepp OS 1.0 设备上运行。应用市场也不向搭载 Zepp OS 1.0 的设备上分发指定 `API_LEVEL` 的小程序。
+由于 Zepp OS 1.0 版本的固件不支持 `API_LEVEL`，使用 `API_LEVEL 2.0+` 模块化 `@zos/*` API 开发的小程序无法在 Zepp OS 1.0 设备上运行，应用市场也不会向 Zepp OS 1.0 设备分发指定 `API_LEVEL` 的小程序。
 :::
 
-Zepp OS 2.0 版本 JS API 在设计之初就规划了版本兼容性方案 `API_LEVEL`，后续推出的固件版本都会支持 `API_LEVEL`，并保证向下兼容性，即新版本 `API_LEVEL` 兼容老版本 `API_LEVEL`。
+所有支持 `API_LEVEL` 的固件版本（`2.0 ~ 5.2+`）均保证向下兼容性，即高版本 `API_LEVEL` 兼容低版本 `API_LEVEL` 小程序。

@@ -1,46 +1,46 @@
 ---
-sidebar_label: Languages
+sidebar_label: Language and text
 ---
 
-# Languages
+# Language and text
 
-## Default text 
+## Default fonts and language fallback
 
-Use the Zepp OS default font library for design and development. English is the default language when the product cannot match the language. It is recommended to design based on the English version.
+Use fonts supported by Zepp OS. When the target language is unavailable, follow the system fallback to English. Start with English layouts if useful, then test every supported language. Handle missing glyphs separately from missing translations.
 
-![Design](/img/design/b35859212f9625c8211e12297b46a300.png)
+![Language and text](/img/design/v6/68033b37cbff.webp)
 
-## Capitalization
+## Letter case
 
-For the use of capitalization and lowercase in different languages, it is necessary to judge the language type first. Do not use capitalization and lowercase alone to convey a necessary message.
+Use locale-aware case conversion. Do not rely on capitalization alone to convey essential information. For English titles and labels, follow the capitalization rules in Basic elements.
 
 ## Punctuation
 
-Make sure that the punctuation marks are localized, and pay special attention to the placement of punctuation when wrapping lines.
+Follow the target language’s conventions for punctuation and line breaks.
 
-System special symbols
+Special symbols
 
 | **Name** | **Symbol** |
-| -------- | ---------- |
-| Angle    | °          |
-| Minute   | ′          |
-| sec      | ″          |
+|-|-|
+| Degree | ° |
+| Arcminute | ′ |
+| Arcsecond | ″ |
 
 ## Units
 
-Units need to be localized. Only the United States, Liberia, and Myanmar use the imperial system. Other countries or regions use the metric system. Hong Kong, China, and Canada use a mixture of the two systems. Pay attention to the localization of some units, such as km.
+Localize units according to user settings, regional conventions, and the type of data. Always convert the value and unit together. The table shows metric and nonmetric examples; configure temperature, energy, and swimming distance separately.
 
-| **Data**            | **Metric unit (English)** | **Metric unit (Chinese)** | **Imperial unit (English)**|**Imperial unit (Chinese)** |
-| ------------------- | ------------------------- | --------------------------- |------------------------- | --------------------------- |
-| Distance            | km                        | km                          | mi                        | Mile          |
-| Speed               | km/h                      | km/h                        | mph                        | mph                  |
-| Stride              | cm                        | cm                          | in                         | Inch              |
-| Swimming distance   | m                         | meter(s)                    | yd                        | yard           |
-| Calorie consumption | kcal                      | kcal                        |kcal                        | kcal             |
-| Temperature         | ℃                         | Celsius                    | ℉                        | Fahrenheit           |
+| **Measurement** | **Metric (English)** | **Metric (Chinese)** | **Nonmetric (English)** | **Nonmetric (Chinese)** |
+|-|-|-|-|-|
+| Distance | km | 公里 | mi | 英里 |
+| Speed | km/h  | 公里/时 | mph | 英里/时 |
+| Stride length | cm | 厘米 | in | 英寸 |
+| Swimming distance | m | 米 | yd | 码 |
+| Energy expenditure | kcal | 千卡 | kcal | 千卡 |
+| Temperature | ℃ | 摄氏度 | ℉ | 华氏度 |
 
-## Text styles
+## Text styling
 
-Avoid text styles such as italics and underlines.
+Do not rely on italics or underlining to convey essential meaning. Choose emphasis that remains legible in the target script. Keep links visually identifiable.
 
-![Design](/img/design/094f4479065390555dd2998fd9582ec8.png)
+![Language and text](/img/design/v6/ef1a6c335542.webp)

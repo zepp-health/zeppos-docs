@@ -24,7 +24,7 @@ sidebar_label: 注册副屏应用和快捷卡片
 :::
 
 :::caution
-部分设备不支持「副屏应用」，在 [设备基本信息](../../../reference/related-resources/device-list.mdx) 中查询副屏应用的支持情况
+负一屏快捷卡片（`AppWidget` / `app-widget`）适用于现代手表机型，而全屏副屏应用 `SecondaryWidget` 仅在部分手表机型上提供支持。请在 [设备基本信息](../../../reference/related-resources/device-list.mdx) 中查阅支持情况——`Balance 3`、`T-Rex 3`、`Active 3` 等新机型均标注为 `NO`。
 :::
 
 ### 「快捷卡片」
@@ -220,7 +220,7 @@ SecondaryWidget({
 
 ### 跳转主程序
 
-上文提到，「副屏应用」和「快捷卡片」只能响应点击事件，通常点击之后跳转相应的主程序，直接使用 [@router/push](../../../reference/device-app-api/newAPI/router/push.mdx) 方法跳转即可，并且可以携带跳转相关参数。
+上文提到，「副屏应用」和「快捷卡片」只能响应点击事件，通常点击之后跳转相应的主程序，直接使用 [`@zos/router push`](../../../reference/device-app-api/newAPI/router/push.mdx) 方法跳转即可，并且可以携带跳转相关参数。
 
 ### 调试技巧
 
@@ -331,9 +331,7 @@ i18n 用法与小程序页面一致，多语言文件一并存放在 /page/i18n 
 
 ## 完整示例
 
-「副屏应用」和「快捷卡片」提到的概念非常抽象，需要结合案例来理解。
-
-我们在 calories 示例小程序基础上新增了「副屏应用」和「快捷卡片」，源码一并放在了 Github 仓库中，供大家参考。[示例小程序 - Calories](../../../samples/app/calories.md)
+- 也可以结合 `calories` 示例源码对照学习：[示例小程序 - Calories](../../../samples/app/calories.md)。
 
 ![widget](/img/docs/guides/version_info/calorie_1.png)
 
@@ -341,5 +339,5 @@ i18n 用法与小程序页面一致，多语言文件一并存放在 /page/i18n 
 
 ## 设计规范
 
-- [副屏应用设计规范](../../../designs/customization/widget.md)
-- [快捷卡片设计规范](../../../designs/customization/shortcut-cards.md)
+- [副屏应用设计规范](../../../designs/v5/customization/widget.md)
+- [快捷卡片设计规范](../../../designs/v5/customization/shortcut-cards.md)

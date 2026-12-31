@@ -4,131 +4,164 @@ sidebar_label: Color
 
 # Color
 
-Color is the intuitive medium for users to perceive interface information and product features. The color system of Zepp OS is derived from nature and life. By extracting the colors and light and shadow features of warm living scenes —— the soft light passing through translucent glass and  casting blurry colors and mottled reflections on the glass to obtain different types of color palettes are obtained to guide and standardize the application scenarios of colors.
+Color communicates meaning, establishes hierarchy, and helps people recognize a brand. The Zepp OS palette draws on nature and everyday life: soft light, translucent materials, and varied hues give the interface a light, warm appearance. This section defines color roles, use cases, naming, and usability requirements.
 
 ## Design principles
 
-- The color system of Zepp OS 3.0 is colorful and full of warmth. The overall color matching is designed to make users feel light, relaxed, and evoke pleasant emotions.
-- Increase the diversity of colors within the system, enhance the colorful atmosphere, set different application theme colors for different functional modules, enhance the uniqueness of the application, and provide users with more personalized imagination space to meet diverse needs.
-- Designers should fully understand the psychological effects of different colors and follow the basic principles of color psychology when using them. When it comes to color matching, the use of colors for icons and corresponding functional pages should ensure continuity and consistency.
-- It is recommended to test the colors used in different usage scenarios to improve the usability of the interface.
+- Use natural base colors for warmth. Draw on the rhythm and energy of movement for accents that highlight key metrics, progress, and changes in state.
+- Give different features distinct theme colors so that apps remain recognizable and offer a range of visual styles.
+- Consider how users interpret each color. Keep the palette of an app icon consistent with the pages it opens.
+- Test colors in the situations where people will use the watch.
 
 ## System colors
 
-Colors for key content and information, alerts, controls, base graphics, and so on.
+System colors communicate hierarchy, interaction states, and system feedback. They include accent colors, warning colors, control colors, and colors for basic graphics.
 
-![Design](/img/design/7fa4caf1a468c72b211b39df5c20cd7f-en.png)
+![Color](/img/design/v6/483481abe147.webp)
 
-**Usage examples:**
+**Examples**
 
-![Design](/img/design/2ec79d5687d9bc9519330972192306fb.png)
+![Color](/img/design/v6/b830edcabb12.webp)
 
-![Design](/img/design/2c8a976e0bdf89ea45fbf35e7b8fbe7c.png)
+![Color](/img/design/v6/22f5fffff5e4.webp)
 
->① Switch
->
->② Delete button
+> ① Switch
+> 
+> ② Delete button
 
 ## Text colors
 
-The color of text content in titles, subtitles, descriptions, buttons, and other elements.
+Use semantic text colors to distinguish levels of information and interaction states in titles, body text, supporting text, and button labels.
 
-![Design](/img/design/d98c5e3517f17700ec691335719992f5-en.png)
+![Color](/img/design/v6/901159f4a8d8.webp)
 
-**Usage examples:**
+**Usage example:**
 
-![Design](/img/design/6bea6c32e35237ddbafb24ae0e68cd7d.png)
-
-![Design](/img/design/6036996313488c12f28286ae985ce3c3.png)
+![Color](/img/design/v6/1f451a7d79c8.webp)
 
 ## Auxiliary colors
 
-Data chart colors, special colors within features, etc.
+Auxiliary colors supplement system colors for data visualization and specific feature scenarios.
 
-![Design](/img/design/secondary-colors.png)
+![Color](/img/design/v6/3890489e3564.webp)
 
-**Usage examples:**
+**Usage example:**
 
-![Design](/img/design/usage-examples_1.png)
+![Color](/img/design/v6/184ef4160e00.webp)
 
-![Design](/img/design/usage-examples_2.png)
+## Sport icon colors
 
-## Color status changes
+Defines the colors of icons for different sport types, mainly used in sport-related features.
 
-Change the color of page elements based on the properties or states of page elements, such as tapped state and disabled state.
+![Color](/img/design/v6/9061f08d7996.webp)
 
-- For a control element in a "tapped state", when the tap action is triggered, the overall color brightness of the control element is reduced by 28.6%. After the tap action is completed, the color returns to the normal state.
+**Usage example:**
 
-![Design](/img/design/color-status-change_1.png)
+![Color](/img/design/v6/839119e605e4.webp)
 
-![Design](/img/design/color-status-change_2.png)
+![Color](/img/design/v6/9635bf64d8a0.webp)
 
->①②List: Normal state
->
->③④List: Tapped state
+> ① White icon asset for outdoor running
+> 
+> ② Color value of the sport type assigned in code
+> 
+> ③ Run/walk sport colors: color_sport_run&walk
+> 
+> ④ ⑤ Final result of the outdoor running icon
 
-![Design](/img/design/color-status-change_3.png)
+## Color state changes
 
->①②③Button: Normal state
->
->④⑤⑥Button: Tapped state
+The color of a page element should change with its own properties or state, such as the pressed or disabled state.
 
-- For a control element in the "disabled state", the overall color brightness of the control element is reduced by 50%. At the same time, for controls in the highlighted state, the highlighted color should be replaced with a grayscale color.
+- When a control is pressed, use the unified pressed-state color to reduce the overall brightness of the control by 28.6% (by adjusting opacity, applying an overlay, or replacing the color); after release or cancellation, restore the default state.
 
-![Design](/img/design/color-status-change_4.png)
+![Color](/img/design/v6/8ccc489fdaf6.webp)
 
-![Design](/img/design/color-status-change_5.png)
+> ① ② List: default state
+> 
+> ③ ④ List: pressed state
 
->① Radio button list: Normal state
->
->② Radio button list: Disabled state
+- For the 'disabled state', reduce the overall brightness of the control by 30–50%, and for highlighted controls, replace the highlight color with a grayscale color.
 
-## Application theme color/brand color
+![Color](/img/design/v6/f80738a1d638.webp)
 
-By using the theme color/brand color on visual elements (functional icons, buttons, illustrations, etc.), the application is given unique color characteristics to showcase its unique personality or brand. When setting the theme color for the application, it is recommended to maintain continuity and consistency with the color design of the application icon.
+![Color](/img/design/v6/b8b683312dee.webp)
 
-**Usage examples:Set different theme colors for different application pages.**
+> ① Radio button: default state
+> 
+> ② Radio button: disabled state
 
-![Design](/img/design/application-theme-color_1.png)
+## Color naming and usage
+Page elements should call colors by semantic role rather than referencing color values directly; use the unified naming format `color_<category>_<role>`. Use lowercase names with underscores between words, for example outdoor_running, so that design files and code use consistent naming.
 
->① Blood oxygen function widget, use red for buttons and page animation elements.
->
->② Alarm reminder page, use blue-green color for the alarm icon and button.
->
->③ The widget of the world clock, buttons and illustrations should be in blue.
+- For 'system colors' and 'text colors':
 
-**Example of use: Maintain continuity and consistency in the color usage of the application function icon and its functional page.**
+![Color](/img/design/v6/6f6f6dfe7469.webp)
 
-![Design](/img/design/application-theme-color_2.png)
+> ① Fixed prefixes color_sys and color_text
+> 
+> ② Color meaning/purpose, for example warning, link, page_bg
 
-![Design](/img/design/application-theme-color_3.png)
+- For 'sport icon colors':
 
->① Breathing training application icon and breathing training function widget.
->
->② Heart rate application icon and heart rate function widget.
+![Color](/img/design/v6/44796e5c8574.webp)
 
-## Color availability
+> ① Fixed prefix color_sport
+> 
+> ② Sport type, for example dancing, outdoor running
 
-To ensure the readability of information and the integrity of the visual element display, follow these principles when using colors:
+- For 'auxiliary colors':
 
-- Avoid excessive use of low grayscale colors (RGB values between 1 and 46).
+![Color](/img/design/v6/9b2aeb89f023.webp)
 
-![Design](/img/design/5e214d0946239d432a89fd7b096a54ae.png)
+> ① Fixed prefix color_aux
+> 
+> ② Color index, for example 01, 02
 
->① Make sure that the RGB value is not between 1 and 46.
+## Color usability
+To ensure information readability and the complete display of visual elements, follow these principles when using colors:
 
-- Avoid gradients with too great a span. At the same time, we recommended testing the colors used on a real device to ensure correct color display.
+- Avoid using low-grayscale colors over large areas (RGB values between 1 and 46).
 
-![Design](/img/design/6c67050f13d6d74f5f19e46a73f35310.png)
+![Color](/img/design/v6/b9233ddef88c.webp)
 
->① Avoid gradients with too great a span.
+> ① Do not let RGB values fall between 1 and 46
 
-- The recommended color contrast ratio between foreground and background content is ≥ 3:1. For more information, see [Accessibility Design](../accessibility/color.md).
+- Avoid gradients with an excessively wide span. In addition, test the colors you use on a real device to ensure they display correctly.
 
-![Design](/img/design/3ff33fdf59147d346c3fdea4f718c9ca.png)
+![Color](/img/design/v6/4b3f8b6198e8.webp)
 
->① Button text: button background = 12.63
->
->② Button text: button background = 1.74
->
->③ The contrast ratio between the foreground content and the background should be equal to or greater than 3:1
+> ① Do not use gradients with an excessively wide span.
+
+- Use a minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text, icons, and essential control boundaries. Don’t rely on color alone to communicate a state or result. For exceptions, see [Accessibility](../accessibility/index.md).
+
+![Color](/img/design/v6/a06c4246d491.webp)
+
+> ① Button label: button background = 12.63
+> 
+> ② Button label: button background = 1.74
+> 
+> ③ Normal text must have a contrast ratio of at least 4.5:1 against its background. Large text requires at least 3:1.
+
+## App feature theme colors
+Give each feature a distinct theme color. Use it consistently in the app icon and in related screen elements, such as feature icons, buttons, and illustrations.
+
+**Usage example: Set different theme colors for different app feature pages**
+
+![Color](/img/design/v6/8f309b15a68a.webp)
+
+![Color](/img/design/v6/bcf6c44f94f7.webp)
+
+> ① ② Sport features: buttons use green
+> 
+> ③ Alarm feature: buttons use blue-green
+> 
+> ④ Calendar feature: the selected date state uses red
+
+**Usage example: App feature icons and their feature pages maintain continuity and consistency in color usage.**
+
+![Color](/img/design/v6/dc1d2a3071ea.webp)
+
+> ① Alarm feature button
+> 
+> ② Alarm app icon

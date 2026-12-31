@@ -21,7 +21,11 @@ function mstPrepare(profile: Profile): void
 ## 代码示例
 
 ```js
-import { mstPrepare } from '@zos/ble'
+import { mstGetProfileInstance, mstPrepare } from '@zos/ble'
 
-// ...
+const connectId = 1
+const profile = mstGetProfileInstance('hr_profile', connectId)
+if (typeof profile === 'number') {
+  mstPrepare(profile)
+}
 ```

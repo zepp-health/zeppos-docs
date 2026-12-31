@@ -4,6 +4,8 @@ sidebar_label: TEXT
 ---
 
 > Start from API_LEVEL `2.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
+>
+> Design specification (Zepp OS 6.0): [Text](../../../../../designs/elements/text.md), [Typography](../../../../../designs/visual/font.md).
 
 ![text_sample](/img/api/text_sample.jpg)
 
@@ -33,9 +35,9 @@ const text = createWidget(widget.TEXT, Param)
 | text        | Text                                                                                                                                                                                                                                             | NO       | `string`     |
 | text_size   | The size of the font                                                                                                                                                                                                                             | NO       | `number`     |
 | text_style  | Text overlength handling, default is scrolling text (see TEXT_STYLE for values)                                                                                                                                                                   | NO       | `TEXT_STYLE` |
-| line_space  | Row spacing                                                                                                                                                                                                                                      | NO       | `number`     |
+| line_space  | Line spacing in pixels (default `0`). Takes effect only on multi-line text (requires `text_style.WRAP` or explicit `\n` line breaks).                                                                                                              | NO       | `number`     |
 | char_space  | Character spacing                                                                                                                                                                                                                                | NO       | `number`     |
-| font        | Font path, resource storage path reference [Folder Structure](../../../../../guides/architecture/folder-structure.mdx)                                                                                                                              | NO       | `string`     |
+| font        | Font path. See [Folder Structure](../../../../../guides/architecture/folder-structure.mdx).                                                                                                                          | NO       | `string`     |
 | text_i18n   | Multi-language text support, refer to the code example, where the 'en-US' field is required. When the current country language is not configured, the value of 'en-US' will be used. When passed in this way, the `text` attribute is disabled     | NO       | `object`     |
 | start_angle | Arc layout starting angle                                                                                                                                                                                                                        | NO       | `number`     |
 | end_angle   | Arc layout ending angle (start_angle < end_angle)                                                                                                                                                                                                 | NO       | `number`     |
@@ -295,5 +297,25 @@ for (let i = 0; i < 3; i += 1) {
     },
   })
 }
+```
+
+### Example 3 (Multi-line text with `line_space`)
+
+```js
+import { align, createWidget, text_style, widget } from '@zos/ui'
+
+createWidget(widget.TEXT, {
+  x: 40,
+  y: 120,
+  w: 400,
+  h: 160,
+  color: 0xffffff,
+  text_size: 28,
+  align_h: align.CENTER_H,
+  align_v: align.CENTER_V,
+  text_style: text_style.WRAP,
+  line_space: 10,
+  text: 'Line 1\nLine 2\nLine 3',
+})
 ```
 

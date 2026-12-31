@@ -1,0 +1,83 @@
+---
+title: LINE_PROGRESS
+sidebar_label: LINE_PROGRESS 线形进度条
+---
+
+> 仅在支持 `API_LEVEL 2.0` 及以上的设备上可用（表盘开发统一使用 `hmUI` / `hmSensor` 表盘接口，不适用小程序 `API_LEVEL 2.0+` 的 `@zos/*` 模块语法）。
+
+表盘线形进度条控件，支持手动设置百分比（`progress`）或绑定表盘数据源（`hmUI.data_type.*`）自动更新。
+
+## 创建 UI 控件
+
+```js
+const lineProgress = hmUI.createWidget(hmUI.widget.LINE_PROGRESS, Param)
+```
+
+## 类型
+
+### Param: object
+
+| 属性          | 说明 | 是否必须 | 类型 |
+| ------------- | ---- | -------- | ---- |
+| x             | 控件 x 坐标 | 是 | `number` |
+| y             | 控件 y 坐标 | 是 | `number` |
+| w             | 控件宽度 | 是 | `number` |
+| h             | 控件高度 | 是 | `number` |
+| track_fill    | 背景轨道样式：`{ alpha?: number, radius?: number, color: number }` | 否 | `object` |
+| progress_fill | 前景进度条样式：`{ alpha?: number, radius?: number, color: number }` | 是 | `object` |
+| progress      | 初始进度值（`0`–`100`）；未设置时按 `type` 自动获取进度 | 否 | `number` |
+| type          | 绑定的数据源类型（`hmUI.data_type.*`） | 否 | `number` |
+| show_level    | 显示级别（`hmUI.show_level.ONLY_NORMAL`、`ONLY_AOD`、`ONLY_EDIT`） | 否 | `number` |
+
+## 动态更新
+
+可通过 `setProperty` 动态更新进度或属性：
+
+- `lineProgress.setProperty(hmUI.prop.LINE_PROGRESS_PROGRESS, value)`
+- `lineProgress.setProperty(hmUI.prop.MORE, { x, y, w, h, progress })`
+
+## 代码示例
+
+```js
+// 手动设置进度并在运行时更新
+const lineProgress = hmUI.createWidget(hmUI.widget.LINE_PROGRESS, {
+  x: 80,
+  y: 300,
+  w: 320,
+  h: 16,
+  track_fill: {
+    alpha: 120,
+    radius: 8,
+    color: 0x333333
+  },
+  progress_fill: {
+    alpha: 255,
+    radius: 8,
+    color: 0x00e676
+  },
+  progress: 65,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+
+lineProgress.setProperty(hmUI.prop.LINE_PROGRESS_PROGRESS, 80)
+
+// 绑定数据源自动更新（省略 progress 以绑定 hmUI.data_type.*）
+hmUI.createWidget(hmUI.widget.LINE_PROGRESS, {
+  x: 80,
+  y: 340,
+  w: 320,
+  h: 16,
+  track_fill: {
+    alpha: 120,
+    radius: 8,
+    color: 0x333333
+  },
+  progress_fill: {
+    alpha: 255,
+    radius: 8,
+    color: 0x00e676
+  },
+  type: hmUI.data_type.STEP,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+```

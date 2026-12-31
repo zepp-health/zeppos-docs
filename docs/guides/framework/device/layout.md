@@ -13,6 +13,10 @@ Flex (Flexible Box) is a layout mode in CSS3 specifically designed for creating 
 
 - [MDN Web Docs: Basic Concepts of Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)
 
+:::tip Design Specifications (Zepp OS 6.0)
+When designing page spacing, lists, and cards with Flex layout, refer to [Content Layout](../../../designs/template/content-layout.md), [Lists](../../../designs/template/list.md), and [Cards](../../../designs/template/cards.md).
+:::
+
 Implementing Flex layout in Zepp OS mainly consists of the following parts:
 
 1. Added `VIRTUAL_CONTAINER` widget as Flex layout container
@@ -27,7 +31,13 @@ Implementing Flex layout in Zepp OS mainly consists of the following parts:
 
 ### Length Units
 
-The `layout` property supports the `px` absolute length unit, for example: `"width":"20px"`.
+In Flex layout (`layout` property), the `px` unit (as well as unitless numbers, which default to `px`) scales proportionally based on the `designWidth` configured in `app.json`—matching the behavior of `px()` from `@zos/utils`, for example: `"width":"20px"`.
+
+When you need **true unscaled physical pixels** that do not scale with screen resolution, use the `unscaled(...)` expression or `tags: "unscaled"`:
+
+- Unscaled single property: `"width": "unscaled(20)"`
+- Unscaled lengths for an entire widget/container: `"tags": "unscaled"`
+- Note: scaling tags (`unscaled`, `scale-with-dpi` / `swdpi`, `scale-with-width` / `sww`, `scale-with-height` / `swh`) are mutually exclusive and cannot be combined on the same node.
 
 `layout` also supports the following relative length units:
 
@@ -226,9 +236,9 @@ The following widgets support the `layout` property for Flex layout:
 
 **Other Controls**
 
-- WIDGET_PIKCER
+- WIDGET_PICKER
 - HISTOGRAM
-- PAGE_INDICTOR
+- PAGE_INDICATOR
 
 **Note**: Each control may support specific `layout` properties. Please refer to the detailed documentation for each control.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zepp OS Workout Extension"
+  short_description: "Build and validate Zepp OS DataWidget workout extensions (API_LEVEL >= 3.6)"
+  default_prompt: "Use $zeppos-workout-extension to scaffold or edit a DataWidget workout extension, check minVersion >= 3.6, and run pre_publish_check.mjs."

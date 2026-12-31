@@ -18,28 +18,37 @@ function setLaunchAppTimeout(option: Option): Result
 | -------- | ------------------------------- | -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | appId    | <code>number</code>             | Y        | -              | Mini Program ID                                                                                                                                                                               | 2.0       |
 | url      | <code>string</code>             | Y        | -              | path                                                                                                                                                                                          | 2.0       |
-| utc      | <code>number</code>             | N        | -              | utc timestamp(milliseconds)，the priority is higher than `delay`, and when set at the same time as the `delay` field, only the `utc` field takes effect                                       | 2.0       |
-| delay    | <code>number</code>             | N        | <code>0</code> | The time, in milliseconds that the timer should wait before the Mini Program is waked.                                                                                                        | 3.0       |
+| utc      | <code>number</code>             | N        | -              | UTC timestamp (milliseconds). Has higher priority than `delay`; when both `utc` and `delay` are set, only `utc` takes effect                                                                  | 2.0       |
+| delay    | <code>number</code>             | N        | <code>0</code> | The time in milliseconds to wait before the Mini Program is launched                                                                                                                          | 3.0       |
 | params   | <code>string&#124;object</code> | N        | -              | The argument passed to the app.js lifecycle `onCreate` supports either a string or a standard JSON object. If a standard JSON object is passed, the method internally converts it to a string | 2.0       |
 
 ### Result
 
-| Type                | Description                                                                                                                                                                                        |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <code>number</code> | The returned value is a positive integer value which identifies the timer created by the call to `setLaunchAppTimeout`. This value can be passed to `clearLaunchAppTimeout` to cancel the timeout. |
+| Type                | Description                                                                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | Positive integer identifying the timer created by `setLaunchAppTimeout`. Pass this value to `clearLaunchAppTimeout` to cancel the timeout |
 
 ## Example
 
 ```js
 import { setLaunchAppTimeout, clearLaunchAppTimeout } from '@zos/router'
 
-const timeoutId = setLaunchAppTimeout({
-  url: 'pages/js_widget_sample',
-  appId: 1000001,
-  delay: 1000,
-})
-
-clearLaunchAppTimeout({
-  timeoutId,
+Page({
+  state: {
+    timeoutId: null,
+  },
+  onInit() {
+    this.state.timeoutId = setLaunchAppTimeout({
+      url: 'pages/index',
+      appId: 1000001,
+      delay: 10000,
+    })
+  },
+  onDestroy() {
+    if (this.state.timeoutId !== null) {
+      clearLaunchAppTimeout({ timeoutId: this.state.timeoutId })
+      this.state.timeoutId = null
+    }
+  },
 })
 ```

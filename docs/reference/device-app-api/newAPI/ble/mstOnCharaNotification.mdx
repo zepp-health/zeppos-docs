@@ -32,9 +32,9 @@ function mstOnCharaNotification(callback: Callback): Result
 
 ### Data
 
-| Type                     | Description                                                   |
-| ------------------------ | ------------------------------------------------------------- |
-| <code>ArrayBuffer</code> | It is recommended to use the Uint8Array view to read the data |
+| Type                     | Description                                                           |
+| ------------------------ | --------------------------------------------------------------------- |
+| <code>ArrayBuffer</code> | Data read from the characteristic; use a `Uint8Array` view to read it |
 
 ### Length
 
@@ -51,7 +51,17 @@ function mstOnCharaNotification(callback: Callback): Result
 ## Example
 
 ```js
-import { mstOnCharaNotification } from '@zos/ble'
+import { mstOnCharaNotification, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaNotification((profile, uuid, data, length) => {
+      const bytes = new Uint8Array(data, 0, length)
+      console.log('notify:', profile, uuid, 'bytes:', Array.from(bytes))
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

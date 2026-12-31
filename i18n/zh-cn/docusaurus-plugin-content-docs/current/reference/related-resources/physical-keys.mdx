@@ -3,32 +3,102 @@ title: 实体按键
 sidebar_label: 实体按键
 ---
 
-搭载 Zepp OS 的可穿戴设备通常会有实体按键，通过此文档可以查询到按键排布，和键位名称
+搭载 Zepp OS 的可穿戴设备根据机型配备 0 至 5 枚实体按键，部分机型配有可旋转的数字表冠。本文列出各按键形态的物理排布、键位常量、数字表冠配置以及 `getDeviceInfo().keyType` 编码规则。
 
-## 单键表
+:::tip 事件处理与按键模式指南
+关于 1–5 键直观总览图、双/三键表冠「系统按键模式」（`getSystemMode().button`）与原生四/五键表（无系统按键模式设置）的区别、按键事件触发时序及 `@zos/*` 代码示例，请参阅 [实体按键、数字表冠与按键模式](../../guides/framework/device/physical-keys-and-button-mode.md)。
+:::
+
+## 无实体按键设备（`keyNumber: 0`）
+
+手环形态设备（如 Amazfit Band 7）没有实体侧键，依赖触屏手势交互。主导航与确认操作需要支持触屏操作。
+
+## 单键表（`keyNumber: 1`）
 
 ![1 key](/img/docs/guides/related-resources/1key.png)
 
-位置|名称|数字表冠
----|---|---
-1|HOME|是
+| 位置 | 名称 / 常量 | 数字表冠 | 代表公开机型与说明 |
+| --- | --- | --- | --- |
+| 1 | `HOME`（`KEY_HOME`） | 参考右侧机型 | **有表冠（`normal_11`）**：Amazfit GTS 4。<br/>**普通按键（`normal_10`）**：Amazfit Bip 5、Amazfit Bip 5 Unity、Amazfit GTS 4 mini、Amazfit Active、Amazfit GTR Mini。 |
 
-## 双键表
+## 双键表（`keyNumber: 2`）
 
 ![2 key](/img/docs/guides/related-resources/2key.png)
 
-位置|名称|数字表冠
----|---|---
-1|HOME|是
-2|SHORTCUT|否
+| 位置 | 名称 / 常量 | 数字表冠 | 代表公开机型与说明 |
+| --- | --- | --- | --- |
+| 1 | `HOME`（`KEY_HOME`） | 参考右侧机型 | **有表冠（`normal_21` / `sport_21`）**：Amazfit GTR 4、Amazfit Balance、Amazfit Balance 2、Amazfit Cheetah (Round)、Amazfit Cheetah Pro；开启系统按键模式后重映射为 `KEY_SELECT`。<br/>**普通按键（`normal_20`）**：Amazfit Active 2 (Round)、Amazfit Active 2 (Square)、Amazfit Bip 6。 |
+| 2 | `SHORTCUT`（`KEY_SHORTCUT`） | 否 | 在支持系统按键模式的表冠机型上开启按键模式后重映射为 `KEY_BACK`。 |
 
-## 四键表
+## 三键表（`keyNumber: 3`）
+
+![3 key](/img/docs/guides/related-resources/3key.png)
+
+代表公开机型：Amazfit Cheetah (Square)（`normal_31` / `sport_31`）。三枚按键均位于右侧，自上而下排布。
+
+| 位置 | 名称 / 常量 | 数字表冠 | 说明 |
+| --- | --- | --- | --- |
+| 1 | 运动快捷键 | 否 | 由系统全局接管用于快速启动运动，不向小程序 `onKey` 派发独立按键常量。 |
+| 2 | `HOME`（`KEY_HOME`） | 是 | 可旋转也可按压；开启系统按键模式后重映射为 `KEY_SELECT`。 |
+| 3 | `SHORTCUT`（`KEY_SHORTCUT`） | 否 | 开启系统按键模式后重映射为 `KEY_BACK`。 |
+
+## 四键表（`keyNumber: 4`）
 
 ![4 key](/img/docs/guides/related-resources/4key.png)
 
-位置|名称|数字表冠
----|---|---
-1|UP|否
-2|DOWN|否
-3|SELECT|否
-4|BACK|否
+代表公开机型：Amazfit T-Rex 2、Amazfit T-Rex Ultra、Amazfit T-Rex 3、Amazfit T-Rex 3 Pro (44mm)、Amazfit T-Rex 3 Pro (48mm)、Amazfit T-Rex Ultra 2、Amazfit Falcon、Amazfit Active Edge、Active 3 Premium、Cheetah 2 Pro、Amazfit Cheetah 2 Ultra（`sport_40`）。
+
+| 位置 | 名称 / 常量 | 数字表冠 | 说明 |
+| --- | --- | --- | --- |
+| 1 | `UP`（`KEY_UP`） | 否 | 左上按键。 |
+| 2 | `DOWN`（`KEY_DOWN`） | 否 | 左下按键。 |
+| 3 | `SELECT`（`KEY_SELECT`） | 否 | 右上按键。 |
+| 4 | `BACK`（`KEY_BACK`） | 否 | 右下按键。 |
+
+## 五键表（`keyNumber: 5`，`API_LEVEL 5.0+`）
+
+![5 key](/img/docs/guides/related-resources/5key.png)
+
+代表公开机型：Amazfit Balance 3、Amazfit Balance Ultra（`sport_51`）。**左侧 3 键 + 右侧 2 键**。
+
+| 位置 | 名称 / 常量 | 数字表冠 | 说明 |
+| --- | --- | --- | --- |
+| 1 | `UP`（`KEY_UP`） | 否 | 左上按键。 |
+| 2 | `MIDDLE`（`KEY_MIDDLE`） | 否 | 左中按键（9 点钟位置）。`API_LEVEL 5.0` 新增，系统层默认用于快捷启动（长按 1 秒锁定/解锁设备）。 |
+| 3 | `DOWN`（`KEY_DOWN`） | 否 | 左下按键。 |
+| 4 | `SELECT`（`KEY_SELECT`） | 是 | 右上可旋转表冠兼按压实体键。按压触发 `onKey` 的 `KEY_SELECT`。 |
+| 5 | `BACK`（`KEY_BACK`） | 否 | 右下按键。 |
+
+## `keyType` 编码速查
+
+通过 `@zos/device` 的 `getDeviceInfo()`（需在 `app.json` 声明 `data:os.device.info` 权限）可读取 `keyNumber` 和 `keyType`。`keyType` 字符串格式为：
+
+```text
+{mode}_{keyNumber}{hasCrown}
+```
+
+- `mode`：`normal`（标准布局）或 `sport`（运动 / 全按键导航前缀：原生四键/五键手表没有系统「按键模式」开关，出厂固定为 `sport_`；仅支持系统按键模式的双键/三键表冠手表如 Balance 2、GTR 4 开启系统按键模式后由 `normal_` 变为 `sport_`）
+- `keyNumber`：实体按键数量（`1` / `2` / `3` / `4` / `5`；无实体按键手环 `keyNumber` 为 `0`）
+- `hasCrown`：`1`（配备数字表冠）或 `0`（无数字表冠）
+
+| `keyType` | 按键数 | 数字表冠 | 模式 | 说明 |
+| --- | --- | --- | --- | --- |
+| `normal_10` | 1 | 否 | 标准模式 | 单键普通按键手表 |
+| `normal_11` | 1 | 是 | 标准模式 | 单键表冠手表 |
+| `normal_20` | 2 | 否 | 标准模式 | 双键普通按键手表 |
+| `normal_21` | 2 | 是 | 标准模式 | 双键表冠手表（关闭系统按键模式） |
+| `sport_20` | 2 | 否 | 运动前缀（`sport`） | 双键无表冠手表（历史 `sport` 前缀） |
+| `sport_21` | 2 | 是 | 系统按键模式开启 | 双键表冠手表（如 Balance 2、GTR 4，开启系统按键模式） |
+| `normal_31` | 3 | 是 | 标准模式 | 三键表冠手表（关闭系统按键模式） |
+| `sport_31` | 3 | 是 | 系统按键模式开启 | 三键表冠手表（开启系统按键模式） |
+| `sport_40` | 4 | 否 | 原生全按键（`sport`） | 四键手表（原生完整四键，无系统按键模式设置） |
+| `sport_51` | 5 | 是 | 原生全按键（`sport`） | 五键手表（原生完整五键，无系统按键模式设置；含 `KEY_MIDDLE` 与 `SELECT` 数字表冠，`API_LEVEL 5.0+`） |
+
+## 相关文档
+
+- [实体按键、数字表冠与按键模式](../../guides/framework/device/physical-keys-and-button-mode.md)
+- [设备基本信息](./device-list.mdx)
+- [`onKey`](../device-app-api/newAPI/interaction/onKey.mdx)
+- [`onDigitalCrown`](../device-app-api/newAPI/interaction/onDigitalCrown.mdx)
+- [`getDeviceInfo`](../device-app-api/newAPI/device/getDeviceInfo.mdx)
+- [`getSystemMode`](../device-app-api/newAPI/settings/getSystemMode.mdx)

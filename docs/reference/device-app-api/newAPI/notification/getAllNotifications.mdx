@@ -19,5 +19,6 @@ function getAllNotifications(): Array<number>
 ```js
 import { getAllNotifications } from '@zos/notification'
 
-getAllNotifications()
+const ids = getAllNotifications()
+console.log('active notification count:', ids.length, ids)
 ```

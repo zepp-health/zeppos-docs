@@ -7,11 +7,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 # API_LEVEL 4.2 新特性
 
-API_LEVEL 4.2 对完善了现有 API 能力，新功能主要集中在自定义键盘和 Workout 运动
-
-:::info
-仍在整理完善中，近期会有高频更新，敬请期待
-:::
+API_LEVEL 4.2 完善了现有 API 能力，新功能主要集中在自定义键盘和 Workout 运动
 
 ## 自定义键盘
 

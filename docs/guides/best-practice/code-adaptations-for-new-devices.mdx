@@ -3,9 +3,13 @@ title: Code adaptations for more Zepp OS devices
 sidebar_label: Code adaptations for more Zepp OS devices
 ---
 
-Developers have already built an Mini Program based on one device, how can they get it to run on more Zepp OS devices?
+:::tip Recommended for v3+ (configVersion: v3)
+For new projects targeting `API_LEVEL 3.0+`, follow the [Screen Adaptation Specification (`st` / `sr`)](../framework/device/screen-adaption.md) and [Flex Layout](../framework/device/layout.md) (`API_LEVEL 4.0+`). The per-device `targets` configuration guide below applies to `v2` configs or per-model overrides.
+:::
 
-This article helps developers quickly adapt existing Mini Program code to more Zepp OS-enabled devices.
+If you have already built a Mini Program for one device, how can you run it on more Zepp OS devices?
+
+This article explains how to adapt existing Mini Program code to additional Zepp OS devices (modern `API_LEVEL 3.0+` projects should prefer `configVersion: "v3"` with `st`/`sr` and `480×480` round / `390×450` square baselines).
 
 Zepp OS Mini Programs are designed with compatibility in mind, so there is no need for developers to adjust the code too much.
 
@@ -63,7 +67,7 @@ In this `targets` configuration, `gtr-3-pro` is used as the key name of a build 
 
 For example, `src: 'image/logo.png'` in the parameters of the `IMG` widget, the corresponding image path in this target configuration is `/assets/gtr-3-pro/image/logo.png`.
 
-Why there are more than one `deviceSource` for the same GTR 3 PRO device, you don't need to care about this issue, just fill in the `deviceSource` in [Device Basic Information](../../reference/related-resources/device-list.mdx).
+Some watch models have multiple `deviceSource` IDs (for example, regional or SKU variants). Include all matching `deviceSource` IDs listed in [Device Basic Information](../../reference/related-resources/device-list.mdx).
 
 The following is a practical exercise to adapt this GTR3 PRO-only Mini Program to GTR3 models.
 
@@ -137,6 +141,10 @@ You can refer to [Screen Adaptation](../best-practice/multi-screen-adaption.mdx)
 
 ## Physical keys, crown logic adaptation
 
-Products with Zepp OS will have a different number of physical keys depending on the scenario, and some models will be equipped with a digital crown. For more information about the layout and naming of the keys, please refer to the [Physical keys](../../reference/related-resources/physical-keys.mdx).
+Products with Zepp OS ship with 0 to 5 physical keys depending on the model, and some models include a rotatable digital crown. See [Physical keys](../../reference/related-resources/physical-keys.mdx) for the `0–5` key layout diagrams and `keyType` encoding table, and read [Physical Keys, Digital Crown, and Button Mode](../framework/device/physical-keys-and-button-mode.md) for event-handling details and code examples.
 
-For the adaptation of the physical keys and crown logic, the corresponding code logic needs to be adjusted, referring to the corresponding button event and crown event APIs.
+When adapting a Mini Program across watch tiers, check these three points:
+
+1. **System Button Mode (2/3-key crown watches)**: Only supported two-key/three-key watches with a digital crown (such as Amazfit Balance, Balance 2, and GTR 4) provide this toggle in watch settings; check `getSystemMode().button` or `getDeviceInfo().keyType.indexOf('sport') !== -1`. When enabled, `KEY_HOME` / `KEY_SHORTCUT` remap to `KEY_SELECT` / `KEY_BACK`, and crown rotation emits `KEY_UP` / `KEY_DOWN` clicks instead of `onDigitalCrown`.
+2. **Native four-key watches (`sport_40`)**: No digital crown and **no System Button Mode setting**—watches ship with dedicated `KEY_UP`, `KEY_DOWN`, `KEY_SELECT`, and `KEY_BACK` physical keys. Return `false` for unhandled keys so `KEY_BACK` retains default back navigation.
+3. **Native five-key watches (`sport_51`, `API_LEVEL 5.0+`)**: **No System Button Mode setting**; adds `KEY_MIDDLE` on the left side and pairs it with a pressable `SELECT` digital crown (pressing reports `KEY_SELECT`).

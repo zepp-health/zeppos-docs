@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-以小程序配置 `app.json` 中 `targets` 对象中各机型配置的 `designWidth` 为基准进行像素值缩放计算。
+以小程序配置 `app.json` 中 `targets` 各机型配置的 `designWidth` 为基准进行像素值等比缩放计算。不要对 `getDeviceInfo()` 返回的物理屏幕宽高重复调用 `px()`；在 API_LEVEL 4.0+ Flex 布局（`layout` 属性）中，`px` 单位同样按 `designWidth` 缩放，如需绝对物理像素请使用 `unscaled(...)` 或 `tags: 'unscaled'`。
 
 ## 类型
 
@@ -29,5 +29,6 @@ function px(value: PxValue): Result
 ```js
 import { px } from '@zos/utils'
 
-px(480)
+const width = px(480)
+console.log(width)
 ```

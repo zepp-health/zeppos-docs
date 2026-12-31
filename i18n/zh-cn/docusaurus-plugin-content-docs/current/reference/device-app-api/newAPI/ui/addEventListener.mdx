@@ -7,18 +7,22 @@ sidebar_label: addEventListener
 
 给 UI 控件注册事件监听器，当触发指定事件时，给定的回调函数就会被执行。
 
+:::caution 单监听器约束
+每个控件的同一种 `eventId` 仅支持注册**一个**监听器；重复调用 `addEventListener` 绑定同一 `eventId` 会**覆盖**之前注册的回调函数。如需在同一次事件中执行多段逻辑，请在一个回调函数内统一分发。
+:::
+
 ## 类型
 
 ```ts
-(eventId: EventId, callback: (event: Event) => void) => void
+(eventId: EventId, callback: (event: Event) => void) => boolean
 ```
 
 ## 参数
 
-| 参数    | 说明                               | 类型      |
-| ------- | ---------------------------------- | --------- |
-| eventId | 事件类型（如：滑动、按下、抬起等） | `EventId` |
-| event   | 事件详情，具体参考不同事件         | `object`  |
+| 参数     | 说明                                                                   | 类型                       |
+| -------- | ---------------------------------------------------------------------- | -------------------------- |
+| eventId  | 事件类型（如：`event.MOVE`、`event.CLICK_DOWN` 等）                    | `EventId`                  |
+| callback | 事件回调函数，触发时接收 `event` 参数（事件详情，具体参考不同事件）    | `(event: Event) => void`   |
 
 ### EventId
 

@@ -5,13 +5,13 @@ sidebar_label: Screen 屏幕状态
 
 > API_LEVEL `3.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-屏幕状态传感器。
+屏幕状态传感器，读取屏幕和环境光信息。
 
 ## 方法
 
 ### getStatus
 
-获取屏幕状态，`1`: 亮屏、`2`: 息屏
+获取屏幕状态，`0`: 未知、`1`: 亮屏、`2`: 息屏
 
 ```ts
 getStatus(): number
@@ -27,12 +27,26 @@ getAodMode(): boolean
 
 ### getLight
 
-> API_LEVEL `3.6`
-
-光照强度，单位 lux
+获取当前环境光照度，单位为 lux，返回非负整数。当前实例监听 `LIGHT` 且已收到样本时，读取该实例最近一次处理后的值；其余情况读取系统缓存，读取本身不会触发采样
 
 ```ts
 getLight(): number
+```
+
+### getRatio
+
+获取当前实例的光感滤波系数（Lux 平滑滤波权重，非屏幕缩放），默认 `0`。`0` 表示不平滑，`1`～`99` 表示上次读数的权重（%），值越大响应越慢；写入 `100` 也会关闭平滑
+
+```ts
+getRatio(): number
+```
+
+### setRatio
+
+设置当前实例的光感滤波系数（Lux 平滑滤波权重，非屏幕缩放）。写入值必须是 `0`～`100` 的整数，建议使用 `0`～`99`；`0` 或 `100` 表示不平滑，`1`～`99` 表示上次读数的权重（%），值越大响应越慢。非整型值会抛出 `TypeError`，超出范围的整数会抛出 `RangeError`，写入失败时保留原值；修改后从下一个环境光样本开始生效。启用平滑时，新读数为 `floor((上次读数 × ratio + 本次照度 × (100 - ratio)) / 100)`
+
+```ts
+setRatio(ratio: number): void
 ```
 
 ### onChange
@@ -40,15 +54,37 @@ getLight(): number
 注册屏幕显示变化事件监听回调函数
 
 ```ts
-onChange(callback: (status: number) => void): void
+onChange(callback: (event: Event) => void): void
 ```
+
+#### Event
+
+| 属性   | 类型                | 说明                                      | API_LEVEL |
+| ------ | ------------------- | ----------------------------------------- | --------- |
+| status | <code>number</code> | 屏幕状态，`0`: 未知、`1`: 亮屏、`2`: 息屏 | 3.0       |
 
 ### offChange
 
 取消屏幕显示变化事件监听回调函数
 
 ```ts
-offChange(callback: (status: number) => void): void
+offChange(callback: (event: Screen.onChange.Event) => void): void
+```
+
+### onLightChange
+
+注册光感变化事件监听回调函数。回调参数为变化后的环境光照度值（lux），`0` 也是有效值。首个样本仅用于建立基准，之后仅在处理结果变化时回调（关闭平滑后仍会跳过首个样本和重复值）。同一实例的多个监听函数收到相同的结果；表盘挂起时暂停接收回调并暂停更新滤波结果，恢复后原监听继续生效，无需重复注册。自 API 5.2 起，关闭自动亮度后仍可监听
+
+```ts
+onLightChange(callback: (light: number) => void): void
+```
+
+### offLightChange
+
+取消光感变化事件监听回调函数。移除实例的最后一个 `LIGHT` 监听会清除该实例的读数基准，但保留 `ratio`；重新订阅后首个样本会重新建立基准
+
+```ts
+offLightChange(callback: (light: number) => void): void
 ```
 
 ## 代码示例
@@ -57,13 +93,21 @@ offChange(callback: (status: number) => void): void
 import { Screen } from '@zos/sensor'
 
 const screen = new Screen()
-const status = screen.getStatus()
-const callback = () => {
-  console.log(screen.getStatus())
+console.log(screen.getStatus(), screen.getAodMode())
+console.log('Initial cached light', screen.getLight(), 'lux')
+screen.setRatio(50)
+
+const onScreenChange = ({ status }) => {
+  console.log(status)
+}
+const onLightChange = (light) => {
+  console.log('Ambient light', light, 'lux')
 }
 
-screen.onChange(callback)
+screen.onChange(onScreenChange)
+screen.onLightChange(onLightChange)
 
 // When not needed for use
-screen.offChange(callback)
+screen.offChange(onScreenChange)
+screen.offLightChange(onLightChange)
 ```

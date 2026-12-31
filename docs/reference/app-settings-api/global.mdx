@@ -3,6 +3,18 @@ title: Framework interface
 sidebar_label: Framework interface
 ---
 
+## Runtime Model & Constraints
+
+The Settings App runs in an isolated runtime environment inside the Zepp App, separate from both the watch runtime and Side Service (`app-side`).
+
+- **Entry file**: `setting/index.js` (configured under `module.setting.path` in `app.json`).
+- **Global injection (no `import`, no JSX)**: `AppSettingsPage` and all 13 UI components (`View`, `Section`, `Text`, `Link`, `Button`, `Image`, `Select`, `Slider`, `TextInput`, `Toggle`, `Toast`, `TextImageRow`, `Auth`) are injected globals. Do NOT `import` UI components or third-party UI libraries, and do NOT write JSX (`<View>`). Only `import { gettext } from 'i18n'` and relative project files (`./...`) are imported.
+- **Direct function calls (Hyperscript style)**: Each component function returns a UI node (`RenderFunc` / `RenderNode`) directly. Return `View(...)` or `Section(...)` directly from `build(props)`—never wrap it in a callback (`() => View(...)`).
+- **4 containers vs. 9 leaves**: Only `View`, `Section`, `Text`, and `Link` accept the optional 2nd `children` argument (`component(props, childOrArray)`). The remaining 9 (`Button`, `Image`, `Select`, `Slider`, `TextInput`, `Toggle`, `Toast`, `TextImageRow`, `Auth`) accept `(props)` only.
+- **Reactive updates & storage**: There is no global `settingsStorage` variable and no `onInit` / `onReady` / `onShow` / `onHide` / `onDestroy` lifecycle. Mutating `this.state` alone does not re-render the UI; writing, removing, or clearing string values via `props.settingsStorage` re-runs `build(props)` automatically.
+- **CSS styling quick rule**: `View`, `Section`, `Text`, `Button`, and `Image` accept standard camelCase inline `style`; `Select` uses composite `style` (`title`, `label`, `select`, `option` sub-keys); `TextInput` uses `labelStyle` and `subStyle`; wrap `Toggle`, `Slider`, `Link`, `Auth`, and `TextImageRow` in `View({ style })` for outer card layout.
+- **Global APIs**: `fetch`, `Promise`, `Map`, `Set`, `JSON`, `Date`, `Math`, `console`, `setTimeout`, and `setInterval` are available. `window`, `document`, `localStorage`, `sessionStorage`, `URL`, `URLSearchParams`, `@zos/*`, and `hm*` globals are unavailable.
+
 ## Basic functions
 
 ### console.log()
@@ -11,4 +23,57 @@ Console prints a log with any number of parameters.
 
 ```js
 console.log('Hello Zepp OS')
+```
+
+### AppSettingsPage()
+
+Register the reactive Settings UI rendered inside the Zepp App. Any write to `props.settingsStorage` automatically re-runs `build(props)`.
+
+```js
+function parseJson(raw, fallback) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
+AppSettingsPage({
+  build(props) {
+    const config = parseJson(props.settingsStorage.getItem('zoneConfig'), {
+      enabled: true,
+      targetHr: '150',
+    })
+
+    const update = (patch) => {
+      const next = { ...config, ...patch }
+      console.log('Saving zoneConfig', next)
+      props.settingsStorage.setItem('zoneConfig', JSON.stringify(next))
+    }
+
+    return Section({ title: 'Zone Alerts' }, [
+      Toggle({
+        label: 'Enable Vibration Alert',
+        value: Boolean(config.enabled),
+        onChange: (enabled) => update({ enabled }),
+      }),
+      // Keep Select on its own settingsKey as the single source of truth.
+      Select({
+        title: 'Metric Preset',
+        settingsKey: 'zoneMetricMode',
+        options: [
+          { name: 'Heart Rate Zone', value: 'hr' },
+          { name: 'Pace Zone', value: 'pace' },
+        ],
+      }),
+      TextInput({
+        label: 'Target HR (bpm)',
+        value: String(config.targetHr),
+        placeholder: '150',
+        onChange: (targetHr) => update({ targetHr }),
+      }),
+    ])
+  },
+})
 ```

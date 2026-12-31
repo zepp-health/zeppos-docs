@@ -1,7 +1,81 @@
 ---
-title: MessageBuilder 蓝牙通信
-sidebar_label: MessageBuilder 蓝牙通信
+title: 蓝牙通信（@zeppos/zml 与 MessageBuilder）
+sidebar_label: 蓝牙通信（@zeppos/zml 与 MessageBuilder）
 ---
+
+:::tip API_LEVEL 3.0+ / 3.6+ 推荐方案
+新建项目推荐直接使用官方 [`@zeppos/zml`](https://github.com/zepp-health/zml)（`BaseApp` / `BasePage` / `BaseSideService`，推荐用于 `API_LEVEL >= 3.6`），无需再手动拷贝 `/shared/message.js` 与 `device-polyfill`。下文 `MessageBuilder` 说明仅用于底层通信封装参考或存量项目维护。
+:::
+
+## 推荐方案：`@zeppos/zml` 快速上手（`API_LEVEL 3.6+`）
+
+安装 `@zeppos/zml`（`npm i @zeppos/zml`）后按如下三端接线：
+
+```js title=app.js
+import { BaseApp } from '@zeppos/zml/base-app'
+
+App(
+  BaseApp({
+    globalData: {},
+  }),
+)
+```
+
+```js title=page/index.js
+import { BasePage } from '@zeppos/zml/base-page'
+
+Page(
+  BasePage({
+    state: { destroyed: false },
+    build() {
+      this.state.destroyed = false
+      if (!this.connectStatus()) return
+
+      this.request({ method: 'GET_STATUS' })
+        .then((res) => {
+          if (this.state.destroyed) return
+          console.log('status', res)
+        })
+        .catch((err) => {
+          if (this.state.destroyed) return
+          console.log('request failed', err)
+        })
+    },
+    onDestroy() {
+      this.state.destroyed = true
+    },
+  }),
+)
+```
+
+```js title=app-side/index.js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(
+  BaseSideService({
+    onRequest(req, res) {
+      switch (req.method) {
+        case 'GET_STATUS':
+          res(null, { ok: true })
+          break
+        default:
+          // 忽略未知方法，以便内置插件（http.request、file-pipeline、kpay）处理各自请求
+          break
+      }
+    },
+  }),
+)
+```
+
+:::caution `@zeppos/zml` 关键运行时提示
+- **`onRequest(req, res)` 仅回复自有方法**：内置 `@zeppos/zml` 插件（`http.request`、`file-pipeline`、`kpay`）会通过 `registerRequestMethod` 等机制优先处理各自方法。对于业务自有方法请在对应分支调用 `res(...)`，避免请求挂起直至超时（`60000ms`）；未知方法请直接忽略以兼容内置插件，无需回执的通知请改用 `this.call(...)`。
+- **`httpRequest` 默认超时**：`@zeppos/zml` 的 `httpRequest` 会将 `fetch` 默认超时从 `60000ms` 覆写为 **`10000ms`**。请在 `app-side` 内裁剪载荷后再通过 BLE（单分片 `3518` 字节）回传。
+- **`offFile` 监听清理**：在 `@zeppos/zml` `0.0.44+`（npm 从 `0.0.50` 起发布）中，`offFile(cb)` 仅移除传入的指定回调 `cb`（不传参调用 `offFile()` 才会清空全部监听），且 `BasePage` 销毁时会自动注销 `onReceivedFile`。手动解绑监听时请传入与注册时相同的回调引用。
+- 相关示例：[FetchAPI](../../samples/app/fetchAPI.md) 与 [ToDoList](../../samples/app/toDoList.md)。
+- 如需手表作为主机直连外部 BLE 外设，参见 [蓝牙主机模式](../framework/device/ble-central.md)。
+:::
+
+## 旧版参考：`MessageBuilder`
 
 首先回顾一下 Zepp OS 小程序的 [整体架构](../architecture/arc.mdx)。
 
@@ -9,7 +83,7 @@ sidebar_label: MessageBuilder 蓝牙通信
 
 「设备应用」通过 [`ble` API](../../reference/device-app-api/newAPI/ble/send.mdx) 来使用蓝牙能力，「伴生服务」通过 `Messaging API` 来使用蓝牙能力，目前两者都只能够操作二进制数据，对开发者来说数据结构的组织较为繁琐。
 
-参考示例 [ToDoList](../../samples/app/toDoList.md)，其中 `/shared/message.js` 中对蓝牙通信过程进行封装，更加便于开发者开发应用。
+参考示例 [ToDoList](../../samples/app/toDoList.md)（原版 `3.0` 示例曾使用 `/shared/message.js` 封装蓝牙通信流程，方便开发者理解底层分包机制）。
 
 本文分享使用 `MessageBuilder` 即 `message.js` 过程中的经验，打通「设备应用」和「伴生服务」之间完整的通信链路。
 
@@ -57,7 +131,7 @@ App({
   },
   onDestroy(options) {
     console.log('app on destroy invoke')
-    messageBuilder.disConnect()
+    this.globalData.messageBuilder && this.globalData.messageBuilder.disConnect()
   }
 })
 ```

@@ -6,14 +6,72 @@ sidebar_label: Button 按钮
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| 属性    | 说明                                                   | 必填 | 类型         | 默认值  |
+| 属性    | 说明                                                   | 必填 | 类型         | 默认值    |
 | ------- | ------------------------------------------------------ | ---- | ------------ | --------- |
 | color   | 设置组件的颜色，支持 `default`、`primary`、`secondary` | 否   | `string`     | `default` |
-| style   | 样式属性，支持 CSS 属性                                | 否   | `object`     | -         |
+| style   | 样式属性，支持小驼峰命名的 CSS 属性                    | 否   | `object`     | -         |
 | label   | 按钮上的内容                                           | 否   | `string`     | -         |
-| onClick | 点击按钮                                               | 否   | `() => void` | -         |
+| onClick | 点击按钮时触发的回调                                   | 否   | `() => void` | -         |
+
+:::info
+传入的 `style` 属性会覆盖默认按钮样式。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const count = Number(store.getItem('syncCount') || '0')
+
+    return Section({ title: '同步操作' }, [
+      Text({ paragraph: true, style: { marginBottom: '10px' } }, `已触发次数：${count}`),
+      View(
+        {
+          style: {
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: '10px',
+          },
+        },
+        [
+          Button({
+            label: '立即同步',
+            color: 'primary',
+            style: {
+              borderRadius: '20px',
+              backgroundColor: '#1976d2',
+              color: '#fff',
+              fontSize: '13px',
+              padding: '6px 16px',
+            },
+            onClick: () => {
+              store.setItem('syncCount', String(count + 1))
+            },
+          }),
+          Button({
+            label: '重置',
+            style: {
+              borderRadius: '20px',
+              backgroundColor: '#f3f4f6',
+              color: '#374151',
+              fontSize: '13px',
+              padding: '6px 16px',
+            },
+            onClick: () => {
+              store.setItem('syncCount', '0')
+            },
+          }),
+        ],
+      ),
+    ])
+  },
+})
+```

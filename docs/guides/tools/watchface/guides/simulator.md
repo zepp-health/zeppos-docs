@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 By connecting to the simulator, it is easy to preview the created Watchface. You can also adjust the parameters and see the data display effect in real time.
 
 ## Simulator setup
-Please refer to [Simulator setup](../../simulator/setup.md)
+Please refer to [Simulator Download](../../simulator/download.md)
 
 
 ## Simulator use

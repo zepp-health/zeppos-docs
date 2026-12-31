@@ -18,17 +18,17 @@ function getDeviceInfo(): Result
 
 ### Result
 
-| 属性         | 类型                | 说明                         | API_LEVEL |
-| ------------ | ------------------- | ---------------------------- | --------- |
-| width        | <code>number</code> | 设备屏幕宽度                 | 2.0       |
-| height       | <code>number</code> | 设备屏幕高度                 | 2.0       |
-| screenShape  | <code>number</code> | 屏幕形状，值参考屏幕形状常量 | 2.0       |
-| deviceName   | <code>number</code> | 设备名称                     | 2.0       |
-| keyNumber    | <code>number</code> | 按键数目                     | 2.0       |
-| deviceSource | <code>number</code> | 设备纯数字代号               | 2.0       |
-| keyType      | <code>string</code> | 设备实体按键类型             | 2.0       |
-| deviceColor  | <code>number</code> | 设备颜色标识                 | 2.0       |
-| uuid         | <code>string</code> | 设备唯一标识，长度 32 字节   | 4.2       |
+| 属性         | 类型                | 说明                                                                                                                                                                                                                                                                                                                                                                                                 | API_LEVEL |
+| ------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| width        | <code>number</code> | 设备屏幕宽度                                                                                                                                                                                                                                                                                                                                                                                         | 2.0       |
+| height       | <code>number</code> | 设备屏幕高度                                                                                                                                                                                                                                                                                                                                                                                         | 2.0       |
+| screenShape  | <code>number</code> | 屏幕形状，值参考屏幕形状常量                                                                                                                                                                                                                                                                                                                                                                         | 2.0       |
+| deviceName   | <code>string</code> | 设备名称                                                                                                                                                                                                                                                                                                                                                                                             | 2.0       |
+| keyNumber    | <code>number</code> | 实体按键数量。无实体按键设备（如手环）为 `0`；手表常见取值为 `1`、`2`、`3`、`4`、`5`                                                                                                                                                                                                                                                                                                                 | 2.0       |
+| deviceSource | <code>number</code> | 设备纯数字代号                                                                                                                                                                                                                                                                                                                                                                                       | 2.0       |
+| keyType      | <code>string</code> | 设备实体按键类型，格式为 `{mode}_{keyNumber}{hasCrown}`。`mode` 为 `normal`（标准布局）或 `sport`（运动/全按键导航前缀：原生四键/五键手表无系统「按键模式」设置，出厂固定为 `sport_`；支持系统按键模式的双键/三键表冠手表开启按键模式后由 `normal_` 变为 `sport_`）；`keyNumber` 为按键数；`hasCrown` 为 `1`（有数字表冠）或 `0`（无数字表冠），例如 `normal_21`、`sport_21`、`sport_40`、`sport_51` | 2.0       |
+| deviceColor  | <code>number</code> | 设备颜色标识                                                                                                                                                                                                                                                                                                                                                                                         | 2.0       |
+| uuid         | <code>string</code> | 设备唯一标识，长度 32 字节                                                                                                                                                                                                                                                                                                                                                                           | 4.2       |
 
 ## 常量
 

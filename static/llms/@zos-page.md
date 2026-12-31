@@ -1,4 +1,8 @@
+> **[Context]** Runtime: Device (`@zos/page`) | App Kind: Mini Program | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/page`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/page
+
+Page related
 
 ## Constants
 
@@ -21,16 +25,9 @@ import { getScrollTop } from '@zos/page'
 ### Typings
 
 - Description: Get the vertical coordinate of the current scroll position of the page
-- Example:
+- Signature: `function getScrollTop(): getScrollTop.Result`
 
-```js
-import { getScrollTop } from '@zos/page'
-
-const top = getScrollTop()
-console.log(top)
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get the vertical coordinate of the current scroll position of the page.
 
@@ -51,6 +48,7 @@ function getScrollTop(): Result
 ## Example
 
 ```js
+import { getScrollTop } from '@zos/page'
 
 const top = getScrollTop()
 console.log(top)
@@ -69,28 +67,9 @@ import { setScrollMode, swipeToIndex, getSwiperIndex, SCROLL_MODE_SWIPER } from 
 ### Typings
 
 - Description: Get the scroll position of the current page, only if the page scroll mode is `SCROLL_MODE_SWIPER` or `SCROLL_MODE_SWIPER_HORIZONTAL` return the index of the current item (starting from `1`), otherwise return `undefined`
-- Example:
+- Signature: `function getSwiperIndex(): getSwiperIndex.Result`
 
-```js
-import { setScrollMode, swipeToIndex, getSwiperIndex, SCROLL_MODE_SWIPER } from '@zos/page'
-
-setScrollMode({
-  mode: SCROLL_MODE_SWIPER,
-  options: {
-    height: 480,
-    count: 10
-  }
-})
-
-swipeToIndex({
-  index: 5
-})
-
-const currentIndex = getSwiperIndex()
-console.log(currentIndex)
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get the scroll position of the current page, only if the page scroll mode is `SCROLL_MODE_SWIPER` or `SCROLL_MODE_SWIPER_HORIZONTAL` return the index of the current item (starting from `1`), otherwise return `undefined`.
 
@@ -106,16 +85,18 @@ function getSwiperIndex(): Result
 
 | Type                               | Description                                                                                                                                                                       |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `number&#124;undefined` | If the page scroll mode is `SCROLL_MODE_SWIPER` or `SCROLL_MODE_SWIPER_HORIZONTAL`, the value is the index of the current item (starting from `1`). Otherwise, it is `undefined`. |
+| `number\|undefined` | If the page scroll mode is `SCROLL_MODE_SWIPER` or `SCROLL_MODE_SWIPER_HORIZONTAL`, the value is the index of the current item (starting from `1`). Otherwise, it is `undefined`. |
 
 ## Example
 
 ```js
+import { setScrollMode, swipeToIndex, getSwiperIndex, SCROLL_MODE_SWIPER } from '@zos/page'
+import { px } from '@zos/utils'
 
 setScrollMode({
   mode: SCROLL_MODE_SWIPER,
   options: {
-    height: 480,
+    height: px(480),
     count: 10,
   },
 })
@@ -141,17 +122,9 @@ import { scrollTo } from '@zos/page'
 ### Typings
 
 - Description: Scroll the page to the specified position
-- Example:
+- Signature: `function scrollTo(option: scrollTo.Option): void`
 
-```js
-import { scrollTo } from '@zos/page'
-
-scrollTo({
-   y: -200
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Scroll the page to the specified position.
 
@@ -188,9 +161,11 @@ function scrollTo(y: number): void
 ## Example
 
 ```js
+import { scrollTo } from '@zos/page'
+import { px } from '@zos/utils'
 
 scrollTo({
-  y: -200,
+  y: px(-200),
 })
 ```
 
@@ -207,17 +182,9 @@ import { setScrollLock } from '@zos/page'
 ### Typings
 
 - Description: Set the current page scrolling position to be locked, i.e. the screen position will not change with the gesture swipe. After calling this API to perform the unlock operation, the page scrolling mode will be set to free scrolling mode
-- Example:
+- Signature: `function setScrollLock(option: setScrollLock.Option): void`
 
-```js
-import { setScrollLock } from '@zos/page'
-
-setScrollLock({
-  lock: true
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Set the current page scrolling position to be locked, i.e. the screen position will not change with the gesture swipe. After calling this API to perform the unlock operation, the page scrolling mode will be set to free scrolling mode.
 
@@ -238,6 +205,7 @@ function setScrollLock(option: Option): void
 ## Example
 
 ```js
+import { setScrollLock } from '@zos/page'
 
 setScrollLock({
   lock: true,
@@ -258,21 +226,9 @@ import { setScrollMode, SCROLL_MODE_SWIPER } from '@zos/page'
 
 - Description: Set the scroll mode of the page
 - Constants: `scrollMode`
-- Example:
+- Signature: `function setScrollMode(option: setScrollMode.Option): setScrollMode.Result`
 
-```js
-import { setScrollMode, SCROLL_MODE_SWIPER } from '@zos/page'
-
-setScrollMode({
-  mode: SCROLL_MODE_SWIPER,
-  options: {
-    height: 480,
-    count: 10
-  }
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Set the scroll mode of the page.
 
@@ -298,35 +254,35 @@ function setScrollMode(option: Option): Result
 | height     | `number`                              | N        | -            | Specify the height of a single item in Swiper, effective only if the scroll mode is `SCROLL_MODE_SWIPER`                                | 2.0       |
 | count      | `number`                              | N        | -            | Specify the number of items in the Swiper, effective only if the scroll mode is `SCROLL_MODE_SWIPER` or `SCROLL_MODE_SWIPER_HORIZONTAL` | 2.0       |
 | width      | `number`                              | N        | -            | Specify the width of a single item in Swiper, effective only if the scroll mode is `SCROLL_MODE_SWIPER_HORIZONTAL`                      | 2.1       |
-| modeParams | `FreeModeParams&#124;SwipeModeParams` | N        | -            | Parameters for the scroll mode                                                                                                          | 3.0       |
+| modeParams | `FreeModeParams\|SwipeModeParams` | N        | -            | Parameters for the scroll mode                                                                                                          | 3.0       |
 
 ### FreeModeParams
 
-| Property             | Type                                         | Description                                                                                                                                                                                                                                                                      | API_LEVEL |
-| -------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| scroll_frame_func    | `(params: ScrollObj) => void` | The callback function for each frame during scrolling                                                                                                                                                                                                                            | 3.0       |
-| scroll_complete_func | `(params: ScrollObj) => void` | The end of the scroll callback function                                                                                                                                                                                                                                          | 3.0       |
-| bounce               | `boolean`                         | Control whether the page rebound effect is turned on. When the page content exceeds one screen, it is turned on by default. If the page content is less than one screen, it is turned off by default. This parameter needs to be passed in the `build` lifecycle to take effect. | 3.6       |
+| Property             | Type                                         | Description                                                                                                                                                                                                                                                                     | API_LEVEL |
+| -------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| scroll_frame_func    | `(params: ScrollObj) => void` | The callback function for each frame during scrolling                                                                                                                                                                                                                           | 3.0       |
+| scroll_complete_func | `(params: ScrollObj) => void` | The end of the scroll callback function                                                                                                                                                                                                                                         | 3.0       |
+| bounce               | `boolean`                         | Control whether the page rebound effect is turned on. When the page content exceeds one screen, it is turned on by default. If the page content is less than one screen, it is turned off by default. This parameter needs to be passed in the `build` lifecycle to take effect | 3.6       |
 
 ### ScrollObj
 
-| Property | Type                | Description                | API_LEVEL |
-| -------- | ------------------- | -------------------------- | --------- |
-| type     | `number` | Todo                       | 3.0       |
-| yoffset  | `number` | Pixel offset on the y axis | 3.0       |
+| Property | Type                | Description                                                                                               | API_LEVEL |
+| -------- | ------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
+| type     | `number` | Scroll state type (`0`: finger touching/dragging on screen; `1`: inertial scrolling after finger release) | 3.0       |
+| yoffset  | `number` | Pixel offset on the y axis                                                                                | 3.0       |
 
 ### SwipeModeParams
 
 | Property     | Type                                         | Description                                                                                                             | API_LEVEL |
 | ------------ | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------- |
 | on_page      | `(pageIndex: number) => void` | Callback function after page flipping, `pageIndex` is the page index after page flipping, and the index starts from `0` | 3.0       |
-| crown_enable | `boolean`                         | Whether to respond to crown events, the default response, you can use the crown to control page turning                 | 3.0       |
+| crown_enable | `boolean`                         | Whether to respond to digital crown events; enabled by default so the crown can turn pages                              | 3.0       |
 
 ### Result
 
-| Type                | Description                                 |
-| ------------------- | ------------------------------------------- |
-| `number` | If `true` is returned, success is indicated |
+| Type                 | Description                                 |
+| -------------------- | ------------------------------------------- |
+| `boolean` | If `true` is returned, success is indicated |
 
 ## Constants
 
@@ -341,11 +297,13 @@ function setScrollMode(option: Option): Result
 ## Example
 
 ```js
+import { setScrollMode, SCROLL_MODE_SWIPER } from '@zos/page'
+import { px } from '@zos/utils'
 
 setScrollMode({
   mode: SCROLL_MODE_SWIPER,
   options: {
-    height: 480,
+    height: px(480),
     count: 10,
   },
 })
@@ -365,25 +323,9 @@ import { setScrollMode, swipeToIndex, SCROLL_MODE_SWIPER } from '@zos/page'
 
 - Description: Scrolls the page to the Swiper's target item, only if the current page scroll mode is `SCROLL_MODE_SWIPER`
 - Constants: `scrollAnimation`
-- Example:
+- Signature: `function swipeToIndex(option: swipeToIndex.Option): void`
 
-```js
-import { setScrollMode, swipeToIndex, SCROLL_MODE_SWIPER } from '@zos/page'
-
-setScrollMode({
-  mode: SCROLL_MODE_SWIPER,
-  options: {
-    height: 480,
-    count: 10
-  }
-})
-
-swipeToIndex({
-  index: 5
-})
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Scrolls the page to the Swiper's target item, only if the current page scroll mode is `SCROLL_MODE_SWIPER`.
 
@@ -414,11 +356,13 @@ function swipeToIndex(option: Option): void
 ## Example
 
 ```js
+import { setScrollMode, swipeToIndex, SCROLL_MODE_SWIPER } from '@zos/page'
+import { px } from '@zos/utils'
 
 setScrollMode({
   mode: SCROLL_MODE_SWIPER,
   options: {
-    height: 480,
+    height: px(480),
     count: 10,
   },
 })
@@ -429,4 +373,3 @@ swipeToIndex({
 ```
 
 ---
-

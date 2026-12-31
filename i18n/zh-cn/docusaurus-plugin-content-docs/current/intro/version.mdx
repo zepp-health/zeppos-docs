@@ -1,33 +1,39 @@
 ---
-title: Zepp OS 版本说明
-sidebar_label: Zepp OS 版本说明
+title: 版本说明
+sidebar_label: 版本说明
 ---
 
-## 文档版本说明
+## 三类版本号一目了然
 
-Zepp OS 文档版本 `v3+` 包括了 `API_LEVEL` 3.0 及以上版本的内容，点击文档平台左上角版本切换按钮可以查看早期 Zepp OS 版本的文档。
+Zepp OS 文档涉及三个不同的版本概念，明确它们的含义有助于选择正确的文档版本并在 `app.json` 中正确配置 `minVersion`：
 
-![version_change](/img/version_change.gif)
+| 概念 | 作用范围 | 当前口径 |
+| --- | --- | --- |
+| **文档版本（左上角切换器）** | 切换当前主文档与历史归档 | **`最新版`** 涵盖小程序（`API_LEVEL 2.0 ~ 5.2+`，`@zos/*`，已包含 `2.0 / 2.1` 部分）、**表盘（全代际 `WatchFace()` + `hmUI`）**、运动扩展、自定义键盘与 **Zepp OS 6.0 设计规范**；**`1.0`** 对应 `API_LEVEL 1.0`（`hm*` 全局 API）小程序文档；**`v2（已废弃）`** 指独立的 `v2` 文档平台版本已废弃，仅为历史链接兼容保留。 |
+| **设备 `API_LEVEL`** | 运行时能力与 `app.json` `minVersion` 的**唯一技术真源** | `1.0`、`2.0 / 2.1`、`3.0`、`3.5`、`3.6`、`4.0`、`4.2`、`5.0`、`5.2`（高版本完全向下兼容低版本应用）。 |
+| **Zepp OS 系统版本** | 商业版本号与设计规范代际（不用于代码接口兼容判定） | 设计规范默认对应 **Zepp OS 6.0**（旧版 **5.0** 归档在 [Zepp OS 5.0 设计规范](../designs/v5/index.md)）。 |
 
 :::info
-`API_LEVEL` 是 Zepp OS 的开放能力版本号，从 Zepp OS 2.0 开始引入。它定义了应用可以使用的系统功能范围，包括系统接口、UI 控件等。`API_LEVEL` 版本号越高，可用的功能就越丰富。
+`API_LEVEL` 是 Zepp OS 的开放能力版本号，从 Zepp OS 2.0 开始引入。每款搭载 Zepp OS 的设备都有对应的 `API_LEVEL`，新款设备通常支持更高的 `API_LEVEL`，且系统保证高版本完全向下兼容低版本应用。
 
-每个搭载 Zepp OS 的设备都有对应的 `API_LEVEL` 版本，新款设备通常支持更高的 `API_LEVEL`。系统会保证高版本 `API_LEVEL` 完全兼容低版本的应用。
-
-完整 `API_LEVEL` 和兼容性相关内容请参考 [《API_LEVEL（兼容性）》](../guides/framework/device/compatibility.md)。
-
-查看搭载 Zepp OS 的设备的 `API_LEVEL` 版本请参考 [搭载 Zepp OS 设备列表](../reference/related-resources/device-list.mdx)。
+- 完整兼容性规则：参考 [《API_LEVEL 兼容性说明》](../guides/framework/device/compatibility.md)
+- 查询各机型对应的 `API_LEVEL`：参考 [搭载 Zepp OS 设备列表](../reference/related-resources/device-list.mdx)
 :::
 
-:::tip
-如果开发者想为搭载 Zepp OS 1.0 的设备开发应用，请查看 v1.0 版本的文档。
+## 我应该看哪个版本的文档？
 
-想为搭载 Zepp OS 2.x 及以上的版本的设备开发应用，直接查看最新版本的文档。
-:::
+- **`最新版`（绝大多数场景直接看这里）**：涵盖小程序（**`API_LEVEL 2.0 ~ 5.2+`**，已包含 `2.0 / 2.1` 部分）、**表盘（全代际通用）**、运动扩展、自定义键盘与 **Zepp OS 6.0 设计规范**。
+- **`1.0`**：仅在明确需要兼容 `API_LEVEL 1.0`（`hm*` 全局 API）小程序设备（如 Amazfit GTR 3、Amazfit GTR 3 Pro、Amazfit GTS 3、Amazfit Band 7、Amazfit GTS 4 mini）时切换查看。
+- **`v2（已废弃）`**：指**独立的 `v2` 文档平台版本已废弃**且不再维护，仅用于兼容历史旧链接。由于**最新版文档已经包含 `API_LEVEL 2.0 / 2.1` 的部分**，即使目标设备为 `API_LEVEL 2.0 / 2.1`（如 Amazfit Bip 5、Amazfit T-Rex 2、Amazfit GTR Mini），也请直接查阅 **`最新版`**。
+- 不确定 `app.json` 该如何设置 `API_LEVEL`？请阅读 [《选择合适的 API 版本》](../guides/version-info/version-choose.md)。
 
 ## 版本信息
 
-- [API_LEVEL 4.0 特性](../guides/version-info/new-features-40.md)
-- [Zepp OS 3.0 特性](../guides/version-info/new-features-30.md)
-- [Zepp OS 2.1 特性](../guides/version-info/new-features-21.md)
-- [Zepp OS 2.0 特性](../guides/version-info/new-features.md)
+- [选择合适的 API 版本](../guides/version-info/version-choose.md)
+- [API_LEVEL 5.2 新特性](../guides/version-info/new-features-52.md)
+- [API_LEVEL 5.0 新特性](../guides/version-info/new-features-50.md)
+- [API_LEVEL 4.2 新特性](../guides/version-info/new-features-42.md)
+- [API_LEVEL 4.0 新特性](../guides/version-info/new-features-40.md)
+- [Zepp OS 3.5 新特性](../guides/version-info/new-features-35.md)
+- [Zepp OS 3.0 新特性](../guides/version-info/new-features-30.md)
+- [从 1.0 / 2.0 版本迁移至 v3+](../guides/version-info/migration-guide.md)

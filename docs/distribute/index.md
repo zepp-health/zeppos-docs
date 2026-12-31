@@ -6,7 +6,17 @@ sidebar_label: How to submit an App
 
 ## Operation Process
 
-![app_process](/img/docs/distribute/app_process_en.png)
+```mermaid
+flowchart LR
+  Onboarding["Developer Onboarding"] --> Register["Register App (appId)"]
+  Register --> Build["Build .zab Package & Prepare Assets"]
+  Build --> Configure["Configure Release Info"]
+  Configure --> Submit["Submit for Review"]
+```
+
+:::info
+Before registering an app, complete account setup and developer onboarding in [Become a Zepp OS Developer](../guides/become-developer.md). Before submitting for review, read the [App Review Guidelines](./review-guidelines.md) and verify UI, icons, and interactions against the [Zepp OS 6.0 Design Checklist](../designs/self-checklist.md) and [Icon Design Specifications](../designs/visual/icons.md).
+:::
 
 ## App Registration
 
@@ -57,6 +67,14 @@ Please select the country where you want your app to be listed.
 
 ![app_country](/img/docs/distribute/app_country_en.png)
 
+### Service Category
+
+- **Normal**: No attachment required.
+- **Medical**: Approval certificate of a medical institution is required.
+- **Insurance**: Relevant insurance license attachments are required (legal entity license, insurance business license, insurance brokerage license, insurance loss adjustment license, or insurance agency license).
+- **General Merchandise Sales**: ICP license (Telecommunications and Information Services Business License) and EDI license (Value-Added Telecommunications Business License) attachments are required.
+- **Food, Drug, Health Products, and Medical Devices Sales**: Relevant qualification attachments are required (food business license, internet drug information service qualification certificate, health food approval certificate, Class I medical device production filing voucher, medical device production license, and business license).
+
 ### App Classification
 
 Select the corresponding category according to the purpose of the application.
@@ -89,12 +107,14 @@ Select the languages supported by your app and fill in the app name, app profile
 
 ### App Introduction Screenshots
 
-App Introduction Screenshots：
+App Introduction Screenshots:
 
 - The output size: 360×360px, format: PNG
-- The background of screenshots should be transparent and not have a fill color.
-- Please ensure that the app interface is maximally displayed in the image area.
+- Use authentic screenshots of the actual app interface in the submitted version.
+- For circular screens, keep the background transparent with a circular silhouette. For rectangular/square screens, provide a valid 360×360px PNG (the App Store handles display framing; centering the full interface cleanly is recommended).
 - 3 or more screenshots are recommended.
+
+For full screenshot requirements, see [App Review Guidelines — Store Preview Screenshots](./review-guidelines.md#screenshots).
 
 App Introduction Screenshots (Circular screen devices)
 
@@ -109,8 +129,7 @@ App Introduction Screenshots (Rectangular Screen Devices)
 ![app_preview_square](/img/docs/distribute/app_preview_square.png)
 
 - ① Screenshot of the application interface
-- ② 360×360px square transparent background
-- ③ App introduction screenshot: place the screenshot of the application interface in the middle of the square transparent background with an equal margins on the left and right, and no margins on the top or bottom
+- ② 360×360px PNG canvas (display framing is handled by the App Store; centering the full interface cleanly is recommended)
 
 ### Application icon
 

@@ -14,15 +14,29 @@ function getPackageInfo(): Result
 
 ### Result
 
-| 类型                | 说明                                     |
-| ------------------- | ---------------------------------------- |
-| <code>object</code> | 此处不一一列举，请参考 `app.json` 中字段 |
+| 属性            | 类型                               | 说明                                                           | API_LEVEL |
+| --------------- | ---------------------------------- | -------------------------------------------------------------- | --------- |
+| appId           | <code>number</code>                | 小程序 ID                                                      | 2.0       |
+| name            | <code>string</code>                | 小程序名称                                                     | 2.0       |
+| type            | <code>string</code>                | 应用类型，如 `'app'`                                           | 2.0       |
+| version         | <code>string</code>                | 版本名称，对应 `app.json` 中的 `version.name`                  | 2.0       |
+| versionCode     | <code>number</code>                | 版本号，对应 `app.json` 中的 `version.code`                    | 2.0       |
+| vender          | <code>string</code>                | 开发者名称，对应 `app.json` 中的 `vender`                      | 2.0       |
+| description     | <code>string</code>                | 小程序描述                                                     | 2.0       |
+| icon            | <code>string</code>                | 小程序图标路径                                                 | 2.0       |
+| designWidth     | <code>number</code>                | 当前构建目标的设计基准宽度，对应 `app.json` 中的 `designWidth` | 2.1       |
+| permissions     | <code>Array&#60;string&#62;</code> | 小程序声明的权限列表                                           | 2.0       |
+| pages           | <code>Array&#60;string&#62;</code> | 已注册的页面路径列表                                           | 2.0       |
+| pageCnt         | <code>number</code>                | 已注册的页面数量                                               | 2.0       |
+| widgets         | <code>Array&#60;string&#62;</code> | 已注册的快捷卡片（AppWidget）路径列表                          | 2.0       |
+| widgetCnt       | <code>number</code>                | 已注册的快捷卡片数量                                           | 2.0       |
+| defaultLanguage | <code>string</code>                | 默认语言代码，如 `'en-US'`                                     | 2.0       |
 
 ## 代码示例
 
 ```js
 import { getPackageInfo } from '@zos/app'
 
-const packageInfo = getPackageInfo()
-console.log(packageInfo.name)
+const { appId, name, version, designWidth } = getPackageInfo()
+console.log(appId, name, version, designWidth)
 ```

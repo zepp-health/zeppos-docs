@@ -5,7 +5,16 @@ sidebar_label: 生命周期
 
 如图所示：
 
-![生命周期](/img/docs/guides/framework/life-cycle.jpg)
+```mermaid
+flowchart TD
+  A["app.js: onCreate(params)"] --> P1_init["页面 1: onInit(params)"]
+  P1_init --> P1_build["页面 1: build()"]
+  P1_build --> P1_destroy["页面 1: onDestroy()"]
+  P1_destroy --> PN_init["页面 N: onInit(params)"]
+  PN_init --> PN_build["页面 N: build()"]
+  PN_build --> PN_destroy["页面 N: onDestroy()"]
+  PN_destroy --> Z["app.js: onDestroy()"]
+```
 
 ## 说明
 

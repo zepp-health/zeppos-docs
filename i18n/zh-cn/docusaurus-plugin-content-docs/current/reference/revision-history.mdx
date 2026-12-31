@@ -3,6 +3,200 @@ title: 文档修订记录
 sidebar_label: 文档修订记录
 ---
 
+## 2026 年 12 月 31 日
+
+### AI 辅助开发与机器可读契约
+
+- 发布机器可读契约（[`/devices.json`](pathname:///devices.json)、[`/schemas/app.schema.json`](pathname:///schemas/app.schema.json)、[`/typings/app-side.d.ts`](pathname:///typings/app-side.d.ts)、[`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)），并将 [`/devices.json`](pathname:///devices.json) 中 `API_LEVEL 2.0 / 2.1` 的 `paradigmTier` 更新为 `2.0-2.1-zos-v2`（模块化 `@zos/*` ESM，不含 `3.0+` `AppService`）
+- 重新编译生成 [`/llms.txt`](pathname:///llms.txt)、[`/llms-full.txt`](pathname:///llms-full.txt) 及全部 `/llms/*.md` 切片（含 [`/llms/design-guidelines.md`](pathname:///llms/design-guidelines.md)、[`/llms/samples-golden-projects.md`](pathname:///llms/samples-golden-projects.md)、[`/llms/watchface-guides.md`](pathname:///llms/watchface-guides.md)），对齐 `2.0-2.1-zos-v2` 与 `@zeppos/zml`（`0.0.50`+）路由指引
+- 更新 [Zepp OS 技能包](../guides/tools/zeppos-skills.md) 指南与 `static/llms/kit/` 镜像并对齐公开示例：注明 `AppWidget` 为框架/设计指南（无独立 `main` 示例目录），将 [快速上手](../guides/quick-start.mdx) 与 [Zeus CLI](../guides/tools/cli/index.md) 中的非交互 `zeus create` 命令统一为通过 `--appType` / `--apptype` 别名传入小写 `app` / `watchface` / `workout_extension` 并搭配 `--template Hello_World` / `Empty`（运动扩展使用 `--apilevel 3.5`），同时补充设置页、ZML、实体按键、运动扩展与通知精要规则
+
+### API_LEVEL 5.2、新增接口与设备矩阵
+
+- 发布 [API_LEVEL 5.2 新特性](../guides/version-info/new-features-52.md)，在 [`notification.notify`](../reference/device-app-api/newAPI/notification/notify.mdx) 中说明 `vibrate: false`（自定义振动）与 `silence: true`（静默存入通知中心）
+- 新增 `API_LEVEL 5.0 / 5.2 / 3.7` 接口与控件文档（[`setStatusPoint`](../reference/device-app-api/newAPI/app/setStatusPoint.mdx)、[`LocalTransferFile`](../reference/device-app-api/newAPI/ble/LocalTransferFile.mdx)、[`getFontSizeInfo`](../reference/device-app-api/newAPI/settings/getFontSizeInfo.mdx)、[`LIST_VIEW`](../reference/device-app-api/newAPI/ui/widget/LIST_VIEW.mdx)），并在 [设备基本信息](./related-resources/device-list.mdx) 与 [`/devices.json`](pathname:///devices.json) 中将 `Amazfit Active Max`、`Amazfit Bip Max` 对外 `API_LEVEL` 更新为 `5.0`
+- 扩充 [实体按键](./related-resources/physical-keys.mdx) 覆盖 0–5 键全形态（含 `3key.png` / `5key.png` 示意与 `getDeviceInfo().keyType` 编码速查），新增 [实体按键、数字表冠与按键模式](../guides/framework/device/physical-keys-and-button-mode.md) 区分双/三键表冠系统按键模式（`getSystemMode().button`）与原生四/五键表（无系统按键模式设置），同步更新 `@zos/interaction` / `@zos/device` / `@zos/settings` 参考（`KEY_MIDDLE`），并在 [新设备代码适配](../guides/best-practice/code-adaptations-for-new-devices.mdx)、[模拟器使用说明](../guides/tools/simulator/index.md) 与 [API_LEVEL 5.0 新特性](../guides/version-info/new-features-50.md) 建立互链
+- 新增 `v1.0` / `v2` 历史版本机型提示横幅，并同步更新 [版本选型](../guides/version-info/version-choose.md)
+
+### 伴生服务、设置应用与 `@zeppos/zml`
+
+- 将 [npm 包](../guides/tools/npm/index.mdx) 与 [`@zeppos/zml`](../guides/tools/npm/zml.mdx) 指南更新为 `@zeppos/device-types` `^4.0.0` 与 `@zeppos/zml` `0.0.50`+（`npm i @zeppos/zml@latest`、`API_LEVEL >= 3.6`），补充手表端首次发起 `this.request()` / `this.call()`、`npx @zeppos/zml --skill` 与内置 `zml.d.ts`、`@zeppos/zml/file-pipeline/{page,side}`、`@zeppos/zml/metrics` 及 `Disposable` 说明
+- 更新 [蓝牙通信](../guides/best-practice/bluetooth-communication.mdx)，说明 `offFile(cb)` 单监听解绑修复（`@zeppos/zml` `0.0.44+`，npm 从 `0.0.50` 起发布）、`BasePage` 销毁自动解绑、`onRequest` 忽略未知方法以兼容内置插件，及 `httpRequest` 默认 `10000ms` 超时
+- 重构伴生服务 API 参考（[Fetch API](../reference/side-service-api/fetch.mdx)、[`TransferFile`](../reference/side-service-api/transfer-file.mdx)、[`LocalTransferFile`](../reference/side-service-api/local-transfer-file.mdx)、[Settings Storage](../reference/side-service-api/settings-storage.mdx)、[Messaging API](../reference/side-service-api/messaging.mdx)、[Download File](../reference/side-service-api/download-file.mdx)、[Image Convert](../reference/side-service-api/image-convert.mdx) 与 [File System](../reference/side-service-api/fs.mdx)）
+- 完善 [Auth OAUTH 授权](../reference/app-settings-api/ui/auth.mdx)（官方回调地址、完整运行时属性、`pkce: plain` 及 `onAccessToken` / `onReturn` 说明）与 [UI 组件使用说明](../guides/framework/app-settings/ui-intro.md)（4 个容器组件 `View` / `Section` / `Text` / `Link`、叶组件 `Auth`、`Select` 复合 `style`、CSS 样式矩阵与「待同步」文案），并同步对齐 [`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)
+
+### 运动扩展、蓝牙主机模式与高频 API 勘误
+
+- 完善 [运动扩展快速上手](../guides/workout-extension/quick-start.mdx) 三端架构（`DataWidget(BasePage) + BaseSideService + AppSettingsPage`）、对齐固件口径的 `200+` 项实时指标（`getSportData` / `SPORT_DATA` / `subType`）、`module.page` 共存说明及 `onPause()` / `onDestroy()` 清理规范
+- 重写 [蓝牙主机模式](../guides/framework/device/ble-central.md)，统一使用 `API_LEVEL`、精炼 GATT 核心概念、补充主从对比表、纵向 Mermaid 流程图与 `onDestroy()` 四步释放顺序
+- 修正高频 API 文档细节：将 [`notification.cancel`](../reference/device-app-api/newAPI/notification/cancel.mdx) 参数更正为 `notificationId`，补齐 [`getPackageInfo`](../reference/device-app-api/newAPI/app/getPackageInfo.mdx) 与 [`getPackageInfoById`](../reference/device-app-api/newAPI/app/getPackageInfoById.mdx) 返回字段，注明 [`addEventListener`](../reference/device-app-api/newAPI/ui/addEventListener.mdx) 同事件单监听覆盖规则，对齐 [`getProperty`](../reference/device-app-api/newAPI/ui/getProperty.mdx) 签名与 `prop.*` 键表，完善 [`TEXT.line_space`](../reference/device-app-api/newAPI/ui/widget/TEXT.mdx)、[`px`](../reference/device-app-api/newAPI/utils/px.mdx) 与 [弹性布局](../guides/framework/device/layout.md) 中的 `unscaled` 说明，并精炼 [FetchAPI 示例](../samples/app/fetchAPI.md) 描述
+- 同步更新 `alarm`、`app-access`、`app-service`、`ble`（含 `LocalTransferFile`）、`fs`、`interaction`、`media`、`notification`、`page`、`router`、`sensor`、`settings`、`share-storage`、`storage`、`timer` 与 `transfer-file` 等模块设备端 API 代码示例，并修复 [`SCROLL_LIST`](../reference/device-app-api/newAPI/ui/widget/SCROLL_LIST.mdx) 英文页未闭合代码块
+
+### Zepp OS 6.0 设计规范与表盘文档
+
+- 发布 Zepp OS 6.0 [设计规范](../designs/index.md)，含更新 `14 px` 内边距与高度规范的 [快捷卡片](../designs/customization/shortcut-cards.md)
+- 移除 [设计资源下载](../designs/download.md) 与 [快捷卡片](../designs/customization/shortcut-cards.md) 中的 Figma 模板链接（保留字体下载资源），并同步更新 [设计规范](../designs/index.md)、[Zepp OS 5.0 设计规范](../designs/v5/index.md) 与 [设计资源](./related-resources/design-resources.mdx) 描述
+- 新增并更新表盘接口（[`IMG_FILL`](../watchface/api/hmUI/widget/IMG_FILL.mdx)、[`IMG_GROUP`](../watchface/api/hmUI/widget/IMG_GROUP.mdx)、[`LINE_PROGRESS`](../watchface/api/hmUI/widget/LINE_PROGRESS.mdx)、`IMG_ANIM`、`IMG_STATUS`）、`API_LEVEL` 适用范围与常亮显示（AOD）`show_level` 规范
+
+### 开发者入驻、分发指南与站点体验
+
+- 新增 [成为 Zepp OS 开发者](../guides/become-developer.md)，在左侧目录归并 [企业开发者认证](../distribute/enterprise-developer.md) 与 [开放平台数据接入](../distribute/open-platform.md)，并保持 [示例](../samples/index.md) 按 **App** 与 **Watchface** 侧边栏分离
+- 升级站内本地搜索：新增 61 条 Zepp OS 中文领域自定义词典（`config/zh-user-dict.txt`），保留英文停用词（如 `on`、`get`），开启 `explicitSearchResultPath: true`、`indexPages: false`、`searchResultLimits: 12`，为核心指南与参考页补充双语 `keywords`，并将 GA4 `site_search` 埋点收敛为仅在提交搜索时上报（过滤含 `@` 字符及超长字符串）
+
+## 2026 年 12 月 29 日
+
+- 更新 [模拟器下载](../guides/tools/simulator/download.md) 至 `v2.1.4`（修复解压缩漏文件问题）
+
+## 2026 年 12 月 15 日
+
+- 补充 [`Vibrator.start`](../reference/device-app-api/newAPI/sensor/Vibrator.mdx) 自定义振动序列示例，并修正 [`Weather.getForecast`](../reference/device-app-api/newAPI/sensor/Weather.mdx) 方法说明
+
+## 2026 年 12 月 4 日
+
+- 更新 [模拟器下载](../guides/tools/simulator/download.md) 至 `v2.1.3`
+- 完善表盘 `show_level` 息屏显示、`data_type` 与 `edit_watchface` API 文档
+
+## 2026 年 10 月 15 日
+
+- 发布 [API_LEVEL 5.0 新特性](../guides/version-info/new-features-50.md)
+- 新增 [`getRandomValues`](../reference/device-app-api/newAPI/crypto/getRandomValues.mdx)、[`getDataDiskInfo`](../reference/device-app-api/newAPI/device/getDataDiskInfo.mdx)，更新 [`getDiskInfo`](../reference/device-app-api/newAPI/device/getDiskInfo.mdx) 与跨应用 `ShareStorage` 能力说明
+
+## 2026 年 7 月 17 日
+
+- 新增 `@zos/crypto` 模块接口：[`AESCrypto`](../reference/device-app-api/newAPI/crypto/AESCrypto.mdx)、[`CRCCrypto`](../reference/device-app-api/newAPI/crypto/CRCCrypto.mdx)、[`DigestCrypto`](../reference/device-app-api/newAPI/crypto/DigestCrypto.mdx)、[`ECDSACrypto`](../reference/device-app-api/newAPI/crypto/ECDSACrypto.mdx) 与 [`encryptKey`](../reference/device-app-api/newAPI/crypto/encryptKey.mdx)
+- 新增表盘制作工具 [可编辑组件](../guides/tools/watchface/guides/editable-component.md) 教程
+
+## 2026 年 6 月 26 日
+
+- 更新 [字体设计规范](../designs/visual/font.md)
+- 新增 `Amazfit Bip Max` 设备信息及 [屏幕适配](../guides/framework/device/screen-adaption.md) 说明
+- 刷新部分 UI 控件示例代码
+
+## 2026 年 6 月 5 日
+
+- 首次上线 `llms.txt` 与 `llms-full.txt` AI 文档支持
+- 更新 [`VIEW_CONTAINER`](../reference/device-app-api/newAPI/ui/widget/VIEW_CONTAINER.mdx) 属性，在 [模拟器常见问题](../guides/faq/simulator-faq.md) 中补充 Ubuntu 环境说明
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit Balance 3`、`Amazfit Balance Ultra`、`Amazfit Cheetah 2 Ultra` 与 `Cheetah 2 Pro`
+
+## 2026 年 5 月 9 日
+
+- 扩展 [`getDeviceInfo`](../reference/device-app-api/newAPI/device/getDeviceInfo.mdx) 返回字段（`bleAddr`、`btAddr`、`keyType`）
+- 在 [环境准备](../guides/quick-start/environment.mdx) 中补充 `fnm` 安装指引
+
+## 2026 年 3 月 13 日
+
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Active 3 Premium`、`Amazfit T-Rex Ultra 2` 与 `Amazfit Active Max`
+
+## 2025 年 12 月 31 日
+
+- 新增 [`TIME_PICKER`](../reference/device-app-api/newAPI/ui/widget/TIME_PICKER.mdx) 控件
+- 补充 [`VIEW_CONTAINER`](../reference/device-app-api/newAPI/ui/widget/VIEW_CONTAINER.mdx) 与 `setScrollMode` 联合使用示例
+
+## 2025 年 11 月 4 日
+
+- 发布 [API_LEVEL 4.2 新特性](../guides/version-info/new-features-42.md)
+- 补全 [自定义键盘](../guides/keyboard/intro.mdx) 指南与设计建议
+- 补充 `@zos/media` `seek` 能力说明
+
+## 2025 年 10 月 27 日
+
+- 新增 [自定义键盘](../guides/keyboard/intro.mdx)（`SYSTEM_KEYBOARD` 与 `keyboard` API）
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit T-Rex 3 Pro`（`48mm` / `44mm`）
+
+## 2025 年 8 月 5 日
+
+- 新增表盘 [`DELEGATE`](../watchface/api/hmUI/widget/DELEGATE.mdx) 控件
+- 在 [Zepp App](../guides/tools/zepp-app.mdx) 中补充开发者模式手表截图说明，更新 `TIME_POINTER` 与 AQI 地区限制说明
+- 完善 [`SCROLL_LIST`](../reference/device-app-api/newAPI/ui/widget/SCROLL_LIST.mdx)、`alarm.set`、`onKey` 与 `notify` 文档
+
+## 2025 年 7 月 1 日
+
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit Active 2 (Square)`
+
+## 2025 年 5 月 22 日
+
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit Balance 2` 并更新 `Amazfit Bip 6` OS 版本
+- 完善 [`Layout`](../guides/framework/device/layout.md)、[`VIRTUAL_CONTAINER`](../reference/device-app-api/newAPI/ui/widget/VIRTUAL_CONTAINER.mdx) 与 [`SMART_KEYBOARD`](../reference/device-app-api/newAPI/ui/widget/KEYBOARD.mdx) 文档
+
+## 2025 年 4 月 9 日
+
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit Bip 6`
+
+## 2025 年 3 月 27 日
+
+- 发布 [API_LEVEL 4.0 新特性](../guides/version-info/new-features-40.md)
+- 新增 [`Layout`](../guides/framework/device/layout.md) 布局引擎指南与 [`getPackageInfoById`](../reference/device-app-api/newAPI/app/getPackageInfoById.mdx)
+- 更新 [熄屏显示（AOD）设计规范](../designs/customization/screen-off-mode.md)
+
+## 2025 年 1 月 17 日
+
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit Active 2`
+
+## 2024 年 12 月 18 日
+
+- 更新 [Zepp App](../guides/tools/zepp-app.mdx) `9.x` 开发者模式真机预览截图
+- 补充 [`DIALOG`](../reference/device-app-api/newAPI/ui/widget/DIALOG.mdx) 控件注意事项
+
+## 2024 年 11 月 21 日
+
+- 新增 [提交付费小程序或表盘](../guides/faq/paid-app.md) 与 [`.opus` 音频转换](../guides/faq/opus-to-mp3.md) 常见问题
+- 补充 [`Vibrator`](../reference/device-app-api/newAPI/sensor/Vibrator.mdx) 示例并更新表盘 `data_type` 字段
+
+## 2024 年 10 月 14 日
+
+- 更新 [运动扩展](../guides/workout-extension/intro.mdx) 支持设备列表
+- 修正 `Pai`、`Sleep` 与 `Stress` 传感器的最近 7 天数据说明
+
+## 2024 年 9 月 14 日
+
+- 在 [设备基本信息](../reference/related-resources/device-list.mdx) 中新增 `Amazfit T-Rex 3`
+- 新增 [模拟器第三方账号登录 FAQ](../guides/faq/third-party-login.md)，并修正 [`Widget Animations`](../reference/device-app-api/newAPI/ui/widgetAnimations.mdx) `anim_repeat` 说明
+
+## 2024 年 8 月 20 日
+
+- 官方社区迁移至 Discord（[开发者社区](../guides/community.md)）
+- 新增 [模拟器常见问题](../guides/faq/simulator-faq.md)，完善 [调试小程序](../guides/best-practice/debug.mdx) 内容
+
+## 2024 年 7 月 18 日
+
+- 新增 [`Buzzer`](../reference/device-app-api/newAPI/sensor/Buzzer.mdx) 与 [`checkSensor`](../reference/device-app-api/newAPI/sensor/checkSensor.mdx) 接口
+- 补充 [`Geolocation`](../reference/device-app-api/newAPI/sensor/Geolocation.mdx) 与 [`DataWidget`](../reference/device-app-api/newAPI/global/DataWidget.mdx) 的 GNSS 字段说明及 `API_LEVEL` 查询方式
+
+## 2024 年 6 月 14 日
+
+- 发布 [API_LEVEL 3.6（Zepp OS 3.5）新特性](../guides/version-info/new-features-35.md)
+- 上线 [运动扩展](../guides/workout-extension/intro.mdx) 文档（`DataWidget`、[`getSportData`](../reference/device-app-api/newAPI/app-access/getSportData.mdx) 与 [发布指南](../guides/workout-extension/distribute.mdx)）
+
+## 2024 年 5 月 17 日
+
+- 新增 [快捷卡片与副屏微件](../designs/v5/customization/widget.md) 及 [快捷卡片](../designs/v5/customization/shortcut-cards.md) 设计规范
+- 修复设置应用 UI 组件文档错误
+
+## 2024 年 4 月 25 日
+
+- 新增 [官方推荐 npm 包](../guides/tools/npm/officially-recommended.mdx)
+- 补充 [`getTextLayout`](../reference/device-app-api/newAPI/ui/getTextLayout.mdx) 返回值说明、`app.json` 副屏微件预览配置与 `Amazfit Bip 5 Unity` 设备信息
+
+## 2024 年 2 月 29 日
+
+- 新增 [环境安装常见问题](../guides/faq/env-setup.md)、[真机预览报错](../guides/faq/preview-error.md) 与 [日志上传](../guides/faq/upload-log.md) 文档
+- 精简表盘 API 文档中不支持的控件
+
+## 2024 年 1 月 24 日
+
+- 新增 [在小程序中使用 npm](../guides/tools/npm/index.mdx) 与 [`setAlpha`](../reference/device-app-api/newAPI/ui/setAlpha.mdx) 控件接口
+- 补充设计图标库下载并更新 `Amazfit GTR 4` 支持 Zepp OS 3.0
+
+## 2023 年 12 月 20 日
+
+- 新增 [`setEnable`](../reference/device-app-api/newAPI/ui/setEnable.mdx) 控件接口与 [内容布局设计规范](../designs/template/content-layout.md)
+- 更新快捷卡片设备支持列表并补充 `Accelerometer` / `Gyroscope` 坐标系示意图
+
+## 2023 年 12 月 8 日
+
+- 重构 [整体架构](../guides/architecture/arc.mdx) 文档
+- 补充 `Accelerometer` / `Gyroscope` `freqMode` 示例、快捷卡片国际化说明与 `GROUP` 控件限制
+
 ## 2023 年 11 月 8 日
 
 - 修复 [emitCustomSystemEvent](../reference/device-app-api/newAPI/app/emitCustomSystemEvent.mdx) 参数错误
@@ -48,7 +242,7 @@ sidebar_label: 文档修订记录
 
 ## 2023 年 4 月 25 日
 
-- 更新 Zepp OS 2.1 版本相关内容，参考 [Zepp OS 2.1 新特性](https://docs.zepp.com/zh-cn/docs/v2/guides/version-info/new-features-21/)
+- 更新 Zepp OS 2.1 版本相关内容，参考 [Zepp OS 2.1 新特性](../guides/version-info/new-features-21.md)
 
 ## 2023 年 4 月 21 日
 
@@ -109,7 +303,7 @@ sidebar_label: 文档修订记录
 ## 2022 年 10 月 28 日
 
 - 新增 [小程序文件系统介绍](../guides/framework/device/fs.md)
-- 新增 [选择合适的 API 版本](https://docs.zepp.com/zh-cn/docs/v2/guides/version-info/version-choose/)
+- 新增 [选择合适的 API 版本](../guides/version-info/version-choose.md)
 
 ## 2022 年 10 月 21 日
 

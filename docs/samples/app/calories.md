@@ -2,7 +2,11 @@
 
 ## Introduction
 
-[Calories - https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories) is an application that reads the calorie data consumed in the watch for the day and calculates how much food is equivalent.
+[Calories - https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories) (`API_LEVEL 3.0+`) is an application that reads the calorie data consumed on the watch for the day and calculates how much food is equivalent.
+
+:::tip Multi-screen & newer patterns
+When adapting this sample for new devices, wrap widget coordinates and sizes with `px()` from `@zos/utils`. You can also refer to [FetchAPI](./fetchAPI.md) and [ToDoList](./toDoList.md).
+:::
 
 ## Coverage Scenes
 

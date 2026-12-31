@@ -21,7 +21,10 @@ function mstDestroyProfileInstance(profile: Profile): void
 ## 代码示例
 
 ```js
-import { mstDestroyProfileInstance } from '@zos/ble'
+import { mstGetProfileInstance, mstDestroyProfileInstance } from '@zos/ble'
 
-mstDestroyProfileInstance()
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstDestroyProfileInstance(profile)
+}
 ```

@@ -3,6 +3,10 @@ title: Screen Adaptation
 sidebar_label: Screen Adaptation
 ---
 
+:::tip Recommended for v3+ (configVersion: v3)
+For new projects targeting `API_LEVEL 3.0+`, follow the [Screen Adaptation Specification (`st` / `sr`)](../framework/device/screen-adaption.md) and [Flex Layout](../framework/device/layout.md) (`API_LEVEL 4.0+`). The per-device `targets` and `px()` guide below applies to `v2` configs or per-model overrides.
+:::
+
 ## Introduction to different screens
 
 The screen shape and size of each device can be found in the [Device Basic Information](../../reference/related-resources/device-list.mdx).
@@ -19,6 +23,8 @@ There are the following APIs related to the status bar
   - Can be used to control the hiding and displaying of the status bar
 - [updateStatusBarTitle](../../reference/device-app-api/newAPI/ui/updateStatusBarTitle.mdx)
   - Can be used to set the text to be displayed on the left side of the status bar
+
+For visual and layout guidelines across screen shapes, see [Interface Framework](../../designs/structure/interface-framework.md), [Status Bars](../../designs/elements/status-bars.md), and [Title Bar](../../designs/elements/title-bar.md).
 
 ## Adaptation scheme
 
@@ -71,7 +77,7 @@ console.log(px(100)) // 100
 console.log(px(100)) // 95
 ```
 
-It is recommended to use `480px` as the base for round screen design, and the rest of round screen devices can be scaled equally.
+It is recommended to use `480px` as the design baseline for round screens (for example, `480×480` on Amazfit Balance 3 / Balance 2 / T-Rex 3), `390×450` for square screens (for example, Amazfit Active 2 (Square)), and `194×368` for band screens so devices of the same shape scale cleanly.
 
 At the coding level, you only need to configure the scaling reference `designWidth` field in `app.json` and wrap the `px` function in an appropriate place in the code to achieve layout adaption.
 
@@ -94,11 +100,11 @@ const textStyle = {
 const text = createWidget(widget.TEXT, textStyle)
 ```
 
-## Style code is organized by screen shape
+## Organizing style code by screen shape
 
-Compared with a round screen, a square screen has a little more room to play in UI layout, allowing an application's UI to be partially different on a square screen and a round screen, for which a code organization idea is given.
+Compared with a round screen, a square screen provides more rectangular space for UI layout, allowing an application's UI to adapt partially between square and round screens.
 
-The core idea is to store the style files independently from the logic, with a separate `styles.js`, to get the shape and size of the device at runtime, and to export different style variables according to the different screen shapes.
+The core idea is to separate style definitions from page logic in a dedicated `styles.js` file, query the device shape and size at runtime, and export the corresponding styles.
 
 Get screen-related information through the [`getDeviceInfo`](../../reference/device-app-api/newAPI/device/getDeviceInfo.mdx) API.
 

@@ -45,20 +45,38 @@ function createSysTimer(periodic: Periodic, period: Period, callback: Callback, 
 ## Example
 
 ```js
-import { createSysTimer } from '@zos/timer'
+// Inside an app-service module
+import { createSysTimer, stopTimer } from '@zos/timer'
 
-// Create a non-periodic timer that executes after 5 seconds
-const timerId = createSysTimer(
-  false,
-  5000,
-  (param) => {
-    console.log('timer callback with param:', param)
+AppService({
+  state: {
+    oneshotId: null,
+    intervalId: null,
   },
-  'customParam',
-)
+  onInit() {
+    this.state.oneshotId = createSysTimer(
+      false,
+      5000,
+      (param) => {
+        console.log('one-shot timer:', param)
+        this.state.oneshotId = null
+      },
+      'sync',
+    )
 
-// Create a periodic timer that executes every 10 seconds
-const intervalId = createSysTimer(true, 10000, () => {
-  console.log('interval timer callback')
+    this.state.intervalId = createSysTimer(true, 10000, () => {
+      console.log('periodic timer tick')
+    })
+  },
+  onDestroy() {
+    if (this.state.oneshotId !== null) {
+      stopTimer(this.state.oneshotId)
+      this.state.oneshotId = null
+    }
+    if (this.state.intervalId !== null) {
+      stopTimer(this.state.intervalId)
+      this.state.intervalId = null
+    }
+  },
 })
 ```

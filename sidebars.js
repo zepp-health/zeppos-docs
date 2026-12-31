@@ -49,6 +49,9 @@ const deviceAPIList = [
           { path: '/hmUI/widget/HISTOGRAM', targets: [0] },
           { path: '/hmUI/widget/GROUP', targets: [0] },
           { path: '/hmUI/widget/IMG_STATUS', targets: [1] },
+          { path: '/hmUI/widget/IMG_GROUP', targets: [1] },
+          { path: '/hmUI/widget/IMG_FILL', targets: [1] },
+          { path: '/hmUI/widget/LINE_PROGRESS', targets: [1] },
           { path: '/hmUI/widget/IMG_TIME', targets: [1] },
           { path: '/hmUI/widget/TIME_POINTER', targets: [1] },
           { path: '/hmUI/widget/IMG_DATE', targets: [1] },
@@ -377,31 +380,35 @@ module.exports = {
         'intro',
         {
           type: 'category',
+          label: 'Become a Zepp OS Developer',
+          collapsed: true,
+          link: {
+            type: 'doc',
+            id: 'guides/become-developer'
+          },
+          items: [
+            'distribute/enterprise-developer',
+            'distribute/open-platform'
+          ]
+        },
+        {
+          type: 'category',
           label: 'Version Intro',
           link: {
             type: 'doc',
             id: 'intro/version'
           },
           items: [
+            'guides/version-info/version-choose',
+            'guides/version-info/new-features-52',
             'guides/version-info/new-features-50',
             'guides/version-info/new-features-42',
             'guides/version-info/new-features-40',
             'guides/version-info/new-features-35',
             'guides/version-info/new-features-30',
-            {
-              type: 'category',
-              label: 'Zepp OS v2',
-              items: [
-                'guides/version-info/new-features-21',
-                'guides/version-info/new-features',
-                'guides/version-info/new-api',
-                'guides/version-info/migration-guide',
-                'guides/version-info/version-choose'
-              ]
-            }
+            'guides/version-info/migration-guide'
           ]
-        },
-        'intro/using'
+        }
       ]
     },
     {
@@ -412,11 +419,18 @@ module.exports = {
         id: 'guides/quick-start'
       },
       items: [
-        'guides/quick-start/environment',
-        'guides/quick-start/create',
-        'guides/quick-start/simulator-dev',
-        'guides/quick-start/development',
-        'guides/quick-start/preview'
+        {
+          type: 'category',
+          label: 'Manual Step-by-Step Guide',
+          collapsed: true,
+          items: [
+            'guides/quick-start/environment',
+            'guides/quick-start/create',
+            'guides/quick-start/simulator-dev',
+            'guides/quick-start/development',
+            'guides/quick-start/preview'
+          ]
+        }
       ]
     },
     // {
@@ -449,7 +463,8 @@ module.exports = {
             'guides/framework/device/system-event',
             'guides/framework/device/system-notification',
             'guides/framework/device/ble-central',
-            'guides/framework/device/layout'
+            'guides/framework/device/layout',
+            'guides/framework/device/physical-keys-and-button-mode'
           ]
         },
         {
@@ -473,24 +488,21 @@ module.exports = {
       type: 'category',
       label: 'Tools',
       items: [
-        {
-          type: 'category',
-          label: 'Zeus CLI',
-          items: ['guides/tools/cli/index', 'guides/tools/cli/release-note']
-        },
+        'guides/tools/cli/index',
+        'guides/tools/zeppos-skills',
         {
           type: 'category',
           label: 'Simulator',
           items: [
             'guides/tools/simulator/index',
             'guides/tools/simulator/download',
-            'guides/tools/simulator/release-note',
             'guides/tools/simulator/setup'
           ]
         },
+        'guides/tools/zepp-app',
+        'guides/tools/npm/zml',
         'guides/tools/npm/index',
         'guides/tools/npm/officially-recommended',
-        'guides/tools/zepp-app',
         {
           type: 'category',
           label: 'Watchface Maker',
@@ -582,6 +594,7 @@ module.exports = {
       label: 'Related Resources',
       items: [
         'reference/related-resources/device-list',
+        'reference/related-resources/physical-keys',
         'reference/related-resources/language-list'
       ]
     },
@@ -590,15 +603,15 @@ module.exports = {
       label: 'Best practice',
       items: [
         'guides/best-practice/debug',
+        'guides/best-practice/code-organization',
+        'guides/best-practice/i18n',
+        'guides/best-practice/persistence-storage',
+        'guides/best-practice/cross-page-communications',
+        'guides/best-practice/widget-group',
+        'guides/best-practice/error-catch',
         'guides/best-practice/multi-screen-adaption',
         'guides/best-practice/code-adaptations-for-new-devices',
-        'guides/best-practice/code-organization',
-        'guides/best-practice/cross-page-communications',
-        'guides/best-practice/bluetooth-communication',
-        'guides/best-practice/widget-group',
-        'guides/best-practice/persistence-storage',
-        'guides/best-practice/error-catch',
-        'guides/best-practice/i18n'
+        'guides/best-practice/bluetooth-communication'
       ]
     },
     {
@@ -609,20 +622,19 @@ module.exports = {
         id: 'guides/faq/index'
       },
       items: [
-        'guides/faq/watchface-maker',
-        'guides/faq/icon-faq',
-        'guides/faq/simulator-4-4k',
-        'guides/faq/simulator-faq',
-        'guides/faq/developer-bridge-mode',
-        'guides/faq/windows-cli-qrcode-error',
-        'guides/faq/preview-error',
-        'guides/faq/upload-log',
-        'guides/faq/env-setup',
-        'guides/faq/re-install-system',
-        'guides/faq/join-test-group',
         'guides/faq/third-party-login',
         'guides/faq/paid-app',
-        'guides/faq/opus-to-mp3'
+        'guides/faq/icon-faq',
+        'guides/faq/env-setup',
+        'guides/faq/preview-error',
+        'guides/faq/developer-bridge-mode',
+        'guides/faq/simulator-faq',
+        'guides/faq/simulator-4-4k',
+        'guides/faq/windows-cli-qrcode-error',
+        'guides/faq/watchface-maker',
+        'guides/faq/opus-to-mp3',
+        'guides/faq/upload-log',
+        'guides/faq/re-install-system'
       ]
     },
     {
@@ -729,7 +741,6 @@ module.exports = {
             'reference/device-app-api/newAPI/ui/getAppWidgetSize',
             'reference/device-app-api/newAPI/ui/getRtlLayout',
             'reference/device-app-api/newAPI/ui/relayoutRtl',
-            'reference/device-app-api/newAPI/ui/relayoutRtl',
             'reference/device-app-api/newAPI/ui/setLayoutParent',
             'reference/device-app-api/newAPI/ui/addLayoutChild',
             'reference/device-app-api/newAPI/ui/removeLayoutChild',
@@ -786,8 +797,11 @@ module.exports = {
             'reference/side-service-api/fetch',
             'reference/side-service-api/settings-storage',
             'reference/side-service-api/transfer-file',
+            'reference/side-service-api/local-transfer-file',
             'reference/side-service-api/download-file',
-            'reference/side-service-api/image-convert'
+            'reference/side-service-api/image-convert',
+            'reference/side-service-api/fs',
+            'reference/side-service-api/logger'
           ]
         }
       ]
@@ -802,7 +816,8 @@ module.exports = {
         'samples/app/showcase'
       ]
     },
-    'distribute/index'
+    'distribute/index',
+    'distribute/review-guidelines'
   ],
   watchface: [
     'watchface/watchface-quick-start',
@@ -837,17 +852,7 @@ module.exports = {
     'designs/index',
     {
       type: 'category',
-      label: 'Design Concept',
-      items: [
-        'designs/concept/overview',
-        'designs/concept/keywords',
-        'designs/concept/values',
-        'designs/concept/principles'
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Structure',
+      label: 'Interface hierarchy and navigation',
       items: [
         'designs/structure/page-types',
         'designs/structure/usage-specifications',
@@ -861,13 +866,13 @@ module.exports = {
       items: [
         'designs/interaction/screen-touch-control',
         'designs/interaction/physical-buttons',
-        'designs/interaction/definition',
-        'designs/interaction/digital-crown'
+        'designs/interaction/digital-crown',
+        'designs/interaction/gyroscope-accelerometer'
       ]
     },
     {
       type: 'category',
-      label: 'Visual',
+      label: 'Visual design',
       items: [
         'designs/visual/color',
         'designs/visual/font',
@@ -889,7 +894,7 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Elements',
+      label: 'Basic elements',
       items: [
         'designs/elements/text',
         'designs/elements/progress',
@@ -897,23 +902,16 @@ module.exports = {
         'designs/elements/charts',
         'designs/elements/title-bar',
         'designs/elements/status-bars',
-        'designs/elements/page-indicators'
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Operations',
-      items: [
+        'designs/elements/page-indicators',
         'designs/operations/buttons',
         'designs/operations/switches',
         'designs/operations/selection-and-status-indicators',
-        'designs/operations/sliders'
+        'designs/operations/sliders',
+        'designs/input/selectors',
+        'designs/input/digit-input',
+        'designs/input/quick-replies',
+        'designs/input/keyboard'
       ]
-    },
-    {
-      type: 'category',
-      label: 'Input',
-      items: ['designs/input/selectors', 'designs/input/digit-input']
     },
     {
       type: 'category',
@@ -921,15 +919,17 @@ module.exports = {
       items: [
         'designs/customization/watchface',
         'designs/customization/screen-off-mode',
-        'designs/customization/widget',
         'designs/customization/shortcut-cards'
       ]
     },
     {
       type: 'category',
       label: 'Internationalization',
+      link: {
+        type: 'doc',
+        id: 'designs/internationalization/index'
+      },
       items: [
-        'designs/internationalization/index',
         'designs/internationalization/languages',
         'designs/internationalization/interface-layouts',
         'designs/internationalization/visual-graphics',
@@ -938,14 +938,144 @@ module.exports = {
     },
     {
       type: 'category',
-      label: 'Accessibility Design',
+      label: 'Accessibility',
+      link: {
+        type: 'doc',
+        id: 'designs/accessibility/index'
+      },
       items: [
-        'designs/accessibility/index',
         'designs/accessibility/color',
         'designs/accessibility/contrast-ratio'
       ]
     },
     'designs/self-checklist',
     'designs/download'
+  ],
+  designsV5: [
+    'designs/v5/index',
+    {
+      type: 'category',
+      label: 'Design Concept',
+      items: [
+        'designs/v5/concept/overview',
+        'designs/v5/concept/keywords',
+        'designs/v5/concept/values',
+        'designs/v5/concept/principles'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Structure',
+      key: 'v5-structure',
+      items: [
+        'designs/v5/structure/page-types',
+        'designs/v5/structure/usage-specifications',
+        'designs/v5/structure/switching-pages',
+        'designs/v5/structure/interface-framework'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Interaction',
+      key: 'v5-interaction',
+      items: [
+        'designs/v5/interaction/screen-touch-control',
+        'designs/v5/interaction/physical-buttons',
+        'designs/v5/interaction/definition',
+        'designs/v5/interaction/digital-crown'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Visual',
+      key: 'v5-visual',
+      items: [
+        'designs/v5/visual/color',
+        'designs/v5/visual/font',
+        'designs/v5/visual/icons',
+        'designs/v5/visual/illustrations',
+        'designs/v5/visual/animations'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Templates',
+      key: 'v5-templates',
+      items: [
+        'designs/v5/template/list',
+        'designs/v5/template/pop-up-windows',
+        'designs/v5/template/cards',
+        'designs/v5/template/empty-pages',
+        'designs/v5/template/content-layout'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Elements',
+      key: 'v5-elements',
+      items: [
+        'designs/v5/elements/text',
+        'designs/v5/elements/progress',
+        'designs/v5/elements/loading',
+        'designs/v5/elements/charts',
+        'designs/v5/elements/title-bar',
+        'designs/v5/elements/status-bars',
+        'designs/v5/elements/page-indicators'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Operations',
+      key: 'v5-operations',
+      items: [
+        'designs/v5/operations/buttons',
+        'designs/v5/operations/switches',
+        'designs/v5/operations/selection-and-status-indicators',
+        'designs/v5/operations/sliders'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Input',
+      key: 'v5-input',
+      items: [
+        'designs/v5/input/selectors',
+        'designs/v5/input/digit-input'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Customization',
+      key: 'v5-customization',
+      items: [
+        'designs/v5/customization/watchface',
+        'designs/v5/customization/screen-off-mode',
+        'designs/v5/customization/widget',
+        'designs/v5/customization/shortcut-cards'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Internationalization',
+      key: 'v5-internationalization',
+      items: [
+        'designs/v5/internationalization/index',
+        'designs/v5/internationalization/languages',
+        'designs/v5/internationalization/interface-layouts',
+        'designs/v5/internationalization/visual-graphics',
+        'designs/v5/internationalization/regional-standards'
+      ]
+    },
+    {
+      type: 'category',
+      label: 'Accessibility Design',
+      key: 'v5-accessibility',
+      items: [
+        'designs/v5/accessibility/index',
+        'designs/v5/accessibility/color',
+        'designs/v5/accessibility/contrast-ratio'
+      ]
+    },
+    'designs/v5/self-checklist'
   ]
 }

@@ -56,4 +56,12 @@ function start(option: Option): Result
 
 ```js
 import { start } from '@zos/app-service'
+
+start({
+  file: 'app-service/index',
+  param: 'mode=sync',
+  complete_func: (info) => {
+    console.log('service started:', info.file, info.result)
+  },
+})
 ```

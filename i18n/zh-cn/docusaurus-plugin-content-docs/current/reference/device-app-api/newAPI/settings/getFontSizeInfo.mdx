@@ -1,0 +1,45 @@
+# getFontSizeInfo
+
+> API_LEVEL `4.1` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
+
+获取当前系统字体大小及屏幕缩放信息。
+
+## 类型
+
+```ts
+function getFontSizeInfo(): Result
+```
+
+## 参数
+
+### Result
+
+| 属性         | 类型                | 说明                                         | API_LEVEL |
+| ------------ | ------------------- | -------------------------------------------- | --------- |
+| curSizeLevel | <code>number</code> | 当前系统字体大小等级，值参考字体大小等级常量 | 4.1       |
+| DPIFactor    | <code>number</code> | DPI 缩放系数，用于将 `dp` 数值换算为屏幕像素 | 4.1       |
+| PiScaler     | <code>number</code> | 字体/像素缩放比例因子                        | 4.1       |
+
+## 常量
+
+### 字体大小等级常量
+
+| 常量                      | 说明         | API_LEVEL |
+| ------------------------- | ------------ | --------- |
+| `FONT_SIZE_LEVEL_TINY`    | 极小字体等级 | 4.1       |
+| `FONT_SIZE_LEVEL_SMALL`   | 小号字体等级 | 4.1       |
+| `FONT_SIZE_LEVEL_MEDIUM`  | 中号字体等级 | 4.1       |
+| `FONT_SIZE_LEVEL_LARGE`   | 大号字体等级 | 4.1       |
+| `FONT_SIZE_LEVEL_XLARGE`  | 特大字体等级 | 4.1       |
+| `FONT_SIZE_LEVEL_XXLARGE` | 超大字体等级 | 4.1       |
+
+## 代码示例
+
+```js
+import { getFontSizeInfo, FONT_SIZE_LEVEL_MEDIUM } from '@zos/settings'
+
+const fontSizeInfo = getFontSizeInfo()
+if (fontSizeInfo.curSizeLevel === FONT_SIZE_LEVEL_MEDIUM) {
+  console.log(fontSizeInfo.DPIFactor, fontSizeInfo.PiScaler)
+}
+```

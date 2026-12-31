@@ -39,7 +39,12 @@ function mstWriteCharacteristic(profile: Profile, uuid: UUID, data: Data, length
 ## Example
 
 ```js
-import { mstWriteCharacteristic } from '@zos/ble'
+import { mstGetProfileInstance, mstWriteCharacteristic } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a39-0000-1000-8000-00805f9b34fb'
+const payload = new Uint8Array([0x01])
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstWriteCharacteristic(profile, CHAR_UUID, payload.buffer, payload.byteLength)
+}
 ```

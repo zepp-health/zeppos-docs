@@ -6,22 +6,75 @@ sidebar_label: TextInput 文本输入弹窗
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| 名称        | 说明                                | 必填 | 类型                      | 默认值 |
-| ----------- | ----------------------------------- | ---- | ------------------------- | ------ |
-| label       | 文本标签                            | 否   | `string`                  | -      |
-| disabled    | 是否禁用输入框                      | 否   | `boolean`                 | -      |
-| multiline   | 是否多行                            | 否   | `boolean`                 | -      |
-| placeholder | 输入框提示占位文字                  | 否   | `string`                  | -      |
-| rows        | 行数                                | 否   | `number`                  | -      |
-| bold        | 加粗                                | 否   | `boolean`                 | -      |
-| value       | 文本框的值                          | 否   | `string`                  | -      |
-| rows        | 行数                                | 否   | `string`                  | -      |
-| onChange    | 输入事件                            | 否   | `(value: string) => void` | -      |
-| settingsKey | Settings Storage API 中存储值的 key | 否   | `string`                  | -      |
-| labelStyle  | 文字的样式，支持 CSS 属性           | 否   | `object`                  | -      |
-| subStyle    | 底部文字的样式对象，支持 CSS 属性   | 否   | `object`                  | -      |
+| 名称        | 说明                                                        | 必填 | 类型                      | 默认值   |
+| ----------- | ----------------------------------------------------------- | ---- | ------------------------- | -------- |
+| label       | 文本标签                                                    | 否   | `string`                  | -        |
+| disabled    | 是否禁用输入框                                              | 否   | `boolean`                 | `false`  |
+| multiline   | 是否启用多行输入                                            | 否   | `boolean`                 | `false`  |
+| placeholder | 输入框提示占位文字                                          | 否   | `string`                  | -        |
+| rows        | 开启 `multiline` 时的行数                                   | 否   | `number \| string`        | `1`      |
+| type        | 输入框类型（例如 `'text'`、`'number'`、`'password'`）       | 否   | `string`                  | `'text'` |
+| bold        | 标签与当前值文字是否加粗                                    | 否   | `boolean`                 | `false`  |
+| value       | 文本框的当前值                                              | 否   | `string`                  | -        |
+| onChange    | 点击确认后的输入回调                                        | 否   | `(value: string) => void` | -        |
+| settingsKey | Settings Storage API 中存储值的 key                         | 否   | `string`                  | -        |
+| labelStyle  | 标签文字样式对象，支持小驼峰 CSS 属性                       | 否   | `object`                  | -        |
+| subStyle    | 底部当前值文字样式对象，支持小驼峰 CSS 属性                 | 否   | `object`                  | -        |
+
+:::info
+点击 `TextInput` 会弹出带取消/确定按钮的编辑弹窗。`labelStyle` 与 `subStyle` 仅作用于触发行的标题与当前值文字；组件无顶层 `style` 属性，也不影响弹窗内部样式。外层卡片边框、间距与背景请通过 `View({ style })` 包裹实现。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const endpoint = store.getItem('apiEndpoint') || 'https://api.example.com/v1/items'
+    const notes = store.getItem('syncNotes') || ''
+
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 14px',
+        },
+      },
+      [
+        TextInput({
+          label: '接口地址',
+          placeholder: 'https://api.example.com/v1/items',
+          type: 'text',
+          value: endpoint,
+          labelStyle: { fontSize: '14px', fontWeight: 'bold', color: '#111827' },
+          subStyle: { fontSize: '13px', color: '#1976d2', marginTop: '4px' },
+          onChange: (val) => {
+            store.setItem('apiEndpoint', val.trim())
+          },
+        }),
+        View({ style: { marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #f0f0f0' } }, [
+          TextInput({
+            label: '同步备注',
+            placeholder: '选填说明',
+            multiline: true,
+            rows: 3,
+            value: notes,
+            labelStyle: { fontSize: '14px', color: '#374151' },
+            subStyle: { fontSize: '12px', color: '#6b7280', marginTop: '4px' },
+            onChange: (val) => {
+              store.setItem('syncNotes', val)
+            },
+          }),
+        ]),
+      ],
+    )
+  },
+})
+```

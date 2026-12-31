@@ -4,28 +4,22 @@ sidebar_label: Color
 
 # Color
 
-## Avoid using colors as the only way to convey important information.
+## Use more than color
 
-Many visually impaired users have difficulty distinguishing between blue and orange or red and green. In the application design process, avoid using only colors to convey information. Combine text or graphics to help visually impaired users understand.  
+People perceive colors differently. Use text, shapes, or icons alongside color to communicate states, results, and required actions.
 
-The switch provides a tag to describe the state of the toggle control, using graphics to inform the user of the corresponding on/off status.
+Use the thumb position, a symbol, or a state label to distinguish an on switch from an off switch. A change in color alone is not enough.
 
-![Design](/img/design/color.png)
-> ① Regular switch style   ② Switch style with labels
+![Color](/img/design/v6/e586fd8a2175.webp)
 
-## Choose colorblind-friendly palettes based on the requirements of visually impaired users. 
+> ① Standard switch   ② Switch with state labels
 
-You can simulate color vision deficiency to find proper colorblind-friendly palettes. You can use the color vision deficiency (CVD) simulator to improve your design: [Simulator](https://www.colorhexa.com/d14221)
+## Check that colors are distinguishable
 
-![Design](/img/design/3bf292eb0e6389150a27e7f80e9f6d9c.png)
+Use a [color vision simulator](https://www.colorhexa.com/d14221) alongside grayscale checks, contrast measurements, and tests on the target device.
 
-- Two colors that need to be distinguished must have a sufficient hue difference to ensure △Euv≥20 (ISO 9421-307).
+![Color](/img/design/v6/b0911727e167.webp)
 
-    The color difference value is △Eab\* in the CIE L\*A\*B\* color space and △Euv\* in the CIE LUV color space.
+- If users need to distinguish two colors, provide text, shapes, or icons as well. Check color differentiation and visual contrast separately. ΔE\*ab and ΔE\*uv measure color difference in CIELAB and CIELUV, respectively. Report the formula and conditions used for each result. Use the [color toolkit](https://www.colortell.com/colortool) to convert RGB values to CIELAB or CIELUV. Use the [color difference calculator](https://m.qtccolor.com/tool/colorde.aspx) to calculate ΔE\*uv.
 
-    [Color toolset](https://www.colortell.com/colortool) is used to convert RGB color to CIE L\*A\*B\* color space and CIE LUV color space.
-
-    [Color difference calculator](https://m.qtccolor.com/tool/colorde.aspx) is used to calculate △Euv.
-
-![Design](/img/design/d558d054b485affa60a96baca7c1b7df.png)
-
+![Color](/img/design/v6/d5db7fef1bcc.webp)

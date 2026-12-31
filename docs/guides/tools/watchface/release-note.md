@@ -80,7 +80,7 @@ title: Release history
 
 1. Preview image is not required when creating a new Watchface, export support to choose whether to generate a preview image by the system or upload a custom preview image
 1. Expanded Watchface name to 30 characters
-1. Tutorials: New [document tutorial](https://docs.zepp.com/docs/guides/tools/watchface/guides/date/) - Pointer Time, Date, Week and [video tutorial](https://www.youtube.com/watch?v=luCC6byMxK8&ab_channel=ZeppHealthDeveloper) - "Adding a Date and Week to the Watchface"
+1. Tutorials: New [document tutorial](./guides/date.md) - Pointer Time, Date, Week
 
 #### 📈 Optimizations
 

@@ -1,0 +1,220 @@
+---
+title: "@zeppos/zml 官方开发库"
+sidebar_label: "@zeppos/zml 官方开发库"
+keywords:
+  - zeppos zml
+  - BaseApp
+  - BasePage
+  - BaseSideService
+  - httpRequest
+  - file-pipeline
+  - 伴生通信
+  - zml.d.ts
+---
+
+# `@zeppos/zml` 官方开发库
+
+`@zeppos/zml` 是 Zepp OS **官方重点维护的轻量级小程序开发库**，用于替代手动拷贝与配置的 `MessageBuilder` + `device-polyfill`，开箱即用地提供 HTTP 网络请求、设备端 ↔ 伴生服务通信、文件传输、设置存储辅助与 `.use()` 插件扩展能力。
+
+:::tip 伴生服务小程序默认推荐
+所有需要与手机伴生服务通信或发起网络请求的新建小程序，均建议优先安装 `@zeppos/zml`，避免手写旧版 `MessageBuilder` 样板代码。
+:::
+
+## `API_LEVEL` 要求与安装
+
+- **推荐版本**：建议安装最新版本（`@zeppos/zml` **`0.0.50`+**，要求 **`API_LEVEL >= 3.6`**，请在 `app.json` 中设置 `"minVersion": "3.6.0"`）。
+- **低版本兼容目标**：针对 `API_LEVEL 3.0 ~ 3.5` 或 `1.0 / 2.0` 设备，请组合使用 `@zeppos/zml/base/base-{app,page,side}` 与已安装包提供的对应版本插件入口（如 `@zeppos/zml/<level>/module/messaging/plugin/<app|page|side>`）。
+
+在小程序项目根目录执行 npm 安装或升级至最新版：
+
+```sh
+npm i @zeppos/zml
+# 或显式拉取 latest 标签
+npm i @zeppos/zml@latest
+```
+
+执行上述命令会从 npm 安装最新版本并自动写入 `package.json` 的 `dependencies`。
+
+:::important 通信连接必须由手表发起
+首次连接以及每次断线重连后，手表端**必须**先通过 `this.request()` 或 `this.call()` 向手机伴生服务发送消息。连接建立前，伴生服务发出的消息无法送达手表。
+:::
+
+### AI Agent 技能与 TypeScript 支持
+
+`@zeppos/zml` 安装包内置了 AI 技能指引与 TypeScript 类型声明（`zml.d.ts`）：
+
+- **Agent 技能**：在终端运行 `npx @zeppos/zml --skill` 即可输出内置的 `SKILL.md`（也可直接访问 [SKILL.md](https://raw.githubusercontent.com/zepp-health/zml/main/SKILL.md)）。
+- **TypeScript（`zml.d.ts`）**：安装包自带严格类型声明（`"typings": "./zml.d.ts"`），运行 `tsc --noEmit` 可在编译期拦截宿主端误用、非法选项与回调签名错误。
+
+## 三个核心入口模块
+
+| 入口模块 | 导出 | 运行端 | 作用说明 |
+| -------- | ---- | ------ | -------- |
+| `@zeppos/zml/base-app` | `BaseApp` | 设备端（`app.js`） | 初始化全局共享的 `globalData.messaging` 与生命周期绑定 |
+| `@zeppos/zml/base-page` | `BasePage` | 设备端（`page/*.js`） | 为页面注入 `httpRequest`、`request`、`call`、`sendFile`、`onRequest`、`onCall`、`onReceivedFile` |
+| `@zeppos/zml/base-side` | `BaseSideService`、`settingsLib`、`convertLib` | 手机伴生端（`app-side/index.js`） | 注入 `fetch`、`download`、`request`、`call`、`sendFile`、`onRequest`、`onCall`、`onReceivedFile`、`onSettingsChange`，并导出设置与转换工具 |
+
+## 快速上手：直接发起 HTTP 请求（`httpRequest`）
+
+### `app.js`
+
+```js
+import { BaseApp } from '@zeppos/zml/base-app'
+
+App(
+  BaseApp({
+    globalData: {},
+    onCreate() {},
+    onDestroy() {},
+  }),
+)
+```
+
+### `page/index.js`
+
+```js
+import { BasePage } from '@zeppos/zml/base-page'
+
+Page(
+  BasePage({
+    state: {},
+    build() {},
+    onInit() {
+      this.getYourData()
+    },
+    getYourData() {
+      return this.httpRequest({
+        method: 'GET',
+        url: 'https://example.com/data.json',
+      })
+        .then((result) => {
+          console.log('status', result.status, result.statusText)
+          console.log('headers', result.headers)
+          console.log('body', result.body)
+        })
+        .catch((error) => {
+          console.error('httpRequest error', error)
+        })
+    },
+    onDestroy() {},
+  }),
+)
+```
+
+### `app-side/index.js`
+
+```js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(BaseSideService({}))
+```
+
+## 设备端 ↔ 伴生服务通信
+
+需要返回值的请求/响应 RPC 场景使用 `request` / `onRequest`（Node 风格回调 `res(error, data)`）；无需回复的单向通知使用 `call` / `onCall`。
+
+### `page/index.js`
+
+```js
+import { BasePage } from '@zeppos/zml/base-page'
+
+Page(
+  BasePage({
+    build() {},
+    onInit() {
+      this.getDataFromMobile()
+    },
+    getDataFromMobile() {
+      return this.request({
+        method: 'your.method1',
+        params: { param1: 'value1' },
+      })
+        .then((result) => {
+          console.log('result', result)
+        })
+        .catch((error) => {
+          console.error('error', error)
+        })
+    },
+    notifyMobile() {
+      this.call({
+        method: 'your.method3',
+        params: { param1: 'value1' },
+      })
+    },
+    onRequest(req, res) {
+      if (req.method === 'your.method2') {
+        console.log('req', JSON.stringify(req))
+        res(null, { test: 1 })
+      }
+      // 忽略未知方法，以便内置插件（httpRequest、file-pipeline、kpay）处理各自请求
+    },
+    onCall(data) {
+      if (data.method === 'your.method4') {
+        console.log('data', JSON.stringify(data))
+      }
+    },
+    onDestroy() {},
+  }),
+)
+```
+
+### `app-side/index.js`
+
+```js
+import { BaseSideService } from '@zeppos/zml/base-side'
+
+AppSideService(
+  BaseSideService({
+    onInit() {},
+    onRun() {},
+    getDataFromDevice() {
+      return this.request({
+        method: 'your.method2',
+        params: { param1: 'value1' },
+      })
+        .then((result) => {
+          console.log('result', result)
+        })
+        .catch((error) => {
+          console.error('error', error)
+        })
+    },
+    notifyDevice() {
+      this.call({
+        method: 'your.method4',
+        params: { param1: 'value1' },
+      })
+    },
+    onRequest(req, res) {
+      if (req.method === 'your.method1') {
+        res(null, { test: 1 })
+      }
+      // 忽略未知方法，以便内置插件（httpRequest、file-pipeline、kpay）处理各自请求
+    },
+    onCall(data) {
+      if (data.method === 'your.method3') {
+        console.log('data', JSON.stringify(data))
+      }
+    },
+    onDestroy() {},
+  }),
+)
+```
+
+## 文件传输、设置辅助、实用工具与插件扩展
+
+- **文件传输**：设备端页面与伴生服务均提供 `sendFile(path, opts)` 与 `onReceivedFile(fileObj)`；伴生服务同时提供 `download(url, opts)` 与 `fetch(data)`。在 `@zeppos/zml` `0.0.50` 中，`BasePage` 销毁时会自动注销 `onReceivedFile`，且 `offFile(cb)` 仅移除传入的指定回调。
+- **文件下载管道（`@zeppos/zml/file-pipeline/{page,side}`）**：在调用 `Page(BasePage(...))` 与 `AppSideService(BaseSideService(...))` 之前分别注册 `@zeppos/zml/file-pipeline/page`（`pagePlugin`）和 `@zeppos/zml/file-pipeline/side`（`sidePlugin`），即可在页面调用 `this.downloadFile(url, { convertImage?, timeout? })`。文件达到 `transferred` 状态后会返回手表本地路径；严格 TypeScript 模式下需做可选方法判断，使用完毕后由调用方调用 `@zos/fs` 的 `rmSync` 清理。
+- **缩放工具（`@zeppos/zml/metrics`）**：可从 `@zeppos/zml/metrics` 导入 `dp` 与 `sp`，用于设备尺寸与字号缩放。
+- **资源释放（`Disposable`）**：安装设备端插件 `@zeppos/zml/3.0/module/disposable/plugin/app` 与 `@zeppos/zml/3.0/module/disposable/plugin/page` 后，可使用 `Disposable.create(...)`、`getAppDisposer()` 与 `getModuleDisposer()` 在销毁时统一释放定时器与监听。
+- **设置存储与转换辅助**：在 `BaseSideService` 中使用 `onSettingsChange(({ key, newValue, oldValue }) => {})` 监听设置页变更（`key` 可能为 `null`），使用 `settingsLib`（`getItem`、`setItem`、`removeItem`、`clear`、`getAll`）简化读写，并可通过 `convertLib`（`convert(opts)`）进行数据/图片转换。
+- **插件机制**：请在调用 `App` / `Page` / `AppSideService` 之前通过 `BaseApp.use(plugin)`、`BasePage.use(plugin)`、`BaseSideService.use(plugin)` 注册扩展插件。
+
+## 相关资源与示例工程
+
+- [GitHub 仓库：`zepp-health/zml`](https://github.com/zepp-health/zml)
+- [npm 包：`@zeppos/zml`](https://www.npmjs.com/package/@zeppos/zml)
+- [FetchAPI 示例](../../../samples/app/fetchAPI.md)
+- [ToDoList 示例](../../../samples/app/toDoList.md)
+- [MessageBuilder 蓝牙通信（旧版参考）](../../best-practice/bluetooth-communication.mdx)

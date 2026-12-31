@@ -1,157 +1,6 @@
+> **[Context]** Runtime: Device (`@zos/ui-widget-form`) | App Kind: Mini Program / Watchface | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/ui`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/ui-widget-form
-
-Form widget APIs.
-
-## RADIO_GROUP
-
-### Import
-
-```js
-import { createWidget, widget } from '@zos/ui'
-```
-
-> Start from API_LEVEL `2.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-[Image: radio_group_sample]
-
-Used to select a single option among multiple options. Each individual option is a `STATE_BUTTON` widget that needs to be created separately.
-
-## Create UI Widget
-
-```js
-
-const radioGroup = createWidget(widget.RADIO_GROUP, radioGroupParam)
-const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
-```
-
-## Types
-
-### radioGroupParam: object
-
-| Properties   | Description                               | Required | Type        | API_LEVEL |
-| ------------ | ----------------------------------------- | -------- | ----------- | --------- |
-| x            | The x-coordinate of the widget            | YES      | `number`    | 2.0       |
-| y            | The y-coordinate of the widget            | YES      | `number`    | 2.0       |
-| w            | Width of the widget                       | YES      | `number`    | 2.0       |
-| h            | Height of the widget                      | YES      | `number`    | 2.0       |
-| select_src   | Image displayed when widget is selected   | YES      | `string`    | 2.0       |
-| unselect_src | Image displayed when widget is unselected | YES      | `string`    | 2.0       |
-| check_func   | Callback when button state changes        | NO       | `CheckFunc` | 2.0       |
-| use_color    | Whether to display widget using colors    | NO       | `boolean`   | 4.0       |
-
-### CheckFunc: function
-
-```js
-(radioGroup: RadioGroup, index: number, checked: boolean) => void
-```
-
-| Parameters | Description                 | Type         |
-| ---------- | --------------------------- | ------------ |
-| radioGroup | The radioGroup instance     | `RadioGroup` |
-| index      | Index of the option        | `number`     |
-| checked    | Whether selected           | `boolean`    |
-
-### StateButton: object
-
-| Properties     | Description                                                  | Required | Type     | API_LEVEL |
-| -------------- | ------------------------------------------------------------ | -------- | -------- | --------- |
-| x              | The x-coordinate relative to radioGroup                      | YES      | `number` | 2.0       |
-| y              | The y-coordinate relative to radioGroup                      | YES      | `number` | 2.0       |
-| w              | Width of the widget                                          | YES      | `number` | 2.0       |
-| h              | Height of the widget                                         | YES      | `number` | 2.0       |
-| select_color   | Color when selected                                          | NO       | `number` | 4.0       |
-| unselect_color | Color when unselected                                        | NO       | `number` | 4.0       |
-| fill_width     | Button color display area width                              | NO       | `number` | 4.0       |
-| fill_height    | Button color display area height                             | NO       | `number` | 4.0       |
-
-> **⚠️ Caution**
->
-> The widget must be initialized once with `prop.INIT` to render the view
-
-### Prop Properties
-
-| Properties       | Support get/set | Type     | Notes                                                                                                                                    |
-| ---------------- | -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `prop.INIT`      | set            | `object` | Initialize the component and set the default selected item                                                                                |
-| `prop.CHECKED`   | set/get        | `object` | Set the selected child widget to selected state, or get the selected state of the child widget, the value type is `boolean`               |
-| `prop.UNCHECKED` | get            | `object` | Set the selected child widget to unselected state, or get the selected state of the child widget, the value type is `boolean`             |
-
-## Property Access Support List
-
-### RADIO_GROUP
-
-| Property Name | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) |
-| ------------ | ----------- | ----------- | ----------------------------- | ----------------------------- |
-| x            | Y           | Y           | Y                             | Y                             |
-| y            | Y           | Y           | Y                             | Y                             |
-| w            | Y           | Y           | Y                             | Y                             |
-| h            | Y           | Y           | Y                             | Y                             |
-| select_src   | N           | N           | N                             | N                             |
-| unselect_src | N           | N           | N                             | N                             |
-| check_func   | N           | N           | N                             | N                             |
-| use_color    | N           | N           | N                             | N                             |
-
-### STATE_BUTTON
-
-| Property Name   | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) |
-| -------------- | ----------- | ----------- | ----------------------------- | ----------------------------- |
-| x              | Y           | Y           | Y                             | Y                             |
-| y              | Y           | Y           | Y                             | Y                             |
-| w              | Y           | Y           | Y                             | Y                             |
-| h              | Y           | Y           | Y                             | Y                             |
-| select_color   | N           | N           | N                             | N                             |
-| unselect_color | N           | N           | N                             | N                             |
-| fill_width     | N           | N           | N                             | N                             |
-| fill_height    | N           | N           | N                             | N                             |
-
-## Code Example
-
-> **💡 Tip**
->
-> Please refer to [Design Resources](https://docs.zepp.com/docs/reference/related-resources/design-resources) for the image resources in the code example
-
-```js
-
-Page({
-  build() {
-    const radioGroup = createWidget(widget.RADIO_GROUP, {
-      x: 0,
-      y: 0,
-      w: 480,
-      h: 64,
-      select_src: 'selected.png',
-      unselect_src: 'unselected.png',
-      check_func: (group, index, checked) => {
-        console.log('index', index)
-        console.log('checked', checked)
-      }
-    })
-
-    const button1 = radioGroup.createWidget(widget.STATE_BUTTON, {
-      x: 40,
-      y: 200,
-      w: 64,
-      h: 64
-    })
-    const button2 = radioGroup.createWidget(widget.STATE_BUTTON, {
-      x: 190,
-      y: 200,
-      w: 64,
-      h: 64
-    })
-    const button3 = radioGroup.createWidget(widget.STATE_BUTTON, {
-      x: 340,
-      y: 200,
-      w: 64,
-      h: 64
-    })
-
-    radioGroup.setProperty(prop.INIT, button3)
-  }
-})
-```
-
----
 
 ## CHECKBOX_GROUP
 
@@ -161,7 +10,9 @@ Page({
 import { createWidget, widget } from '@zos/ui'
 ```
 
-> Supported from API_LEVEL `2.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility) for API compatibility.
+> Supported from API_LEVEL `2.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/) for API compatibility.
+>
+> Design specification (Zepp OS 6.0): [Selection and Status Indicators](https://docs.zepp.com/docs/designs/operations/selection-and-status-indicators/).
 
 [Image: check_group_sample]
 
@@ -170,6 +21,7 @@ Used to select multiple options from a set of choices. Each option needs to be c
 ## Create UI Widget
 
 ```js
+import { createWidget, widget } from '@zos/ui'
 
 const checkGroup = createWidget(widget.CHECKBOX_GROUP, checkboxGroupParam)
 const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
@@ -231,7 +83,7 @@ const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
 
 ### CHECKBOX_GROUP
 
-| Property     | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) |
+| Property     | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) |
 | ------------ | ----------- | ----------- | ----------------------------- | ----------------------------- |
 | x            | Y           | Y           | Y                             | Y                             |
 | y            | Y           | Y           | Y                             | Y                             |
@@ -244,7 +96,7 @@ const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
 
 ### STATE_BUTTON
 
-| Property       | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter) |
+| Property       | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) |
 | -------------- | ----------- | ----------- | ----------------------------- | ----------------------------- |
 | x              | Y           | Y           | Y                             | Y                             |
 | y              | Y           | Y           | Y                             | Y                             |
@@ -259,9 +111,10 @@ const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
 
 > **💡 Tip**
 >
-> Please refer to [Design Resources](https://docs.zepp.com/docs/reference/related-resources/design-resources) for the image resources in the code example
+> Please refer to [Design Resources](https://docs.zepp.com/docs/reference/related-resources/design-resources/) for the image resources in the code example
 
 ```js
+import { createWidget, widget, prop } from '@zos/ui'
 
 Page({
   build() {
@@ -305,193 +158,6 @@ Page({
 
 ---
 
-## SLIDE_SWITCH
-
-### Import
-
-```js
-import { createWidget, widget } from '@zos/ui'
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-[Image: slide_switch_sample]
-
-Used to switch between open and closed states.
-
-## Create UI widget
-
-```js
-
-const slideSwitch = createWidget(widget.SLIDE_SWITCH, Param)
-```
-
-## Type
-
-### Param: object
-
-| Properties          | Description                                                          | Required | Type                |
-| ------------------- | -------------------------------------------------------------------- | -------- | ------------------- |
-| x                   | The x-axis coordinate of the widget.                              | YES      | `number`            |
-| y                   | The y-axis coordinate of the widget.                              | YES      | `number`            |
-| w                   | The width of the widget.                                          | YES      | `number`            |
-| h                   | The height of the widget.                                         | YES      | `number`            |
-| select_bg           | The selected background.                                             | YES      | `string`            |
-| un_select_bg        | Unselected background.                                               | YES      | `string`            |
-| slide_src           | Switch button.                                                       | YES      | `string`            |
-| slide_select_x      | Relative coordinates.The selected state of the switch button.   | YES      | `number`            |
-| slide_un_select_x   | Relative coordinates.The unselected state of the switch button. | YES      | `number`            |
-| slide_y             | Relative coordinates.The y-axis offset of the switch button.   | NO       | `number`            |
-| checked_change_func | Callback on state change.                                            | NO       | `CheckedChangeFunc` |
-| checked             | Default switch state.                                                | NO       | `boolean`           |
-
-### CheckedChangeFunc: function
-
-```js
-(slideSwitch: SlideSwitch, checked: boolean) => void
-```
-
-| Parameters  | Description                 | Type          |
-| ----------- | --------------------------- | ------------- |
-| slideSwitch | The instance of slideSwitch | `SlideSwitch` |
-| checked     | checked or unchecked        | `boolean`     |
-
-### Prop Properties
-
-| properties          | description                       | support get/set | types                                    |
-| ------------------- | --------------------------------- | --------------- | ---------------------------------------- |
-| `prop.CHECKED` | Set switch state.Get switch state | set/get         | `boolean` returns bool type when you get |
-
-## Code example
-
-> **💡 Tip**
->
-> Please refer to [Design Resources](https://docs.zepp.com/docs/reference/related-resources/design-resources) for the image resources in the code example
-
-```js
-
-Page({
-  build() {
-    const slide_switch = createWidget(widget.SLIDE_SWITCH, {
-      x: 200,
-      y: 200,
-      w: 96,
-      h: 64,
-      select_bg: 'switch_on.png',
-      un_select_bg: 'switch_off.png',
-      slide_src: 'radio_select.png',
-      slide_select_x: 40,
-      slide_un_select_x: 8,
-      checked: true,
-      checked_change_func: (slideSwitch, checked) => {
-        console.log('checked', checked)
-      }
-    })
-
-    console.log('slide checked', slide_switch.getProperty(prop.CHECKED))
-  }
-})
-```
-
----
-
-## PICK_DATE
-
-### Import
-
-```js
-import { createWidget, widget } from '@zos/ui'
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-> **⚠️ Warning**
->
-> After API_LEVEL 3.6, please use the [`TIME_PICKER`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/widget/TIME_PICKER) widget.
-
-[Image: pick_date]
-
-Time picker widget, providing user choice
-
-## Create UI widget
-
-```js
-
-const pickDate = createWidget(widget.PICK_DATE, Param)
-```
-
-## Type
-
-### Param: object
-
-| Properties | Description                                                                                                                                | Required | Type     |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------- | -------- |
-| x          | x-coordinate (x \<= 0 will be centered by default)                                                                                         | YES      | `number` |
-| y          | y-coordinate                                                                                                                               | YES      | `number` |
-| w          | Width of the entire widget (width less than 1/2 of the device width will be determined as an exception, set to the default value of 300px) | NO       | `number` |
-| padding_1  | padding between the first and second columns                                                                                               | NO       | `number` |
-| padding_2  | padding between two and three columns                                                                                                      | NO       | `number` |
-| font_size  | The size of the text on the widget, default 36                                                                                             | NO       | `number` |
-| startYear  | Start year                                                                                                                                 | NO       | `number` |
-| endYear    | End year                                                                                                                                   | NO       | `number` |
-| initYear   | Initial year                                                                                                                               | NO       | `number` |
-| initMonth  | Initial month                                                                                                                              | NO       | `number` |
-| initDay    | Initial day                                                                                                                                | NO       | `number` |
-| initHour   | Initial hour                                                                                                                               | NO       | `number` |
-| initMin    | Initial minute                                                                                                                             | NO       | `number` |
-
-### `getProperty` supported Fields
-
-| Properties | Description | Type     |
-| ---------- | ----------- | -------- |
-| year       | Year        | `number` |
-| month      | Month       | `number` |
-| day        | Day         | `number` |
-| hour       | Hour        | `number` |
-| minute     | Minute      | `number` |
-
-## Code example
-
-```js
-
-Page({
-  build() {
-    const pick_date_date = createWidget(widget.PICK_DATE)
-    pick_date_date.setProperty(prop.MORE, {
-      w: 480,
-      x: 20,
-      y: 120,
-      startYear: 2000,
-      endYear: 2030,
-      initYear: 2021,
-      initMonth: 2,
-      initDay: 3
-    })
-
-    const confirm = createWidget(widget.TEXT, {
-      x: 0,
-      y: 400,
-      w: 480,
-      h: 80,
-      text_size: 42,
-      color: 0xffffff,
-      text: 'confirm'
-    })
-
-    confirm.addEventListener(event.CLICK_UP, (info) => {
-      const dateObj = pick_date_date.getProperty(prop.MORE, {})
-      const { year, month, day } = dateObj
-
-      console.log('year', year)
-      console.log('month', month)
-      console.log('day', day)
-    })
-  }
-})
-```
-
----
-
 ## KEYBOARD
 
 ### Import
@@ -500,11 +166,14 @@ Page({
 import { createWidget, widget, prop } from '@zos/ui'
 ```
 
-> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility)。
+> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Keyboard](https://docs.zepp.com/docs/designs/input/keyboard/).
 
 ## Create UI widget
 
 ```js
+import { createWidget, widget, prop } from '@zos/ui'
 
 const keyboard = createWidget(widget.KEYBOARD, Param)
 ```
@@ -516,7 +185,7 @@ const keyboard = createWidget(widget.KEYBOARD, Param)
 | x          | X position, default value is `0`                                                                        | NO       | `number`         |
 | y          | Y position, default value is `0`                                                                        | NO       | `number`         |
 | click_func | Callback function when Key clicked                                                                      | YES      | `ClickFunc`      |
-| key_attr   | Key attributes, if no key attribute is passed in, the default configuration of numeric keyboard is used | NO       | `Array<KeyAttr>` |
+| key_attr   | Key attributes, if no key attribute is passed in, the default configuration of numeric keyboard is used | NO       | `Array` |
 
 #### ClickFunc: function
 
@@ -606,7 +275,7 @@ Text styles
 | align_h    | The alignment of the horizontal axis, alignment refer to `TEXT` | NO       | `number`  |
 | alpha      | Text alpha value [0-255], 0 for full transparency               | NO       | `number`  |
 | color      | Text color                                                      | NO       | `number`  |
-| show       | Text showon                                                     | NO       | `boolean` |
+| show       | Whether to show the text                                        | NO       | `boolean` |
 
 ```js
 keyboard.setProperty(prop.TEXT_STYLE, {
@@ -639,6 +308,7 @@ keyboard.setProperty(prop.Y, 10)
 ## Code example
 
 ```js
+import { createWidget, widget, prop, align } from '@zos/ui'
 
 function callback(keyboard, id, value) {
   console.log(`id:${id} char:${value}`)
@@ -776,6 +446,7 @@ keyboard.setProperty(prop.ADD_KEY, {
 ### Example 1
 
 ```js
+import { createWidget, prop, widget } from '@zos/ui'
 
 let keyboardLock = createWidget(widget.KEYBOARD, {
   click_func: presscb,
@@ -800,13 +471,16 @@ keyboardLock.setProperty(prop.TEXT, 'hello rose !')
 import { createWidget, widget, prop } from '@zos/ui'
 ```
 
-> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility)。
+> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-An universal selector, use to text and number list selection
+> Design specification (Zepp OS 6.0): [Selectors](https://docs.zepp.com/docs/designs/input/selectors/).
+
+A universal selector for text and number list selection.
 
 ## Create UI widget
 
 ```js
+import { createWidget, widget, prop } from '@zos/ui'
 
 const picker_widget = createWidget(widget.WIDGET_PICKER, Param)
 ```
@@ -816,7 +490,7 @@ const picker_widget = createWidget(widget.WIDGET_PICKER, Param)
 | Properties     | Description                                          | Required | Type                |
 | -------------- | ---------------------------------------------------- | -------- | ------------------- |
 | nb_of_columns  | Maximum Picker columns (Maximum number is 5)         | YES      | `number`            |
-| data_config    | Array of column configuration, refer to `DataConfig` | YES      | `Array<DataConfig>` |
+| data_config    | Array of column configuration, refer to `DataConfig` | YES      | `Array` |
 | title          | Title of Picker                                      | NO       | `string`            |
 | subtitle       | Subtitle of Picker                                   | NO       | `string`            |
 | done_icon      | Resource path of icon about done status              | NO       | `string`            |
@@ -829,7 +503,7 @@ const picker_widget = createWidget(widget.WIDGET_PICKER, Param)
 
 | Properties          | Description                                     | Required | Type                                   |
 | ------------------- | ----------------------------------------------- | -------- | -------------------------------------- |
-| data_array          | Data array of column                            | YES      | `Array\<number&#124;string\>` |
+| data_array          | Data array of column                            | YES      | `Array\<number\|string\>` |
 | support_loop        | support circular drag and drop                  | YES      | `boolean`                              |
 | unit                | Unit                                            | NO       | `string`                               |
 | connector           | Data separator                                  | NO       | `string`                               |
@@ -866,7 +540,7 @@ picker_cb(picker: WIDGET, event_type: number, column_index: number, select_index
 function picker_cb(picker, event_type, column_index, select_index) {
   if (event_type == 2) {
     picker.setProperty(prop.TITLE, 'End Date')
-    picker.setProperty(prop.SUBTITLE, '3 days in totals')
+    picker.setProperty(prop.SUBTITLE, '3 days in total')
 
     picker.setProperty(prop.UPDATE_DATA, {
       col_index: 0,
@@ -893,6 +567,8 @@ The `SET` and `GET` means `widget.setProperty` and `widget.getProperty`
 ## Code example
 
 ```js
+import { Time } from '@zos/sensor'
+import { widget, createWidget } from '@zos/ui'
 
 const time = new Time()
 
@@ -956,6 +632,7 @@ function picker_cb(picker, event_type, column_index, select_index) {
 ### Example 1
 
 ```js
+import { createWidget, widget } from '@zos/ui'
 
 createWidget(widget.WIDGET_PICKER, {
   title: 'Start Date',
@@ -1008,6 +685,463 @@ createWidget(widget.WIDGET_PICKER, {
 
 ---
 
+## PICK_DATE
+
+### Import
+
+```js
+import { createWidget, widget } from '@zos/ui'
+```
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Selectors](https://docs.zepp.com/docs/designs/input/selectors/).
+
+> **⚠️ Warning**
+>
+> After API_LEVEL 3.6, please use the [`TIME_PICKER`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/widget/TIME_PICKER/) widget.
+
+[Image: pick_date]
+
+Time picker widget, providing user choice
+
+## Create UI widget
+
+```js
+import { createWidget, widget } from '@zos/ui'
+
+const pickDate = createWidget(widget.PICK_DATE, Param)
+```
+
+## Type
+
+### Param: object
+
+| Properties | Description                                                                                                                                | Required | Type     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------- | -------- |
+| x          | x-coordinate (x \<= 0 will be centered by default)                                                                                         | YES      | `number` |
+| y          | y-coordinate                                                                                                                               | YES      | `number` |
+| w          | Width of the entire widget (width less than 1/2 of the device width will be determined as an exception, set to the default value of 300px) | NO       | `number` |
+| padding_1  | padding between the first and second columns                                                                                               | NO       | `number` |
+| padding_2  | padding between two and three columns                                                                                                      | NO       | `number` |
+| font_size  | The size of the text on the widget, default 36                                                                                             | NO       | `number` |
+| startYear  | Start year                                                                                                                                 | NO       | `number` |
+| endYear    | End year                                                                                                                                   | NO       | `number` |
+| initYear   | Initial year                                                                                                                               | NO       | `number` |
+| initMonth  | Initial month                                                                                                                              | NO       | `number` |
+| initDay    | Initial day                                                                                                                                | NO       | `number` |
+| initHour   | Initial hour                                                                                                                               | NO       | `number` |
+| initMin    | Initial minute                                                                                                                             | NO       | `number` |
+
+### `getProperty` supported Fields
+
+| Properties | Description | Type     |
+| ---------- | ----------- | -------- |
+| year       | Year        | `number` |
+| month      | Month       | `number` |
+| day        | Day         | `number` |
+| hour       | Hour        | `number` |
+| minute     | Minute      | `number` |
+
+## Code example
+
+```js
+import { createWidget, widget, prop } from '@zos/ui'
+
+Page({
+  build() {
+    const pick_date_date = createWidget(widget.PICK_DATE)
+    pick_date_date.setProperty(prop.MORE, {
+      w: 480,
+      x: 20,
+      y: 120,
+      startYear: 2000,
+      endYear: 2030,
+      initYear: 2021,
+      initMonth: 2,
+      initDay: 3
+    })
+
+    const confirm = createWidget(widget.TEXT, {
+      x: 0,
+      y: 400,
+      w: 480,
+      h: 80,
+      text_size: 42,
+      color: 0xffffff,
+      text: 'confirm'
+    })
+
+    confirm.addEventListener(event.CLICK_UP, (info) => {
+      const dateObj = pick_date_date.getProperty(prop.MORE, {})
+      const { year, month, day } = dateObj
+
+      console.log('year', year)
+      console.log('month', month)
+      console.log('day', day)
+    })
+  }
+})
+```
+
+---
+
+## RADIO_GROUP
+
+### Import
+
+```js
+import { createWidget, widget } from '@zos/ui'
+```
+
+> Start from API_LEVEL `2.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Selection and Status Indicators](https://docs.zepp.com/docs/designs/operations/selection-and-status-indicators/).
+
+[Image: radio_group_sample]
+
+Used to select a single option among multiple options. Each individual option is a `STATE_BUTTON` widget that needs to be created separately.
+
+## Create UI Widget
+
+```js
+import { createWidget, widget } from '@zos/ui'
+
+const radioGroup = createWidget(widget.RADIO_GROUP, radioGroupParam)
+const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
+```
+
+## Types
+
+### radioGroupParam: object
+
+| Properties   | Description                               | Required | Type        | API_LEVEL |
+| ------------ | ----------------------------------------- | -------- | ----------- | --------- |
+| x            | The x-coordinate of the widget            | YES      | `number`    | 2.0       |
+| y            | The y-coordinate of the widget            | YES      | `number`    | 2.0       |
+| w            | Width of the widget                       | YES      | `number`    | 2.0       |
+| h            | Height of the widget                      | YES      | `number`    | 2.0       |
+| select_src   | Image displayed when widget is selected   | YES      | `string`    | 2.0       |
+| unselect_src | Image displayed when widget is unselected | YES      | `string`    | 2.0       |
+| check_func   | Callback when button state changes        | NO       | `CheckFunc` | 2.0       |
+| use_color    | Whether to display widget using colors    | NO       | `boolean`   | 4.0       |
+
+### CheckFunc: function
+
+```js
+(radioGroup: RadioGroup, index: number, checked: boolean) => void
+```
+
+| Parameters | Description                 | Type         |
+| ---------- | --------------------------- | ------------ |
+| radioGroup | The radioGroup instance     | `RadioGroup` |
+| index      | Index of the option        | `number`     |
+| checked    | Whether selected           | `boolean`    |
+
+### StateButton: object
+
+| Properties     | Description                                                  | Required | Type     | API_LEVEL |
+| -------------- | ------------------------------------------------------------ | -------- | -------- | --------- |
+| x              | The x-coordinate relative to radioGroup                      | YES      | `number` | 2.0       |
+| y              | The y-coordinate relative to radioGroup                      | YES      | `number` | 2.0       |
+| w              | Width of the widget                                          | YES      | `number` | 2.0       |
+| h              | Height of the widget                                         | YES      | `number` | 2.0       |
+| select_color   | Color when selected                                          | NO       | `number` | 4.0       |
+| unselect_color | Color when unselected                                        | NO       | `number` | 4.0       |
+| fill_width     | Button color display area width                              | NO       | `number` | 4.0       |
+| fill_height    | Button color display area height                             | NO       | `number` | 4.0       |
+
+> **⚠️ Caution**
+>
+> The widget must be initialized once with `prop.INIT` to render the view
+
+### Prop Properties
+
+| Properties       | Support get/set | Type     | Notes                                                                                                                                    |
+| ---------------- | -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `prop.INIT`      | set            | `object` | Initialize the component and set the default selected item                                                                                |
+| `prop.CHECKED`   | set/get        | `object` | Set the selected child widget to selected state, or get the selected state of the child widget, the value type is `boolean`               |
+| `prop.UNCHECKED` | get            | `object` | Set the selected child widget to unselected state, or get the selected state of the child widget, the value type is `boolean`             |
+
+## Property Access Support List
+
+### RADIO_GROUP
+
+| Property Name | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) |
+| ------------ | ----------- | ----------- | ----------------------------- | ----------------------------- |
+| x            | Y           | Y           | Y                             | Y                             |
+| y            | Y           | Y           | Y                             | Y                             |
+| w            | Y           | Y           | Y                             | Y                             |
+| h            | Y           | Y           | Y                             | Y                             |
+| select_src   | N           | N           | N                             | N                             |
+| unselect_src | N           | N           | N                             | N                             |
+| check_func   | N           | N           | N                             | N                             |
+| use_color    | N           | N           | N                             | N                             |
+
+### STATE_BUTTON
+
+| Property Name   | setProperty | getProperty | [setter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) | [getter](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/gettersetter/) |
+| -------------- | ----------- | ----------- | ----------------------------- | ----------------------------- |
+| x              | Y           | Y           | Y                             | Y                             |
+| y              | Y           | Y           | Y                             | Y                             |
+| w              | Y           | Y           | Y                             | Y                             |
+| h              | Y           | Y           | Y                             | Y                             |
+| select_color   | N           | N           | N                             | N                             |
+| unselect_color | N           | N           | N                             | N                             |
+| fill_width     | N           | N           | N                             | N                             |
+| fill_height    | N           | N           | N                             | N                             |
+
+## Code Example
+
+> **💡 Tip**
+>
+> Please refer to [Design Resources](https://docs.zepp.com/docs/reference/related-resources/design-resources/) for the image resources in the code example
+
+```js
+import { createWidget, widget } from '@zos/ui'
+
+Page({
+  build() {
+    const radioGroup = createWidget(widget.RADIO_GROUP, {
+      x: 0,
+      y: 0,
+      w: 480,
+      h: 64,
+      select_src: 'selected.png',
+      unselect_src: 'unselected.png',
+      check_func: (group, index, checked) => {
+        console.log('index', index)
+        console.log('checked', checked)
+      }
+    })
+
+    const button1 = radioGroup.createWidget(widget.STATE_BUTTON, {
+      x: 40,
+      y: 200,
+      w: 64,
+      h: 64
+    })
+    const button2 = radioGroup.createWidget(widget.STATE_BUTTON, {
+      x: 190,
+      y: 200,
+      w: 64,
+      h: 64
+    })
+    const button3 = radioGroup.createWidget(widget.STATE_BUTTON, {
+      x: 340,
+      y: 200,
+      w: 64,
+      h: 64
+    })
+
+    radioGroup.setProperty(prop.INIT, button3)
+  }
+})
+```
+
+---
+
+## SLIDE_SWITCH
+
+### Import
+
+```js
+import { createWidget, widget } from '@zos/ui'
+```
+
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Switches](https://docs.zepp.com/docs/designs/operations/switches/).
+
+[Image: slide_switch_sample]
+
+Used to switch between open and closed states.
+
+## Create UI widget
+
+```js
+import { createWidget, widget } from '@zos/ui'
+
+const slideSwitch = createWidget(widget.SLIDE_SWITCH, Param)
+```
+
+## Type
+
+### Param: object
+
+| Properties          | Description                                                          | Required | Type                |
+| ------------------- | -------------------------------------------------------------------- | -------- | ------------------- |
+| x                   | The x-axis coordinate of the widget.                              | YES      | `number`            |
+| y                   | The y-axis coordinate of the widget.                              | YES      | `number`            |
+| w                   | The width of the widget.                                          | YES      | `number`            |
+| h                   | The height of the widget.                                         | YES      | `number`            |
+| select_bg           | The selected background.                                             | YES      | `string`            |
+| un_select_bg        | Unselected background.                                               | YES      | `string`            |
+| slide_src           | Switch button.                                                       | YES      | `string`            |
+| slide_select_x      | Relative coordinates.The selected state of the switch button.   | YES      | `number`            |
+| slide_un_select_x   | Relative coordinates.The unselected state of the switch button. | YES      | `number`            |
+| slide_y             | Relative coordinates.The y-axis offset of the switch button.   | NO       | `number`            |
+| checked_change_func | Callback on state change.                                            | NO       | `CheckedChangeFunc` |
+| checked             | Default switch state.                                                | NO       | `boolean`           |
+
+### CheckedChangeFunc: function
+
+```js
+(slideSwitch: SlideSwitch, checked: boolean) => void
+```
+
+| Parameters  | Description                 | Type          |
+| ----------- | --------------------------- | ------------- |
+| slideSwitch | The instance of slideSwitch | `SlideSwitch` |
+| checked     | checked or unchecked        | `boolean`     |
+
+### Prop Properties
+
+| properties          | description                       | support get/set | types                                    |
+| ------------------- | --------------------------------- | --------------- | ---------------------------------------- |
+| `prop.CHECKED` | Set switch state.Get switch state | set/get         | `boolean` returns bool type when you get |
+
+## Code example
+
+> **💡 Tip**
+>
+> Please refer to [Design Resources](https://docs.zepp.com/docs/reference/related-resources/design-resources/) for the image resources in the code example
+
+```js
+import { createWidget, widget, prop } from '@zos/ui'
+
+Page({
+  build() {
+    const slide_switch = createWidget(widget.SLIDE_SWITCH, {
+      x: 200,
+      y: 200,
+      w: 96,
+      h: 64,
+      select_bg: 'switch_on.png',
+      un_select_bg: 'switch_off.png',
+      slide_src: 'radio_select.png',
+      slide_select_x: 40,
+      slide_un_select_x: 8,
+      checked: true,
+      checked_change_func: (slideSwitch, checked) => {
+        console.log('checked', checked)
+      }
+    })
+
+    console.log('slide checked', slide_switch.getProperty(prop.CHECKED))
+  }
+})
+```
+
+---
+
+## SYSTEM_KEYBOARD
+
+### Import
+
+```js
+import { createKeyboard, inputType } from '@zos/ui'
+```
+
+> Start from API_LEVEL `4.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Keyboard](https://docs.zepp.com/docs/designs/input/keyboard/).
+
+[Image: smart_keyboard]
+
+Create a system-level input keyboard that supports multiple input modes.
+
+## Create Keyboard Widget
+
+```js
+import { createKeyboard, inputType } from '@zos/ui'
+
+const keyboard = createKeyboard({
+  // Required parameters
+  inputType: inputType.NUM,
+  onComplete: (keyboardWidget, result) => {
+    /* Handle input completion */
+  },
+  onCancel: (keyboardWidget, result) => {
+    /* Handle input cancellation */
+  },
+
+  // Optional parameters
+  text: 'Initial text'
+})
+```
+
+## Type Definitions
+
+### Param: object
+
+| Property   | Description                                            | Required | Type       | Version |
+| ---------- | ------------------------------------------------------ | -------- | ---------- | ------- |
+| inputType  | Input type, refer to `inputType` enum                  | YES      | `number`   | 4.0     |
+| onComplete | Callback when user confirms input                      | YES      | `function` | 4.0     |
+| onCancel   | Callback when user swipes right or presses back button | YES      | `function` | 4.0     |
+| text       | Initial text for editing                               | NO       | `string`   | 4.0     |
+| minCnt     | Minimum number of input characters (default `0`)       | NO       | `number`   | 5.2     |
+| maxCnt     | Maximum number of input characters (default `490`)     | NO       | `number`   | 5.2     |
+| onClick    | Click event callback (Not available yet)               | NO       | `function` | 4.0     |
+| selection  | Quick reply options (Not available yet)                | NO       | `array`    | 4.0     |
+
+### `inputType` Enum
+
+| Value           | Description        | API_LEVEL |
+| --------------- | ------------------ | --------- |
+| inputType.EMOJI | Emoji keyboard     | 4.0       |
+| inputType.NUM   | Number keyboard    | 4.0       |
+| inputType.CHAR  | Character keyboard | 4.0       |
+| inputType.VOICE | Voice input        | 4.0       |
+| inputType.JSKB  | Custom Keyboard Widget  | 4.2       |
+
+## Methods
+
+### deleteKeyboard()
+
+Exit and destroy the current keyboard input interface
+
+```js
+import { deleteKeyboard } from '@zos/ui'
+
+deleteKeyboard()
+```
+
+## Code Example
+
+```js
+import { createKeyboard, inputType, deleteKeyboard } from '@zos/ui'
+
+Page({
+  onInit() {
+    this.createKeyboard()
+  },
+
+  createKeyboard() {
+    createKeyboard({
+      inputType: inputType.NUM,
+      onComplete: (_, result) => {
+        console.log('Input content:', result.data)
+        this.destroyKeyboard()
+      },
+      onCancel: (_, result) => {
+        console.log('Input cancelled')
+        this.destroyKeyboard()
+      },
+      text: '100' // Initial text
+    })
+  },
+
+  destroyKeyboard() {
+    deleteKeyboard()
+    // Execute subsequent operations like page navigation...
+  }
+})
+```
+
+---
+
 ## TIME_PICKER
 
 ### Import
@@ -1016,7 +1150,9 @@ createWidget(widget.WIDGET_PICKER, {
 import { createWidget, widget, prop } from '@zos/ui'
 ```
 
-> Start from API_LEVEL `3.6`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility)。
+> Start from API_LEVEL `3.6`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+>
+> Design specification (Zepp OS 6.0): [Selectors](https://docs.zepp.com/docs/designs/input/selectors/).
 
 [Image: time_picker]
 
@@ -1025,6 +1161,7 @@ A full-screen widget that supports time and date selection.
 ## Create UI widget
 
 ```js
+import { createWidget, widget, prop } from '@zos/ui'
 
 const time_picker = createWidget(widget.WIDGET_TIME_PICKER, Param)
 ```
@@ -1098,6 +1235,7 @@ The `SET` and `GET` means `widget.setProperty` and `widget.getProperty`
 ## Code example
 
 ```js
+import { createWidget, widget, prop } from '@zos/ui'
 
 const time_picker = createWidget(widget.WIDGET_TIME_PICKER, {
   type: 0, // 0: select time  1: select date
@@ -1116,104 +1254,3 @@ function callbackFunc(picker, event_type, column, value_index) {
 ```
 
 ---
-
-## SYSTEM_KEYBOARD
-
-### Import
-
-```js
-import { createKeyboard, inputType } from '@zos/ui'
-```
-
-> Start from API_LEVEL `4.0`. Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-<img src={useBaseUrl('/img/api/smart_keyboard.jpg')} width="50%" title="smart_keyboard" />
-
-Create a system-level input keyboard that supports multiple input modes.
-
-## Create Keyboard Widget
-
-```js
-
-const keyboard = createKeyboard({
-  // Required parameters
-  inputType: inputType.NUM,
-  onComplete: (keyboardWidget, result) => {
-    /* Handle input completion */
-  },
-  onCancel: (keyboardWidget, result) => {
-    /* Handle input cancellation */
-  },
-
-  // Optional parameters
-  text: 'Initial text'
-})
-```
-
-## Type Definitions
-
-### Param: object
-
-| Property   | Description                                            | Required | Type       | Version |
-| ---------- | ------------------------------------------------------ | -------- | ---------- | ------- |
-| inputType  | Input type, refer to `inputType` enum                  | YES      | `number`   | 4.0     |
-| onComplete | Callback when user confirms input                      | YES      | `function` | 4.0     |
-| onCancel   | Callback when user swipes right or presses back button | YES      | `function` | 4.0     |
-| text       | Initial text for editing                               | NO       | `string`   | 4.0     |
-| onClick    | Click event callback (Not available yet)               | NO       | `function` | 4.0     |
-| selection  | Quick reply options (Not available yet)                | NO       | `array`    | 4.0     |
-
-### `inputType` Enum
-
-| Value           | Description        | API_LEVEL |
-| --------------- | ------------------ | --------- |
-| inputType.EMOJI | Emoji keyboard     | 4.0       |
-| inputType.NUM   | Number keyboard    | 4.0       |
-| inputType.CHAR  | Character keyboard | 4.0       |
-| inputType.VOICE | Voice input        | 4.0       |
-| inputType.JSKB  | Custom Keyboard Widget  | 4.2       |
-
-## Methods
-
-### deleteKeyboard()
-
-Exit and destroy the current keyboard input interface
-
-```js
-
-deleteKeyboard()
-```
-
-## Code Example
-
-```js
-
-Page({
-  onInit() {
-    this.createKeyboard()
-  },
-
-  createKeyboard() {
-    createKeyboard({
-      inputType: inputType.NUM,
-      onComplete: (_, result) => {
-        console.log('Input content:', result.data)
-        this.destroyKeyboard()
-      },
-      onCancel: (_, result) => {
-        console.log('Input cancelled')
-        this.destroyKeyboard()
-      },
-      text: '100' // Initial text
-    })
-  },
-
-  destroyKeyboard() {
-    deleteKeyboard()
-    // Execute subsequent operations like page navigation...
-  }
-})
-```
-
----
-

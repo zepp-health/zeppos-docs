@@ -1,5 +1,7 @@
 # getSportData
 
+import SportMetricExplorer from '@site/src/components/SportMetricExplorer'
+
 > API_LEVEL `3.6` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
 获取运动实时数据。
@@ -18,16 +20,16 @@ function getSportData(options: Options, callback: (callbackResult: CallbackResul
 
 ### Options
 
-| 属性 | 类型                | 必填 | 默认值 | 说明                                | API_LEVEL |
-| ---- | ------------------- | ---- | ------ | ----------------------------------- | --------- |
-| type | <code>string</code> | 是   | -      | 运动类型，取值参考 `SportType` 的值 | 3.6       |
+| 属性 | 类型                | 必填 | 默认值 | 说明                                   | API_LEVEL |
+| ---- | ------------------- | ---- | ------ | -------------------------------------- | --------- |
+| type | <code>string</code> | 是   | -      | 运动数据指标键名，取值参考 `SportType` | 3.6       |
 
 ### CallbackResult
 
-| 属性 | 类型                | 说明                                                                                                                                                                           | API_LEVEL |
-| ---- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| code | <code>number</code> | 结果状态码，`0` 表示成功，非 `0` 表示失败                                                                                                                                      | 3.6       |
-| data | <code>string</code> | 运动数据，返回值类型为字符串，需要使用 `JSON.parse` 进行解析，解析完的类型是 `Array<object>`，`object` 具体类型参考下文 `SportType` 类型说明，每一种 `type` 对应的返回值都不同 | 3.6       |
+| 属性 | 类型                | 说明                                                                                                                                                                                                                                                                                                                                                                                                                       | API_LEVEL |
+| ---- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| code | <code>number</code> | 结果状态码，`0` 表示成功，非 `0` 表示失败                                                                                                                                                                                                                                                                                                                                                                                  | 3.6       |
+| data | <code>string</code> | 运动数据，返回值类型为 JSON 字符串，需要使用 `JSON.parse` 解析；解析结果为 `Array<object>`，每个元素包含与入参 `type` 同名的字符串数值字段、`name`（本地化指标名）以及可选的 `unit`（单位）字段（如 `{"distance":"9.99", "unit": "km", "name": "Distance"}`）。可用指标会随当前运动类型、设备传感器与外设连接状态动态变化；当前运动不支持该指标时 `code` 非 `0` 或 `data` 返回空数组，调用方应始终检查 `code === 0` 并做好判空兜底 | 3.6       |
 
 ### Result
 
@@ -37,39 +39,355 @@ function getSportData(options: Options, callback: (callbackResult: CallbackResul
 
 ### SportType
 
-| 值                      | 类型                | 说明                                                                                             | API_LEVEL |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------------ | --------- |
-| speed                   | <code>object</code> | 速度，示例返回值 `{"speed":"9.99", "name": "Speed"}`                                             | 3.6       |
-| avg_speed               | <code>object</code> | 平均速度，示例返回值 `{"avg_speed":"9.99", "name": "Average Speed"}`                             | 3.6       |
-| pace                    | <code>object</code> | 配速，示例返回值 `{"avg_pace":"1'12''", "name": "Average Pace"}`                                 | 3.6       |
-| avg_pace                | <code>object</code> | 平均配速，示例返回值 `{"avg_pace":"1'12''", "name": "Average Pace"}`                             | 3.6       |
-| distance                | <code>object</code> | 距离，示例返回值 `{"distance":"9.99", "name": "Distance"}`                                       | 3.6       |
-| duration                | <code>object</code> | 运动用时，示例返回值 `{"duration":"1:15:15", "name": "Duration"}`                                | 3.6       |
-| calories                | <code>object</code> | 消耗，示例返回值 `{"calories":"9.99", "name": "Calories"}`                                       | 3.6       |
-| cadence                 | <code>object</code> | 步频/踏频，示例返回值 `{"cadence":"9.99", "name": "Cadence"}`                                    | 3.6       |
-| avg_cadence             | <code>object</code> | 平均步频/踏频，示例返回值 `{"avg_cadence":"9.99", "name": "Average Cadence"}`                    | 3.6       |
-| altitude                | <code>object</code> | 海拔，示例返回值 `{"altitude":"9.99", "name": "Elevation"}`                                      | 3.6       |
-| total_up_altitude       | <code>object</code> | 累计上升海拔，示例返回值 `{"total_up_altitude":"9.99", "name": "Total Ascent"}`                  | 3.6       |
-| total_count             | <code>object</code> | 总计数，示例返回值 `{"total_count":"9.99", "name": "Total count"}`                               | 3.6       |
-| vertical_speed          | <code>object</code> | 垂直速度，示例返回值 `{"vertical_speed":"9.99", "name": "Vertical Speed"}`                       | 3.6       |
-| downhill_count          | <code>object</code> | 滑降次数，示例返回值 `{"downhill_count":"9.99", "name": "Downhills"}`                            | 3.6       |
-| total_downhill_distance | <code>object</code> | 累计滑降距离，示例返回值 `{"total_downhill_distance":"9.99", "name": "Total Downhill Distance"}` | 3.6       |
+支持 **203** 项实时运动数据指标，按 **11** 类运动场景分组展示，均自 `API_LEVEL 3.6` 起支持；表格中的「返回值元素示例」对应 `JSON.parse(data)[0]` 的结构：
+
+- 具备物理量单位的指标返回 `unit` 字段（单位随系统公英制设置切换）；
+- 时长字符串（如 `"01:15:15"`）、配速与无量纲指标不含 `unit` 字段；
+- 当前运动未提供所查 `type` 或未连接所需传感器/外设时，回调返回非 `0` 的 `code` 或空数组 `[]`。
+
+<SportMetricExplorer locale="zh">
+
+<details open data-sport-group="core">
+<summary><strong>1. 通用核心：用时、距离、速度、消耗与分组 (20)</strong></summary>
+
+`total_duration`、`duration`、`calories` 适用于全部运动；其余分段、分组及距离/速度指标按各行所列运动类型提供，依赖 GPS、泳池长度或外设传感器。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `total_duration` | 总用时（含暂停与休息） | 全部运动 | `{"total_duration": "01:20:45", "name": "Total Duration"}` |
+| `duration` | 运动用时（不含暂停与组间休息） | 全部运动 | `{"duration": "01:15:15", "name": "Duration"}` |
+| `current_section_duration` | 本段用时 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、滑翔伞、跳伞、风筝冲浪、超级马拉松 | `{"current_section_duration": "00:08:32", "name": "Lap Duration"}` |
+| `previous_section_duration` | 上段用时 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、滑翔伞、跳伞、风筝冲浪、超级马拉松 | `{"previous_section_duration": "00:09:10", "name": "Previous Lap Duration"}` |
+| `avg_section_duration` | 每段平均用时 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、滑翔伞、跳伞、风筝冲浪、超级马拉松 | `{"avg_section_duration": "00:08:51", "name": "Avg Lap Duration"}` |
+| `current_group_duration` | 本组用时 | 力量训练、室内健身、划船机、跳绳 | `{"current_group_duration": "00:01:25", "name": "Set Duration"}` |
+| `exercise_duration` | 锻炼用时（不含组间休息） | 力量训练、室内健身、跳绳等分组训练 | `{"exercise_duration": "00:32:10", "name": "Exercise Time"}` |
+| `rest_duration` | 休息用时（组间或分段休息总计） | 力量训练、室内健身、跳绳等分组训练；超级马拉松 | `{"rest_duration": "00:05:40", "name": "Rest Duration"}` |
+| `lap_rest_duration` | 本次休息用时 | 超级马拉松 | `{"lap_rest_duration": "00:02:15", "name": "Current Rest"}` |
+| `section_order` | 当前组数 | 力量训练、室内健身、跳绳等分组训练 | `{"section_order": "3", "name": "Set Number"}` |
+| `distance` | 总距离（单位随运动类型与公英制切换） | 跑步类、步行类、户外骑行、游泳类、登山、滑雪类、足球、滑翔伞、风筝冲浪 | `{"distance": "9.99", "unit": "km", "name": "Distance"}` |
+| `current_section_distance` | 本段距离 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、越野滑雪、滑翔伞、风筝冲浪、超级马拉松 | `{"current_section_distance": "1.00", "unit": "km", "name": "Lap Distance"}` |
+| `previous_section_distance` | 上段距离 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、越野滑雪、滑翔伞、风筝冲浪、超级马拉松 | `{"previous_section_distance": "1.00", "unit": "km", "name": "Previous Lap Distance"}` |
+| `speed` | 实时速度 | 跑步类、步行类、户外骑行、游泳类、登山、滑雪类、足球、滑翔伞、冲浪、户外划船、潜水类、超级马拉松 | `{"speed": "12.4", "unit": "km/h", "name": "Speed"}` |
+| `avg_speed` | 平均速度 | 跑步类、步行类、户外骑行、游泳类、登山、滑雪类、足球、滑翔伞、冲浪、超级马拉松 | `{"avg_speed": "11.2", "unit": "km/h", "name": "Average Speed"}` |
+| `max_speed` | 最大速度 | 跑步类、步行类、户外骑行、游泳类、登山、滑雪类、足球、滑翔伞、冲浪、超级马拉松 | `{"max_speed": "16.8", "unit": "km/h", "name": "Max Speed"}` |
+| `current_section_speed` | 本段速度 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、滑雪类、滑翔伞、冲浪、超级马拉松 | `{"current_section_speed": "11.8", "unit": "km/h", "name": "Lap Speed"}` |
+| `previous_section_speed` | 上段速度 | 跑步类、步行类、户外骑行、游泳类、登山、越野跑、滑雪类、滑翔伞、冲浪、超级马拉松 | `{"previous_section_speed": "11.5", "unit": "km/h", "name": "Previous Lap Speed"}` |
+| `calories` | 累计消耗热量 | 全部运动 | `{"calories": "485", "unit": "kcal", "name": "Calories"}` |
+| `current_calories` | 本组消耗热量 | 力量训练、室内健身、划船机 | `{"current_calories": "42", "unit": "kcal", "name": "Set Calories"}` |
+
+</details>
+
+<details data-sport-group="hr-training">
+<summary><strong>2. 心率与心率区间 (14)</strong></summary>
+
+心率基础与区间百分比指标适用于全部运动（可配合心率带外设）；分段心率指标适用于支持分段的运动。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `hr` | 实时心率 | 全部运动 | `{"hr": "148", "unit": "bpm", "name": "Heart Rate"}` |
+| `avg_hr` | 平均心率 | 全部运动 | `{"avg_hr": "142", "unit": "bpm", "name": "Average HR"}` |
+| `current_avg_hr` | 本组平均心率 | 力量训练、室内健身、跳绳 | `{"current_avg_hr": "136", "unit": "bpm", "name": "Set Avg HR"}` |
+| `interval_hr` | 心率区间（小数表示区间内位置） | 全部运动 | `{"interval_hr": "3.4", "name": "HR Zone"}` |
+| `max_hr_percent` | 最大心率百分比（按 Zepp App 心率区间计算） | 全部运动 | `{"max_hr_percent": "78", "unit": "%", "name": "%Max HR"}` |
+| `reserved_hr_percent` | 储备心率百分比（按 Zepp App 储备心率区间计算） | 全部运动 | `{"reserved_hr_percent": "72", "unit": "%", "name": "%HRR"}` |
+| `avg_max_hr_percent` | 平均最大心率百分比 | 全部运动 | `{"avg_max_hr_percent": "75", "unit": "%", "name": "Avg %Max HR"}` |
+| `avg_reserved_hr_percent` | 平均储备心率百分比 | 全部运动 | `{"avg_reserved_hr_percent": "68", "unit": "%", "name": "Avg %HRR"}` |
+| `current_section_hr` | 本段平均心率 | 跑步类、步行类、骑行类、游泳类、登山类、滑雪类、越野类、网球、户外划船、跳伞、滑翔伞、风筝冲浪 | `{"current_section_hr": "150", "unit": "bpm", "name": "Lap HR"}` |
+| `current_max_hr_percent` | 本段最大心率百分比 | 跑步类、步行类、骑行类、游泳类、登山类、滑雪类、越野类、网球、户外划船、跳伞、滑翔伞、风筝冲浪 | `{"current_max_hr_percent": "79", "unit": "%", "name": "Lap %Max HR"}` |
+| `current_reserved_hr_percent` | 本段储备心率百分比 | 跑步类、步行类、骑行类、游泳类、登山类、滑雪类、越野类、网球、户外划船、跳伞、滑翔伞、风筝冲浪 | `{"current_reserved_hr_percent": "73", "unit": "%", "name": "Lap %HRR"}` |
+| `previous_section_hr` | 上段平均心率 | 跑步类、步行类、骑行类、游泳类、登山类、滑雪类、越野类、网球、户外划船、跳伞、滑翔伞、风筝冲浪 | `{"previous_section_hr": "146", "unit": "bpm", "name": "Previous Lap HR"}` |
+| `previous_max_hr_percent` | 上段最大心率百分比 | 跑步类、步行类、骑行类、游泳类、登山类、滑雪类、越野类、网球、户外划船、跳伞、滑翔伞、风筝冲浪 | `{"previous_max_hr_percent": "77", "unit": "%", "name": "Previous Lap %Max HR"}` |
+| `previous_reserved_hr_percent` | 上段储备心率百分比 | 跑步类、步行类、骑行类、游泳类、登山类、滑雪类、越野类、网球、户外划船、跳伞、滑翔伞、风筝冲浪 | `{"previous_reserved_hr_percent": "70", "unit": "%", "name": "Previous Lap %HRR"}` |
+
+</details>
+
+<details data-sport-group="running">
+<summary><strong>3. 跑步、越野跑、配速、步频步幅与跑步功率 (21)</strong></summary>
+
+涵盖跑步类、步行类、登山、游泳类、越野滑雪与超级马拉松等配速、步频/踏频、步幅与跑步功率指标。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `pace` | 实时配速（游泳场景为 `/100m` 或 `/100yd`） | 跑步类、步行类、游泳类、登山、越野滑雪、超级马拉松 | `{"pace": "5'12''", "name": "Pace"}` |
+| `avg_pace` | 平均配速 | 跑步类、步行类、游泳类、登山、越野滑雪、超级马拉松 | `{"avg_pace": "5'20''", "name": "Average Pace"}` |
+| `current_avg_pace` | 本段配速 | 跑步类、步行类、游泳类、登山、越野滑雪、超级马拉松 | `{"current_avg_pace": "5'15''", "name": "Lap Pace"}` |
+| `previous_avg_pace` | 上段配速 | 跑步类、步行类、游泳类、登山、越野滑雪、超级马拉松 | `{"previous_avg_pace": "5'24''", "name": "Previous Lap Pace"}` |
+| `cadence` | 实时步频 / 踏频（取决于运动类型） | 跑步类、步行类、登山、超级马拉松；骑行（外接踏频计） | `{"cadence": "180", "unit": "spm", "name": "Cadence"}` |
+| `avg_cadence` | 平均步频 / 踏频（取决于运动类型） | 跑步类、步行类、登山、超级马拉松；骑行（外接踏频计） | `{"avg_cadence": "176", "unit": "spm", "name": "Average Cadence"}` |
+| `current_cadence` | 本段步频 / 踏频 | 跑步类、步行类、登山、超级马拉松；骑行（外接踏频计） | `{"current_cadence": "178", "unit": "spm", "name": "Lap Cadence"}` |
+| `previous_cadence` | 上段步频 / 踏频 | 跑步类、步行类、登山、超级马拉松；骑行（外接踏频计） | `{"previous_cadence": "175", "unit": "spm", "name": "Previous Lap Cadence"}` |
+| `stride` | 实时步幅 | 跑步类、步行类、登山、超级马拉松 | `{"stride": "112", "unit": "cm", "name": "Stride"}` |
+| `avg_stride` | 平均步幅 | 跑步类、步行类、登山、超级马拉松 | `{"avg_stride": "108", "unit": "cm", "name": "Average Stride"}` |
+| `current_stride` | 本段步幅 | 跑步类、步行类、登山、超级马拉松 | `{"current_stride": "110", "unit": "cm", "name": "Lap Stride"}` |
+| `previous_stride` | 上段步幅 | 跑步类、步行类、登山、超级马拉松 | `{"previous_stride": "107", "unit": "cm", "name": "Previous Lap Stride"}` |
+| `stride_count` | 累计步数 | 跑步类、步行类、登山、超级马拉松 | `{"stride_count": "10840", "name": "Steps"}` |
+| `running_power` | 实时跑步功率 | 户外跑步、操场跑步、超级马拉松 | `{"running_power": "265", "unit": "W", "name": "Running Power"}` |
+| `max_running_power` | 最大跑步功率 | 户外跑步、操场跑步、超级马拉松 | `{"max_running_power": "342", "unit": "W", "name": "Max Running Power"}` |
+| `avg_running_power` | 平均跑步功率 | 户外跑步、操场跑步、超级马拉松 | `{"avg_running_power": "258", "unit": "W", "name": "Avg Running Power"}` |
+| `last_lap_running_power` | 上段 / 前圈跑步功率 | 户外跑、操场跑步、超级马拉松 | `{"last_lap_running_power": "261", "unit": "W", "name": "Prev Lap Run Power"}` |
+| `running_rest_duration` | 休息用时（分段休息总计） | 超级马拉松 | `{"running_rest_duration": "00:12:30", "name": "Rest Duration"}` |
+| `running_duration` | 跑步段用时 | 超级马拉松 | `{"running_duration": "00:42:18", "name": "Running Time"}` |
+| `running_distance` | 跑步段距离 | 超级马拉松 | `{"running_distance": "10.00", "unit": "km", "name": "Running Distance"}` |
+| `running_avg_pace` | 跑步段平均配速 | 超级马拉松 | `{"running_avg_pace": "4'14''", "name": "Running Avg Pace"}` |
+
+</details>
+
+<details data-sport-group="cycling-power">
+<summary><strong>4. 骑行功率与踏频外设 (11)</strong></summary>
+
+涵盖骑行与跑步功率、功率体重比、做功及踏频指标；骑行外设指标需连接蓝牙功率计或踏频计。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `power` | 实时功率 | 户外跑、操场跑步、超级马拉松、室内骑行、户外骑行 | `{"power": "220", "unit": "W", "name": "Power"}` |
+| `avg_power` | 平均功率 | 户外跑、操场跑步、超级马拉松、室内骑行、户外骑行 | `{"avg_power": "205", "unit": "W", "name": "Average Power"}` |
+| `max_power` | 最大功率 | 户外跑、操场跑步、超级马拉松、室内骑行、户外骑行 | `{"max_power": "418", "unit": "W", "name": "Max Power"}` |
+| `3s_avg_power` | 3s 平均功率 | 室内骑行、户外骑行（外接功率计） | `{"3s_avg_power": "218", "unit": "W", "name": "3s Avg Power"}` |
+| `10s_avg_power` | 10s 平均功率 | 室内骑行、户外骑行（外接功率计） | `{"10s_avg_power": "214", "unit": "W", "name": "10s Avg Power"}` |
+| `30s_avg_power` | 30s 平均功率 | 室内骑行、户外骑行（外接功率计） | `{"30s_avg_power": "210", "unit": "W", "name": "30s Avg Power"}` |
+| `lap_avg_power` | 本段平均功率 | 室内骑行、户外骑行（外接功率计） | `{"lap_avg_power": "212", "unit": "W", "name": "Lap Power"}` |
+| `previous_avg_power` | 上段平均功率 | 室内骑行、户外骑行（外接功率计） | `{"previous_avg_power": "208", "unit": "W", "name": "Previous Lap Power"}` |
+| `power_weight` | 功率体重比 | 室内骑行、户外骑行 | `{"power_weight": "3.1", "unit": "W/kg", "name": "Power/Weight"}` |
+| `work` | 累计做功 | 室内骑行、户外骑行（外接功率计） | `{"work": "480", "unit": "kJ", "name": "Work"}` |
+| `fast_cadence` | 最快踏频 | 室内骑行、户外骑行（外接踏频计） | `{"fast_cadence": "106", "unit": "rpm", "name": "Max Cadence"}` |
+
+</details>
+
+<details data-sport-group="swimming">
+<summary><strong>5. 游泳（泳池游泳 / 公开水域游泳） (15)</strong></summary>
+
+适用于游泳类运动（泳池游泳、公开水域游泳）。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `swim_laps` | 游泳总趟数 | 游泳 | `{"swim_laps": "24", "name": "Laps"}` |
+| `current_swim_laps` | 本段趟数 | 游泳 | `{"current_swim_laps": "8", "name": "Lap Count"}` |
+| `previous_swim_laps` | 上段趟数 | 游泳 | `{"previous_swim_laps": "8", "name": "Previous Laps"}` |
+| `total_swim_stroke_count` | 总划水次数 | 游泳 | `{"total_swim_stroke_count": "480", "name": "Total Strokes"}` |
+| `current_swim_stroke_count` | 本段划水次数 | 游泳 | `{"current_swim_stroke_count": "162", "name": "Segment Strokes"}` |
+| `previous_swim_stroke_count` | 上段划水次数 | 游泳 | `{"previous_swim_stroke_count": "158", "name": "Previous Strokes"}` |
+| `avg_swim_section_stroke_count` | 每段平均划水次数 | 游泳 | `{"avg_swim_section_stroke_count": "160", "name": "Avg Seg Strokes"}` |
+| `avg_swim_stroke_distance` | 平均划水距离 | 游泳 | `{"avg_swim_stroke_distance": "2.1", "unit": "m", "name": "Stroke Distance"}` |
+| `swim_stroke_speed` | 实时划水速率 | 游泳 | `{"swim_stroke_speed": "28", "unit": "spm", "name": "Stroke Rate"}` |
+| `current_swim_stroke_speed` | 本段划水速率 | 游泳 | `{"current_swim_stroke_speed": "27", "unit": "spm", "name": "Seg Stroke Rate"}` |
+| `previous_swim_stroke_speed` | 上段划水速率 | 游泳 | `{"previous_swim_stroke_speed": "29", "unit": "spm", "name": "Prev Stroke Rate"}` |
+| `avg_swim_stroke_speed` | 平均划水速率 | 游泳 | `{"avg_swim_stroke_speed": "28", "unit": "spm", "name": "Avg Stroke Rate"}` |
+| `avg_swim_swolf` | 平均 Swolf 效率值 | 游泳 | `{"avg_swim_swolf": "38", "name": "Average Swolf"}` |
+| `current_swim_swolf` | 本段 Swolf 效率值 | 游泳 | `{"current_swim_swolf": "37", "name": "Segment Swolf"}` |
+| `previous_swim_swolf` | 上段 Swolf 效率值 | 游泳 | `{"previous_swim_swolf": "39", "name": "Previous Swolf"}` |
+
+</details>
+
+<details data-sport-group="outdoor-env">
+<summary><strong>6. 户外海拔、爬坡、坡度、气压与温度 (25)</strong></summary>
+
+海拔、爬坡与坡度指标适用于户外运动；气压指标需设备带气压计；温度指标适用于游泳类、潜水类与渔猎。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `altitude` | 当前海拔 | 户外跑、户外骑行、健走、登山、越野跑、滑雪类、冲浪、超级马拉松 | `{"altitude": "328", "unit": "m", "name": "Elevation"}` |
+| `max_altitude` | 最高海拔 | 户外跑、户外骑行、健走、登山、越野跑、滑雪类、冲浪、超级马拉松 | `{"max_altitude": "512", "unit": "m", "name": "Max Elevation"}` |
+| `min_altitude` | 最低海拔 | 户外跑、户外骑行、健走、登山、越野跑、滑雪类、冲浪、超级马拉松 | `{"min_altitude": "145", "unit": "m", "name": "Min Elevation"}` |
+| `avg_altitude` | 平均海拔 | 户外跑、户外骑行、健走、登山、越野跑、滑雪类、冲浪、超级马拉松 | `{"avg_altitude": "296", "unit": "m", "name": "Avg Elevation"}` |
+| `total_up_altitude` | 累计上升海拔 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"total_up_altitude": "420", "unit": "m", "name": "Total Ascent"}` |
+| `current_up_altitude` | 本段上升海拔 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"current_up_altitude": "85", "unit": "m", "name": "Lap Ascent"}` |
+| `previous_up_altitude` | 上段上升海拔 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"previous_up_altitude": "110", "unit": "m", "name": "Prev Lap Ascent"}` |
+| `total_down_altitude` | 累计下降海拔 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"total_down_altitude": "395", "unit": "m", "name": "Total Descent"}` |
+| `current_down_altitude` | 本段下降海拔 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"current_down_altitude": "60", "unit": "m", "name": "Lap Descent"}` |
+| `previous_down_altitude` | 上段下降海拔 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"previous_down_altitude": "90", "unit": "m", "name": "Prev Lap Descent"}` |
+| `vertical_speed` | 垂直速度 | 跑步类、步行类、户外骑行、登山、滑雪类、滑翔伞、超级马拉松 | `{"vertical_speed": "420", "unit": "m/h", "name": "Vertical Speed"}` |
+| `slope_total_rising_distance` | 累计爬坡距离 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"slope_total_rising_distance": "2450", "unit": "m", "name": "Climbing Dist"}` |
+| `slope_current_rising_distance` | 本段爬坡距离 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"slope_current_rising_distance": "620", "unit": "m", "name": "Lap Climb Dist"}` |
+| `slope_previous_rising_distance` | 上段爬坡距离 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"slope_previous_rising_distance": "580", "unit": "m", "name": "Prev Climb Dist"}` |
+| `slope` | 实时坡度（上坡为正，下坡为负） | 户外跑、户外骑行、健走、登山、越野跑、滑雪类、冲浪、超级马拉松 | `{"slope": "6.2", "unit": "%", "name": "Gradient"}` |
+| `avg_slope` | 平均坡度 | 户外跑、户外骑行、健走、登山、越野跑、滑雪类、冲浪、超级马拉松 | `{"avg_slope": "4.8", "unit": "%", "name": "Avg Gradient"}` |
+| `current_slope` | 本段坡度 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"current_slope": "5.5", "unit": "%", "name": "Lap Gradient"}` |
+| `previous_slope` | 上段坡度 | 户外跑、户外骑行、健走、登山、越野跑、越野滑雪、超级马拉松 | `{"previous_slope": "4.1", "unit": "%", "name": "Prev Lap Gradient"}` |
+| `borameter` | 实时气压 | 户外运动（需设备带气压计） | `{"borameter": "1013.2", "unit": "hPa", "name": "Barometer"}` |
+| `avg_airpressure` | 平均气压 | 钓鱼、户外运动（需设备带气压计） | `{"avg_airpressure": "1012.5", "unit": "hPa", "name": "Avg Pressure"}` |
+| `max_airpressure` | 最高气压 | 钓鱼、户外运动（需设备带气压计） | `{"max_airpressure": "1015.0", "unit": "hPa", "name": "Max Pressure"}` |
+| `min_airpressure` | 最低气压 | 钓鱼、户外运动（需设备带气压计） | `{"min_airpressure": "1010.8", "unit": "hPa", "name": "Min Pressure"}` |
+| `temperature` | 当前气压计传感器温度（表体温度，非人体体温） | 游泳类、潜水类、渔猎 | `{"temperature": "22.5", "unit": "°C", "name": "Temperature"}` |
+| `max_temperature` | 最高气压计传感器温度 | 游泳类、潜水类、渔猎 | `{"max_temperature": "25.1", "unit": "°C", "name": "Max Temp"}` |
+| `min_temperature` | 最低气压计传感器温度 | 游泳类、潜水类、渔猎 | `{"min_temperature": "19.8", "unit": "°C", "name": "Min Temp"}` |
+
+</details>
+
+<details data-sport-group="climbing-stairs">
+<summary><strong>7. 攀岩、登山与爬楼 / 爬楼机 (20)</strong></summary>
+
+攀升与高度指标适用于攀岩、室内攀岩与抱石；楼层与楼梯高度指标适用于爬楼。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `climbing_duration` | 爬升用时（不含组间休息） | 攀岩、室内攀岩、抱石 | `{"climbing_duration": "00:28:15", "name": "Climbing Time"}` |
+| `current_avg_elevation_speed` | 本组平均上升速度 | 攀岩、室内攀岩、抱石 | `{"current_avg_elevation_speed": "12.5", "unit": "m/min", "name": "Set Ascent Speed"}` |
+| `avg_elevation_speed` | 平均上升速度 | 攀岩、室内攀岩、抱石 | `{"avg_elevation_speed": "11.2", "unit": "m/min", "name": "Avg Ascent Speed"}` |
+| `current_elevation` | 本组上升高度 | 攀岩、室内攀岩、抱石 | `{"current_elevation": "18", "unit": "m", "name": "Set Ascent"}` |
+| `previous_elevation` | 上组上升高度 | 攀岩、室内攀岩、抱石 | `{"previous_elevation": "20", "unit": "m", "name": "Prev Set Ascent"}` |
+| `current_decline` | 本组下降高度 | 攀岩、室内攀岩、抱石 | `{"current_decline": "16", "unit": "m", "name": "Set Descent"}` |
+| `previous_decline` | 上组下降高度 | 攀岩、室内攀岩、抱石 | `{"previous_decline": "19", "unit": "m", "name": "Prev Set Descent"}` |
+| `climb_up_floors` | 上楼层数 | 爬楼 | `{"climb_up_floors": "42", "name": "Floors Climbed"}` |
+| `current_climb_up_floors` | 本段上楼层数 | 爬楼 | `{"current_climb_up_floors": "12", "name": "Seg Floors Up"}` |
+| `previous_climb_up_floors` | 上段上楼层数 | 爬楼 | `{"previous_climb_up_floors": "10", "name": "Prev Floors Up"}` |
+| `climb_down_floors` | 下楼层数 | 爬楼 | `{"climb_down_floors": "8", "name": "Floors Down"}` |
+| `current_climb_down_floors` | 本段下楼层数 | 爬楼 | `{"current_climb_down_floors": "2", "name": "Seg Floors Down"}` |
+| `previous_climb_down_floors` | 上段下楼层数 | 爬楼 | `{"previous_climb_down_floors": "3", "name": "Prev Floors Down"}` |
+| `climb_up_floors_in_min` | 每分钟上楼层数 | 爬楼 | `{"climb_up_floors_in_min": "3.5", "name": "Floors/Min"}` |
+| `climb_up_altitude` | 累计上楼高度 | 爬楼 | `{"climb_up_altitude": "126", "unit": "m", "name": "Stair Ascent"}` |
+| `current_climb_up_altitude` | 本段上楼高度 | 爬楼 | `{"current_climb_up_altitude": "36", "unit": "m", "name": "Seg Stair Ascent"}` |
+| `previous_climb_up_altitude` | 上段上楼高度 | 爬楼 | `{"previous_climb_up_altitude": "30", "unit": "m", "name": "Prev Stair Ascent"}` |
+| `climb_down_altitude` | 累计下楼高度 | 爬楼 | `{"climb_down_altitude": "24", "unit": "m", "name": "Stair Descent"}` |
+| `current_climb_down_altitude` | 本段下楼高度 | 爬楼 | `{"current_climb_down_altitude": "6", "unit": "m", "name": "Seg Stair Descent"}` |
+| `previous_climb_down_altitude` | 上段下楼高度 | 爬楼 | `{"previous_climb_down_altitude": "9", "unit": "m", "name": "Prev Stair Descent"}` |
+
+</details>
+
+<details data-sport-group="winter-ski">
+<summary><strong>8. 滑雪、单双板滑降、登山滑雪与滑翔比 (20)</strong></summary>
+
+滑降指标适用于滑雪、登山滑雪；滑翔比指标适用于滑翔伞。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `downhill_count` | 滑降趟数 | 滑雪 | `{"downhill_count": "8", "name": "Downhills"}` |
+| `downhill_duration` | 累计滑降用时 | 滑雪 | `{"downhill_duration": "00:46:20", "name": "Descent Time"}` |
+| `total_climb_duration` | 累计登山用时 | 登山滑雪 | `{"total_climb_duration": "00:52:10", "name": "Ascent Time"}` |
+| `total_downhill_distance` | 累计滑降距离 | 滑雪 | `{"total_downhill_distance": "14.6", "unit": "km", "name": "Total Downhill Dist"}` |
+| `current_downhill_distance` | 本次滑降距离 | 滑雪 | `{"current_downhill_distance": "1.8", "unit": "km", "name": "Current Downhill"}` |
+| `previous_downhill_distance` | 上次滑降距离 | 登山滑雪 | `{"previous_downhill_distance": "2.1", "unit": "km", "name": "Prev Downhill Dist"}` |
+| `total_downhill_altitude` | 累计滑降落差 | 滑雪 | `{"total_downhill_altitude": "2850", "unit": "m", "name": "Total Drop"}` |
+| `current_downhill_altitude` | 本次滑降落差 | 滑雪 | `{"current_downhill_altitude": "360", "unit": "m", "name": "Current Drop"}` |
+| `previous_downhill_altitude` | 上次滑降落差 | 登山滑雪 | `{"previous_downhill_altitude": "395", "unit": "m", "name": "Prev Drop"}` |
+| `avg_downhill_speed` | 平均滑降速度 | 登山滑雪 | `{"avg_downhill_speed": "34.2", "unit": "km/h", "name": "Avg Downhill Speed"}` |
+| `previous_downhill_speed` | 上次滑降速度 | 登山滑雪 | `{"previous_downhill_speed": "36.5", "unit": "km/h", "name": "Prev Downhill Speed"}` |
+| `max_downhill_speed` | 最大滑降速度 | 登山滑雪 | `{"max_downhill_speed": "58.4", "unit": "km/h", "name": "Max Downhill Speed"}` |
+| `max_downhill_slope` | 最大滑降坡度 | 滑雪、登山滑雪 | `{"max_downhill_slope": "32.0", "unit": "%", "name": "Max Downhill Slope"}` |
+| `avg_downhill_slope` | 平均滑降坡度 | 滑雪、登山滑雪 | `{"avg_downhill_slope": "18.5", "unit": "%", "name": "Avg Downhill Slope"}` |
+| `max_downhill_angle` | 最大滑降角度 | 滑雪、登山滑雪 | `{"max_downhill_angle": "17.7", "unit": "°", "name": "Max Downhill Angle"}` |
+| `avg_downhill_angle` | 平均滑降角度 | 滑雪、登山滑雪 | `{"avg_downhill_angle": "10.5", "unit": "°", "name": "Avg Downhill Angle"}` |
+| `glide_ratio` | 实时滑翔比（水平位移 / 垂直下降） | 滑翔伞 | `{"glide_ratio": "8.5", "name": "Glide Ratio"}` |
+| `avg_glide_ratio` | 平均滑翔比 | 滑翔伞 | `{"avg_glide_ratio": "7.8", "name": "Avg Glide Ratio"}` |
+| `current_glide_ratio` | 本段滑翔比 | 滑翔伞 | `{"current_glide_ratio": "8.2", "name": "Seg Glide Ratio"}` |
+| `previous_glide_ratio` | 上段滑翔比 | 滑翔伞 | `{"previous_glide_ratio": "7.4", "name": "Prev Glide Ratio"}` |
+
+</details>
+
+<details data-sport-group="watersports">
+<summary><strong>9. 水上运动：划船、桨板、冲浪与风筝冲浪 (15)</strong></summary>
+
+划船指标适用于划船机与户外划船；冲浪指标适用于冲浪；滑翔跳跃指标适用于风筝冲浪。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `total_boat_count` | 总划次 | 划船机 | `{"total_boat_count": "620", "name": "Total Strokes"}` |
+| `current_boat_count` | 本组划次 | 划船机 | `{"current_boat_count": "125", "name": "Set Strokes"}` |
+| `boating_frequency` | 实时划频 | 划船机、户外划船 | `{"boating_frequency": "26", "unit": "spm", "name": "Stroke Rate"}` |
+| `boating_avg_frequency` | 平均划频（仅统计划桨阶段） | 划船机、户外划船 | `{"boating_avg_frequency": "25", "unit": "spm", "name": "Avg Stroke Rate"}` |
+| `boating_current_frequency` | 本组平均划频 | 划船机、户外划船 | `{"boating_current_frequency": "27", "unit": "spm", "name": "Set Stroke Rate"}` |
+| `boating_pull` | 拉桨用时 | 划船机、户外划船 | `{"boating_pull": "0.9", "unit": "s", "name": "Pull Time"}` |
+| `boating_push` | 收桨用时 | 划船机、户外划船 | `{"boating_push": "1.4", "unit": "s", "name": "Recovery Time"}` |
+| `surfing_count` | 追浪冲浪总次数 | 冲浪 | `{"surfing_count": "14", "name": "Surfing Count"}` |
+| `surfing_duration` | 冲浪总用时 | 冲浪 | `{"surfing_duration": "00:08:42", "name": "Surfing Time"}` |
+| `kitesurfing_duration` | 本次冲浪用时（单次追浪用时） | 冲浪 | `{"kitesurfing_duration": "00:00:34", "name": "Current Wave Time"}` |
+| `current_surfing_distance` | 本次冲浪距离 | 冲浪 | `{"current_surfing_distance": "128", "unit": "m", "name": "Wave Distance"}` |
+| `total_surfing_distance` | 冲浪总距离 | 冲浪 | `{"total_surfing_distance": "1.85", "unit": "km", "name": "Total Surf Dist"}` |
+| `current_surfing_max_speed` | 本次冲浪最大速度 | 冲浪 | `{"current_surfing_max_speed": "24.6", "unit": "km/h", "name": "Wave Max Speed"}` |
+| `flying_count` | 滑翔跳跃总次数 | 风筝冲浪 | `{"flying_count": "9", "name": "Jump Count"}` |
+| `max_jump_height` | 最大滑翔高度 | 风筝冲浪 | `{"max_jump_height": "6.4", "unit": "m", "name": "Max Jump Height"}` |
+
+</details>
+
+<details data-sport-group="diving-fishing">
+<summary><strong>10. 自由潜水、渔猎与钓鱼 (12)</strong></summary>
+
+深度与下潜指标适用于潜水类与渔猎；渔获与竿数指标适用于渔猎或钓鱼。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `surface_duration` | 本次水面休息用时 | 潜水类、渔猎 | `{"surface_duration": "00:02:30", "name": "Surface Time"}` |
+| `current_diving_duration` | 本次下潜用时 | 户外自由潜水、室内自由潜水、渔猎 | `{"current_diving_duration": "00:01:18", "name": "Dive Time"}` |
+| `previous_diving_duration` | 上次下潜用时 | 户外自由潜水、室内自由潜水、渔猎 | `{"previous_diving_duration": "00:01:12", "name": "Prev Dive Time"}` |
+| `diving_count` | 下潜总次数 | 潜水类、渔猎 | `{"diving_count": "12", "name": "Dive Count"}` |
+| `diving_speed` | 实时潜水垂直速度 | 潜水类、渔猎 | `{"diving_speed": "0.8", "unit": "m/s", "name": "Dive Speed"}` |
+| `depth` | 实时深度 | 潜水类、渔猎 | `{"depth": "12.4", "unit": "m", "name": "Depth"}` |
+| `avg_depth` | 平均深度 | 潜水类、渔猎 | `{"avg_depth": "9.8", "unit": "m", "name": "Avg Depth"}` |
+| `max_depth` | 最大深度 | 潜水类、渔猎 | `{"max_depth": "18.6", "unit": "m", "name": "Max Depth"}` |
+| `previous_max_depth` | 上次下潜最大深度 | 潜水类、渔猎 | `{"previous_max_depth": "16.2", "unit": "m", "name": "Prev Max Depth"}` |
+| `caught_count` | 渔猎捕获数量 | 渔猎 | `{"caught_count": "3", "name": "Catch Count"}` |
+| `fish_count` | 钓鱼捕获数量 | 钓鱼 | `{"fish_count": "5", "name": "Fish Count"}` |
+| `rod_count` | 钓鱼竿数 | 钓鱼 | `{"rod_count": "18", "name": "Cast Count"}` |
+
+</details>
+
+<details data-sport-group="racket-golf-fitness-air">
+<summary><strong>11. 挥拍、高尔夫、跳绳、健身计次与航空跳伞 (30)</strong></summary>
+
+涵盖网球挥拍、高尔夫、跳绳、力量训练计次、跳伞与滑翔伞高度指标。
+
+| 指标键 (`type`) | 说明 | 适用运动 | 返回值元素示例 (`JSON.parse(data)[0]`) |
+| --- | --- | --- | --- |
+| `brandish_total_count` | 总挥拍次数 | 网球 | `{"brandish_total_count": "320", "name": "Total Shots"}` |
+| `brandish_positive_count` | 正手挥拍次数 | 网球 | `{"brandish_positive_count": "168", "name": "Forehand Shots"}` |
+| `brandish_negative_count` | 反手挥拍次数 | 网球 | `{"brandish_negative_count": "112", "name": "Backhand Shots"}` |
+| `brandish_serve_count` | 发球次数 | 网球 | `{"brandish_serve_count": "40", "name": "Serves"}` |
+| `golf_speed` | 挥杆手速 | 高尔夫 | `{"golf_speed": "38.6", "unit": "km/h", "name": "Hand Speed"}` |
+| `golf_angle` | 挥杆平面 | 高尔夫 | `{"golf_angle": "2.4", "unit": "%", "name": "Swing Plane"}` |
+| `golf_up_time` | 上杆时间 | 高尔夫 | `{"golf_up_time": "0.84", "unit": "s", "name": "Backswing Time"}` |
+| `golf_down_time` | 下杆时间 | 高尔夫 | `{"golf_down_time": "0.28", "unit": "s", "name": "Downswing Time"}` |
+| `golf_beat` | 挥杆节奏（上杆 / 下杆比值） | 高尔夫 | `{"golf_beat": "3.0", "name": "Swing Rhythm"}` |
+| `golf_swing_group_count` | 本组挥杆次数 | 高尔夫 | `{"golf_swing_group_count": "12", "name": "Set Swings"}` |
+| `golf_swing_count` | 总挥杆次数 | 高尔夫 | `{"golf_swing_count": "48", "name": "Total Swings"}` |
+| `golf_avg_score` | 平均挥杆得分 | 高尔夫 | `{"golf_avg_score": "82", "name": "Avg Swing Score"}` |
+| `golf_score` | 单次挥杆得分 | 高尔夫 | `{"golf_score": "86", "name": "Swing Score"}` |
+| `total_count` | 跳绳总计数 | 跳绳 | `{"total_count": "1200", "name": "Total Count"}` |
+| `current_rope_count` | 本组跳绳计数 | 跳绳 | `{"current_rope_count": "240", "name": "Set Jump Count"}` |
+| `broken_rope_count` | 断绳次数 | 跳绳 | `{"broken_rope_count": "4", "name": "Broken Ropes"}` |
+| `continuous_rope_count` | 最大连跳次数 | 跳绳 | `{"continuous_rope_count": "185", "name": "Max Streak"}` |
+| `current_fitness_count` | 本组动作计次 | 力量训练 | `{"current_fitness_count": "15", "name": "Set Reps"}` |
+| `frequency` | 实时跳绳频率 | 跳绳 | `{"frequency": "145", "unit": "spm", "name": "Jump Rate"}` |
+| `avg_frequency` | 平均跳绳频率 | 跳绳 | `{"avg_frequency": "138", "unit": "spm", "name": "Avg Jump Rate"}` |
+| `current_frequency` | 本组平均跳绳频率 | 跳绳 | `{"current_frequency": "142", "unit": "spm", "name": "Set Jump Rate"}` |
+| `skydiving_height` | 跳伞初始高度 | 跳伞 | `{"skydiving_height": "3800", "unit": "m", "name": "Exit Altitude"}` |
+| `height` | 当前高度（海拔或相对起点高度） | 滑翔伞 | `{"height": "1250", "unit": "m", "name": "Height"}` |
+| `max_height` | 最高高度 | 滑翔伞 | `{"max_height": "1820", "unit": "m", "name": "Max Height"}` |
+| `min_height` | 最低高度 | 滑翔伞 | `{"min_height": "320", "unit": "m", "name": "Min Height"}` |
+| `avg_height` | 平均高度 | 滑翔伞 | `{"avg_height": "980", "unit": "m", "name": "Avg Height"}` |
+| `relative_height` | 相对高度（相对于运动起点） | 攀岩、室内攀岩、抱石 | `{"relative_height": "14.5", "unit": "m", "name": "Relative Height"}` |
+| `desent_speed` | 下降速度 | 跳伞 | `{"desent_speed": "52.4", "unit": "m/s", "name": "Descent Speed"}` |
+| `max_desent_speed` | 最大下降速度 | 跳伞 | `{"max_desent_speed": "61.0", "unit": "m/s", "name": "Max Descent Speed"}` |
+| `avg_desent_speed` | 平均下降速度 | 跳伞 | `{"avg_desent_speed": "48.2", "unit": "m/s", "name": "Avg Descent Speed"}` |
+
+</details>
+
+</SportMetricExplorer>
 
 ## 代码示例
 
 ```js
 import { getSportData } from '@zos/app-access'
 
-const result = getSportData(
+const invoked = getSportData(
   {
     type: 'distance',
   },
   (callbackResult) => {
     const { code, data } = callbackResult
-    if (code === 0) {
-      const [{ distance }] = JSON.parse(data)
-      console.log(distance)
+    if (code !== 0 || !data) {
+      console.log('sport data unavailable, code:', code)
+      return
+    }
+    try {
+      const items = JSON.parse(data)
+      if (Array.isArray(items) && items.length > 0) {
+        console.log(items[0].distance, items[0].unit)
+      }
+    } catch (err) {
+      console.log('failed to parse sport data:', err)
     }
   },
 )
+if (!invoked) {
+  console.log('getSportData call failed')
+}
 ```

@@ -45,7 +45,20 @@ function mstOnCharaReadComplete(callback: Callback): Result
 ## Example
 
 ```js
-import { mstOnCharaReadComplete } from '@zos/ble'
+import { mstOnCharaReadComplete, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaReadComplete((profile, uuid, status) => {
+      if (status === 0) {
+        console.log('read complete:', profile, uuid)
+      } else {
+        console.log('read failed:', uuid, status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

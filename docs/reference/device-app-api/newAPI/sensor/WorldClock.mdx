@@ -19,10 +19,10 @@ getCount(): number
 
 ### getInfo
 
-Get the configured world clock information according to the index
+Get the configured world clock information according to the index, `index` defaults to `0`
 
 ```ts
-getInfo(index: number): WorldClockInfo
+getInfo(index?: number): WorldClockInfo
 ```
 
 #### WorldClockInfo
@@ -35,6 +35,14 @@ getInfo(index: number): WorldClockInfo
 | minute         | <code>number</code> | Minute                              | 3.0       |
 | timeZoneHour   | <code>number</code> | Time Zone hours                     | 3.0       |
 | timeZoneMinute | <code>number</code> | Time zone minutes                   | 3.0       |
+
+### destroy
+
+Destroy the world clock sensor instance and release related resources; call this method when no longer in use
+
+```ts
+destroy(): void
+```
 
 ## Example
 

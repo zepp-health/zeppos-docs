@@ -13,7 +13,17 @@ function mstOffAllCb(): void
 ## 代码示例
 
 ```js
-import { mstOffAllCb } from '@zos/ble'
+import { mstOnPrepare, mstOffAllCb } from '@zos/ble'
 
-mstOffAllCb()
+Page({
+  onInit() {
+    mstOnPrepare((profile, status) => {
+      console.log('prepare:', profile, status)
+    })
+  },
+  onDestroy() {
+    // Remove all registered BLE master callbacks when leaving the page
+    mstOffAllCb()
+  },
+})
 ```

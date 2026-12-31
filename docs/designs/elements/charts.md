@@ -4,67 +4,104 @@ sidebar_label: Charts
 
 # Charts
 
-Charts are composed of graphics, images, digits, and other elements that explain and present the relationships between and properties of target data.
+Charts present the values, distribution, trends, and relationships of data to help users understand information quickly.
 
-## Composition
+## Components
 
-Charts are composed of:  ① scale axis, ② data display, ③vertical grid line, ④ timeline. Elements can be displayed based on the actual situation.
+A chart may contain ① a value axis, ② data graphics, ③ gridlines, ④ reference lines, ⑤ a time axis, and ⑥ data markers; choose according to the chart type and reading needs.
 
-![Design](/img/design/4fe477652ae0078d28998bd0e536ec1d.png)
+![Charts](/img/design/v6/3afea52c1ff7.webp)
 
-## Histograms
+## Line chart
 
-Histograms are used to compare two or more values (at different time points or under different conditions). They contain only one variable and are typically used to analyze smaller datasets.  
+A line chart shows trends in values over time or other continuous variables by connecting data points.
 
-Choose the most suitable timeline according to different time granularities.
+- Use horizontal gridlines to distinguish values when emphasizing the value scale
 
-- 24-column histograms
+![Charts](/img/design/v6/ee694cea001b.webp)
 
-![Design](/img/design/24-column-histograms_1.png)
+- Use vertical gridlines to distinguish values when emphasizing time
 
-![Design](/img/design/24-column-histograms_2.png)
+![Charts](/img/design/v6/306b97881de3.webp)
 
-- 7-column histograms
+![Charts](/img/design/v6/557679e8a5bd.webp)
 
-![Design](/img/design/f951c3a742cc32c68cc3b9d9b90db051.png)
+- Keep line width and data marker size consistent across charts of the same type; different data series may use different colors. When using a fill gradient, keep it in the same color family as the corresponding line.
 
-![Design](/img/design/7317c66c1fd199b7aeeae3d430453d01.png)
+![Charts](/img/design/v6/4556cc0d2a08.webp)
 
-The width and height of columns can be adjusted as needed, but there should be clear separation between the columns.
+## Bar chart
 
-![Design](/img/design/17ac7fe1b2bd79970551d9984f1c14e2.png)
+A bar chart compares values across categories or time intervals by the length of the bars, and is suited to comparing discrete data.
 
-## Rules for use
-### Basic specifications for the use of charts
+Choose the most appropriate time axis based on the time granularity.
 
-- With grid lines provided, start the first data item of the timeline from the beginning of the grid line, and align the last data item of the timeline with the end of the grid line.
+- 24 bars
 
-![Design](/img/design/basic-specifications_1.png)
+![Charts](/img/design/v6/8f1900193696.webp)
 
-- The timeline should display the corresponding time format under different time format settings (SC: Simplified Chinese, TC: Traditional Chinese, JP: Japanese).
+![Charts](/img/design/v6/2e811da8b498.webp)
 
-![Design](/img/design/basic-specifications_2.png)
+- 7 bars
 
-- The width and height of a chart should be changed based on the usage scenario to keep the visual focal point in the center while maintaining a certain amount of white space.
+![Charts](/img/design/v6/1dbb64eee98c.webp)
 
-![Design](/img/design/basic-specifications_3.png)
+![Charts](/img/design/v6/f8cbca33bd24.webp)
 
-### Colors with assigned meanings
+- Bar width and spacing should be consistent, and bar height should be mapped by a uniform value scale. Leave clear gaps between bars.
 
-In data display, typically, some colors can be used to indicate fixed meanings. The color value does not need to be kept uniform. While hue consistency is maintained, fine-tuning can be done to improve poor display of screen colors on different devices.
+![Charts](/img/design/v6/bf85348813ec.webp)
 
-- Heart rate zone
+## Pointer indicator
 
-![Design](/img/design/bec5967a7c40c7a8182d4193afcdc50c.png)
+The pointer indicator shows the current value and the range it falls in.
 
-- VO₂ Max
+![Charts](/img/design/v6/aaa787e5612f.webp)
 
-![Design](/img/design/cd062e2a48bb61e4d87da045a4e4f4d4.png)
+![Charts](/img/design/v6/4c4b4e89bf48.webp)
+
+## Usage guidelines
+
+### General chart guidelines
+
+- When gridlines are shown, the first and last labels on the time axis should align with the corresponding ticks or gridlines.
+
+![Charts](/img/design/v6/4819d9e4f485.webp)
+
+- The time axis should show the corresponding time format for different time systems (SC: Simplified Chinese, TC: Traditional Chinese, JP: Japanese).
+
+![Charts](/img/design/v6/394da3ed785b.webp)
+
+- ① The value axis and time axis should keep a consistent style.
+
+![Charts](/img/design/v6/db85c67764e5.webp)
+
+- Charts should change width and height according to usage, remain visually centered overall, and have some breathing room.
+
+![Charts](/img/design/v6/7e62913344bb.webp)
+
+- When no data is available, you can retain meaningful axes, tick marks, and gridlines. Use a consistent no-data message or placeholder. Never plot missing values as zero. Avoid connecting points across gaps unless the data supports doing so.
+
+![Charts](/img/design/v6/9617627a2aba.webp)
+
+> ① No data is available and the specific value cannot be obtained, so it should not be displayed.
+
+### Semantic colors
+
+The same metric or interval should use a consistent color meaning and reference the corresponding color name. Device display adaptation is managed by the unified color specification; color values should not be changed arbitrarily within an individual chart.
+
+- Heart rate zones
+
+![Charts](/img/design/v6/be7db7885062.webp)
+
+- VO₂ max
+
+![Charts](/img/design/v6/782a5ac276ce.webp)
 
 - Training load
 
-![Design](/img/design/757a374f515b4b4888b67e9d75a05104.png)
+![Charts](/img/design/v6/7c7297b0ebf1.webp)
 
 - Sleep
 
-![Design](/img/design/7030904a101dd11073f0897bbc5f3be1.png)
+![Charts](/img/design/v6/f3c8f102a6a8.webp)

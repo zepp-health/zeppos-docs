@@ -1,6 +1,17 @@
 ---
 title: Quick Start
 sidebar_label: Quick Start
+keywords:
+  - watchface
+  - Watchface Maker
+  - JS code watchface
+  - WatchFace
+  - hmUI
+  - hmSensor
+  - AOD
+  - always-on display
+  - zeus CLI
+  - quick start
 ---
 
 The effect of running the Watchface.
@@ -9,16 +20,164 @@ The effect of running the Watchface.
 
 Developers can experience more Watchfaces in the "Watchfaces" in the Zepp App.
 
-### Create the first Watchface
+:::info
+Before signing in to Watchface Maker or submitting a watchface, see [Become a Zepp OS Developer](../guides/become-developer.md). For visual layout, typography, and always-on display standards, see [Watchface Design Specifications](../designs/customization/watchface.md) and [Always-On Display (AOD) Design Specifications](../designs/customization/screen-off-mode.md).
+:::
 
-We offer two ways to make Watchfaces.
+## Choose a creation workflow
 
-The first one is to create a Watchface online in your browser via the [Watchface Maker](https://watchface.zepp.com/) (visual interactive interface).
+We provide two ways to build Watchfaces:
+
+1. **Watchface Maker (recommended for designers and fast visual creation)**: create a watchface visually in your browser with no coding required.
+2. **JS Code Watchface (Zeus CLI)**: write programmatic watchfaces with full control over layout, dynamic data updates, and AOD rendering.
+
+### Track 1: Watchface Maker (no-code)
+
+Create a Watchface online in your browser via [Watchface Maker](https://watchface.zepp.com/) (visual interactive interface).
 
 ![effects](/img/docs/guides/tools/watchface/overview.png)
 
 :::info
-The Watchface Maker requires no programming experience and is designed to be very user-friendly in operation and interaction! For more usage refer to [Watchface Maker - Instructions](../guides/tools/watchface/index.md).
+Watchface Maker requires no programming experience and supports visual layout, AOD configuration, and preview export. See [Watchface Maker - Instructions](../guides/tools/watchface/index.md).
 :::
 
-The second is to create a Watchface project by way of the Zeus CLI, in the same way as developing an Mini Program, see [Quick Start](../guides/quick-start.mdx).
+### Track 2: JS Code Watchface (Zeus CLI)
+
+:::warning API paradigm boundary
+Across all device `API_LEVEL` generations, JS Code Watchfaces exclusively use the global `WatchFace({ ... })` constructor together with **`hmUI` / `hmSensor` watchface APIs**. Mini Program `API_LEVEL 2.0+` `@zos/*` module syntax does not apply to watchfaces—do **not** import `@zos/*` modules in watchface code.
+
+Any `API_LEVEL` version noted in watchface documentation (such as `API_LEVEL 2.0` or `5.2`) indicates only that the target device must support that `API_LEVEL` to use the watchface feature.
+
+Using an AI coding agent (such as Claude Code or Codex)? Install the official code-watchface skill via `npx skills add zepp-health/zeppos-skills --skill zeppos-watchface-code` ([GitHub](https://github.com/zepp-health/zeppos-skills)).
+:::
+
+#### 1. Create and preview a project
+
+Make sure [Environment Preparation](../guides/quick-start/environment.mdx) and `@zeppos/zeus-cli` are ready, then run:
+
+```bash
+zeus create my-watchface
+# Select project type: WATCHFACE
+cd my-watchface
+zeus dev      # Preview in the Simulator
+zeus preview  # Preview on a real watch
+```
+
+Typical directory layout:
+
+```text
+my-watchface/
+├── app.json
+├── assets/
+└── watchface/
+    └── index.js
+```
+
+For watchface-specific `app.json` options (`module.watchface`, `editable`, `lockscreen`, `photoscreen`, `preview`, and `i18n`), see [The configuration of watchface](./app-json.md).
+
+#### 2. Minimal runnable `watchface/index.js`
+
+This example demonstrates:
+
+- The `WatchFace({ onInit, build, onDestroy })` lifecycle.
+- Three-state `show_level` layering (`ONLY_NORMAL`, `ONLY_AOD`, `ONLY_EDIT`).
+- Low-power minute updates via `hmSensor.id.TIME` (`MINUTEEND`) instead of high-frequency `timer.createTimer` polling.
+- Visibility hooks via `hmUI.widget.WIDGET_DELEGATE` (`resume_call` / `pause_call`).
+
+```js
+WatchFace({
+  onInit() {
+    this.timeSensor = null
+    this.onMinuteChange = null
+    this.timeWidget = null
+    this.aodWidget = null
+  },
+
+  build() {
+    this.initView()
+    this.initDelegate()
+    this.initTimeUpdates()
+  },
+
+  initView() {
+    const commonStyle = {
+      x: 80,
+      y: 200,
+      w: 320,
+      h: 80,
+      align_h: hmUI.align.CENTER_H,
+      align_v: hmUI.align.CENTER_V
+    }
+
+    // Normal bright-screen view
+    this.timeWidget = hmUI.createWidget(hmUI.widget.TEXT, {
+      ...commonStyle,
+      text: '10:09',
+      text_size: 64,
+      color: 0xffffff,
+      show_level: hmUI.show_level.ONLY_NORMAL
+    })
+
+    // Always-On Display (AOD) view: black background, minimal white pixels
+    this.aodWidget = hmUI.createWidget(hmUI.widget.TEXT, {
+      ...commonStyle,
+      text: '10:09',
+      text_size: 64,
+      color: 0xcccccc,
+      show_level: hmUI.show_level.ONLY_AOD
+    })
+
+    // Edit-mode overlay indicator
+    hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 120,
+      y: 320,
+      w: 240,
+      h: 40,
+      text: 'Editable',
+      text_size: 24,
+      color: 0x00e676,
+      align_h: hmUI.align.CENTER_H,
+      show_level: hmUI.show_level.ONLY_EDIT
+    })
+  },
+
+  initDelegate() {
+    hmUI.createWidget(hmUI.widget.WIDGET_DELEGATE, {
+      resume_call: () => {
+        this.updateTime()
+      },
+      pause_call: () => {}
+    })
+  },
+
+  initTimeUpdates() {
+    this.timeSensor = hmSensor.createSensor(hmSensor.id.TIME)
+    this.onMinuteChange = () => {
+      this.updateTime()
+    }
+    this.updateTime()
+    this.timeSensor.addEventListener(this.timeSensor.event.MINUTEEND, this.onMinuteChange)
+  },
+
+  updateTime() {
+    if (!this.timeSensor) return
+    const hh = String(this.timeSensor.hour).padStart(2, '0')
+    const mm = String(this.timeSensor.minute).padStart(2, '0')
+    const label = `${hh}:${mm}`
+    if (this.timeWidget) {
+      this.timeWidget.setProperty(hmUI.prop.TEXT, label)
+    }
+    if (this.aodWidget) {
+      this.aodWidget.setProperty(hmUI.prop.TEXT, label)
+    }
+  },
+
+  onDestroy() {
+    if (this.timeSensor && this.onMinuteChange) {
+      this.timeSensor.removeEventListener(this.timeSensor.event.MINUTEEND, this.onMinuteChange)
+    }
+  }
+})
+```
+
+For full watchface widget and sensor references, browse **Watchface API** in the sidebar. For visual asset rules, AOD pixel budgets, and preview dimensions, see [Watchface Specification](./specification.md).

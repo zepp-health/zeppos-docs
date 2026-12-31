@@ -32,11 +32,12 @@ function swipeToIndex(option: Option): void
 
 ```js
 import { setScrollMode, swipeToIndex, SCROLL_MODE_SWIPER } from '@zos/page'
+import { px } from '@zos/utils'
 
 setScrollMode({
   mode: SCROLL_MODE_SWIPER,
   options: {
-    height: 480,
+    height: px(480),
     count: 10,
   },
 })

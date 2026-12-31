@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Listen to user gesture events, only one event is allowed to be registered, if multiple registrations will cause the last registered event to fail.
+Listen to user gesture events. Only one listener can be registered; registering again replaces the previous listener.
 
 ## Type
 
@@ -50,14 +50,22 @@ function onGesture(callback: (event: GestureEvent) => PreventDefault): void
 ## Example
 
 ```js
-import { onGesture, GESTURE_UP } from '@zos/interaction'
+import { onGesture, offGesture, GESTURE_UP } from '@zos/interaction'
 
-onGesture({
-  callback: (event) => {
-    if (event === GESTURE_UP) {
-      console.log('up')
-    }
-    return true
+Page({
+  onInit() {
+    onGesture({
+      callback: (event) => {
+        if (event === GESTURE_UP) {
+          console.log('gesture up')
+          return true
+        }
+        return false
+      },
+    })
+  },
+  onDestroy() {
+    offGesture()
   },
 })
 ```

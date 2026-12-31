@@ -32,6 +32,18 @@ API_LEVEL 5.0 新增可组合列表项的列表容器、二进制序列化、硬
 
 查询范围为整个数据分区，而非当前应用的占用空间。先检查返回值的 `isSuccess`，查询成功后再读取容量字段。
 
+## 本地大文件传输（`LocalTransferFile`）
+
+`@zos/ble` 新增 [LocalTransferFile](../../reference/device-app-api/newAPI/ble/LocalTransferFile.mdx)，配合伴生端全局 [localTransferFile](../../reference/side-service-api/local-transfer-file.mdx) 使用，支持通过高带宽通道（`AUTO` / `BT` / `WIFI` / `FTP` / `HTTP`）从手机伴生服务向手表传输大文件。
+
+## 五按键设备支持
+
+`@zos/interaction` 面向五按键手表（如 Amazfit Balance 3、Amazfit Balance Ultra）扩展了按键能力：
+
+- 新增 `KEY_MIDDLE` 常量（`API_LEVEL 5.0`），对应左侧中间实体按键。
+
+全量按键排布、`keyType` 编码以及双/三键表冠系统「按键模式」（`getSystemMode().button`）与原生四/五键表的差异，请参考 [实体按键、数字表冠与按键模式](../framework/device/physical-keys-and-button-mode.md) 与 [实体按键](../../reference/related-resources/physical-keys.mdx)。
+
 ## 多语言性能优化
 
 多语言处理在固件侧完成优化。开发者可以继续沿用现有的国际化接口，无需修改代码。

@@ -4,28 +4,39 @@ sidebar_label: Page indicators
 
 # Page indicators
 
-## **Scroll bars**
+## Scrollbar
 
-A scroll bar is a control used to indicate the current position on a page as the user scrolls down a long page.
+### Definition
 
-![Design](/img/design/5857111c5dab65a6d6723275392fdf9a.png)
+A scrollbar is a control that indicates the current position on a long vertically scrolling page.
 
-### Rules for use
+![Page indicators](/img/design/v6/08649be0b509.webp)
 
-- If the content on the interface exceeds the display area, the scroll bar will be displayed at a fixed position when the user enters the page. If no operation is performed, the scroll bar will disappear after 2 seconds (the scroll bar will be displayed again if the user touches the screen or uses the crown to interact).
-- The background bar ➁ has a fixed length, while the length of the dynamic bar ➀ changes dynamically with the length of the content. The longer the content, the shorter the dynamic bar.
+### Usage guidelines
+- When content overflows the display area, the scrollbar appears on entering the page; it hides after 2 seconds of inactivity and reappears on touch or crown interaction.
+- The length of the track ② is fixed; the length of the thumb ① varies with the ratio of the visible area to the content—the longer the content, the shorter the thumb.
 
-![Design](/img/design/34bc7e326c3cabafe37a910f409158a1.png)
+![Page indicators](/img/design/v6/499921586283.webp)
 
-![Design](/img/design/fa18fdf6cb0c0a8b9d1cd93987022842.png)
+![Page indicators](/img/design/v6/6b75aab9e3c2.webp)
 
-## **Horizontal pagination**
+### Visual specifications
+- On round screens, the scrollbar track spans 50°. The thumb spans at least 5°. Highlight the thumb in blue when users turn the crown or press a hardware button. Keep its default color during touch input.
+- On rectangular screens, the ratio of the scrollbar track height to the screen height is 1:3.303. The minimum thumb height is 14 px. At this height, the thumb appears as a dot.
+- Scrollbar color name: color_sys_scrollbar; background bar color name: color_sys_scrollbar bg.
 
-Pagination points are used to display the number of horizontal pages and the current page location.
+![Page indicators](/img/design/v6/fa21a348a2c9.webp)
 
-### Rules for use
+![Page indicators](/img/design/v6/993b55b4718a.webp)
 
-- When there are multiple horizontal pages, pagination points are displayed at the top.
-- The number of pagination points is same as that of horizontal pages displayed on the screen. The user can swipe left or right or rotate the crown to switch to the corresponding page.
+## Horizontal page navigation
 
-![Design](/img/design/9968a05d97a56e47ca3bdc7665afdb7c.png)
+### Definition
+
+A page indicator shows the number of horizontally arranged pages in a group and the current position.
+
+### Usage guidelines
+- When a group contains multiple horizontal pages, show page indicator dots at the top.
+- Each dot represents one page in the group. Users can swipe left or right to switch pages. Whether they can also turn the digital crown to switch pages depends on how the feature is designed.
+
+![Page indicators](/img/design/v6/3f0defd4226f.webp)

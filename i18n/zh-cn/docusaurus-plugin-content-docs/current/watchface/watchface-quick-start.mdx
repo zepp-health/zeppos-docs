@@ -1,6 +1,18 @@
 ---
 title: 起步
 sidebar_label: 起步
+keywords:
+  - 表盘
+  - 表盘制作工具
+  - 代码表盘
+  - WatchFace
+  - hmUI
+  - hmSensor
+  - 息屏显示
+  - 常亮显示
+  - AOD
+  - zeus CLI
+  - 起步
 ---
 
 表盘运行效果：
@@ -9,16 +21,164 @@ sidebar_label: 起步
 
 开发者可以在 Zepp App 中的「表盘商城」中体验到更多表盘。
 
-## 创建第一款表盘
+:::info
+在登录表盘制作工具或提交表盘前，请先阅读 [《成为 Zepp OS 开发者》](../guides/become-developer.md)。表盘视觉排版与息屏显示标准请参考 [表盘设计规范](../designs/customization/watchface.md) 与 [息屏显示设计规范](../designs/customization/screen-off-mode.md)。
+:::
 
-我们提供了两种构建表盘的方式。
+## 选择制作方式
 
-第一种在浏览器中通过 [表盘制作工具](https://watchface.zepp.com/)（可视化交互界面）在线制作表盘。
+我们提供两种构建表盘的方式：
+
+1. **表盘制作工具（设计师与可视化制作首选）**：在浏览器中零代码拖拽设计表盘。
+2. **JS 代码表盘（Zeus CLI）**：通过代码精确控制布局、动态数据刷新与息屏显示（AOD）。
+
+### 方式一：表盘制作工具（可视化零代码）
+
+在浏览器中通过 [表盘制作工具](https://watchface.zepp.com/)（可视化交互界面）在线制作表盘。
 
 ![effects](/img/docs/guides/tools/watchface/overview.png)
 
 :::info
-表盘制作工具无需任何编程经验，操作和交互设计的非常友好！更多用法参考 [表盘制作工具 - 使用说明](../guides/tools/watchface/index.md)
+表盘制作工具无需任何编程经验，支持可视化布局、AOD 配置与预览图导出。更多用法请参考 [表盘制作工具 - 使用说明](../guides/tools/watchface/index.md)。
 :::
 
-第二种是通过 Zeus CLI 的方式创建表盘项目，与开发小程序的方式相同，请参考 [快速上手](../guides/quick-start.mdx)。
+### 方式二：JS 代码表盘（Zeus CLI）
+
+:::warning 接口范式边界
+无论目标设备处于哪个 `API_LEVEL` 代际，JS 代码表盘均统一使用全局 `WatchFace({ ... })` 构造器与 **`hmUI` / `hmSensor` 表盘接口**，不适用小程序 `API_LEVEL 2.0+` 的 `@zos/*` 模块语法，请勿在表盘代码中导入 `@zos/*` 模块。
+
+表盘文档中标注的 `API_LEVEL`（如 `API_LEVEL 2.0`、`5.2`）仅表示需在支持对应 `API_LEVEL` 的设备上使用该表盘能力。
+
+如果使用 Agent 工具（如 Claude Code、Codex）编写代码表盘，可通过 `npx skills add zepp-health/zeppos-skills --skill zeppos-watchface-code` 安装官方 Skill（[GitHub](https://github.com/zepp-health/zeppos-skills)）。
+:::
+
+#### 1. 创建并预览表盘工程
+
+确认已完成 [环境准备](../guides/quick-start/environment.mdx) 并安装 `@zeppos/zeus-cli` 后执行：
+
+```bash
+zeus create my-watchface
+# 选择项目类型：WATCHFACE
+cd my-watchface
+zeus dev      # 在模拟器中预览
+zeus preview  # 在真机上预览
+```
+
+典型目录结构：
+
+```text
+my-watchface/
+├── app.json
+├── assets/
+└── watchface/
+    └── index.js
+```
+
+关于表盘专有的 `app.json` 字段（`module.watchface`、`editable`、`lockscreen`、`photoscreen`、`preview` 与 `i18n`），请参考 [表盘配置](./app-json.md)。
+
+#### 2. 最小可运行 `watchface/index.js`
+
+以下示例展示了：
+
+- `WatchFace({ onInit, build, onDestroy })` 生命周期；
+- `show_level` 三态分层（`ONLY_NORMAL`、`ONLY_AOD`、`ONLY_EDIT`）；
+- 使用低功耗的 `hmSensor.id.TIME`（`MINUTEEND` 事件）按分钟刷新时间，避免在表盘中使用高频 `timer.createTimer` 轮询；
+- 使用 `hmUI.widget.WIDGET_DELEGATE`（`resume_call` / `pause_call`）监听表盘显隐状态。
+
+```js
+WatchFace({
+  onInit() {
+    this.timeSensor = null
+    this.onMinuteChange = null
+    this.timeWidget = null
+    this.aodWidget = null
+  },
+
+  build() {
+    this.initView()
+    this.initDelegate()
+    this.initTimeUpdates()
+  },
+
+  initView() {
+    const commonStyle = {
+      x: 80,
+      y: 200,
+      w: 320,
+      h: 80,
+      align_h: hmUI.align.CENTER_H,
+      align_v: hmUI.align.CENTER_V
+    }
+
+    // 亮屏主界面
+    this.timeWidget = hmUI.createWidget(hmUI.widget.TEXT, {
+      ...commonStyle,
+      text: '10:09',
+      text_size: 64,
+      color: 0xffffff,
+      show_level: hmUI.show_level.ONLY_NORMAL
+    })
+
+    // 息屏（AOD）界面：纯黑底色、尽量减少亮起像素
+    this.aodWidget = hmUI.createWidget(hmUI.widget.TEXT, {
+      ...commonStyle,
+      text: '10:09',
+      text_size: 64,
+      color: 0xcccccc,
+      show_level: hmUI.show_level.ONLY_AOD
+    })
+
+    // 编辑模式提示元素
+    hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 120,
+      y: 320,
+      w: 240,
+      h: 40,
+      text: '可编辑',
+      text_size: 24,
+      color: 0x00e676,
+      align_h: hmUI.align.CENTER_H,
+      show_level: hmUI.show_level.ONLY_EDIT
+    })
+  },
+
+  initDelegate() {
+    hmUI.createWidget(hmUI.widget.WIDGET_DELEGATE, {
+      resume_call: () => {
+        this.updateTime()
+      },
+      pause_call: () => {}
+    })
+  },
+
+  initTimeUpdates() {
+    this.timeSensor = hmSensor.createSensor(hmSensor.id.TIME)
+    this.onMinuteChange = () => {
+      this.updateTime()
+    }
+    this.updateTime()
+    this.timeSensor.addEventListener(this.timeSensor.event.MINUTEEND, this.onMinuteChange)
+  },
+
+  updateTime() {
+    if (!this.timeSensor) return
+    const hh = String(this.timeSensor.hour).padStart(2, '0')
+    const mm = String(this.timeSensor.minute).padStart(2, '0')
+    const label = `${hh}:${mm}`
+    if (this.timeWidget) {
+      this.timeWidget.setProperty(hmUI.prop.TEXT, label)
+    }
+    if (this.aodWidget) {
+      this.aodWidget.setProperty(hmUI.prop.TEXT, label)
+    }
+  },
+
+  onDestroy() {
+    if (this.timeSensor && this.onMinuteChange) {
+      this.timeSensor.removeEventListener(this.timeSensor.event.MINUTEEND, this.onMinuteChange)
+    }
+  }
+})
+```
+
+完整表盘控件与传感器列表请查阅左侧 **Watchface API**，切图、AOD 功耗比例与预览图尺寸请查阅 [表盘规范](./specification.md)。

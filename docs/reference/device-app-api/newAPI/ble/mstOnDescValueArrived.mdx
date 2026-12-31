@@ -57,7 +57,21 @@ function mstOnDescValueArrived(callback: Callback): Result
 ## Example
 
 ```js
-import { mstOnDescValueArrived } from '@zos/ble'
+import { mstOnDescValueArrived, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnDescValueArrived((profile, uuid, descUuid, data, status) => {
+      if (status !== 0) {
+        console.log('descriptor read error:', status)
+        return
+      }
+      const bytes = new Uint8Array(data)
+      console.log('descriptor:', profile, uuid, descUuid, 'bytes:', Array.from(bytes))
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

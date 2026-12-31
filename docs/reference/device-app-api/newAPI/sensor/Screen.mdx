@@ -5,13 +5,13 @@ sidebar_label: Screen
 
 > Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Screen Status Sensor.
+Screen status sensor for reading screen and ambient light information.
 
 ## Methods
 
 ### getStatus
 
-Get the screen status, `1`: On, `2`: Off
+Get the screen status, `0`: unknown, `1`: on, `2`: off
 
 ```ts
 getStatus(): number
@@ -19,7 +19,7 @@ getStatus(): number
 
 ### getAodMode
 
-Whether to turn on the AOD rest screen display function
+Whether Always-On Display (AOD) is enabled
 
 ```ts
 getAodMode(): boolean
@@ -27,12 +27,26 @@ getAodMode(): boolean
 
 ### getLight
 
-> Start from API_LEVEL `3.6`
-
-Light intensity, unit lux
+Get the current ambient light intensity in lux as a non-negative integer. When the current instance is listening to `LIGHT` and has received a sample, returns the latest processed value of that instance; otherwise returns the system cache. Reading does not trigger sampling
 
 ```ts
 getLight(): number
+```
+
+### getRatio
+
+Get the light filter coefficient (Lux smoothing weight, not screen zoom) of the current instance; defaults to `0`. `0` disables smoothing, `1`–`99` sets the weight (%) of the previous reading, with larger values responding more slowly; `100` also disables smoothing
+
+```ts
+getRatio(): number
+```
+
+### setRatio
+
+Set the light filter coefficient (Lux smoothing weight, not screen zoom) of the current instance. The value must be an integer from `0` to `100`, with `0`–`99` recommended; `0` or `100` disables smoothing, while `1`–`99` sets the weight (%) of the previous reading, with larger values responding more slowly. A non-integer throws `TypeError`, and an out-of-range integer throws `RangeError`; the previous value is kept if the write fails. The new coefficient takes effect from the next ambient light sample. When smoothing is enabled, the new reading is `floor((lastReading × ratio + currentLux × (100 - ratio)) / 100)`
+
+```ts
+setRatio(ratio: number): void
 ```
 
 ### onChange
@@ -40,15 +54,37 @@ getLight(): number
 Register a callback function to listen to screen display change events
 
 ```ts
-onChange(callback: (status: number) => void): void
+onChange(callback: (event: Event) => void): void
 ```
+
+#### Event
+
+| Property | Type                | Description                                    | API_LEVEL |
+| -------- | ------------------- | ---------------------------------------------- | --------- |
+| status   | <code>number</code> | Screen status, `0`: unknown, `1`: on, `2`: off | 3.0       |
 
 ### offChange
 
 Cancel a callback function to listen to screen display change events
 
 ```ts
-offChange(callback: (status: number) => void): void
+offChange(callback: (event: Screen.onChange.Event) => void): void
+```
+
+### onLightChange
+
+Register a callback function to listen to ambient light change events. The callback receives the changed ambient light intensity in lux, and `0` is also a valid value. The first sample only establishes a baseline, and subsequent callbacks are triggered only when the processed result changes (the first sample and duplicate values are still skipped when smoothing is disabled). Multiple listeners on the same instance receive the same result; when the watchface is suspended, the instance pauses callbacks and filter updates, and existing listeners remain active after resuming without re-registering. Since API 5.2, listening is still supported after auto-brightness is turned off
+
+```ts
+onLightChange(callback: (light: number) => void): void
+```
+
+### offLightChange
+
+Cancel a callback function to listen to ambient light change events. Removing the last `LIGHT` listener of an instance clears the instance's reading baseline while keeping `ratio`; after resubscribing, the first sample establishes a new baseline
+
+```ts
+offLightChange(callback: (light: number) => void): void
 ```
 
 ## Example
@@ -57,13 +93,21 @@ offChange(callback: (status: number) => void): void
 import { Screen } from '@zos/sensor'
 
 const screen = new Screen()
-const status = screen.getStatus()
-const callback = () => {
-  console.log(screen.getStatus())
+console.log(screen.getStatus(), screen.getAodMode())
+console.log('Initial cached light', screen.getLight(), 'lux')
+screen.setRatio(50)
+
+const onScreenChange = ({ status }) => {
+  console.log(status)
+}
+const onLightChange = (light) => {
+  console.log('Ambient light', light, 'lux')
 }
 
-screen.onChange(callback)
+screen.onChange(onScreenChange)
+screen.onLightChange(onLightChange)
 
 // When not needed for use
-screen.offChange(callback)
+screen.offChange(onScreenChange)
+screen.offLightChange(onLightChange)
 ```

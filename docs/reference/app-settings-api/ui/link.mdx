@@ -6,7 +6,7 @@ sidebar_label: Link
 ## Type
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props, renderFuncArr?: RenderChild | Array<RenderChild>) => RenderFunc
 ```
 
 ## Props: object
@@ -14,3 +14,41 @@ sidebar_label: Link
 | Name   | Description | Required | Type     | Default |
 | ------ | ----------- | -------- | -------- | ------- |
 | source | link        | NO       | `string` | -       |
+
+:::info
+`Link` does not accept a `style` prop. Wrap it in `View({ style })` for outer layout, and pass a styled `Text` child to customize link text appearance.
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build() {
+    return View(
+      {
+        style: {
+          backgroundColor: '#fff',
+          borderRadius: '10px',
+          padding: '12px 14px',
+        },
+      },
+      [
+        Text({ paragraph: true, style: { fontSize: '14px', marginBottom: '6px' } }, 'Reference'),
+        Link(
+          { source: 'https://docs.zepp.com/' },
+          Text(
+            {
+              style: {
+                color: '#1976d2',
+                fontSize: '14px',
+                textDecoration: 'underline',
+              },
+            },
+            'Open Zepp OS Developer Documentation',
+          ),
+        ),
+      ],
+    )
+  },
+})
+```

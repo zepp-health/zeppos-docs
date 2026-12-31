@@ -123,8 +123,8 @@ const totalTime = sleep.getTotalTime()
 | --------- | -------------------------------------- | -------- |
 | score     | 睡眠得分                               | `number` |
 | deepMin   | 深睡时间 单位分                        | `number` |
-| startTime | 睡眠起始时间, 基于当天 0 点的分钟数    | `number` |
-| endTime   | 睡眠结束时间, 和起始时间同基点的分钟数 | `number` |
+| startTime | 睡眠起始时间，基于当天 0 点的分钟数    | `number` |
+| endTime   | 睡眠结束时间，和起始时间同基点的分钟数 | `number` |
 
 #### 代码示例
 
@@ -132,8 +132,8 @@ const totalTime = sleep.getTotalTime()
 const basicInfo = sleep.getBasicInfo()
 console.log('basicInfo score=' + basicInfo.score) //睡眠得分
 console.log('basicInfo deepMin=' + basicInfo.deepMin) //深睡时间 单位分
-console.log('basicInfo startTime=' + basicInfo.startTime) // 睡眠起始时间, 基于当天0点的分钟数
-console.log('basicInfo endTime=' + basicInfo.endTime) // 睡眠结束时间, 和起始时间同基点的分钟数
+console.log('basicInfo startTime=' + basicInfo.startTime) // 睡眠起始时间，基于当天0点的分钟数
+console.log('basicInfo endTime=' + basicInfo.endTime) // 睡眠结束时间，和起始时间同基点的分钟数
 // 睡眠totalTime = endTime - startTime + 1;
 
 let start = basicInfo.startTime

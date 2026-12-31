@@ -13,6 +13,10 @@ Flex（弹性盒子）是 CSS3 中的一种布局模式，专门用于创建灵�
 
 - [MDN Web Docs: Flex 布局基础](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)
 
+:::tip 设计规范参考（Zepp OS 6.0）
+使用 Flex 布局排版页面、列表与卡片时，请参考 [内容布局](../../../designs/template/content-layout.md)、[列表](../../../designs/template/list.md) 与 [卡片](../../../designs/template/cards.md)。
+:::
+
 在 Zepp OS 中的实现 Flex 布局主要有如下几个部分：
 
 1. 新增 `VIRTUAL_CONTAINER` 控件作为 Flex 布局容器
@@ -27,7 +31,13 @@ Flex（弹性盒子）是 CSS3 中的一种布局模式，专门用于创建灵�
 
 ### 长度单位
 
-`layout` 属性支持 `px` 绝对长度单位，举例：`"width":"20px"`。
+在 Flex 布局的 `layout` 属性中，`px` 单位（以及省略单位的数字，默认按 `px` 处理）与 `@zos/utils` 的 `px()` 函数行为一致，会按 `app.json` 中配置的 `designWidth` 等比缩放，举例：`"width":"20px"`。
+
+如需使用**不随屏幕分辨率缩放的物理绝对像素**，请使用 `unscaled(...)` 表达式或 `tags: "unscaled"`：
+
+- 单个属性不缩放：`"width": "unscaled(20)"`
+- 整个控件/容器所有长度值不缩放：`"tags": "unscaled"`
+- 注意：缩放类 tag（`unscaled`、`scale-with-dpi` / `swdpi`、`scale-with-width` / `sww`、`scale-with-height` / `swh`）不能在同一节点上同时存在。
 
 `layout` 还支持以下相对长度单位：
 
@@ -226,9 +236,9 @@ widget.updateLayoutStyle({
 
 **其他控件**
 
-- WIDGET_PIKCER（选择器）
+- WIDGET_PICKER（选择器）
 - HISTOGRAM（直方图）
-- PAGE_INDICTOR（页面指示器）
+- PAGE_INDICATOR（页面指示器）
 
 **注意**：每个控件可能支持特定的 `layout` 属性，具体请参考各控件的详细文档。
 

@@ -13,14 +13,14 @@ npm(Node Package Manager) 是 Node.js 默认的软件包管理系统，详细内
 
 ### 安装 npm 包
 
-使用到 npm 包的 Zepp OS 小程序的 `package.json` 文件中有如下字段，以 [3.0-download](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/download) 示例小程序为例。
+以下为面向 `API_LEVEL 3.6+` 的 Zepp OS 小程序推荐 `package.json` 依赖配置（旧版 `API_LEVEL 3.0` 固定 `@zeppos/device-types` `^3.0.0` 与 `@zeppos/zml` `^0.0.9` 的示例可参考 [3.0-download](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/download)）：
 
 ```json
 "devDependencies": {
-  "@zeppos/device-types": "^3.0.0"
+  "@zeppos/device-types": "^4.0.0"
 },
 "dependencies": {
-  "@zeppos/zml": "^0.0.9"
+  "@zeppos/zml": "^0.0.50"
 }
 ```
 
@@ -33,7 +33,24 @@ npm install
 npm i
 ```
 
+如需直接安装或升级至最新版本的 `@zeppos/zml`，可执行 `npm i @zeppos/zml` 或 `npm i @zeppos/zml@latest`。
+
 安装完成之后，就可以使用 `zeus dev` 模拟器预览，或者 `zeus preview` 真机预览等命令。
+
+:::tip 官方核心开发库：`@zeppos/zml`
+涉及伴生服务通信、HTTP 网络请求与文件传输时，最新 `@zeppos/zml`（`0.0.50+`）要求 `API_LEVEL >= 3.6`。如需兼容更低 `API_LEVEL` 目标设备，请使用带版本的插件入口，详见 [`@zeppos/zml` 官方开发库](./zml.mdx) 文档。
+:::
+
+### 社区 npm 包
+
+此处收录了社区中优秀的 npm 包，欢迎开发者在社区中贡献与自荐。
+
+- [ZeppOS Visual Logger](https://github.com/silver-zepp/zeppos-visual-logger)
+  - 在设备屏幕上直接查看日志
+- [AutoGUI](https://github.com/silver-zepp/zeppos-autogui)
+  - 快速构建 Zepp OS GUI 原型
+- [easy-ble](https://github.com/silver-zepp/zeppos-easy-ble)
+  - 简化蓝牙外设交互
 
 ### 如何为 Zepp OS 开发 npm 包
 

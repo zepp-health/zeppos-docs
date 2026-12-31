@@ -1,34 +1,24 @@
+> **[Context]** Runtime: Device (`@zos/timer`) | App Kind: Mini Program | Min API_LEVEL: 4.0 | Permission: None | Anti-Hallucination: Import from `@zos/timer`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/timer
+
+timer
 
 ## createSysTimer
 
 ### Import
 
 ```js
-import { createSysTimer } from '@zos/timer'
+import { createSysTimer, stopTimer } from '@zos/timer'
 ```
 
 ### Typings
 
 - Description: A system-level timer that can be registered in device app services and runs regardless of watch screen state
 - API_LEVEL: 4.0
-- Example:
+- Signature: `function createSysTimer( periodic: createSysTimer.Periodic, period: createSysTimer.Period, callback: createSysTimer.Callback, arg?: createSysTimer.Arg, ): createSysTimer.Result`
 
-```js
-import { createSysTimer } from '@zos/timer'
-
-// Create a non-periodic timer that executes after 5 seconds
-const timerId = createSysTimer(false, 5000, (param) => {
-  console.log('timer callback with param:', param)
-}, 'customParam')
-
-// Create a periodic timer that executes every 10 seconds
-const intervalId = createSysTimer(true, 10000, () => {
-  console.log('interval timer callback')
-})
-```
-
-> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 A system-level timer that can be registered in device app services and runs regardless of watch screen state.
 
@@ -73,20 +63,39 @@ function createSysTimer(periodic: Periodic, period: Period, callback: Callback, 
 ## Example
 
 ```js
+// Inside an app-service module
+import { createSysTimer, stopTimer } from '@zos/timer'
 
-// Create a non-periodic timer that executes after 5 seconds
-const timerId = createSysTimer(
-  false,
-  5000,
-  (param) => {
-    console.log('timer callback with param:', param)
+AppService({
+  state: {
+    oneshotId: null,
+    intervalId: null,
   },
-  'customParam',
-)
+  onInit() {
+    this.state.oneshotId = createSysTimer(
+      false,
+      5000,
+      (param) => {
+        console.log('one-shot timer:', param)
+        this.state.oneshotId = null
+      },
+      'sync',
+    )
 
-// Create a periodic timer that executes every 10 seconds
-const intervalId = createSysTimer(true, 10000, () => {
-  console.log('interval timer callback')
+    this.state.intervalId = createSysTimer(true, 10000, () => {
+      console.log('periodic timer tick')
+    })
+  },
+  onDestroy() {
+    if (this.state.oneshotId !== null) {
+      stopTimer(this.state.oneshotId)
+      this.state.oneshotId = null
+    }
+    if (this.state.intervalId !== null) {
+      stopTimer(this.state.intervalId)
+      this.state.intervalId = null
+    }
+  },
 })
 ```
 
@@ -104,24 +113,9 @@ import { createSysTimer, stopTimer } from '@zos/timer'
 
 - Description: Stop the timer created by `createSysTimer` method
 - API_LEVEL: 4.0
-- Example:
+- Signature: `function stopTimer(timerId: stopTimer.TimerId): void`
 
-```js
-import { createSysTimer, stopTimer } from '@zos/timer'
-
-// Create a periodic timer that executes every 10 seconds
-const timerId = createSysTimer(true, 10000, () => {
-  console.log('Execute every 10 seconds')
-})
-
-// Stop the timer after 5 seconds
-createSysTimer(false, 5000, () => {
-  stopTimer(timerId)
-  console.log('Timer stopped')
-})
-```
-
-> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `4.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Stop the timer created by `createSysTimer` method.
 
@@ -142,18 +136,38 @@ function stopTimer(timerId: TimerId): void
 ## Example
 
 ```js
+// Inside an app-service module
+import { createSysTimer, stopTimer } from '@zos/timer'
 
-// Create a periodic timer that executes every 10 seconds
-const timerId = createSysTimer(true, 10000, () => {
-  console.log('Execute every 10 seconds')
-})
-
-// Stop the timer after 5 seconds
-createSysTimer(false, 5000, () => {
-  stopTimer(timerId)
-  console.log('Timer stopped')
+AppService({
+  state: {
+    intervalId: null,
+    timeoutId: null,
+  },
+  onInit() {
+    this.state.intervalId = createSysTimer(true, 10000, () => {
+      console.log('execute every 10 seconds')
+    })
+    this.state.timeoutId = createSysTimer(false, 30000, () => {
+      if (this.state.intervalId !== null) {
+        stopTimer(this.state.intervalId)
+        this.state.intervalId = null
+      }
+      this.state.timeoutId = null
+      console.log('periodic timer stopped')
+    })
+  },
+  onDestroy() {
+    if (this.state.timeoutId !== null) {
+      stopTimer(this.state.timeoutId)
+      this.state.timeoutId = null
+    }
+    if (this.state.intervalId !== null) {
+      stopTimer(this.state.intervalId)
+      this.state.intervalId = null
+    }
+  },
 })
 ```
 
 ---
-

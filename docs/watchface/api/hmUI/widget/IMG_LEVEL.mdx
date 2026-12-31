@@ -3,6 +3,8 @@ title: IMG_LEVEL
 sidebar_label: IMG_LEVEL
 ---
 
+![img_level_sample](/img/api/img_level_sample.jpg)
+
 Given an array of pictures, display the corresponding pictures according to the progress (the `level` property).
 
 ## Create UI widget
@@ -25,7 +27,7 @@ const imgLevel = hmUI.createWidget(hmUI.widget.IMG_LEVEL, Param)
 | h            | The height of the component.(optional) | NO | `number` |
 | level        | Picture drawn [0-image_length]         | NO | `number` |
 
--If one of w / h is not written, it will go to image_array to read the width and height of the image as the width and height of the component.
+- If one of `w` / `h` is not written, it will go to `image_array` to read the width and height of the image as the width and height of the component.
 
 ## Code example
 
@@ -38,6 +40,6 @@ const imgLevel = hmUI.createWidget(hmUI.widget.IMG_LEVEL, {
   h: 480,
   image_array: imgArray,
   image_length: 3,
-  level: 2 //level is 2.Draw the second picture.
+  level: 2 // level is 2. Draw the second picture.
 })
 ```

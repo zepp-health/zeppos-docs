@@ -1,11 +1,10 @@
 ---
-sidebar_label: Usage specifications
+sidebar_label: Usage guidelines
 ---
 
-# Usage specifications
+# Usage guidelines
 
-- Pages of the same priority level are arranged in chronological order, pages that appear earlier will be overlaid with pages that appear later, and pages of higher priority levels will not be overlaid with pages of lower priority levels.
-- All pages that support right swipe to exit will have the effect of sliding in from the right side.
-- Pages that do not support right-swipe exit will appear as overlaid. For the exit animation, see [Page Overlay](./switching-pages.md#overlay-pages).
-- For the specific definition and usage rules of pop-up windows, please refer to [Pop-ups](../template/pop-up-windows.md).
-
+- Within a display layer, the most recently opened page appears in front. A page on a lower layer cannot cover one on a higher layer.
+- Pages that support swiping right to go back or dismiss slide in from the right. For Launcher pages, the transition direction depends on the page’s position relative to the watch face. See [Interface framework](./interface-framework.md).
+- Persistent pages appear over the current page. Users can’t swipe right to go back or dismiss them. See [Overlay pages](./switching-pages.md#overlay-pages) for the entry transition.
+- For dialog definitions and usage guidelines, see [Dialogs](../template/pop-up-windows.md).

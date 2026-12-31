@@ -1,4 +1,8 @@
+> **[Context]** Runtime: Device (`@zos/app-service`) | App Kind: Mini Program | Min API_LEVEL: 3.0 | Permission: device:os.bg_service | Anti-Hallucination: Import from `@zos/app-service`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/app-service
+
+App Service
 
 ## exit
 
@@ -13,15 +17,9 @@ import { exit } from '@zos/app-service'
 - Description: Called in The App Service, it will exit the service and will not affect the foreground page
 - API_LEVEL: 3.0
 - Permission: `device:os.bg_service`
-- Example:
+- Signature: `function exit(): void`
 
-```js
-import { exit } from '@zos/app-service'
-
-exit()
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Called in The App Service, it will exit the service and will not affect the foreground page.
 
@@ -38,6 +36,7 @@ function exit(): void
 ## Example
 
 ```js
+import { exit } from '@zos/app-service'
 
 exit()
 ```
@@ -57,16 +56,9 @@ import { getAllAppServices } from '@zos/app-service'
 - Description: Get the list of running App services, used to query the service status
 - API_LEVEL: 3.0
 - Permission: `device:os.bg_service`
-- Example:
+- Signature: `function getAllAppServices(): getAllAppServices.Result`
 
-```js
-import { getAllAppServices } from '@zos/app-service'
-
-const serviceList = getAllAppServices()
-console.log(serviceList)
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Get the list of running App services, used to query the service status.
 
@@ -91,6 +83,7 @@ function getAllAppServices(): Result
 ## Example
 
 ```js
+import { getAllAppServices } from '@zos/app-service'
 
 const serviceList = getAllAppServices()
 console.log(serviceList)
@@ -111,13 +104,9 @@ import { start } from '@zos/app-service'
 - Description: Start the specified App service, return the result through the callback function
 - API_LEVEL: 3.0
 - Permission: `device:os.bg_service`
-- Example:
+- Signature: `function start(option: start.Option): start.Result`
 
-```js
-import { start } from '@zos/app-service'
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Start the specified App service, return the result through the callback function.
 
@@ -135,12 +124,12 @@ function start(option: Option): Result
 
 ### Option
 
-| Property      | Type                                                      | Required | DefaultValue      | Description                                                                                                                                                                                                          | API_LEVEL |
-| ------------- | --------------------------------------------------------- | -------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| file          | `string`                                       | Y        | -                 | The App Service js file must be the one configured in the module app-service in app.json                                                                                                                             | 3.0       |
-| param         | `string`                                       | N        | -                 | Parameters passed in when the js file is loaded by the backend service                                                                                                                                               | 3.0       |
-| complete_func | `(callbackOption: CallbackOption) => void` | Y        | -                 | Callback function for the completion of the backend service start                                                                                                                                                    | 3.0       |
-| reload        | `boolean`                                      | N        | `true` | Whether to persist and automatically restart following system running state changes. System state changes include: system restart, power saving mode entry/exit, system language changes, Mini Program updates, etc. | 4.0       |
+| Property      | Type                                                      | Required | DefaultValue      | Description                                                                                                                                                                     | API_LEVEL |
+| ------------- | --------------------------------------------------------- | -------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| file          | `string`                                       | Y        | -                 | The App Service js file must be the one configured in the module app-service in app.json                                                                                        | 3.0       |
+| param         | `string`                                       | N        | -                 | Parameters passed in when the App Service JS file is loaded                                                                                                                     | 3.0       |
+| complete_func | `(callbackOption: CallbackOption) => void` | Y        | -                 | Callback function triggered when the App Service finishes starting                                                                                                              | 3.0       |
+| reload        | `boolean`                                      | N        | `true` | Whether to persist and automatically restart when system state changes (such as system restart, power-saving mode entry/exit, system language changes, or Mini Program updates) | 4.0       |
 
 ### CallbackOption
 
@@ -172,7 +161,15 @@ function start(option: Option): Result
 ## Example
 
 ```js
+import { start } from '@zos/app-service'
 
+start({
+  file: 'app-service/index',
+  param: 'mode=sync',
+  complete_func: (info) => {
+    console.log('service started:', info.file, info.result)
+  },
+})
 ```
 
 ---
@@ -187,18 +184,14 @@ import { stop } from '@zos/app-service'
 
 ### Typings
 
-- Description: Shutdown the specified backend service, called asynchronously, with the shutdown result returned via a callback function
+- Description: Stop the specified App Service asynchronously; the result is returned via the callback function
 - API_LEVEL: 3.0
 - Permission: `device:os.bg_service`
-- Example:
+- Signature: `function stop(option: stop.Option): stop.Result`
 
-```js
-import { stop } from '@zos/app-service'
-```
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
-
-Shutdown the specified backend service, called asynchronously, with the shutdown result returned via a callback function.
+Stop the specified App Service asynchronously; the result is returned via the callback function.
 
 > **ℹ️ Info**
 >
@@ -217,7 +210,7 @@ function stop(option: Option): Result
 | Property      | Type                                                      | Required | DefaultValue | Description                                                                          | API_LEVEL |
 | ------------- | --------------------------------------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------ | --------- |
 | file          | `string`                                       | Y        | -            | The App Service js file must be the one configured in the service module in app.json | 3.0       |
-| complete_func | `(callbackOption: CallbackOption) => void` | Y        | -            | Callback function for the completion of the backend service stop                     | 3.0       |
+| complete_func | `(callbackOption: CallbackOption) => void` | Y        | -            | Callback function triggered when the App Service finishes stopping                   | 3.0       |
 
 ### CallbackOption
 
@@ -228,15 +221,21 @@ function stop(option: Option): Result
 
 ### Result
 
-| Type                 | Description                                                |
-| -------------------- | ---------------------------------------------------------- |
-| `boolean` | If `0` is returned, The App Service is closed successfully |
+| Type                 | Description                                              |
+| -------------------- | -------------------------------------------------------- |
+| `boolean` | If `0` is returned, the App Service stopped successfully |
 
 ## Example
 
 ```js
+import { stop } from '@zos/app-service'
 
+stop({
+  file: 'app-service/index',
+  complete_func: (info) => {
+    console.log('service stopped:', info.file, info.result)
+  },
+})
 ```
 
 ---
-

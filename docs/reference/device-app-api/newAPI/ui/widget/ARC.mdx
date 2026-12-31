@@ -4,6 +4,8 @@ sidebar_label: ARC
 ---
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
+>
+> Design specification (Zepp OS 6.0): [Progress](../../../../../designs/elements/progress.md).
 
 ![arc_sample](/img/api/arc_sample.jpg)
 
@@ -26,10 +28,9 @@ const arc = createWidget(widget.ARC, Param)
 | x                 | The x-coordinate of widgets                                                             | YES       | `number` |
 | y                 | The y-coordinate of widgets                                                             | YES       | `number` |
 | w                 | The width of widgets                                                                    | YES       | `number` |
-| h                 | The height of widgets                                                                   | YES       | `number` |
-| radius            | Radius                                                                                     | YES       | `number` |
-| start_angle       | The angle at the beginning of the arc. (0 degrees is the positive three o'clock direction) | YES       | `number` |
-| end_angle         | The angle at the end of the arc. (0 degrees is the positive three o'clock direction)       | YES       | `number` |
+| h                 | The height of the widget.                                                                  | YES      | `number` |
+| start_angle       | Start angle of the arc (0 degrees is at the 3 o'clock position).                           | NO       | `number` |
+| end_angle         | End angle of the arc (0 degrees is at the 3 o'clock position).                             | NO       | `number` |
 | line_width        | Width of circular arc.                                                                     | YES       | `number` |
 | color             | Color of circular arc.                                                                     | YES       | `number` |
 
@@ -48,7 +49,7 @@ The `ARC` widget draws an ellipse within the boundaries of a rectangle of width 
 | start_angle | Y           | Y           | Y                             | Y                             |
 | end_angle   | Y           | Y           | Y                             | Y                             |
 | line_width  | Y           | Y           | Y                             | Y                             |
-| color       | Y           | Y           | Y                             | Y
+| color       | Y           | Y           | Y                             | Y                             |
 
 ## Code example
 

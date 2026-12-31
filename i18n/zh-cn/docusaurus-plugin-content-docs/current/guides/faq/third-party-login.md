@@ -2,8 +2,10 @@
 
 模拟器暂不支持第三方授权登录，只可以使用邮箱和密码登录。
 
-使用 PC 浏览器打开 [https://user.huami.com/privacy2/#/bindEmail](https://user.huami.com/privacy2/#/bindEmail)，使用三方授权登录后，绑定邮箱，并且设置密码，待设置成功之后，就可以用邮箱和密码登录模拟器和 Zeus CLI。
+在 Zepp App 中通过第三方授权登录后，前往账号设置绑定邮箱；绑定成功后退出登录，在登录页点击**忘记密码**，通过邮箱或手机验证码完成密码设置。
+
+随后返回模拟器登录页或执行 `zeus login`，使用该邮箱和密码即可登录 Zepp 账号。
 
 :::info
-如果绑定时遇到问题，请在 [Zepp 社区](../community.md) 中联系工作人员
+如果绑定时遇到问题，请在 [Zepp 社区](../community.md) 中联系工作人员。完整的账号与入驻流程请参考 [《成为 Zepp OS 开发者》](../become-developer.md)。
 :::

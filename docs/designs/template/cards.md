@@ -4,88 +4,76 @@ sidebar_label: Cards
 
 # Cards
 
-A card is a content container that aggregates information. It contains one type or a small group of elements centered on one element.
+A card groups related information and actions around one topic. It can contain text, icons, charts, and controls.
 
 ## Design principles
+Keep each card focused on the key information and actions for its topic.
 
-Keep cards simple and relatively independent. Card design should be kept minimalist, content length should be limited, and each card should only contain important information and one relevant point.
+Establish a clear hierarchy so the most important information or action is easy to find.
 
-Distinguish primary and secondary hierarchies, make good use of the hierarchical structure of cards, highlight key content and information, and guide users to focus on the most important information or operations so that users can complete tasks more quickly.
+If the card has no separate controls, the whole card can be tappable. If it contains buttons or switches, define separate targets to prevent conflicting actions.
 
-Make sure that the entire card can be tapped. Generally, cards provide larger tap target areas and trigger ranges for users. Users should be able to tap any part of the card to trigger the content.
+## Anatomy
 
-## Composition
+Cards can contain text, media, buttons, and other interface elements.
 
-As an information container, a card can support almost all UI elements, including text, rich media, buttons, and more.
+Text: Titles, subtitles, and descriptions.
 
-Text: Titles, subtitles, and description text.
+![Cards](/img/design/v6/893c3c328a5a.webp)
 
-![Design](/img/design/73e9f5169007382d964b54f78c36bca4.png)
+Media: Icons, graphics, or charts.
 
-Rich media: Cards can contain a variety of rich media elements to display icons, graphs, or charts.
+![Cards](/img/design/v6/5c5cae028dca.webp)
 
-![Design](/img/design/4d47e4c3af34595c73b3ebb03cd39fc2.png)
+Actions: Buttons and actionable icons.
 
-Operations: Buttons and icons for operations.
+![Cards](/img/design/v6/cb0c7db4b007.webp)
 
-![Design](/img/design/ec679ea1c8898c9d0be6c5be76ac3909.png)
+## Removing cards
 
-## Card swipe
+On cards that support swipe-to-delete, swipe left to reveal the Delete button, then tap it to remove the card. The button is as tall as the card. See [Motion](../visual/animations.md).
 
-When the card slides to the left, a delete operation appears. The height of the button is the same as that of the card. After clicking, the current card will be deleted. For the animation effect of card sliding, please refer to: [Visual animation](../visual/animations.md#control-animations)
+Shortcut cards: Tap Edit at the bottom of the page, then tap Remove card above the card you want to remove. With hardware buttons, select Remove card and press SELECT. At least one card must remain. If you try to remove the last card, the watch displays “Can’t remove any more cards.” Tap Done or press BACK to exit edit mode.
 
-![Design](/img/design/card-swipe.png)
+![Cards](/img/design/v6/790a3769c93e.webp)
 
 ## Visual specifications
 
-- A single card cannot exceed one screen.
-- Maintain a safe distance around the card.
-- The spacing between cards must be kept uniform.
+- Each card must fit on one screen. On round screens, cards must be at least 120 px high.
+- Use 14 px of padding on all four sides of each card.
+- Leave 16 px of vertical space between adjacent cards.
+- On round screens, leave 22 px between each side of the card and the corresponding screen edge.
 
-![Design](/img/design/3279af92a10ea0b802e9f12d33a257ae.png)
+![Cards](/img/design/v6/baaaea3310cb.webp)
 
-![Design](/img/design/card-visual-specifications_2.png)
+![Cards](/img/design/v6/534ef000312b.webp)
 
-- There are no special layout restrictions within cards. If there is an operation area in the card, it should be clearly different from the content, and a safe distance should be maintained around the card.
+- Adapt the layout to the card’s content. Clearly distinguish the action area, if any, from the content area.
 
-![Design](/img/design/5098f8f001de49b0b43fea134eb6f705.png)
+![Cards](/img/design/v6/70b2296fc4e0.webp)
 
-## Text content display rules
+Limit shortcut card titles to one line.
 
-When the text content exceeds one line and the container allows line breaks, the text will be displayed in line breaks. Displays "..." after container limit exceeded.
+![Cards](/img/design/v6/e11b2e99af20.webp)
 
-![Design](/img/design/text-content-display-rules_1.png)
+① If the title fits on one line, display it in full.
 
-Control Center information supports up to 3 lines
+② If the title exceeds one line, truncate it with an ellipsis (…).
 
->① Content Line 1, normal display
->
->② Content Line 2, normal display
->
->③ If the content exceeds 3 lines, use "..." to display the incomplete content
+Scroll text that does not fit the card when wrapping is unsuitable and the full text is necessary.
 
-![Design](/img/design/text-content-display-rules_2.png)
+![Cards](/img/design/v6/f7fb679cef33.webp)
 
-Shortcut card title supports up to 1 line
+Alarm cards support one line of text.
 
->① The content does not exceed 1 line. Normal display
->
->② If the content exceeds 2 lines, use "..." to display the incomplete content
+① Display text in full if it fits on one line.
 
-The display content of the card exceeds the container, which is not suitable for line breaks, and can be scrolled when the text information cannot be omitted.
+② Scroll the text if it exceeds the available width.
 
-![Design](/img/design/text-content-display-rules_3.png)
+![Cards](/img/design/v6/c83b8dc088cc.gif)
 
-Alarm card supports a maximum of 1 line of display
+Phone contact cards support one line of text.
 
->① The content does not exceed 1 line, normal display
->
->② If the content exceeds 1 line. Scroll when the content exceeds the container
+① Display text in full if it fits on one line.
 
-![Design](/img/design/text-content-display-rules_4.png)
-
-The phone contact card supports a maximum of 1 line of display
-
->① If it does not exceed within 1 line, normal display
->
->② Exceeded in 1 line, the content will be scrolled when the content exceeds the container
+② Scroll the text if it exceeds the available width.

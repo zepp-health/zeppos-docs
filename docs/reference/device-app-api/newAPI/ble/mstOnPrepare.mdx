@@ -39,7 +39,23 @@ function mstOnPrepare(callback: Callback): Result
 ## Example
 
 ```js
-import { mstOnPrepare } from '@zos/ble'
+import { mstOnPrepare, mstReadCharacteristic, mstOffAllCb } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+
+Page({
+  onInit() {
+    mstOnPrepare((profile, status) => {
+      if (status === 0) {
+        console.log('profile ready:', profile)
+        mstReadCharacteristic(profile, CHAR_UUID)
+      } else {
+        console.log('prepare failed, status:', status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

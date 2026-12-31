@@ -32,9 +32,9 @@ function mstOnCharaNotification(callback: Callback): Result
 
 ### Data
 
-| 类型                     | 说明                                   |
-| ------------------------ | -------------------------------------- |
-| <code>ArrayBuffer</code> | 读取到的数据，使用 Uint8Array 视图读取 |
+| 类型                     | 说明                                     |
+| ------------------------ | ---------------------------------------- |
+| <code>ArrayBuffer</code> | 读取到的数据，使用 `Uint8Array` 视图读取 |
 
 ### Length
 
@@ -51,7 +51,17 @@ function mstOnCharaNotification(callback: Callback): Result
 ## 代码示例
 
 ```js
-import { mstOnCharaNotification } from '@zos/ble'
+import { mstOnCharaNotification, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaNotification((profile, uuid, data, length) => {
+      const bytes = new Uint8Array(data, 0, length)
+      console.log('notify:', profile, uuid, 'bytes:', Array.from(bytes))
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

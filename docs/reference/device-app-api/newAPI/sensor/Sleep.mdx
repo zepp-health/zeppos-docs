@@ -49,12 +49,12 @@ getStageConstantObj(): StageConstants
 
 #### StageConstants
 
-| Property    | Type                | Description               | API_LEVEL |
-| ----------- | ------------------- | ------------------------- | --------- |
-| WAKE_STAGE  | <code>number</code> | Awake stage               | 2.0       |
-| REM_STAGE   | <code>number</code> | Deep sleep time (minutes) | 2.0       |
-| LIGHT_STAGE | <code>number</code> | Light Sleep stage         | 2.0       |
-| DEEP_STAGE  | <code>number</code> | Deep Sleep stage          | 2.0       |
+| Property    | Type                | Description       | API_LEVEL |
+| ----------- | ------------------- | ----------------- | --------- |
+| WAKE_STAGE  | <code>number</code> | Awake stage       | 2.0       |
+| REM_STAGE   | <code>number</code> | REM sleep stage   | 2.0       |
+| LIGHT_STAGE | <code>number</code> | Light Sleep stage | 2.0       |
+| DEEP_STAGE  | <code>number</code> | Deep Sleep stage  | 2.0       |
 
 ### getStage
 
@@ -76,7 +76,7 @@ getStage(): Array<StageInfo>
 
 > Start from API_LEVEL `3.0`
 
-Get the current sleep state, 0 'awake, 1' sleeping
+Get the current sleep state: `0` - awake, `1` - sleeping
 
 ```ts
 getSleepingStatus(): number

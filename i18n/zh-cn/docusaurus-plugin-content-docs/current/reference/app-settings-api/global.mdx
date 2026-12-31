@@ -3,6 +3,18 @@ title: 框架接口
 sidebar_label: 框架接口
 ---
 
+## 运行模型与编写约束
+
+设置应用运行在 Zepp App 内的独立运行环境中，与手表端和伴生服务（`app-side`）隔离。
+
+- **入口文件**：`setting/index.js`（在 `app.json` 的 `module.setting.path` 中配置）。
+- **全局注入（禁止 `import` 组件、禁止 JSX）**：`AppSettingsPage` 与全部 13 个 UI 组件（`View`、`Section`、`Text`、`Link`、`Button`、`Image`、`Select`、`Slider`、`TextInput`、`Toggle`、`Toast`、`TextImageRow`、`Auth`）均由运行时全局注入。不要 `import` UI 组件或第三方 UI 库，也不要写 JSX（`<View>`）。仅支持 `import { gettext } from 'i18n'` 与相对路径模块导入（`./...`）。
+- **直接调用返回视图节点（类 Hyperscript 风格）**：组件函数直接返回视图节点（`RenderFunc` / `RenderNode`），`build(props)` 中直接 `return View(...)` 或 `Section(...)`，不要包裹回调函数 `() => View(...)`。
+- **4 个容器组件 vs. 9 个叶子组件**：仅 `View`、`Section`、`Text`、`Link` 接受第 2 个 `children` 参数（`component(props, childOrArray)`）；其余 9 个（`Button`、`Image`、`Select`、`Slider`、`TextInput`、`Toggle`、`Toast`、`TextImageRow`、`Auth`）仅接收 `(props)`。
+- **响应式更新与存储**：不存在全局 `settingsStorage` 变量，也不存在 `onInit` / `onReady` / `onShow` / `onHide` / `onDestroy` 生命周期。仅修改 `this.state` 不会触发重绘；只有通过 `props.settingsStorage` 写入、删除或清空字符串值才会自动重新执行 `build(props)`。
+- **CSS 样式速查**：`View`、`Section`、`Text`、`Button`、`Image` 支持标准小驼峰 `style`；`Select` 支持复合 `style`（含 `title`、`label`、`select`、`option` 子键）；`TextInput` 使用 `labelStyle` 与 `subStyle`；`Toggle`、`Slider`、`Link`、`Auth`、`TextImageRow` 通过外层包裹 `View({ style })` 控制卡片外观与间距。
+- **可用全局对象**：可用 `fetch`、`Promise`、`Map`、`Set`、`JSON`、`Date`、`Math`、`console`、`setTimeout`、`setInterval`；不可用 `window`、`document`、`localStorage`、`sessionStorage`、`URL`、`URLSearchParams`、`@zos/*` 及 `hm*`。
+
 ## 基础功能
 
 ### console.log()
@@ -11,4 +23,57 @@ sidebar_label: 框架接口
 
 ```js
 console.log('Hello Zepp OS')
+```
+
+### AppSettingsPage()
+
+注册运行在 Zepp App 中的响应式设置页。任意写入 `props.settingsStorage` 的操作都会自动重新执行 `build(props)` 并刷新界面。
+
+```js
+function parseJson(raw, fallback) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
+AppSettingsPage({
+  build(props) {
+    const config = parseJson(props.settingsStorage.getItem('zoneConfig'), {
+      enabled: true,
+      targetHr: '150',
+    })
+
+    const update = (patch) => {
+      const next = { ...config, ...patch }
+      console.log('Saving zoneConfig', next)
+      props.settingsStorage.setItem('zoneConfig', JSON.stringify(next))
+    }
+
+    return Section({ title: '区间提醒设置' }, [
+      Toggle({
+        label: '启用震动提醒',
+        value: Boolean(config.enabled),
+        onChange: (enabled) => update({ enabled }),
+      }),
+      // Select 直接以 settingsKey 作为唯一状态来源，避免双份存储。
+      Select({
+        title: '指标预设',
+        settingsKey: 'zoneMetricMode',
+        options: [
+          { name: '心率区间', value: 'hr' },
+          { name: '配速区间', value: 'pace' },
+        ],
+      }),
+      TextInput({
+        label: '目标心率 (bpm)',
+        value: String(config.targetHr),
+        placeholder: '150',
+        onChange: (targetHr) => update({ targetHr }),
+      }),
+    ])
+  },
+})
 ```

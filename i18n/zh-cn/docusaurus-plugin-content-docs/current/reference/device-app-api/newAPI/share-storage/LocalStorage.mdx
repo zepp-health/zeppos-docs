@@ -36,7 +36,7 @@ isExisted(): boolean
 ## 代码示例
 
 ```js
-// ==================== Application A (data provider) ====================
+// Application A (data provider)
 import { ShareLocalStorage } from '@zos/storage'
 
 const sharedStorage = new ShareLocalStorage('shared-settings.json')
@@ -44,16 +44,20 @@ sharedStorage.setItem('profile', { name: 'Zepp', theme: 'dark' })
 sharedStorage.setItem('lastUpdatedAt', Date.now())
 
 const profile = sharedStorage.getItem('profile', { name: '', theme: 'light' })
+console.log(profile)
 sharedStorage.removeItem('legacy-profile')
 // Clear all shared data when it is no longer needed.
 // sharedStorage.clear()
+```
 
-// ==================== Application B (data consumer) ====================
+```js
+// Application B (data consumer): use application A's appId
 import { LocalStorage } from '@zos/share-storage'
 
-const storage = new LocalStorage(100001, 'shared-settings.json') // 100001 is application A's appId
+const storage = new LocalStorage(100001, 'shared-settings.json')
 if (storage.isExisted()) {
   const profile = storage.getItem('profile', { name: '', theme: 'light' })
   const lastUpdatedAt = storage.getItem('lastUpdatedAt', 0)
+  console.log(profile, lastUpdatedAt)
 }
 ```

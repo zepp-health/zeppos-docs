@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地打开小程序 `/assets` 目录下的文件，获取文件句柄。
+同步地打开小程序 `/assets` 目录（只读打包资源，对应 `assets://`）下的文件并获取文件句柄；读写应用 `/data` 目录请使用 `openSync` 与 `statSync`。
 
 ## 类型
 
@@ -42,10 +42,20 @@ function openAssetsSync(option: Option): Result
 ## 代码示例
 
 ```js
-import { openSync, O_RDONLY } from '@zos/fs'
+import { statAssetsSync, openAssetsSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 
-const fd = openAssetsSync({
-  path: 'test.txt',
-  flag: O_RDONLY,
-})
+const path = 'config.json'
+const stat = statAssetsSync({ path })
+if (stat && stat.isFile) {
+  const fd = openAssetsSync({ path, flag: O_RDONLY })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      const bytesRead = readSync({ fd, buffer })
+      console.log('asset bytes read:', bytesRead)
+    } finally {
+      closeSync({ fd })
+    }
+  }
+}
 ```

@@ -37,7 +37,13 @@ function cancel(id: number): Result
 ## 代码示例
 
 ```js
-import { cancel } from '@zos/alarm'
+import { getAllAlarms, cancel } from '@zos/alarm'
 
-cancel(id)
+const alarms = getAllAlarms()
+if (alarms.length > 0) {
+  const result = cancel(alarms[0])
+  if (result === 0) {
+    console.log('cancelled alarm:', alarms[0])
+  }
+}
 ```

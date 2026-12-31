@@ -1,19 +1,87 @@
 ---
-title: View 
-sidebar_label: View 
+title: View
+sidebar_label: View
 ---
 
-The View container is analogous to the `div` in the Web standard.
+The `View` container is analogous to `<div>` in the Web standard. Use it to nest `View` inside `View`, build Flexbox layouts, and wrap components that do not accept a `style` prop.
 
 ## Type
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props, renderFuncArr?: RenderChild | Array<RenderChild>) => RenderFunc
 ```
 
 ## Props: object
 
-|   Name  |                           Description                        | Required |    Type    | Default |
-| ------- | ------------------------------------------------------------ | -------- | ---------- | ------ |
-|  style  |          Style property, support for CSS attributes          |    NO    |  `object`  | - |
-| onClick | Triggers a callback when the component requests to be closed |    NO    | `function` | - |
+| Name    | Description                                         | Required | Type         | Default |
+| ------- | --------------------------------------------------- | -------- | ------------ | ------- |
+| style   | Style property supporting camelCase CSS attributes  | NO       | `object`     | -       |
+| onClick | Callback triggered when the `View` is tapped        | NO       | `() => void` | -       |
+
+## Example
+
+```js
+AppSettingsPage({
+  build(props) {
+    const store = props.settingsStorage
+    const expanded = store.getItem('cardExpanded') === 'true'
+
+    return View({ style: { padding: '12px 16px' } }, [
+      View(
+        {
+          style: {
+            backgroundColor: '#fff',
+            borderRadius: '10px',
+            border: '1px solid #e5e7eb',
+            padding: '12px 14px',
+          },
+        },
+        [
+          View(
+            {
+              style: {
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              },
+            },
+            [
+              View({ style: { flex: 1, marginRight: '12px' } }, [
+                Text({ bold: true, paragraph: true, style: { fontSize: '15px', color: '#111827' } }, 'Sync Status'),
+                Text({ style: { fontSize: '12px', color: '#6b7280' } }, expanded ? 'Showing details' : 'Compact view'),
+              ]),
+              View(
+                {
+                  style: {
+                    padding: '6px 12px',
+                    borderRadius: '16px',
+                    backgroundColor: '#1976d2',
+                    color: '#fff',
+                    fontSize: '12px',
+                  },
+                  onClick: () => {
+                    store.setItem('cardExpanded', String(!expanded))
+                  },
+                },
+                expanded ? 'Collapse' : 'Expand',
+              ),
+            ],
+          ),
+          expanded &&
+            View(
+              {
+                style: {
+                  marginTop: '10px',
+                  paddingTop: '10px',
+                  borderTop: '1px solid #f0f0f0',
+                },
+              },
+              [Text({ paragraph: true, style: { fontSize: '13px', color: '#4b5563' } }, 'Last sync completed on the phone side.')],
+            ),
+        ],
+      ),
+    ])
+  },
+})
+```

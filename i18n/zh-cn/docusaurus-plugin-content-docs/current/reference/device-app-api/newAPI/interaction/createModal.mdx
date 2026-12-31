@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-![createModal_image](https://img-cdn.huami.com/20220927/9a9ce61a400f089c984951ca71c6f9b0.jpg)
+![createModal_image](/img/api/create_dialog.jpg)
 
 创建 Modal 确认提示框。
 
@@ -56,20 +56,34 @@ function createModal(option: Option): Modal
 ## 代码示例
 
 ```js
-import { createModal, MODAL_CONFIRM } from '@zos/interaction'
+import { createModal, MODAL_CONFIRM, MODAL_CANCEL } from '@zos/interaction'
 
-const dialog = createModal({
-  content: 'hello world',
-  autoHide: false,
-  onClick: (keyObj) => {
-    const { type } = keyObj
-    if (type === MODAL_CONFIRM) {
-      console.log('confirm')
-    } else {
-      dialog.show(false)
+Page({
+  state: {
+    dialog: null,
+  },
+  onInit() {
+    const dialog = createModal({
+      content: 'Confirm action?',
+      autoHide: false,
+      onClick: (keyObj) => {
+        if (keyObj.type === MODAL_CONFIRM) {
+          console.log('confirmed')
+          dialog.show(false)
+        } else if (keyObj.type === MODAL_CANCEL) {
+          console.log('cancelled')
+          dialog.show(false)
+        }
+      },
+    })
+    this.state.dialog = dialog
+    dialog.show(true)
+  },
+  onDestroy() {
+    if (this.state.dialog) {
+      this.state.dialog.show(false)
+      this.state.dialog = null
     }
   },
 })
-
-dialog.show(true)
 ```

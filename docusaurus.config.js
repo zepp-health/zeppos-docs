@@ -1,6 +1,7 @@
+const path = require('path');
 const { themes } = require('prism-react-renderer');
 
-const lightCodeTheme = themes.github;
+const lightCodeTheme = require('./src/config/prismLightTheme');
 const darkCodeTheme = themes.dracula;
 
 const outerLinkIcon = `<svg width="13.5" height="13.5" aria-hidden="true" viewBox="0 0 24 24" class="iconExternalLink_3J9K">
@@ -19,6 +20,25 @@ if (process.env.CI_TAG) {
 
 console.log('process.env.CI_TAG', process.env.CI_TAG)
 
+const fasterVersion = (() => {
+  try {
+    return require('@docusaurus/faster/package.json').version || '';
+  } catch {
+    return '';
+  }
+})();
+const docusaurusVersion = (() => {
+  try {
+    return require('@docusaurus/core/package.json').version || '3.9.2';
+  } catch {
+    return '3.9.2';
+  }
+})();
+const hasCompatibleFasterPkg = Boolean(fasterVersion) && fasterVersion === docusaurusVersion;
+const fasterFutureFlag = hasCompatibleFasterPkg
+  ? { [/^3\.9\./.test(docusaurusVersion) ? 'experimental_faster' : 'faster']: true }
+  : {};
+
 // With JSDoc @type annotations, IDEs can provide config autocompletion
 /** @type {import('@docusaurus/types').DocusaurusConfig} */
 module.exports = {
@@ -27,7 +47,6 @@ module.exports = {
   url: 'https://docs.zepp.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
   organizationName: 'Zepp Health', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
@@ -36,7 +55,7 @@ module.exports = {
     v4: {
       removeLegacyPostBuildHeadAttribute: true,
     },
-    experimental_faster: true,
+    ...fasterFutureFlag,
   },
   customFields: {
     description:
@@ -60,6 +79,9 @@ module.exports = {
   },
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
   },
   presets: [
     [
@@ -67,22 +89,23 @@ module.exports = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         ...presetClassicOptions,
+        blog: false,
         docs: {
           path: 'docs',
           sidebarPath: require.resolve('./sidebars.js'),
           lastVersion: 'current',
           versions: {
             current: {
-              label: 'v3+',
+              label: 'Latest',
               banner: 'none'
             },
             'v2': {
-              label: 'v2',
+              label: 'v2 (Deprecated)',
               banner: 'unmaintained'
             },
             '1.0': {
-              label: 'v1.0',
-              banner: 'none'
+              label: '1.0',
+              banner: 'unmaintained'
             }
           },
           editUrl: 'https://github.com/zepp-health/zeppos-docs/edit/main/',
@@ -100,9 +123,19 @@ module.exports = {
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
-        indexPages: true,
+        indexBlog: false,
+        indexPages: false,
         highlightSearchTermsOnTargetPage: true,
-        language: ['en', 'zh']
+        language: ['en', 'zh'],
+        removeDefaultStopWordFilter: ['en'],
+        explicitSearchResultPath: true,
+        docsDir: [
+          'docs',
+          'i18n/zh-cn/docusaurus-plugin-content-docs',
+          'versioned_docs'
+        ],
+        searchResultLimits: 12,
+        zhUserDictPath: path.resolve(__dirname, 'config/zh-user-dict.txt')
       }
     ]
   ],
@@ -148,7 +181,7 @@ module.exports = {
           },
           {
             href: 'https://console.zepp.com/',
-            label: 'Console',
+            label: 'Developer Console',
             position: 'right'
           },
           {
@@ -202,6 +235,10 @@ module.exports = {
               {
                 label: 'Zepp OS Developer',
                 href: 'https://developer.zepp.com/os/home'
+              },
+              {
+                label: 'Email: developer@zepp.com',
+                href: 'mailto:developer@zepp.com'
               },
             ]
           }

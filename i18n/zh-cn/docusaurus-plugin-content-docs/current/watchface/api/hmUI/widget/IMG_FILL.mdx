@@ -1,0 +1,59 @@
+---
+title: IMG_FILL
+sidebar_label: IMG_FILL 图片平铺拼接
+---
+
+> 仅在支持 `API_LEVEL 2.0` 及以上的设备上可用（表盘开发统一使用 `hmUI` / `hmSensor` 表盘接口，不适用小程序 `API_LEVEL 2.0+` 的 `@zos/*` 模块语法）。
+
+在指定裁剪视口内按水平或垂直方向平铺拼接图片数组，并支持动态滚动偏移。
+
+## 创建 UI 控件
+
+```js
+const imgFill = hmUI.createWidget(hmUI.widget.IMG_FILL, Param)
+```
+
+## 类型
+
+### Param: object
+
+| 属性         | 说明 | 是否必须 | 类型 |
+| ------------ | ---- | -------- | ---- |
+| x            | 视口 x 坐标 | 是 | `number` |
+| y            | 视口 y 坐标 | 是 | `number` |
+| w            | 视口宽度 | 是 | `number` |
+| h            | 视口高度 | 是 | `number` |
+| pos_x        | 拼接内容水平偏移量（默认 `0`） | 否 | `number` |
+| pos_y        | 拼接内容垂直偏移量（默认 `0`） | 否 | `number` |
+| image_array  | 图片资源路径数组 | 是 | `Array<string>` |
+| image_length | 图片数组长度 | 否 | `number` |
+| loop         | 滚动时是否首尾循环拼接（默认 `false`） | 否 | `boolean` |
+| direction    | 拼接方向：`0`（水平，默认）或 `1`（垂直） | 否 | `number` |
+| show_level   | 显示级别（`hmUI.show_level.ONLY_NORMAL`、`ONLY_AOD`、`ONLY_EDIT`） | 否 | `number` |
+
+## 动态更新偏移
+
+可在运行时通过 `setProperty` 更新偏移量：
+
+- `imgFill.setProperty(hmUI.prop.POS_X, offset)`
+- `imgFill.setProperty(hmUI.prop.POS_Y, offset)`
+
+## 代码示例
+
+```js
+const imgFill = hmUI.createWidget(hmUI.widget.IMG_FILL, {
+  x: 40,
+  y: 120,
+  w: 400,
+  h: 120,
+  pos_x: 0,
+  pos_y: 0,
+  image_array: ['strip_1.png', 'strip_2.png', 'strip_3.png'],
+  image_length: 3,
+  loop: true,
+  direction: 0,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+
+imgFill.setProperty(hmUI.prop.POS_X, 60)
+```

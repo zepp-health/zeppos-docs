@@ -14,17 +14,17 @@ function getSystemMode(): Result
 
 ### Result
 
-| Property         | Type                 | Description                   | API_LEVEL |
-| ---------------- | -------------------- | ----------------------------- | --------- |
-| DND              | <code>boolean</code> | State of Do Not Disturb Mode  | 3.0       |
-| sleep            | <code>boolean</code> | State of Sleep Mode           | 3.0       |
-| theater          | <code>boolean</code> | State of Sleep Mode           | 3.0       |
-| systemLock       | <code>boolean</code> | State of Screen Lock Mode     | 3.0       |
-| lowTemperature   | <code>boolean</code> | State of Low Temperature Mode | 3.0       |
-| powerSaving      | <code>boolean</code> | State of Power Saving Mode    | 3.0       |
-| ultraPowerSaving | <code>boolean</code> | State of Clock Mode           | 3.0       |
-| button           | <code>boolean</code> | State of Button Mode          | 3.0       |
-| accessibleSwitch | <code>boolean</code> | State of Accessible           | 3.0       |
+| Property         | Type                 | Description                                                                                                                                                                                                                                        | API_LEVEL |
+| ---------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| DND              | <code>boolean</code> | State of Do Not Disturb Mode                                                                                                                                                                                                                       | 3.0       |
+| sleep            | <code>boolean</code> | State of Sleep Mode                                                                                                                                                                                                                                | 3.0       |
+| theater          | <code>boolean</code> | State of Theater Mode                                                                                                                                                                                                                              | 3.0       |
+| systemLock       | <code>boolean</code> | State of Screen Lock Mode                                                                                                                                                                                                                          | 3.0       |
+| lowTemperature   | <code>boolean</code> | State of Low Temperature Mode                                                                                                                                                                                                                      | 3.0       |
+| powerSaving      | <code>boolean</code> | State of Power Saving Mode                                                                                                                                                                                                                         | 3.0       |
+| ultraPowerSaving | <code>boolean</code> | State of Clock Mode                                                                                                                                                                                                                                | 3.0       |
+| button           | <code>boolean</code> | State of System Button Mode. When enabled on supported two-key/three-key crown devices, rotating the crown emits `KEY_UP`/`KEY_DOWN` key events instead of `onDigitalCrown`, and `KEY_HOME`/`KEY_SHORTCUT` are remapped to `KEY_SELECT`/`KEY_BACK` | 3.0       |
+| accessibleSwitch | <code>boolean</code> | State of Accessible                                                                                                                                                                                                                                | 3.0       |
 
 ## Example
 

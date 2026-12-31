@@ -1,11 +1,11 @@
 ---
 title: TransferFile
-sidebar_label: TransferFile 文件传输
+sidebar_label: TransferFile
 ---
 
 > API_LEVEL `3.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-文件传输。
+设备应用与小程序伴生服务之间的双向文件传输（伴生端通过全局 `transferFile` 配合使用）。监听 `'newfile'` 获取进行中的 `FileObject` 后，仅在 `readyState === 'transferred'` 时读取 `filePath`，并在终端状态及 `onDestroy` 中通过 `off()` 移除监听。
 
 ## 方法
 
@@ -19,47 +19,50 @@ getInbox(): Inbox
 
 #### Inbox
 
-| 属性        | 类型                                                                           | 说明                                    | API_LEVEL |
-| ----------- | ------------------------------------------------------------------------------ | --------------------------------------- | --------- |
-| getNextFile | <code>() =&#62; FileObject&#124;undefined</code>                               | 返回 `FileObject` 接收文件对象          | 3.0       |
-| on          | <code>(eventName: InboxEventName, callback: () =&#62; void) =&#62; void</code> | 监听事件，事件名称参考 `InboxEventName` | 3.0       |
+| 属性        | 类型                                                                                                    | 说明                                                               | API_LEVEL |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------- |
+| getNextFile | <code>() =&#62; FileObject&#124;undefined</code>                                                        | 返回 `FileObject` 接收文件对象                                     | 3.0       |
+| cancel      | <code>(fileObject: FileObject) =&#62; boolean</code>                                                    | 取消接收文件任务                                                   | 3.0       |
+| on          | <code>(eventName: InboxEventName, callback: (fileObject: FileObject) =&#62; void) =&#62; Inbox</code>   | 监听事件，事件名称参考 `InboxEventName`（`'newfile'` 或 `'file'`） | 3.0       |
+| once        | <code>(eventName: InboxEventName, callback: (fileObject: FileObject) =&#62; void) =&#62; Inbox</code>   | 监听一次事件，触发后自动移除监听                                   | 3.0       |
+| off         | <code>(eventName?: InboxEventName, callback?: (fileObject: FileObject) =&#62; void) =&#62; Inbox</code> | 移除事件监听；省略参数时移除全部监听                               | 3.0       |
 
 #### FileObject
 
-| 属性       | 类型                                                                                                | 说明                                             | API_LEVEL |
-| ---------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------ | --------- |
-| sessionId  | <code>number</code>                                                                                 | 传输文件的会话标识                               | 3.0       |
-| fileName   | <code>string</code>                                                                                 | 文件名                                           | 3.0       |
-| filePath   | <code>string</code>                                                                                 | 文件路径                                         | 3.0       |
-| params     | <code>object</code>                                                                                 | 用户传递参数                                     | 3.0       |
-| fileSize   | <code>number</code>                                                                                 | 传输文件大小                                     | 3.0       |
-| readyState | <code>ReceiveFileState</code>                                                                       | 接收文件的状态值，见 `ReceiveFileState`          | 3.0       |
-| cancel     | <code>() =&#62; void</code>                                                                         | 取消传输文件任务                                 | 3.0       |
-| on         | <code>(eventName: FileEventName, callback: ChangeCallback&#124;ProgressCallback) =&#62; void</code> | 监听文件传输任务事件，事件名参考 `FileEventName` | 3.0       |
+| 属性       | 类型                                                                                                                                                       | 说明                                             | API_LEVEL |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | --------- |
+| sessionId  | <code>number</code>                                                                                                                                        | 传输文件的会话标识                               | 3.0       |
+| type       | <code>'sender'&#124;'receiver'&#124;'unknown'</code>                                                                                                       | 传输任务方向类型                                 | 3.0       |
+| code       | <code>number</code>                                                                                                                                        | 状态或错误码                                     | 3.0       |
+| errMsg     | <code>string</code>                                                                                                                                        | 错误描述信息                                     | 3.0       |
+| fileName   | <code>string</code>                                                                                                                                        | 文件名                                           | 3.0       |
+| filePath   | <code>string</code>                                                                                                                                        | 文件路径                                         | 3.0       |
+| url        | <code>string</code>                                                                                                                                        | 内部文件传输描述 URL                             | 3.0       |
+| params     | <code>Record&#60;string, unknown&#62;</code>                                                                                                               | 用户传递参数                                     | 3.0       |
+| fileSize   | <code>number</code>                                                                                                                                        | 传输文件大小                                     | 3.0       |
+| readyState | <code>ReceiveFileState</code>                                                                                                                              | 接收文件的状态值，见 `ReceiveFileState`          | 3.0       |
+| cancel     | <code>() =&#62; boolean</code>                                                                                                                             | 取消传输文件任务                                 | 3.0       |
+| on         | <code>((eventName: 'change', callback: ChangeCallback) =&#62; FileObject) & ((eventName: 'progress', callback: ProgressCallback) =&#62; FileObject)</code> | 监听文件传输任务事件，事件名参考 `FileEventName` | 3.0       |
+| once       | <code>((eventName: 'change', callback: ChangeCallback) =&#62; FileObject) & ((eventName: 'progress', callback: ProgressCallback) =&#62; FileObject)</code> | 监听一次文件传输任务事件                         | 3.0       |
+| off        | <code>(eventName?: FileEventName, callback?: ChangeCallback&#124;ProgressCallback) =&#62; FileObject</code>                                                | 移除文件传输任务事件监听；省略参数时移除全部监听 | 3.0       |
 
 #### InboxEventName
 
-| 值      | 类型                | 说明               | API_LEVEL |
-| ------- | ------------------- | ------------------ | --------- |
-| NEWFILE | <code>string</code> | 刚接收到文件的事件 | 3.0       |
-| FILE    | <code>string</code> | 完成接收文件的事件 | 3.0       |
+| 类型                               | 说明                                                                |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| <code>'newfile'&#124;'file'</code> | 接收队列事件名：`newfile` 表示开始接收文件，`file` 表示文件接收完成 |
 
 #### ReceiveFileState
 
-| 值           | 类型                | 说明     | API_LEVEL |
-| ------------ | ------------------- | -------- | --------- |
-| pending      | <code>string</code> | 等待     | 3.0       |
-| transferring | <code>string</code> | 传输中   | 3.0       |
-| transferred  | <code>string</code> | 传输完成 | 3.0       |
-| error        | <code>string</code> | 错误     | 3.0       |
-| canceled     | <code>string</code> | 取消     | 3.0       |
+| 类型                                                                                       | 说明           |
+| ------------------------------------------------------------------------------------------ | -------------- |
+| <code>'pending'&#124;'transferring'&#124;'transferred'&#124;'error'&#124;'canceled'</code> | 文件传输状态值 |
 
 #### FileEventName
 
-| 值       | 类型                | 说明                                                                     | API_LEVEL |
-| -------- | ------------------- | ------------------------------------------------------------------------ | --------- |
-| change   | <code>string</code> | 当 `readyState` 转变状态时候发生的事件名，对应 `ChangeCallback` 回调函数 | 3.0       |
-| progress | <code>string</code> | 文件传输进度发生变化时的事件，对应 `ProgressCallback` 回调函数           | 3.0       |
+| 类型                                  | 说明                                                           |
+| ------------------------------------- | -------------------------------------------------------------- |
+| <code>'change'&#124;'progress'</code> | 文件对象事件名：`change` 对应状态变化，`progress` 对应进度变化 |
 
 #### ChangeCallback
 
@@ -72,14 +75,15 @@ getInbox(): Inbox
 | 属性      | 类型                             | 说明                                      | API_LEVEL |
 | --------- | -------------------------------- | ----------------------------------------- | --------- |
 | type      | <code>'readyStateChanged'</code> | 事件类型，值为 `readyStateChanged` 字符串 | 3.0       |
+| target    | <code>FileObject</code>          | 触发事件的文件对象                        | 3.0       |
 | data      | <code>ChangeEventData</code>     | 事件数据对象，类型见 `ChangeEventData`    | 3.0       |
 | timestamp | <code>number</code>              | 事件发生时的 UTC 时间戳，单位毫秒         | 3.0       |
 
 #### ChangeEventData
 
-| 属性       | 类型                | 说明             | API_LEVEL |
-| ---------- | ------------------- | ---------------- | --------- |
-| readyState | <code>string</code> | 传输文件任务状态 | 3.0       |
+| 属性       | 类型                          | 说明             | API_LEVEL |
+| ---------- | ----------------------------- | ---------------- | --------- |
+| readyState | <code>ReceiveFileState</code> | 传输文件任务状态 | 3.0       |
 
 #### ProgressCallback
 
@@ -92,6 +96,7 @@ getInbox(): Inbox
 | 属性      | 类型                           | 说明                                     | API_LEVEL |
 | --------- | ------------------------------ | ---------------------------------------- | --------- |
 | type      | <code>'progress'</code>        | 事件类型，值为 `progress` 字符串         | 3.0       |
+| target    | <code>'transferFile'</code>    | 事件目标标识，值为 `transferFile`        | 3.0       |
 | data      | <code>ProgressEventData</code> | 事件数据对象，类型见 `ProgressEventData` | 3.0       |
 | timestamp | <code>number</code>            | 事件发生时的 UTC 时间戳                  | 3.0       |
 
@@ -112,62 +117,148 @@ getOutbox(): Outbox
 
 #### Outbox
 
-| 属性        | 类型                                                                        | 说明                                                                                                                                                       | API_LEVEL |
-| ----------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| enqueueFile | <code>(fileName: string, params?: object) =&#62; getInbox.FileObject</code> | 返回 `FileObject` 文件发送对象，`fileName` 为文件路径，`params` 则是自定义文件传输对象，在接收端的 `FileObject` 中获取，`getInbox.FileObject` 类型参考上文 | 3.0       |
+| 属性        | 类型                                                                                                              | 说明                                                                                                                                                       | API_LEVEL |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| enqueueFile | <code>( filePath: string, params?: Record&#60;string, unknown&#62;&#124;null, ) =&#62; getInbox.FileObject</code> | 返回 `FileObject` 文件发送对象，`filePath` 为文件路径，`params` 则是自定义文件传输对象，在接收端的 `FileObject` 中获取，`getInbox.FileObject` 类型参考上文 | 3.0       |
+| cancel      | <code>(fileObject: getInbox.FileObject) =&#62; boolean</code>                                                     | 取消发送文件任务                                                                                                                                           | 3.0       |
 
 ## 代码示例
 
 ```js
-// Receiving File
+// Receiving files in Page
 import TransferFile from '@zos/ble/TransferFile'
 
 const transferFile = new TransferFile()
 const inbox = transferFile.getInbox()
 
 Page({
+  state: {
+    destroyed: false,
+    activeTasks: [],
+    onNewFile: null,
+  },
   onInit() {
-    inbox.on('NEWFILE', function () {
-      const fileObject = inbox.getNextFile()
-      if (!fileObject) return
-      fileObject.on('progress', (event) => {
-        console.log('progress total size', event.data.fileSize)
-        console.log('progress total size', event.data.loadedSize)
-      })
+    this.state.destroyed = false
+    this.state.activeTasks = []
+    const onNewFile = () => {
+      this.attachNextFile()
+    }
+    this.state.onNewFile = onNewFile
+    inbox.on('newfile', onNewFile)
+    this.attachNextFile()
+  },
+  attachNextFile() {
+    let fileObject = inbox.getNextFile()
+    while (fileObject) {
+      this.trackFile(fileObject)
+      fileObject = inbox.getNextFile()
+    }
+  },
+  trackFile(fileObject) {
+    if (fileObject.readyState === 'transferred') {
+      console.log('received file:', fileObject.filePath)
+      return
+    }
 
-      fileObject.on('change', (event) => {
-        if (event.data.readyState === 'transferred') {
-          console.log('transfered file success')
-        } else if (event.data.readyState === 'error') {
-          console.log('transfer failed')
+    const cleanup = () => {
+      fileObject.off('progress', onProgress)
+      fileObject.off('change', onChange)
+      this.state.activeTasks = this.state.activeTasks.filter((item) => item.file !== fileObject)
+    }
+
+    const onProgress = (event) => {
+      if (this.state.destroyed) return
+      const total = event.data.fileSize || 0
+      const loaded = event.data.loadedSize || 0
+      const percent = total > 0 ? Math.floor((loaded / total) * 100) : 0
+      console.log('receive progress:', percent, '%', loaded, '/', total)
+    }
+
+    const onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('transferred file successfully:', fileObject.filePath)
         }
-      })
-    })
+      } else if (state === 'error' || state === 'canceled') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('receive ended with state:', state, fileObject.code, fileObject.errMsg)
+        }
+      }
+    }
+
+    this.state.activeTasks.push({ file: fileObject, cleanup })
+    fileObject.on('progress', onProgress)
+    fileObject.on('change', onChange)
+  },
+  onDestroy() {
+    this.state.destroyed = true
+    if (this.state.onNewFile) {
+      inbox.off('newfile', this.state.onNewFile)
+      this.state.onNewFile = null
+    }
+    this.state.activeTasks.forEach((task) => task.cleanup())
+    this.state.activeTasks = []
   },
 })
+```
 
-// Send File
+```js
+// Sending a file from Page
 import TransferFile from '@zos/ble/TransferFile'
 
 const transferFile = new TransferFile()
 const outbox = transferFile.getOutbox()
 
 Page({
+  state: {
+    destroyed: false,
+    cleanupSend: null,
+  },
   onInit() {
-    const fileObject = outbox.enqueueFile('assets://logo.png', { test: 1 })
+    this.state.destroyed = false
+    const fileObject = outbox.enqueueFile('data://note.txt', { source: 'device' })
 
-    fileObject.on('progress', (event) => {
-      console.log('progress total size', event.data.fileSize)
-      console.log('progress total size', event.data.loadedSize)
-    })
+    const cleanup = () => {
+      fileObject.off('progress', onProgress)
+      fileObject.off('change', onChange)
+      this.state.cleanupSend = null
+    }
 
-    fileObject.on('change', (event) => {
-      if (event.data.readyState === 'transferred') {
-        console.log('transfered file success')
-      } else if (event.data.readyState === 'error') {
-        console.log('transfer failed')
+    const onProgress = (event) => {
+      if (this.state.destroyed) return
+      const total = event.data.fileSize || 0
+      const loaded = event.data.loadedSize || 0
+      const percent = total > 0 ? Math.floor((loaded / total) * 100) : 0
+      console.log('send progress:', percent, '%', loaded, '/', total)
+    }
+
+    const onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('transferred file success')
+        }
+      } else if (state === 'error' || state === 'canceled') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('send ended with state:', state, fileObject.code, fileObject.errMsg)
+        }
       }
-    })
+    }
+
+    this.state.cleanupSend = cleanup
+    fileObject.on('progress', onProgress)
+    fileObject.on('change', onChange)
+  },
+  onDestroy() {
+    this.state.destroyed = true
+    if (this.state.cleanupSend) {
+      this.state.cleanupSend()
+    }
   },
 })
 ```

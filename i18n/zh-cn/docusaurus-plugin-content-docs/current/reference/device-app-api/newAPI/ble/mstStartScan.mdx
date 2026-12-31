@@ -7,16 +7,16 @@
 ## 类型
 
 ```ts
-function mstStartScan(callback: Callback, filter?: Filter): Result
+function mstStartScan(callback: Callback, filter?: Filter, timeout?: Timeout): Result
 ```
 
 ## 参数
 
 ### Callback
 
-| 类型                                                                              | 说明                 |
-| --------------------------------------------------------------------------------- | -------------------- |
-| <code>(result: ScanResult, filter?: Filter, timeout?: Timeout) =&#62; void</code> | 接收扫描结果回调函数 |
+| 类型                                          | 说明                 |
+| --------------------------------------------- | -------------------- |
+| <code>(result: ScanResult) =&#62; void</code> | 接收扫描结果回调函数 |
 
 ### ScanResult
 
@@ -61,7 +61,31 @@ function mstStartScan(callback: Callback, filter?: Filter): Result
 ## 代码示例
 
 ```js
-import { mstStartScan } from '@zos/ble'
+import { mstStartScan, mstStopScan } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    const started = mstStartScan(
+      (result) => {
+        const mac = Array.from(new Uint8Array(result.dev_addr))
+          .map((b) => (b < 16 ? '0' : '') + b.toString(16))
+          .join(':')
+        console.log('found:', result.dev_name, mac, result.rssi)
+      },
+      { service_uuid: '0000180d-0000-1000-8000-00805f9b34fb' },
+      {
+        duration: 10,
+        on_timeout: () => {
+          console.log('scan timeout')
+        },
+      },
+    )
+    if (!started) {
+      console.log('failed to start BLE scan')
+    }
+  },
+  onDestroy() {
+    mstStopScan()
+  },
+})
 ```

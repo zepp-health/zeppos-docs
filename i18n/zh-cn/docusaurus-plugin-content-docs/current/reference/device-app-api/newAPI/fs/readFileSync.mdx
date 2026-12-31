@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-返回小程序 `/data` 目录下指定文件的全部内容。
+返回小程序 `/data` 目录下指定文件的全部内容。读取前可配合 `statSync` 确认文件存在；读取失败时返回 `undefined`（不支持读取 `/assets` 目录，打包资源请使用 `openAssetsSync` + `readSync`）。
 
 ## 类型
 
@@ -39,11 +39,17 @@ import { readFileSync } from '@zos/fs'
 const contentBuffer = readFileSync({
   path: 'test.txt',
 })
+if (contentBuffer instanceof ArrayBuffer) {
+  console.log('buffer size:', contentBuffer.byteLength)
+}
 
 const contentString = readFileSync({
-  path: 'test.txt',
+  path: 'content.txt',
   options: {
     encoding: 'utf8',
   },
 })
+if (typeof contentString === 'string') {
+  console.log('content:', contentString)
+}
 ```

@@ -10,9 +10,17 @@ Displaying workout data in the workout extension can display a rich variety of w
 ## Create UI widget
 
 ```js
-import { createWidget, widget } from '@zos/ui'
+import { createWidget, edit_widget_group_type, sport_data, widget } from '@zos/ui'
 
-const sportData = createWidget(widget.SPORT_DATA, Param)
+const sportData = createWidget(widget.SPORT_DATA, {
+  edit_id: 1,
+  category: edit_widget_group_type.SPORTS,
+  default_type: sport_data.CONSUME,
+  x: 50,
+  y: 200,
+  w: 380,
+  h: 80,
+})
 ```
 
 ### Param: object
@@ -26,13 +34,16 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 | edit_id          | Widget ID, ensuring uniqueness of each instance                                                                         | YES      | `number`  |
 | category         | Data type, currently only supports `edit_widget_group_type.SPORTS`                                                      | YES      | `number`  |
 | default_type     | Displayed data items, see supported data items below                                                                    | YES      | `number`  |
+| optional_types   | Candidate data item list selectable in Workout Data Page edit mode (paired with `count`)                                | NO       | `Array<number>` |
+| count            | Number of items in `optional_types` (paired with `optional_types`)                                                      | NO       | `number`  |
 | text_size        | Text font size, default `36` px                                                                                         | NO       | `number`  |
-| text_color       | Text color, default `0x0000FF`                                                                                          | NO       | `number`  |
+| text_color       | Text color, default `0xFFFFFF`                                                                                          | NO       | `number`  |
 | sub_text_visible | Whether to display subtext, default is `false`                                                                          | NO       | `boolean` |
 | sub_text_size    | Subtext font size, default `36` px                                                                                      | NO       | `number`  |
-| sub_text_color   | Subtext color, default `0x0000FF`                                                                                       | NO       | `number`  |
+| sub_text_color   | Subtext color, default `0xFFFFFF`                                                                                       | NO       | `number`  |
 | rect_visible     | Whether to display the text box, default is `false`                                                                     | NO       | `boolean` |
 | line_color       | Text box color, default `0x0000FF`                                                                                      | NO       | `number`  |
+| line_width       | Text box border width (set `0` to hide the border stroke)                                                               | NO       | `number`  |
 | text_x           | Relative coordinates.Text box displays location x coordinates                                                                                | NO       | `number`  |
 | text_y           | Relative coordinates.Text box displays position y coordinates                                                                                | NO       | `number`  |
 | text_w           | Text box width                                                                                                          | NO       | `number`  |
@@ -46,6 +57,10 @@ const sportData = createWidget(widget.SPORT_DATA, Param)
 ### Data item type
 
 Data item types are accessed through the `sport_data` object of the `@zos/ui` module
+
+:::tip Exact enum key names
+Use the following enum keys verbatim without altering spelling: `HR_PREV_RESERED_PERCENT`, `OTHER_BORAMETER`, `CHART_STROKE_FREP`, and `DESENT_SPEED` / `DESENT_SPEED_MAX` / `DESENT_SPEED_AVG`.
+:::
 
 | Data item Key                 | Description                                    |
 | ----------------------------- | ---------------------------------------------- |
@@ -84,11 +99,11 @@ Data item types are accessed through the `sport_data` object of the `@zos/ui` mo
 | SWIM_TOTAL_LAPS               | Number of trips                                |
 | SWIM_CUR_LAPS                 | This segment trips                             |
 | SWIM_PREV_LAPS                | Previous segment trips                         |
-| SWIM_TOTAL_STROKE_count       | Total paddle strokes                           |
-| SWIM_CUR_STROKE_count         | This segment paddle strokes                    |
-| SWIM_PREV_STROKE_count        | Previous segment paddle strokes                |
+| SWIM_TOTAL_STROKE_CNT         | Total paddle strokes                           |
+| SWIM_CUR_STROKE_CNT           | This segment paddle strokes                    |
+| SWIM_PREV_STROKE_CNT          | Previous segment paddle strokes                |
 | SWIM_AVG_STROKE_DISTANCE      | Average paddle distance                        |
-| SWIM_AVG_SECTION_STROKE_count | Average paddle strokes per segment             |
+| SWIM_AVG_SECTION_STROKE_CNT   | Average paddle strokes per segment             |
 | SWIM_STROKE_SPEED             | Paddle stroke rate                             |
 | SWIM_CUR_STROKE_SPEED         | This segment paddle stroke rate                |
 | SWIM_PREV_STROKE_SPEED        | Previous segment paddle stroke rate            |
@@ -138,10 +153,10 @@ Data item types are accessed through the `sport_data` object of the `@zos/ui` mo
 | SLOPE_AVG_GLIDE               | Average glide ratio                            |
 | SLOPE_CUR_GLIDE               | This segment glide ratio                       |
 | SLOPE_PREV_GLIDE              | Previous segment glide ratio                   |
-| BRANDISH_TOTAL_count          | Total shots                                    |
-| BRANDISH_POSITIVE_count       | Forehand shots                                 |
-| BRANDISH_NEGATIVE_count       | Backhand shots                                 |
-| BRANDISH_SERVE_count          | Serves                                         |
+| BRANDISH_TOTAL_CNT            | Total shots                                    |
+| BRANDISH_POSITIVE_CNT         | Forehand shots                                 |
+| BRANDISH_NEGATIVE_CNT         | Backhand shots                                 |
+| BRANDISH_SERVE_CNT            | Serves                                         |
 | CONSUME                       | Consumption                                    |
 | CONSUME_CUR                   | This set consumption                           |
 | BOATING_FREQ                  | Stroke rate                                    |
@@ -179,9 +194,9 @@ Data item types are accessed through the `sport_data` object of the `@zos/ui` mo
 | PRESSURE_AVG                  | Average pressure                               |
 | PRESSURE_CUR                  | This segment pressure                          |
 | PRESSURE_PREV                 | Previous segment pressure                      |
-| TEMP                          | Temperature                                    |
-| TEMP_MAX                      | Maximum temperature                            |
-| TEMP_MIN                      | Minimum temperature                            |
+| TEMP                          | Temperature (barometer sensor watch-body temperature) |
+| TEMP_MAX                      | Maximum temperature (barometer sensor)         |
+| TEMP_MIN                      | Minimum temperature (barometer sensor)         |
 | OTHER_SECTION_ORDER           | Current set                                    |
 | OTHER_AEROBIC_TE              | Aerobic TE                                     |
 | OTHER_ANAEROBIC_TE            | Anaerobic TE                                   |
@@ -190,7 +205,6 @@ Data item types are accessed through the `sport_data` object of the `@zos/ui` mo
 | OTHER_SUNRISE_TIME            | Sunrise time                                   |
 | OTHER_SUNSET_TIME             | Sunset time                                    |
 | OTHER_BORAMETER               | Barometric pressure                            |
-| OTHER_ACTIONNAME              | Movement name                                  |
 | CHART_HR                      | Heart rate graph                               |
 | CHART_SPEED                   | Speed graph                                    |
 | CHART_STROKE_FREP             | Stroke rate graph                              |
@@ -240,10 +254,77 @@ Data item types are accessed through the `sport_data` object of the `@zos/ui` mo
 | SKYDIVING_HEIGHT              | Parachute jump height                          |
 | COUNT_CONTINUOUS_ROPE         | Maximum consecutive jumps                      |
 
+### Additional Data Item Keys (`API_LEVEL 3.7+`)
+
+The following `sport_data` keys are supported starting from `API_LEVEL 3.7`:
+
+| Data item Key | Description |
+| --- | --- |
+| RUNNING_POWER | Running power |
+| RUNNING_POWER_MAX | Maximum running power |
+| RUNNING_POWER_AVG | Average running power |
+| RUNNING_POWER_LASTLAP | Last lap running power |
+| MAX_HEIGHT | Maximum altitude/height |
+| MIN_HEIGHT | Minimum altitude/height |
+| AVG_HEIGHT | Average altitude/height |
+| COUNT_SURFING | Surfing wave count |
+| DURATION_SURFING | Surfing duration |
+| DURATION_KITESURFING | Kitesurfing duration |
+| DISTANCE_CUR_SURFING | Current wave distance |
+| DISTANCE_TOTAL_SURFING | Total surfing distance |
+| COUNT_FLYING | Jump/flight count |
+| SPEED_MAX_CURRENT_SURFING | Maximum speed of current wave |
+| MAXIMUMJUMP_HEIGHT | Maximum jump height |
+| DURATION_CLIMBING | Climbing duration |
+| DURATION_REST | Rest duration |
+| DURATION_EXERCISE | Exercise duration |
+| SPEED_CUR_AVG_ELEVATION | Current segment average vertical ascent speed |
+| SPEED_AVG_ELEVATION | Average vertical ascent speed |
+| ELEVATION_CUR | Current segment ascent |
+| ELEVATION_PREV | Previous segment ascent |
+| DECLINE_CUR | Current segment descent |
+| DECLINE_PREV | Previous segment descent |
+| RELATIVE_HEIGHT | Relative height |
+| AIRPRESSURE_AVG | Average air pressure |
+| AIRPRESSURE_MAX | Maximum air pressure |
+| AIRPRESSURE_MIN | Minimum air pressure |
+| COUNT_FISH | Catch/fish count |
+| COUNT_ROD | Cast/rod count |
+| CHART_AIRPRESSURE | Air pressure chart |
+| DURATION_LAP_REST | Current lap rest duration |
+| DURATION_REST_RUNNING | Running rest duration |
+| DURATION_RUNNING | Running duration |
+| DISTANCE_RUNNING | Running distance |
+| PACE_RUNNING_AVG | Average running pace |
+| DURATION_PREV_SKIING | Previous skiing duration |
+| DURATION_CUR_SKIING | Current skiing duration |
+| DURATION_TOTAL_SKIING | Total skiing duration |
+| DURATION_PREV_MOUNTAINEERING | Previous mountaineering duration |
+| DURATION_CUR_MOUNTAINEERING | Current mountaineering duration |
+| DURATION_TOTAL_MOUNTAINEERING | Total mountaineering duration |
+| DISTANCE_PREV_SKIING | Previous skiing distance |
+| DISTANCE_CUR_SKIING | Current skiing distance |
+| DISTANCE_TOTAL_SKIING | Total skiing distance |
+| DISTANCE_PREV_MOUNTAINEERING | Previous mountaineering distance |
+| DISTANCE_CUR_MOUNTAINEERING | Current mountaineering distance |
+| DISTANCE_TOTAL_MOUNTAINEERING | Total mountaineering distance |
+| PACE_AVG_SKIING | Average skiing pace |
+| PACE_PREV_SKIING | Previous skiing pace |
+| PACE_TOTAL_SKIING | Total skiing pace |
+| PACE_AVG_MOUNTAINEERING | Average mountaineering pace |
+| PACE_PREV_MOUNTAINEERING | Previous mountaineering pace |
+| PACE_TOTAL_MOUNTAINEERING | Total mountaineering pace |
+| SPEED_AVG_SKIING | Average skiing speed |
+| SPEED_PREV_SKIING | Previous skiing speed |
+| SPEED_MAX_SKIING | Maximum skiing speed |
+| SPEED_AVG_CLIMBING | Average climbing speed |
+| SPEED_PREV_CLIMBING | Previous climbing speed |
+| SPEED_MAX_CLIMBING | Maximum climbing speed |
+
 ## Code example
 
 ```js
-import { createWidget, widget } from '@zos/ui'
+import { createWidget, edit_widget_group_type, sport_data, widget } from '@zos/ui'
 
 createWidget(widget.SPORT_DATA, {
   edit_id: 1,
@@ -277,6 +358,37 @@ createWidget(widget.SPORT_DATA, {
   text_y: 16,
   text_w: 312,
   text_h: 40,
+})
+```
+
+### Example 2 (Editable Metric Slot)
+
+```js
+import { createWidget, edit_widget_group_type, sport_data, widget } from '@zos/ui'
+
+const optionalTypes = [
+  sport_data.HR,
+  sport_data.PACE,
+  sport_data.DISTANCE_TOTAL,
+  sport_data.CONSUME,
+]
+
+createWidget(widget.SPORT_DATA, {
+  x: 60,
+  y: 180,
+  w: 360,
+  h: 120,
+  edit_id: 2,
+  category: edit_widget_group_type.SPORTS,
+  default_type: sport_data.HR,
+  optional_types: optionalTypes,
+  count: optionalTypes.length,
+  line_width: 0,
+  text_size: 48,
+  text_color: 0xffffff,
+  sub_text_visible: true,
+  sub_text_size: 24,
+  sub_text_color: 0x999999,
 })
 ```
 

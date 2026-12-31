@@ -47,20 +47,30 @@ AppSideService({
   onInit() {
     image
       .convert({
-        filePath: 'data://download/test.png'
+        filePath: 'data://download/test.png',
       })
       .then((result) => {
-        console.log(reslut.targetFilePath) // data://download/test.png_converted
+        console.log(result.targetFilePath) // data://download/test.png_converted
+      })
+      .catch((err) => {
+        console.log('image convert failed:', err)
       })
 
     image
       .convert({
         filePath: 'data://download/test.png',
-        targetFilePath: 'data://download/converted_test.png'
+        targetFilePath: 'data://download/converted_test.png',
       })
       .then((result) => {
-        console.log(reslut.targetFilePath) // data://download/converted_test.pang
+        console.log(result.targetFilePath) // data://download/converted_test.png
       })
-  }
+      .catch((err) => {
+        console.log('image convert failed:', err)
+      })
+  },
 })
 ```
+
+:::tip Tip
+After converting a downloaded PNG, send `result.targetFilePath` to the watch with [`TransferFile`](./transfer-file.mdx) (or [`LocalTransferFile`](./local-transfer-file.mdx) on `API_LEVEL 5.0+`).
+:::

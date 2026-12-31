@@ -14,11 +14,11 @@ function App(option: Option): Result
 
 ### Option
 
-| Property   | Type                                       | Required | DefaultValue | Description                                                                                          | API_LEVEL |
-| ---------- | ------------------------------------------ | -------- | ------------ | ---------------------------------------------------------------------------------------------------- | --------- |
-| globalData | <code>object</code>                        | N        | -            | Mounted data objects on App instances that can be used to store the global state of the Mini Program | 2.0       |
-| onCreate   | <code>(params?: string) =&#62; void</code> | N        | -            | Mounted data objects on App instances that can be used to store the global state of the Mini Program | 2.0       |
-| onDestroy  | <code>() =&#62; void</code>                | N        | -            | The `onDestroy` lifecycle function is triggered when the Mini Program is destroyed                   | 2.0       |
+| Property   | Type                                       | Required | DefaultValue | Description                                                                                                                                    | API_LEVEL |
+| ---------- | ------------------------------------------ | -------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| globalData | <code>object</code>                        | N        | -            | Mounted data objects on App instances that can be used to store the global state of the Mini Program                                           | 2.0       |
+| onCreate   | <code>(params?: string) =&#62; void</code> | N        | -            | `App` `onCreate` lifecycle function. If the Mini Program is launched via `@zos/router` with `params`, the `params` string can be obtained here | 2.0       |
+| onDestroy  | <code>() =&#62; void</code>                | N        | -            | The `onDestroy` lifecycle function is triggered when the Mini Program is destroyed                                                             | 2.0       |
 
 ### Result
 

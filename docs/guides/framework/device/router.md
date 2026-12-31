@@ -3,12 +3,17 @@ title: Routing
 sidebar_label: Routing
 ---
 
-The routing function can be implemented through the [Routing Module API], mainly by the following methods.
+The routing function can be implemented through the [Routing Module API](../../../reference/device-app-api/newAPI/router/push.mdx), mainly by the following methods.
 
 - [`push`](../../../reference/device-app-api/newAPI/router/push.mdx)
+- [`back`](../../../reference/device-app-api/newAPI/router/back.mdx)
 - [`exit`](../../../reference/device-app-api/newAPI/router/exit.mdx)
 - [`replace`](../../../reference/device-app-api/newAPI/router/replace.mdx)
 - [`home`](../../../reference/device-app-api/newAPI/router/home.mdx)
+
+:::tip Design Specifications (Zepp OS 6.0)
+For navigation hierarchy, swipe-back rules, and page transitions, see [Switching Pages](../../../designs/structure/switching-pages.md).
+:::
 
 ## Example
 

@@ -3,38 +3,64 @@ title: Fetch API
 sidebar_label: Fetch API
 ---
 
-Fetch API 可以用于在 JS 中发送 HTTP 请求，「伴生服务」中的 `fetch()` 用法可以参考 [Fetch API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)。
+Fetch API 用于在伴生服务（`app-side`）中发送 HTTP 请求，标准用法可参考 [Fetch API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)。
 
-当传入 `URL` 地址字符串进行调用时，为 `GET` 请求。
+传入 `URL` 字符串时默认发起 `GET` 请求。与标准 Web `fetch` 不同，传入配置对象时需将 `url`、`method`、`headers`、`body` 和 `timeout` 放在同一个对象中。
 
-```js
-const url = 'https://xxx.com/api/xxx'
-const res = await fetch(url)
-```
+## 安全的请求与响应处理
 
-当需要传递更多请求参数的时候，行为与标准的 Fetch API 有差异，所有参数都在一个对象中，只支持 `url`，`method`、`headers`、`body` 属性。
+读取字段前需先校验 HTTP 状态码，再对 `res.body` 做字符串/对象归一化处理：
 
 ```js
-const res = await fetch({
-  url: 'https://xxx.com/api/xxx',
+async function fetchJson(url, options = {}) {
+  const res = await fetch({
+    url,
+    method: options.method || 'GET',
+    headers: options.headers || {},
+    body: options.body,
+    timeout: options.timeout || 15000,
+  })
+
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`HTTP ${res.status}`)
+  }
+  if (res.status === 204 || res.body === undefined || res.body === null || res.body === '') {
+    return null
+  }
+  return typeof res.body === 'string' ? JSON.parse(res.body) : res.body
+}
+
+// GET 示例
+const profile = await fetchJson('https://api.example.com/v1/items')
+
+// POST 示例（传入对象 body 时请保持 'Content-Type' 精确大小写）
+const created = await fetchJson('https://api.example.com/v1/items', {
   method: 'POST',
   headers: {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
   },
-  body: JSON.stringify({
-    text: 'Hello Zepp OS'
-  })
+  body: JSON.stringify({ text: 'Hello Zepp OS' }),
 })
-
-const data = typeof res.body === 'string' ?  JSON.parse(res.body) : res.body
 ```
 
-:::caution
-由于机型兼容性问题，部分机型上 `res.body` 为 `JSON` 字符串，建议开发者在处理返回数据的时候加上兼容性判断
+## 运行时注意事项与最佳实践
 
-`const data = typeof res.body === 'string' ?  JSON.parse(res.body) : res.body`
+:::caution 响应体类型与空响应
+- 因机型及响应头差异，部分环境下 `res.body` 为 JSON 字符串、部分环境下为已解析对象。请始终使用 `typeof res.body === 'string' ? JSON.parse(res.body) : res.body`，切勿直接解构 `res.body.data`。
+- HTTP `204 No Content` 等空响应或非法 JSON 直接调用 `JSON.parse` 会抛异常，解析前需判空。
 :::
 
-:::tip
-Fetch API 在小程序中使用的例子请参考 [FetchAPI](../../samples/app/fetchAPI.md)。
+:::caution 状态码与请求头大小写
+- HTTP `4xx` / `5xx` **不会**让 `fetch()` Promise reject（仅传输失败或超时才会 reject）。请显式判断 `res.ok`（或 `200 <= res.status && res.status <= 299`），并对 `401` 单独处理。
+- 当 `body` 为普通 JS 对象时，`headers['Content-Type']` 匹配**区分大小写**。若误写为小写 `'content-type': 'application/x-www-form-urlencoded'`，可能回退为 JSON 编码。建议显式序列化 `body` 并使用 `'Content-Type'`。
+:::
+
+:::tip `@zeppos/zml` 超时与 BLE 载荷瘦身
+- 直调 `fetch()` 默认超时为 `60000ms`，而 `@zeppos/zml` 的 `httpRequest` 默认将超时覆写为 **`10000ms`**，并原样透传响应对象。需要更长超时请显式传入 `timeout`。
+- BLE 通信会按约 3.5 KB 分片（`@zeppos/zml` 中单分片有效载荷 `3518` 字节）。请在 `app-side` 内先裁剪字段、限制列表长度并分页，再回传手表端；大体积内容请改用 [`TransferFile`](./transfer-file.mdx) 或 [`LocalTransferFile`](./local-transfer-file.mdx)。
+- 仅对幂等的瞬态故障（网络错误、超时、`502`/`503`/`504`）做少量重试，避免盲目重试 `400`/`401`/`403`/`404`。
+:::
+
+:::tip 示例
+参见 [FetchAPI](../../samples/app/fetchAPI.md) 示例小程序。
 :::

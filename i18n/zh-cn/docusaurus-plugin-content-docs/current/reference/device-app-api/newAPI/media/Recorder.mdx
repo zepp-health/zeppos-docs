@@ -5,16 +5,21 @@ sidebar_label: Recorder
 
 > API_LEVEL `3.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-录制器控制器，用于将音频录制到小程序 `data` 目录中的文件。
+录制器控制器，支持将音频录制到小程序 `data` 目录中的文件，或在未指定 `target_file` 时录制到缓冲区并通过 `RECDATA` 事件实时回调音频数据。
+
+:::info
+权限代码： `device:os.mic`
+:::
 
 ## 属性
 
 ### event
 
-| 属性  | 类型                | 必填 | 默认值 | 说明                 | API_LEVEL |
-| ----- | ------------------- | ---- | ------ | -------------------- | --------- |
-| START | <code>number</code> | 是   | -      | 开始录制后的结果通知 | 3.0       |
-| STOP  | <code>number</code> | 是   | -      | 录制停止             | 3.0       |
+| 属性    | 类型                | 必填 | 默认值 | 说明                                                                                                                                                                 | API_LEVEL |
+| ------- | ------------------- | ---- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| RECDATA | <code>number</code> | 是   | -      | 当 `setFormat` 未传入 `target_file` 选择录音到缓冲区时触发，通过回调返回 `{ data: ArrayBuffer, time: number }` 音频数据（`data` 为字节数据，`time` 为时长，单位 ms） | 3.0       |
+| START   | <code>number</code> | 是   | -      | 开始录制后的结果通知（成功或失败）                                                                                                                                   | 3.0       |
+| STOP    | <code>number</code> | 是   | -      | 录制停止，或因资源被抢占被迫停止                                                                                                                                     | 3.0       |
 
 ### state
 
@@ -29,10 +34,10 @@ sidebar_label: Recorder
 
 ### setFormat
 
-设置录制格式和输出文件。`codec` 参考 `codec` 值，当前支持 `codec.OPUS`；`options.target_file` 指定输出文件路径，仅支持小程序 `data` 目录，例如 `data://record_file.opus`
+设置录制格式和输出目标。`codecValue` 参考 `codec` 值，当前支持 `codec.OPUS`；传入 `options.target_file` 时录制到文件（仅支持小程序 `data` 目录，例如 `data://record_file.opus`）；不传 `target_file` 时录制到缓冲区，需配合监听 `recorder.event.RECDATA` 实时获取录制音频数据
 
 ```ts
-setFormat(codecValue: typeof codec.OPUS, options: { target_file: string }): void
+setFormat(codecValue: typeof codec.OPUS, options?: { target_file?: string }): void
 ```
 
 ### start
@@ -61,28 +66,79 @@ getStatus(): number
 
 ### addEventListener
 
-事件监听，用于录制器状态监听，当状态发生变化时会触发 `callback`
+事件监听，用于监听录制器状态变化（`START` / `STOP`）或实时音频数据回调（`RECDATA`）。监听 `RECDATA` 时，回调参数为 `{ data: ArrayBuffer, time: number }`，其中 `data` 为录制音频字节数据，`time` 为对应音频时长（单位 ms）
 
 ```ts
-addEventListener(event: number, callback: (result: boolean | undefined) => void): void
+addEventListener(
+      event: number,
+      callback: (result: boolean | { data: ArrayBuffer; time: number } | undefined) => void,
+    ): void
 ```
 
 ## 代码示例
 
 ```js
+// Record to a file (requires device:os.mic permission)
 import { codec, create, id } from '@zos/media'
 
-const recorder = create(id.RECORDER)
-recorder.addEventListener(recorder.event.START, (result) => {
-  if (result) console.log('recording started')
+Page({
+  state: {
+    recorder: null,
+  },
+  onInit() {
+    const recorder = create(id.RECORDER)
+    this.state.recorder = recorder
+
+    recorder.addEventListener(recorder.event.START, (result) => {
+      if (result) {
+        console.log('recording started, status:', recorder.getStatus())
+      } else {
+        console.log('recording failed to start')
+      }
+    })
+    recorder.addEventListener(recorder.event.STOP, () => {
+      console.log('recording stopped')
+    })
+
+    recorder.setFormat(codec.OPUS, {
+      target_file: 'data://record.opus',
+    })
+    recorder.start()
+  },
+  onDestroy() {
+    if (this.state.recorder) {
+      this.state.recorder.stop()
+      this.state.recorder = null
+    }
+  },
 })
-recorder.addEventListener(recorder.event.STOP, () => {
-  console.log('recording stopped')
+```
+
+```js
+// Stream audio data via RECDATA callback (record to buffer)
+import { codec, create, id } from '@zos/media'
+
+Page({
+  state: {
+    streamRecorder: null,
+  },
+  onInit() {
+    const streamRecorder = create(id.RECORDER)
+    this.state.streamRecorder = streamRecorder
+
+    streamRecorder.setFormat(codec.OPUS, {})
+    streamRecorder.addEventListener(streamRecorder.event.RECDATA, (result) => {
+      if (result && typeof result === 'object' && result.data) {
+        console.log('recv audio chunk:', result.time, 'ms,', result.data.byteLength, 'bytes')
+      }
+    })
+    streamRecorder.start()
+  },
+  onDestroy() {
+    if (this.state.streamRecorder) {
+      this.state.streamRecorder.stop()
+      this.state.streamRecorder = null
+    }
+  },
 })
-recorder.setFormat(codec.OPUS, {
-  target_file: 'data://record.opus',
-})
-recorder.start()
-recorder.getStatus()
-recorder.stop()
 ```

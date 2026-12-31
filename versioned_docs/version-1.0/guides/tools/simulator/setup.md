@@ -109,7 +109,7 @@ How to know if a Mac is equipped with an Apple chip?
 3. In the “Overview” tab, look for “Processor” or “Chip”. Check if it says “Apple”
 :::
 
-Run Tunnelblick and find the `tun/tap` installation option in the interface, under the action path `Utillites` => `Install tun and tap system extensions`.
+Run Tunnelblick and find the `tun/tap` installation option in the interface, under the action path `Utilities` => `Install tun and tap system extensions`.
 
 ![tun.png](/img/simulator/tun.png)
 
@@ -126,7 +126,7 @@ Check if `tap0` - `tap15` appears in the result list, if it does, then the insta
 :::tip
 If the installation fails, please double check the above steps, you can try the following methods
 
-Re-execute [Configuring the virtual network card](#2-configuring-the-virtual-network-card-1), if it shows that `tun/tap` system extension is installed, uninstall it first and then reinstall it, and reboot the operating system after the installation is completed.
+Re-execute [Configuring the virtual network card](#2-configuring-the-virtual-network-card-1), if it shows that `tun/tap` system extension is installed, uninstall it first and then reinstall it, and reboot the operating system after the installation is completed. Some users might need to manually start the `tap/tun` devices using `/Applications/Tunnelblick.app/Contents/Resources/openvpnstart loadKexts 3` (see [Tunnelblick #703](https://github.com/Tunnelblick/Tunnelblick/issues/703)).
 :::
 
 ### Install and launch the Simulator

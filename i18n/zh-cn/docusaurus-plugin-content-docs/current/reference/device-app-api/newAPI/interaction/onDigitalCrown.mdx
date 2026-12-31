@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-监听数字表冠旋转事件，只允许注册一个事件，如果多次注册会导致上一次注册的事件失效。
+监听数字表冠旋转事件，只允许注册一个事件，如果多次注册会导致上一次注册的事件失效。双键/三键表冠设备开启系统「按键模式」（`getSystemMode().button === true`）后，旋转表冠会转为 `KEY_UP`/`KEY_DOWN` 按键事件而不再触发本回调。
 
 ## 类型
 
@@ -26,9 +26,9 @@ function onDigitalCrown(callback: (key: Key, degree: Degree) => void): void
 
 ### Key
 
-| 类型                | 说明                                            |
-| ------------------- | ----------------------------------------------- |
-| <code>number</code> | 按键名，值参考按键名常量，目前仅支持 `KEY_HOME` |
+| 类型                | 说明                                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | 按键名，值参考按键名常量，目前恒为 `KEY_HOME`（用于标识数字表冠通道；在五按键设备上按压该表冠实体键时，`onKey` 上报的是 `KEY_SELECT`） |
 
 ### Degree
 
@@ -40,25 +40,33 @@ function onDigitalCrown(callback: (key: Key, degree: Degree) => void): void
 
 ### 按键名常量
 
-| 常量           | 说明          | API_LEVEL |
-| -------------- | ------------- | --------- |
-| `KEY_BACK`     | BACK 按键     | 2.0       |
-| `KEY_SELECT`   | SELECT 按键   | 2.0       |
-| `KEY_HOME`     | HOME 按键     | 2.0       |
-| `KEY_UP`       | UP 按键       | 2.0       |
-| `KEY_DOWN`     | DOWN 按键     | 2.0       |
-| `KEY_SHORTCUT` | SHORTCUT 按键 | 2.0       |
+| 常量           | 说明                                                                                                                                     | API_LEVEL |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `KEY_BACK`     | BACK 按键（在四按键/五按键设备上为物理 BACK 键；在双键/三键表冠设备开启系统按键模式后，下键 `KEY_SHORTCUT` 会重映射为 `KEY_BACK`）       | 2.0       |
+| `KEY_SELECT`   | SELECT 按键（在四按键/五按键设备上为物理 SELECT 键；在双键/三键表冠设备开启系统按键模式后，表冠按压 `KEY_HOME` 会重映射为 `KEY_SELECT`） | 2.0       |
+| `KEY_HOME`     | HOME 按键（单键/双键/三键设备的表冠或主按键；在支持系统按键模式的双键/三键表冠设备上开启按键模式后重映射为 `KEY_SELECT`）                | 2.0       |
+| `KEY_UP`       | UP 按键（四按键/五按键设备物理 UP 键；在双键/三键表冠设备开启系统按键模式后，向上旋转数字表冠也会触发 `KEY_UP`）                         | 2.0       |
+| `KEY_DOWN`     | DOWN 按键（四按键/五按键设备物理 DOWN 键；在双键/三键表冠设备开启系统按键模式后，向下旋转数字表冠也会触发 `KEY_DOWN`）                   | 2.0       |
+| `KEY_SHORTCUT` | SHORTCUT 按键（双键/三键设备的下侧按键；在支持系统按键模式的双键/三键表冠设备上开启按键模式后重映射为 `KEY_BACK`）                       | 2.0       |
+| `KEY_MIDDLE`   | MIDDLE 按键（五按键设备左侧中间按键）                                                                                                    | 5.0       |
 
 ## 代码示例
 
 ```js
-import { onDigitalCrown, KEY_HOME } from '@zos/interaction'
+import { onDigitalCrown, offDigitalCrown, KEY_HOME } from '@zos/interaction'
 
-onDigitalCrown({
-  callback: (key, degree) => {
-    if (key === KEY_HOME) {
-      console.log(degree)
-    }
+Page({
+  onInit() {
+    onDigitalCrown({
+      callback: (key, degree) => {
+        if (key === KEY_HOME) {
+          console.log('crown delta:', degree)
+        }
+      },
+    })
+  },
+  onDestroy() {
+    offDigitalCrown()
   },
 })
 ```

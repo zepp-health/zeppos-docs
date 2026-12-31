@@ -33,7 +33,16 @@ function mstOnServiceChangeEnd(callback: Callback): Result
 ## Example
 
 ```js
-import { mstOnServiceChangeEnd } from '@zos/ble'
+import { mstOnServiceChangeEnd, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnServiceChangeEnd((profile) => {
+      console.log('service change ended for profile:', profile)
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```

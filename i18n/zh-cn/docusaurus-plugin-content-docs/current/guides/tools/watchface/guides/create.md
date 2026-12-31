@@ -9,13 +9,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 下面我们一起制作一款简单的表盘 —— ”艺术创意-Hi“，效果如下：
 
-<img src={useBaseUrl('../../../../../../../img/zh-cn/docs/watchface/example.png')} width="30%" />
+<img src={useBaseUrl('/img/zh-cn/docs/watchface/example.png')} width="30%" />
 
 ## 准备工作
 
-1. 一台安装有浏览器的电脑，推荐使用 chrome 浏览器
-2. 准备切图资源。<a href="https://upload-cdn.huami.com/20211103/6fd50ae2ff34fde02c996d5b8602007e.zip" target="_self" download>资源.zip</a>
-3. 进入[表盘制作工具界面](https://watchface.zepp.com)。根据页面相关提示完成开发者注册、登录
+1. 一台安装有浏览器的电脑，推荐使用 Chrome 浏览器
+2. 准备切图资源（参考 [表盘设计资源](../../../../watchface/design-resources.md) 或前往 [表盘制作工具](https://watchface.zepp.com/) 使用模板资源）
+3. 进入[表盘制作工具界面](https://watchface.zepp.com/)，根据页面提示完成开发者注册、登录
 
 ## 开始制作
 
@@ -23,7 +23,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 1. 访问 [https://watchface.zepp.com](https://watchface.zepp.com)
 2. 点击顶部导航栏中的”新建“按钮，跳转到新建页面
-3. 在新建页面中输入表盘名称，选择表盘类型、表盘分辨率（[设备分辨率信息](../../../../../reference/related-resources/device-list)）、表盘支持语言等信息，上传表盘支持语言对应的预览图
+3. 在新建页面中输入表盘名称，选择表盘类型、表盘分辨率（[设备分辨率信息](../../../../reference/related-resources/device-list.mdx)）、表盘支持语言等信息，上传表盘支持语言对应的预览图
 4. 点击“创建”按钮。创建完成后会进入表盘详情页。
 
 ![create.png](/img/zh-cn/docs/watchface/lesson/create.png)

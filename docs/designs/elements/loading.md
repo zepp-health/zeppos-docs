@@ -4,14 +4,12 @@ sidebar_label: Loading
 
 # Loading
 
-Loading refers to the continuous feedback provided to the user when the system cannot respond quickly to achieve the user's goal after receiving the user's instructions. It relieves user anxiety as they wait, informs the user of the current task status, and maintains communication with the user.
+A loading indicator is used when a task is not yet complete and the result cannot be shown immediately, providing continuous feedback that the system is working. When progress can be measured, use determinate progress feedback; when it cannot, use a looping loading animation.
 
-## Rules for use
-
-During the loading process, the natural circular animation effect should be maintained. Loading without animation gives users the impression that the interface has frozen.
+## Usage guidelines
+During loading, use a smooth, continuous looping animation to show that the task is still in progress; when the task completes or fails, end the loading promptly and provide feedback on the result.
 
 ## Visual specifications
+Place the loading indicator at the visual center of the content area. On rectangular screens, center it in the content area, then move it up 18 px.
 
-The overall layout is oriented towards the upper part to keep the visual focal point in the center.
-
-![Design](/img/design/ac3ab3a1baa84e21aab5b9041bc4d500.png)
+![Loading](/img/design/v6/b135681f78c4.webp)

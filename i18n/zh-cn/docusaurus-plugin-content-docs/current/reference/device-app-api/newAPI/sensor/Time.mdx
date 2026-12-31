@@ -238,6 +238,20 @@ onPhoneTimeSetting(callback: () => void): void
 ```js
 import { Time } from '@zos/sensor'
 
+const pad2 = (n) => (n < 10 ? '0' + n : '' + n)
 const time = new Time()
-const currentTime = time.getTime()
+const utcMs = time.getTime()
+const formatted =
+  time.getFullYear() +
+  '-' +
+  pad2(time.getMonth()) +
+  '-' +
+  pad2(time.getDate()) +
+  ' ' +
+  pad2(time.getHours()) +
+  ':' +
+  pad2(time.getMinutes()) +
+  ':' +
+  pad2(time.getSeconds())
+console.log(utcMs, formatted)
 ```

@@ -6,23 +6,61 @@ sidebar_label: Select
 ## Type
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ### Props: object
 
-| Name     | Description                    | Required | Type                        | Default |
-| -------- | ------------------------------ | -------- | --------------------------- | ------- |
-| label    | select label                   | NO       | `string`                    | -       |
-| options  | select options                 | NO       | `Array<SelectOption>`       | -       |
-| multiple | multiple options               | NO       | `boolean`                   | `false` |
-| value    | selectedValue                  | NO       | `string` or `Array<string>` | -       |
-| onChange | `(value: SelectValue) => void` | NO       | `function`                  | -       |
-| title    | title                          | NO       | `string`                    | -       |
+| Name        | Description                                                                                                                                             | Required | Type                        | Default |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------- | ------- |
+| label       | Select label                                                                                                                                            | NO       | `string`                    | -       |
+| options     | Select options                                                                                                                                          | NO       | `Array<SelectOption>`       | -       |
+| multiple    | Enable multiple selection                                                                                                                               | NO       | `boolean`                   | `false` |
+| value       | Selected value (effective only when managed through `settingsKey` at runtime)                                                                           | NO       | `string` or `Array<string>` | -       |
+| onChange    | `(value: string \| Array<string>) => void`                                                                                                              | NO       | `function`                  | -       |
+| title       | Title displayed above the select                                                                                                                        | NO       | `string`                    | -       |
+| settingsKey | The key used to restore and persist the selected value in Settings Storage                                                                              | NO       | `string`                    | -       |
+| style       | Composite camelCase CSS style object: top-level keys apply to the outer container, while nested `title`, `label`, `select`, and `option` style sub-nodes | NO       | `object`                    | -       |
 
 ### SelectOption: object
 
 | Name  | Description  | Required | Type     | Default |
 | ----- | ------------ | -------- | -------- | ------- |
-| name  | option name  | NO       | `string` | -       |
-| value | option value | NO       | `string` | -       |
+| name  | Option name  | NO       | `string` | -       |
+| value | Option value | NO       | `string` | -       |
+
+:::info
+Bind `settingsKey` so `Select` restores and persists the selected option across page re-opens. Passing `value` without `settingsKey` does not initialize the selected option in the runtime.
+:::
+
+## Example
+
+```js
+AppSettingsPage({
+  build(props) {
+    return Section({ title: 'Workout Metric' }, [
+      Select({
+        title: 'Primary Metric',
+        label: 'Display Mode',
+        settingsKey: 'metricMode',
+        options: [
+          { name: 'Heart Rate', value: 'hr' },
+          { name: 'Pace', value: 'pace' },
+          { name: 'Power', value: 'power' },
+        ],
+        style: {
+          width: '100%',
+          maxWidth: '100%',
+          title: { fontSize: '15px', fontWeight: 'bold', color: '#111827' },
+          label: { fontSize: '12px', color: '#6b7280', marginTop: '4px' },
+          select: { marginTop: '6px', backgroundColor: '#f9fafb' },
+          option: { fontSize: '14px' },
+        },
+        onChange: (next) => {
+          console.log('Selected metric mode:', next)
+        },
+      }),
+    ])
+  },
+})
+```

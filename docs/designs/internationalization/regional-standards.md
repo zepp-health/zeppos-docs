@@ -1,64 +1,61 @@
 ---
-sidebar_label: Regional standards
+sidebar_label: Regional conventions
 ---
 
-# Regional standards
+# Regional conventions
 
-**Week**
+## First day of the week
 
-The first day of the week should be adjusted according to local standards.
+Use the regional setting for the first day of the week and honor the user’s preference where supported. The layouts below illustrate starting days, not region mappings. Maintain settings by region and consult Unicode CLDR Week Data.
 
-| **Standard type**       | **First day of the week** | **Applicable region** |
-| ----------------------- | ------------------------- | --------------------- |
-| ISO standard            | Mon                       | Eurasia               |
-| North American standard | Sunday                    | American continent    |
-| Islamic standard        | Sat                       | Middle East           |
+| **Example layout** | **First day of the week** | **Configuration** |
+|-|-|-|
+| Monday start | Monday | Regional settings |
+| Sunday start | Sunday | Regional settings |
+| Saturday start | Saturday | Regional settings |
 
-![Design](/img/design/cc72bbb1c57b5b4393bbab0dd66113b5.png)
+![Regional conventions](/img/design/v6/eea34272c8c4.webp)
 
->① ISO standard
->
->② North American standard
->
->③ Islamic standard
+> ① Monday start
+> 
+> ② Sunday start
+> 
+> ③ Saturday start
 
-**Year/month/day**
+## Date formats
 
-| **English**             | **Chinese**             |
-| ----------------------- | ----------------------- |
-| YYYY/MM/DD （2020/03/12） | YYYY/MM/DD (2020/03/12) |
-| YY/MM/DD（20/03/12）      |                                          |
-| MM/DD （03/12）           | MM/DD (03/12)                 |
+| **Example date order (not specific to a locale)** | **Chinese date examples** |
+|-|-|
+| Year/month/day (2020/03/12) | Year/month/day (2020 年 3 月 12 日) |
+| Two-digit year/month/day (20/03/12) |  |
+| Month/day (03/12) | Month/day (3 月 12 日) |
 
-**Time**
+## Time
 
-In the case of 12-hour mode, the descriptions of morning and afternoon should be displayed in different places according to cultural differences.
+Respect the user’s 12- or 24-hour preference. Localize day-period labels, their position, capitalization, and spacing. Localize date order and separators as well. The date examples illustrate output, not format strings; the correct tokens depend on the library.
 
-| **24-hour mode**                                   | **00:00** | **00:01** | **09:01** | **12:00** | **12:01** | **21:01** | **23:59** |
-| -------------------------------------------------- | --------- | --------- | --------- | --------- | --------- | --------- | --------- |
-| **12-hour mode (Chinese: Simplified/Traditional)** | 12:00 AM | 12:01 AM | 9:01 AM  | 12:00 PM | 12:01 PM  | 9:01 PM  | 11:59 PM  |
-|  **12-hour mode (other)**                           | 12:00 AM  | 12:01 AM  | 9:01 AM   | 12:00 PM  | 12:01 PM  | 9:01 PM   | 11:59 PM  |
+| **24-hour clock** | **00:00** | **00:01** | **09:01** | **12:00** | **12:01** | **21:01** | **23:59** |
+|-|-|-|-|-|-|-|-|
+| **12-hour clock (Simplified and Traditional Chinese)** | 上午 12:00  | 上午 12:01 | 上午 9:01 | 下午 12:00 | 下午 12:01 | 下午 9:01 | 下午 11:59 |
+| **12-hour clock (English examples)** | 12:00 AM | 12:01 AM  | 9:01 AM | 12:00 PM | 12:01 PM | 9:01 PM | 11:59 PM |
 
-Note the half-width spaces between the time and AM/PM signs.
+> Use the locale’s spacing between the time and the day-period marker. Do not assume a space is always required.
 
-## Multilingual localization reference
+Localization examples
 
-| Sample | French(FR)        | German(DE)        | Spanish (ES)                                                | Italian(IT)       | Brazilian Portuguese(PT-BR) | Russian(RU)       | Polish(PL)        | Ukrainian(UK)     | Japanese(JA)      | Korean(KO)        | Arabic(AR)        | Turkish(TR)       | Hebrew(HE)        | Thai(TH)          | Vietnamese(VI)    | Czech(CS)         | Indonesian(ID)                                              | Greek(EL)         | Serbian(SR_RS)    | Catalan(ca-ES)    |
-| ------ | ----------------- | ----------------- | ----------------------------------------------------------- | ----------------- | --------------------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- | ----------------------------------------------------------- | ----------------- | ----------------- | ----------------- |
-| 9 AM   | 9:00              | 9:00              | 9:00 a.m. or  9:00                                     | 9:00 AM      | 9:00                        | 9:00              | 9:00              | 9:00              | 9:00 AM           | 오전 9시 or 9 am  | 9:00 صباحًا   | 9:00 ÖÖ      | 9:00              | 9:00 น.           | 9:00 SA      | 9:00              | 9:00 pagi or 9:00                                      | 9:00 π.μ.    | 9:00              | 9:00              |
-| 9 PM   | 21:00             | 21:00             | 9:00 p.m. or 21:00                                     | 9:00 PM      | 21:00                       | 21:00             | 21:00             | 21:00             | 9:00 PM           | 오후 9시 or 9 pm  | 9:00 مساءً    | 9:00 ÖS      | 21:00             | 21:00 น.          | 9:00 CH      | 21:00             | 9:00 sore or 21:00                                     | 9:00 μ.μ.    | 21:00             | 21:00             |
-|        | 24-hour mode only | 24-hour mode only | Both 12-hour and 24-hour modes support switchable displays. | 12-hour mode only | 24-hour mode only           | 24-hour mode only | 24-hour mode only | 24-hour mode only | 12-hour mode only | 12-hour mode only | 12-hour mode only | 12-hour mode only | 24-hour mode only | 24-hour mode only | 12-hour mode only | 24-hour mode only | Both 12-hour and 24-hour modes support switchable displays. | 12-hour mode only | 24-hour mode only | 24-hour mode only |
+| Sample | French  <br/>(FR) | German  <br/>(DE) | Spanish (ES) | Italian  <br/>(IT) | Brazilian Portuguese  <br/>(PT-BR) | Russian  <br/>(RU) | Polish  <br/>(PL) | Ukrainian  <br/>(UK) | Japanese  <br/>(JA) | Korean  <br/>(KO) | Arabic  <br/>(AR) | Turkish  <br/>(TR) | Hebrew  <br/>(HE) | Thai  <br/>(TH) | Vietnamese  <br/>(VI) | Czech  <br/>(CS) | Indonesian  <br/>(ID) | Greek  <br/>(EL) | Serbian  <br/>(SR_RS) | Catalan  <br/>(ca-ES) |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|  9 AM | 9:00 | 9:00 | 9:00 a. m.  <br/>or  <br/>9:00 | 9:00 AM | 9:00 | 9:00 | 9:00 | 9:00 | 9:00 AM | 오전 9시  <br/>or  <br/>9 am | 9:00 صباحًا | 9:00 ÖÖ | 9:00 | 9:00 น. | 9:00 SA | 9:00 | 9:00 pagi  <br/>or  <br/>9:00 | 9:00 π.μ. | 9:00 | 9:00 |
+|  9 PM | 21:00 | 21:00 | 9:00 p. m.  <br/>or  <br/>21:00 | 9:00 PM | 21:00 | 21:00 | 21:00 | 21:00 | 9:00 PM | 오후 9시  <br/>or  <br/>9 pm | 9:00 مساءً | 9:00 ÖS | 21:00 | 21:00 น. | 9:00 CH | 21:00 | 9:00 sore  <br/>or  <br/>21:00 | 9:00 μ.μ. | 21:00 | 21:00 |
+|  | 24-hour example | 24-hour example | Both hour cycles are supported  <br/>User-selectable | 12-hour example | 24-hour example | 24-hour example | 24-hour example | 24-hour example | 12-hour example | 12-hour example | 12-hour example | 12-hour example | 24-hour example | 24-hour example | 12-hour example | 24-hour example | Both hour cycles are supported  <br/>User-selectable | 12-hour example | 24-hour example | 24-hour example |
 
-Remarks: Countries that use 12-hour mode only can switch to 24-hour mode in the 9:00 format. Countries that use 24-hour mode only can switch to 12-hour mode in the 9PM format. The rest can be localized as required.
+These examples show common regional formats, not the only supported hour cycle. When the user changes the hour cycle, apply the appropriate regional format.
 
- 
- **Time abbreviations**
+**Abbreviated time display**
 
-Time abbreviations are used to display the current time in some scenarios. The display of AM or PM is not required.
+Omit AM or PM only when the context makes the time of day clear. Keep it when ambiguity matters, such as when setting an alarm or scheduling an appointment.
 
-| **24-hour mode**                                   | **00:00** | **00:01** | **09:01** | **12:00** | **12:01** | **21:01** | **23:59** |
-| -------------------------------------------------- | --------- | --------- | --------- | --------- | --------- | --------- | --------- |
-| **12-hour mode (Chinese: Simplified/Traditional)** | 12:00     | 12:01     | 9:01      | 12:00     | 12:01     | 9:01      | 11:59     |
-| **12-hour mode (other)**                           | 12:00     | 12:01     | 9:01      | 12:00     | 12:01     | 9:01      | 11:59     |
-
-
+| **24-hour clock** | **00:00** | **00:01** | **09:01** | **12:00** | **12:01** | **21:01** | **23:59** |
+|-|-|-|-|-|-|-|-|
+| **12-hour clock (Simplified and Traditional Chinese)** | 12:00  | 12:01 | 9:01 | 12:00 | 12:01 | 9:01 | 11:59 |
+| **12-hour clock (English examples)** | 12:00 | 12:01  | 9:01 | 12:00 | 12:01 | 9:01 | 11:59 |

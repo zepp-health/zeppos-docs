@@ -1,157 +1,176 @@
 ---
-sidebar_label: Interface layouts
+sidebar_label: Layout
 ---
 
-# Interface layouts
+# Layout
 
-## Separation of graphics and text
+## Separate text from images
 
-Do not embed text directly into images. When creating text in an image, we recommend layering the image and text.
+Keep text editable. If text appears over an image, place it on a separate layer rather than embedding it in the image.
 
-![Design](/img/design/interface-layouts_1.png)
+![Layout](/img/design/v6/896dc303ef95.webp)
 
-## Compatible with multilingual text
+## Design for multiple languages
 
-The length of translated texts in different languages is quite different. Therefore, in copywriting and translation, please try to use concise and accurate descriptions to reduce the number of characters. At the same time, when designing interfaces and controls, it is necessary to be compatible with text content of different lengths, reserve enough space for text display, and set the processing methods for text content overflow in different scenarios.
+Text length and glyph height vary by language. Allow layouts to expand, wrap text, and adjust line height. Define when each layout should truncate or scroll.
 
-**Reserve enough display space**
+**Allow room for text expansion**
 
-Reserve enough space for the display of localized control text based on the text length. Use a letter string as an example. If the number of letters is less than 10, reserve 50% of the space. If the number of letters is greater than 10 and less than 20, reserve 30% of the space. If the number of letters is greater than 20, reserve 20% of the space.
+Leave room in the English layout for longer translations. Verify the result with pseudolocalization and target-language testing.
 
-![Design](/img/design/interface-layouts_2.png)
+![Layout](/img/design/v6/6cad3de9883b.webp)
 
-**When the text content exceeds the width of the container, the following processing methods are used:**
+**When text exceeds its container width, choose a strategy that fits the context:**
 
-1. Use the ellipsis... to indicate the excess content
-2. Scroll display
-3. Restricted line breaks
-4. Unlimited line breaks
+1. Truncate with an ellipsis (…)
+2. Scroll horizontally
+3. Wrap to a limited number of lines
+4. Wrap without a line limit
 
+**Truncating with an ellipsis**
 
-**Exceeding content is indicated by an ellipsis:**
+When a summary cannot wrap or scroll, truncate it with an ellipsis (…). Provide a way to read the full text where appropriate.
 
-When the text content exceeds the width of the container and the scene is not suitable for wrapping or scrolling, you can use the ellipsis...to indicate that the content is not fully displayed.
+![Layout](/img/design/v6/ee65a065bdfe.webp)
 
-![Design](/img/design/interface-layouts_3.png)
+> ① An ellipsis (…) indicates that more text is available.
+> 
+> ② Example: The status bar title “Watch face & Time” is truncated to “Watch face & …”.
 
->① Use ellipses...to denote incomplete content.
->
->② Example: The title of the system status bar is Watch face & Time, and the display is Watch face & ...
+**Scrolling text**
 
-**Scroll display:**
+Use horizontal scrolling when the text must be readable in full and cannot wrap.
 
-When the text content exceeds the width of the container, and the height of the container does not support line wrapping, but the text content must be fully displayed, the "scroll" effect can be used.
+![Layout](/img/design/v6/75a679cb60cd.webp)
 
-![Design](/img/design/interface-layouts_4.png)
+> ① Scrolling text
+> 
+> ② On the barometer page, the French title “Pression atmosphérique” scrolls horizontally when it exceeds the available width.
 
->① Text scrolling display effect
->
->② Example: On the interface before the exercise starts, the name of the exercise is scrolled.
+For scrolling parameters, see [Motion — Scrolling text](../visual/animations.md#scrolling-text).
 
-For detailed scrolling effect parameters, please refer to: [Visual--Animations--text scrolling display](../visual/animations.md#text-scrolling-display).
+**Wrapping with a line limit**
 
-**With limited newlines:**
+Set the maximum number of lines to suit the container and its context.
 
-Text containers in different scenarios have different restrictions on the maximum number of lines that can be accommodated.
+![Layout](/img/design/v6/16523cfc5d99.webp)
 
-![Design](/img/design/interface-layouts_5.png)
+> ① App list: App names can wrap to two lines.
+> 
+> ② Settings: Setting names can wrap to three lines.
 
->① Example: On the app view page, the application name is displayed in up to 2 lines.
->
->② Example: On the setting page, the name of the setting item is displayed in up to 3 lines.
+**Wrapping without a line limit**
 
-**Unlimited line breaks:**
+If the container has no length limit, wrap the text so that users can read it in full. Keep the wording concise even when space is available.
 
-When the container has no special limit on the length of the text, all text content should be completely displayed by wrapping. It should be noted that although there is no limit to the number of lines of text content in this scenario, please try to use concise and accurate copywriting to reduce the number of characters to ensure the readability of the content.
+![Layout](/img/design/v6/0561e5e33561.webp)
 
-![Design](/img/design/interface-layouts_6.png)
+> ① Message on an error page
+> 
+> ② Full notification text
 
->① Example: the tips text of the error tips page
->
->② Example: Detailed content text of the notification page
+**Wrapping long words**
 
+Break lines between words whenever possible. Avoid splitting individual words.
 
-**Line break rules for ultra-long words:**
+![Layout](/img/design/v6/b6005541f93c.webp)
 
-In general, the line break of the text content should be performed between words, and avoid splitting a single word for line break.
+> ① Example app name: Fréquence Cardiaque
+> 
+> ② Break the line between words.
+> 
+> ③ Avoid splitting a word.
 
-![Design](/img/design/interface-layouts_7.png)
+For exceptionally long words, use the target language’s hyphenation rules where supported. For URLs, code, and other strings that cannot be hyphenated, choose wrapping, scrolling, or truncation according to context.
 
->① Example: App's Name Fréquence Cardiaque
->
->② Line break between words
->
->③ Avoid splitting a single word
+![Layout](/img/design/v6/3f35f0a7e944.webp)
 
-**When the length of a single word exceeds the width of the container, words can be forced to wrap and add a hyphen to the wrap-.**
+> ① Example: Microminiaturization
+> 
+> ② Follow the language’s hyphenation rules. Do not insert hyphens manually at arbitrary line breaks.
 
-![Design](/img/design/interface-layouts_8.png)
+## Right-to-left layouts
 
->① Example: the word Microminiaturization
->
->② A single word exceeds the width of the container, the word is forced to wrap, and a hyphen is added at the line break position -
+Adapt reading order and navigation for right-to-left (RTL) scripts. Preserve the correct direction of embedded numbers, Latin text, and proper names.
 
+![Layout](/img/design/v6/8f970d81b2e5.webp)
 
-## Correct handling of RTL languages
+> ① When the interface direction changes, preserve the direction of untranslated text and numbers, even within a phrase.
+> 
+> ② Adapt forward and back actions to RTL navigation.
+> 
+> ③ Move nondirectional icons without mirroring their shapes.
+> 
+> ④ Adapt icons that indicate reading or navigation direction. Do not automatically mirror icons that indicate a fixed physical direction.
+> 
+> ⑤ A translated label in an RTL script reads from right to left.
 
-RTL (Right to Left) languages refer to languages written from right to left. Common features of this language are: sentences are read from right to left; sequence of events progresses from right to left; an arrow pointing right to left (←) indicates forward motion, and an arrow pointing left to right (→) indicates backward motion.
+### Examples
 
-![Design](/img/design/interface-layouts_9.png)
+**Volume slider**
 
->① When the direction in which UI elements is displayed is changed, untranslated text (even if it is part of a phrase) and digits are not mirrored, and they should be maintained in the correct direction that fits the target language.
->
->② Mirror the operations that indicate specific directions.
->
->③ Maintain consistency in icons that do not indicate directions and only change their positions.
->
->④ Mirror the icons that indicate specific directions.
->
->⑤ After a word is translated, it is written from right to left.
+Verify the layout and direction of increasing volume against the system’s RTL rules. Do not mirror a speaker icon solely because the language changes: it does not indicate reading or navigation direction.
 
-## RTL Design Use Cases
+![Layout](/img/design/v6/58f76c4e9440.webp)
 
-### Slider - Volume bar
+> ① Left-to-right (LTR) layout   ② RTL layout. Check icons, layout, and the direction in which values increase separately.
 
-Draw volume icon based on reading direction differences.
+**Switches**
 
-![Design](/img/design/interface-layouts_10.png)
+In RTL layouts, move the switch from the right side of the list item or card to the left. Mirror the thumb position as well: the thumb is on the left when the switch is on and on the right when it’s off.
 
->① General language icon style   ② RTL language environment icon style
+![Layout](/img/design/v6/0f81457514d3.webp)
 
-### Switch
+> ① On (LTR)   ② Off (LTR)   ③ On (RTL)   ④ Off (RTL)
 
-Direction of turning on and off the mirror switch.
+**Floating buttons**
 
-![Design](/img/design/interface-layouts_11.png)
+Mirror the positions of adjacent icons.
 
->① On: switch on    ② Off: switch off    ③ On (disabled)    ④ Off (disabled)
+![Layout](/img/design/v6/5c40baf1d852.webp)
 
-### Button - Floating Button
+> ① Icons in an LTR layout   ② Icons in an RTL layout
 
-Display icons side by side in mirror image.Mirror display side by side icon position
+**Scrollbars**
 
-![Design](/img/design/interface-layouts_12.png)
+Place the scrollbar on the left side of the page.
 
->① General language icon display  ② RTL language environment icon display
+![Layout](/img/design/v6/053e7fef3857.webp)
 
-### Scrollbar
+**Quick replies**
 
-The scrollbar is displayed on the left side of the page.
+Adapt the input field, cursor, and delete control for RTL. Use bidirectional text handling to display text and emoji in their proper order. Do not reverse the character or emoji sequence.
 
-![Design](/img/design/interface-layouts_13.png)
+![Layout](/img/design/v6/aeafe488abd6.webp)
 
-### Reply Selection
+> ① Tap an emoji   ② Enter text   ③ Content exceeds the screen width
 
-The position of mirrored input direction, character cursor, and delete button in the emoji reply interface.
+**Top status bar (rectangular screens)**
 
-![Design](/img/design/interface-layouts_14.png)
+Mirror the positions of the time and page title.
 
->① Click on the expression   ② Enter the process   ③ Go beyond the screen
+![Layout](/img/design/v6/cb1f02204530.webp)
 
-### System status bar (for rectangular screen devices)
+> ① LTR layout   ② RTL layout
 
-Mirror display time and page title text position.
+**Progress indicators**
 
-![Design](/img/design/interface-layouts_15.png)
+Clocks still run clockwise. Do not mirror an indicator of elapsed time to match reading direction. Adapt other progress indicators according to their meaning and the system rules.
 
->① General language display   ② RTL language environment display
+![Layout](/img/design/v6/8447a541ec89.webp)
+
+![Layout](/img/design/v6/f95b259f3595.webp)
+
+> ① For progress unrelated to time, follow the control’s meaning and system rules. Mirroring is not always appropriate.
+
+**Symbols and units**
+
+Use locale-aware number formatting for digits, percent signs, plus and minus signs, and units. Check mixed-direction text. Never implement RTL by reversing strings.
+
+![Layout](/img/design/v6/a86bb9424f1a.webp)
+
+> ① Format the value and unit for the target locale. Do not reverse the unit text.
+
+![Layout](/img/design/v6/7dabef482bb8.webp)
+
+> ② The locale determines the position and spacing of the percent sign. Neither “%46” nor “46%” applies to all locales.

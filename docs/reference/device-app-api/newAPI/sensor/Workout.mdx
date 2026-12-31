@@ -15,7 +15,7 @@ permission code: `data:user.hd.workout`
 
 ### getStatus
 
-Get altitude value in meters
+Get workout status (VO2 Max, training load, and full recovery time)
 
 ```ts
 getStatus(): Status
@@ -56,11 +56,11 @@ getUserHrZoneSettings(): HrZoneSettings
 
 #### HrZoneSettings
 
-| Property | Type                  | Description                                                                                                                       | API_LEVEL |
-| -------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| type     | <code>number</code>   | Heart rate zone type, 0: by heart rate reserve, 1: by maximum heart rate                                                          | 4.2       |
-| rest     | <code>number</code>   | Resting heart rate value                                                                                                          | 4.2       |
-| range    | <code>number[]</code> | Heart rate zone value array with 6 values, corresponding to: Ligit, Intensive, Aerobic, Anaerobic, VO2 max and maximum heart rate | 4.2       |
+| Property | Type                  | Description                                                                                                                                                                                                                                                                                                           | API_LEVEL |
+| -------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| type     | <code>number</code>   | Heart rate zone type, 0: by heart rate reserve, 1: by maximum heart rate, 2: by lactate threshold heart rate (supported in applicable running workouts)                                                                                                                                                               | 4.2       |
+| rest     | <code>number</code>   | Resting heart rate value                                                                                                                                                                                                                                                                                              | 4.2       |
+| range    | <code>number[]</code> | Heart rate zone value array with 6 values. When `type` is `0` or `1`, they correspond to: Light, Intensive, Aerobic, Anaerobic, VO2 max, and maximum heart rate; when `type` is `2`, they correspond to: Active Recovery, Fat Burn, Aerobic Endurance, Lactate Threshold, Anaerobic Endurance, and maximum heart rate | 4.2       |
 
 ### getWorkoutTrackNavInfo
 
@@ -104,13 +104,16 @@ getWorkoutTrackNavInfo(): WorkoutTrackNavInfo | undefined
 import { Workout } from '@zos/sensor'
 
 const workout = new Workout()
-
 const status = workout.getStatus()
 const history = workout.getHistory()
+console.log('status:', status, 'history count:', history.length)
 
+// API_LEVEL 4.2+
 const hrZoneSettings = workout.getUserHrZoneSettings()
-// {"type":0,"rest":83,"range":[129,138,147,157,166,175]}
-// {"type":1,"rest":70,"range":[90,108,126,144,162,181]}
+console.log('HR zones:', hrZoneSettings.type, hrZoneSettings.range)
 
 const trackNavInfo = workout.getWorkoutTrackNavInfo()
+if (trackNavInfo) {
+  console.log('track navigation active:', trackNavInfo)
+}
 ```

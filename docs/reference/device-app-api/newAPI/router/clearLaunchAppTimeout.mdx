@@ -20,28 +20,37 @@ function clearLaunchAppTimeout(timeoutId: number): void
 
 ### Option
 
-| Property  | Type                | Required | DefaultValue | Description                                                                                                                 | API_LEVEL |
-| --------- | ------------------- | -------- | ------------ | --------------------------------------------------------------------------------------------------------------------------- | --------- |
-| timeoutId | <code>number</code> | Y        | -            | The identifier of the timeout you want to cancel. This ID was returned by the corresponding call to `setLaunchAppTimeout`() | 2.0       |
+| Property  | Type                | Required | DefaultValue | Description                                                            | API_LEVEL |
+| --------- | ------------------- | -------- | ------------ | ---------------------------------------------------------------------- | --------- |
+| timeoutId | <code>number</code> | Y        | -            | Identifier of the timeout to cancel, returned by `setLaunchAppTimeout` | 2.0       |
 
 ### Result
 
-| Type                | Description                                                                                                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <code>number</code> | The returned value is a positive integer value which identifies the timer created by the call to `setLaunchAppTimeout`. This value can be passed to `clearLaunchAppTimeout` to cancel the timeout |
+| Type                | Description                                                                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | Positive integer identifying the timer created by `setLaunchAppTimeout`. Pass this value to `clearLaunchAppTimeout` to cancel the timeout |
 
 ## Example
 
 ```js
 import { setLaunchAppTimeout, clearLaunchAppTimeout } from '@zos/router'
 
-const timeoutId = setLaunchAppTimeout({
-  url: 'pages/js_widget_sample',
-  appId: 1000001,
-  delay: 10000,
-})
-
-clearLaunchAppTimeout({
-  timeoutId,
+Page({
+  state: {
+    timeoutId: null,
+  },
+  onInit() {
+    this.state.timeoutId = setLaunchAppTimeout({
+      url: 'pages/index',
+      appId: 1000001,
+      delay: 10000,
+    })
+  },
+  onDestroy() {
+    if (this.state.timeoutId !== null) {
+      clearLaunchAppTimeout(this.state.timeoutId)
+      this.state.timeoutId = null
+    }
+  },
 })
 ```

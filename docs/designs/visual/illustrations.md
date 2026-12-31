@@ -4,114 +4,119 @@ sidebar_label: Illustrations
 
 # Illustrations
 
-As an important part of the product's visual experience, illustrations can express information graphically, improve legibility and aesthetic experience to a certain extent, and shape the brand image.
+Illustrations explain information, present states, and guide actions in a graphical way, improving the comprehensibility of content.
 
 ## Design principles
 
-Zepp OS illustrations follow the "lightweight", "friendly", and "effective" design principles. Use lightweight and concise graphics, reduce excessive modeling combinations, convey friendly and appropriate emotions, and express the meaning in a clear and easy-to-understand manner to ensure efficient operation for the user.
+Illustrations follow lightweight, friendly, and effective design principles. Simplify graphics and shape combinations, maintain an approachable and moderate emotional expression, and ensure the meaning is clear and easy to understand without interfering with users' ability to recognize information and complete actions.
 
-## Illustration Type
+## Illustration types
 
-According to different usage scenarios, illustrations can be divided into the following types: status illustration, guidance feedback illustration, and badge illustration.
+Choose a status illustration, an instructional illustration, or a badge to suit the context.
 
-According to the different types of illustration elements, the expression of page information is prioritized differently, and illustrations are divided into: large size, medium size, and small size.
+Choose a large, medium, or small illustration based on the page hierarchy and the importance of the information.
 
-## Status Description
+## Status illustrations
 
-Illustration types that clarify page status, have certain explanatory, calming, and decorative qualities.
+Status illustrations describe the current state of a page and provide necessary explanation, emotional reassurance, or visual cues.
 
 **Important notice**
-Used to indicate important tips for the system or application, illustrations in color or illustrations in gray with color accents.
-![Design](/img/design/important-notice_1.png)
->① Use illustrations that combine colors and gray tones to indicate important events or prompts.
->
->② Use color illustrations to indicate important status information.
 
-![Design](/img/design/important-notice_2.png)
+Used to present important notices in the system or an app; may use color illustrations or a combination of color and grayscale illustrations.
 
-![Design](/img/design/important-notice_3.png)
->③ System, low battery warning (medium size).
->
->④ Workout, notification that battery life will decrease when monitoring is on (medium size).
+![Illustrations](/img/design/v6/648502e3b567.webp)
 
-**Function prompt**
+> ① Use an illustration combining color and gray to indicate a notice of a specific important event.
+> 
+> ② Use a color illustration to indicate important status information
 
-**Colored illustrations are used to represent in-app feature hints.**
+![Illustrations](/img/design/v6/567c1cd428ba.webp)
 
-**Small icons can optionally be used to highlight page content or actions.**
+![Illustrations](/img/design/v6/b89a33ba503e.webp)
 
-![Design](/img/design/function-prompt.png)
+> ③ System: low battery notice (medium).
+> 
+> ④ Sport: notice that battery life will decrease after monitoring is enabled (medium).
 
-![Design](/img/design/function-prompt_2.png)
+**Feature notice**
 
-![Design](/img/design/function-prompt_3.png)
->① Sun and moon —— The sunrise prompt (medium size).
->
->② Alarm clock —— wake-up reminder (small size).
+Used for in-app feature notices; color illustrations.
 
-**Instructions for use**
+Small illustrations may be used when you need to highlight page content or actions.
 
-**Gray illustrations are used as reminders for abnormal states.**
+![Illustrations](/img/design/v6/783609942bd5.webp)
 
-![Design](/img/design/instructions-for-use_1.png)
+![Illustrations](/img/design/v6/d01c3f2f5bd4.webp)
 
-![Design](/img/design/instructions-for-use_2.png)
+![Illustrations](/img/design/v6/721a720134df.webp)
 
-![Design](/img/design/instructions-for-use_3.png)
->① World clock, daylight saving time expiration reminder (medium size).
->
->② Workout, synchronized workout data prompt (medium size).
+> ① Sun and Moon: sunrise notice (medium).
+> 
+> ② Alarm: wake-up notice (small).
 
-## Guided Feedback
+**Usage notice**
 
-llustration types used to guide users in performing operations or provide corresponding feedback on user operations, with certain explanatory, guiding, and decorative propertie
+Used for notices in abnormal states; grayscale illustrations.
 
-![Design](/img/design/guided-feedback_1.png)
+![Illustrations](/img/design/v6/c5af6c83d63d.webp)
 
-When small illustrations are not clear enough to display the guided content, use large illustrations.
+![Illustrations](/img/design/v6/4216e8f6eb41.webp)
 
-![Design](/img/design/guided-feedback_2.png)
+![Illustrations](/img/design/v6/2be42d1f91da.webp)
 
-To ensure the clarity of the illustrations, feedback-related illustrations are often presented dynamically.
+> ① World Clock: daylight saving time expired notice (medium).
+> 
+> ② Sport: notice to sync workout data (medium).
 
-![Design](/img/design/guided-feedback_3.png)
+## Instructional illustrations
+Instructional illustrations prompt the next action or give feedback on the result of an action, helping users understand the current progress.
 
-## Medal
+![Illustrations](/img/design/v6/5e296b75285c.webp)
 
-The medal conveys application notifications or physical condition reminders with time information to the user, which has certain incentives, decorative and explanatory properties.
+Use a large illustration when a small one cannot show the guidance content completely and clearly.
 
-![Design](/img/design/medal.png)
+![Illustrations](/img/design/v6/818310ecb5bc.webp)
 
-## Usage Rules
+When a static illustration is not enough to explain a process or state change, use an animated illustration.
 
-- The basic visual style of the system illustrations is white graphical style ①.
-- Please use the gray graphic style ② for the empty page status illustrations of each application.
-- Please use the color graphic style for the empty widget (indicating that the operation needs to be connected to the mobile phone application). Usually the application icon ③ will be used to ensure user understanding
-- Illustrations with animated guidance feedback can have full-screen animations added to the background layer as decorative elements.
+![Illustrations](/img/design/v6/eac83253566a.webp)
 
-![Design](/img/design/usage-rules_1.png)
->① Basic visual style of system illustrations
->
->② Application empty page illustration
->
->③ Illustration of empty widget page (indicating the need to connect to the mobile application for operation status).
+## Badges
 
-- Rectangular screen devices should consider the existence of the status bar, and there is no need for titles in the illustrations in the in-app pages.
+Badges present the achievement of sport, health, or milestone goals, providing positive feedback and motivation.
 
-![Design](/img/design/usage-rules_2.png)
->④ Basic visual style of square-screen device system illustrations.
->
->⑤ Placeholder image for empty pages of square-screen devices.
+![Illustrations](/img/design/v6/686a0a80ac66.webp)
 
-## Visual Guidelines
+## Usage guidelines
 
-The main body of the illustration should be cut to size ③, with a transparent safety margin reserved inside.
+- The base visual style of system illustrations is a white graphic style ①.
+- For empty-state illustrations in apps, use the gray graphic style ②;
+- An animated instructional illustration can include full-screen decorative motion in the background. It must not distract from key information or interfere with actions.
 
-The illustration graphic area is marked as ①, and the drawing area should generally be kept within the range of ②. If the graphic needs to add additional visual weight to ensure consistency with other icons, the drawing area can be extended into the reserve area (note: A 2px safety distance needs to be kept at the edge when cutting the image).
+![Illustrations](/img/design/v6/e5a7e4337315.webp)
 
-![Design](/img/design/visual-guidelines.png)
->① The basic drawing area of the icon body.
->
->② Reserved area of the icon body.
->
->③ The final actual size of the icon body.
+> ① Base visual style of system illustrations
+> 
+> ② App empty-state illustrations
+
+- On rectangular screens, account for the status bar; illustrations for in-app pages do not need a title.
+
+![Illustrations](/img/design/v6/65eb4920348a.webp)
+
+> ④ Base visual style of system illustrations on rectangular screens
+> 
+> ⑤ App empty-state illustrations on rectangular screens
+
+## Visual specifications
+
+The exported size of the main illustration is ③, with blank transparent safe area reserved inside.
+
+The base drawing area of the main illustration is ①, and graphic content should generally be kept within the reserved area shown in ②. To balance visual weight, the graphic may extend appropriately, but the edges of the exported asset must keep a 2 px safety distance; see ③ for the final export size.
+
+![Illustrations](/img/design/v6/058e88c9fffd.webp)
+
+> ① Base drawing area of the main illustration
+> 
+> ② Reserved area of the main illustration
+> 
+> ③ Final export size of the main illustration

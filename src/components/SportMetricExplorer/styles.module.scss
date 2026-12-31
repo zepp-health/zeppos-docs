@@ -1,0 +1,310 @@
+.explorer {
+  --sme-surface: #ffffff;
+  --sme-surface-soft: #f9f9f9;
+  --sme-ink: var(--ifm-font-color-base, #1c1e21);
+  --sme-muted: #606770;
+  --sme-line: #e5e7eb;
+  --sme-line-strong: #d1d5db;
+  --sme-accent: var(--ifm-color-primary, #f84e3f);
+  --sme-accent-ink: #ffffff;
+  --sme-accent-soft: rgba(248, 78, 63, 0.08);
+  --sme-accent-border: rgba(248, 78, 63, 0.35);
+
+  margin: 0.75rem 0 1.5rem;
+}
+
+:global(html[data-theme='dark']) .explorer {
+  --sme-surface: #1e1e20;
+  --sme-surface-soft: #26262a;
+  --sme-ink: #e5e7eb;
+  --sme-muted: #a1a1aa;
+  --sme-line: rgba(255, 255, 255, 0.12);
+  --sme-line-strong: rgba(255, 255, 255, 0.2);
+  --sme-accent: #ff6b5e;
+  --sme-accent-ink: #18181b;
+  --sme-accent-soft: rgba(255, 107, 94, 0.14);
+  --sme-accent-border: rgba(255, 107, 94, 0.4);
+}
+
+.toolbar {
+  padding: 0.85rem 0.95rem 0.75rem;
+  margin-bottom: 1rem;
+  background: var(--sme-surface);
+  border: 1px solid var(--sme-line);
+  border-radius: 8px;
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.46rem 3.2rem 0.46rem 0.75rem;
+  font-size: 0.88rem;
+  color: var(--sme-ink);
+  background: var(--sme-surface-soft);
+  border: 1px solid var(--sme-line-strong);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    border-color: var(--sme-accent);
+    box-shadow: 0 0 0 2px var(--sme-accent-soft);
+  }
+}
+
+.clearBtn {
+  position: absolute;
+  right: 0.4rem;
+  padding: 0.16rem 0.45rem;
+  font-size: 0.75rem;
+  color: var(--sme-muted);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--sme-ink);
+    background: var(--sme-accent-soft);
+  }
+}
+
+.countPill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sme-accent);
+  background: var(--sme-accent-soft);
+  border: 1px solid var(--sme-accent-border);
+  border-radius: 999px;
+  padding: 0.24rem 0.62rem;
+  white-space: nowrap;
+}
+
+.bulkActions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.actionBtn {
+  padding: 0.3rem 0.62rem;
+  font-size: 0.8rem;
+  color: var(--sme-ink);
+  background: var(--sme-surface-soft);
+  border: 1px solid var(--sme-line-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--sme-accent-border);
+    color: var(--sme-accent);
+  }
+}
+
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.chip {
+  padding: 0.22rem 0.58rem;
+  font-size: 0.78rem;
+  color: var(--sme-muted);
+  background: var(--sme-surface-soft);
+  border: 1px solid var(--sme-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--sme-ink);
+    border-color: var(--sme-line-strong);
+  }
+}
+
+.chipActive {
+  color: var(--sme-accent-ink);
+  background: var(--sme-accent);
+  border-color: var(--sme-accent);
+
+  &:hover {
+    color: var(--sme-accent-ink);
+    border-color: var(--sme-accent);
+  }
+}
+
+.hint {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--sme-muted);
+}
+
+.emptyState {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--sme-muted);
+  background: var(--sme-surface-soft);
+  border: 1px dashed var(--sme-line-strong);
+  border-radius: 8px;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.groupCard {
+  background: var(--sme-surface);
+  border: 1px solid var(--sme-line);
+  border-radius: 8px;
+  overflow: hidden;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.groupHeader {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.95rem;
+  background: var(--sme-surface-soft);
+  border: none;
+  color: var(--sme-ink);
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--sme-accent-soft);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sme-accent);
+    outline-offset: -2px;
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--sme-muted);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+  color: var(--sme-accent);
+}
+
+.groupTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--sme-ink);
+}
+
+.groupMatchBadge {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sme-accent);
+  background: var(--sme-accent-soft);
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+}
+
+.groupBody {
+  border-top: 1px solid var(--sme-line);
+
+  &[hidden] {
+    display: none;
+  }
+
+  > :global(p) {
+    margin: 0.65rem 0.95rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--sme-muted);
+  }
+
+  :global(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  :global(thead th) {
+    background: var(--sme-surface-soft);
+    white-space: nowrap;
+  }
+
+  :global(tbody td:first-child code) {
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--sme-accent-border);
+      background: var(--sme-accent-soft);
+    }
+  }
+
+  :global(tbody td:nth-child(2)) {
+    min-width: 150px;
+  }
+
+  :global(tbody td:nth-child(3)) {
+    min-width: 150px;
+  }
+
+  :global(tbody td:nth-child(4) code) {
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+}
+
+.copiedKey {
+  position: relative;
+  border-color: var(--sme-accent) !important;
+
+  &::after {
+    content: attr(data-copied);
+    margin-left: 0.4rem;
+    font-size: 0.72rem;
+    font-family: var(--ifm-font-family-base);
+    color: var(--sme-accent);
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 768px) {
+  .bulkActions {
+    width: 100%;
+  }
+}

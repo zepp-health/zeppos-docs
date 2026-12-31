@@ -1,6 +1,19 @@
 ---
 title: 小程序配置
 sidebar_label: 小程序配置
+keywords:
+  - app.json
+  - 小程序配置
+  - 全局配置
+  - 权限列表
+  - 目标设备
+  - deviceSource
+  - appType
+  - extType
+  - 运动扩展
+  - 副屏
+  - 快捷卡片
+  - 后台服务
 ---
 
 小程序根目录下的 `app.json` 文件对小程序进行全局配置。
@@ -38,7 +51,8 @@ sidebar_label: 小程序配置
 | ----------- | --------------- | ---- | ---------------------------------------------------------------------------------------------------------------- | -------- |
 | appId       | `number`        | 是   | 小程序 `id`，该 `id` 是小程序唯一标识                                                                            | v2       |
 | appName     | `string`        | 是   | 小程序名称                                                                                                       | v2       |
-| appType     | `string`        | 是   | 小程序类型。支持以下值：`app` 小程序; `watchface` 表盘                                                           | v2       |
+| appType     | `string`        | 是   | 小程序类型。支持以下值：`app` 小程序；`watchface` 表盘                                                           | v2       |
+| extType     | `string`        | 否   | 扩展应用类别标记。运动扩展包需设为 `"workout"`，便于开发者控制台自动识别并归入「运动扩展」分类（默认 `"none"`） | v3       |
 | version     | `object`        | 是   | 小程序版本信息                                                                                                   | v2       |
 | icon        | `string`        | 否   | 小程序图标 icon 的路径。请参考[设计规范 - 图标](../designs/visual/icons.md#应用程序图标)。如未传，使用默认的图标 | v2       |
 | vender      | `string`        | 是   | 开发者名                                                                                                         | v2       |
@@ -81,7 +95,7 @@ sidebar_label: 小程序配置
 | 属性       | 类型     | 必填 | 描述                                                                                                                                                                                                                                                                | 最低版本 |
 | ---------- | -------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | apiVersion | `object` | 是   | 运行时 API 版本                                                                                                                                                                                                                                                     | v2       |
-| type       | `number` | 否   | 运行时加载小程序的加载器类型，支持以下值： `0` 当前值是默认值。表示该小程序用 QuickJS-js 解释器的加载器加载小程序，后缀名.js ；`1` 表示该小程序用 C 解释器的加载器加载小程序，后缀名 .c ；`2` 表示该小程序用 QuickJS-bytecode 解释器的加载器加载小程序，后缀名 .bin | v2       |
+| type       | `number` | 否   | 运行时加载小程序的加载器类型，支持以下值：`0` 当前值是默认值。表示该小程序用 JS 引擎解释器的加载器加载小程序，后缀名 `.js`；`1` 表示该小程序用 C 解释器的加载器加载小程序，后缀名 `.c`；`2` 表示该小程序用 JS 引擎字节码解释器的加载器加载小程序，后缀名 `.bin`；`3` 为系统保留值（三方应用请勿使用）。 | v2       |
 
 #### apiVersion: object
 
@@ -91,7 +105,7 @@ APP 端小程序通过蓝牙给设备端小程序安装或者升级时，需要�
 
 | 属性       | 类型     | 必填 | 描述                                                                                        | 最低版本 |
 | ---------- | -------- | ---- | ------------------------------------------------------------------------------------------- | -------- |
-| minVersion | `string` | 是   | 运行时要求，这个字段是必须的，判断当前小程序的运行时要求; `v <= minVersion`, 不可升级或者安装 | v2       |
+| minVersion | `string` | 是   | 运行时要求，这个字段是必须的，判断当前小程序的运行时要求；`v <= minVersion`，不可升级或者安装 | v2       |
 | compatible | `string` | 否   | 兼容版本，能够兼容的版本，可选                                                              | v2       |
 | target     | `string` | 否   | 这是目标 SDK 的版本，运行时，可选                                                           | v2       |
 
@@ -101,11 +115,11 @@ APP 端小程序通过蓝牙给设备端小程序安装或者升级时，需要�
 {
   "runtime": {
     "apiVersion": {
-      "compatible": "1.0.0",
-      "target": "1.0.1",
-      "minVersion": "1.0.0"
-    }，
-  "type": "0"
+      "compatible": "3.0.0",
+      "target": "5.0.0",
+      "minVersion": "3.0.0"
+    },
+    "type": 0
   }
 }
 ```
@@ -139,21 +153,21 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 ```js
 {
   "targets": {
-    "gtr-3-pro": {
+    "balance-2": {
       "module": {
         // ···
       }
     },
-    "gtr-3": {
+    "active-2-round": {
       "module": {
         // ···
       }
     },
-    "gts-3": {
+    "bip-6": {
       "module": {
         // ···
       }
-    },
+    }
   }
 }
 ```
@@ -163,15 +177,16 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 | 属性             | 类型     | 必填                                   | 描述               | 最低版本 |
 | ---------------- | -------- | -------------------------------------- | ------------------ | -------- |
 | shortcut         | `object` | 否。仅当 `appType` 为 `app` 时该值生效 | 跳转小程序的描述   | v2       |
-| page             | `object` | 是。当 `appType` 为 `app` 时必填       | 设备端页面模块配置 | v2       |
-| app-widget       | `object` | 否                                     | 快捷卡片配置       | v2       |
+| page             | `object` | 是（常规 `appType: "app"` 小程序必填；使用 `shortcut` 或独立 `data-widget` 运动扩展时除外） | 设备端页面模块配置 | v2       |
+| app-widget       | `object` | 否                                     | 3.0+ 已废弃，请改用 `secondary-widget`。快捷卡片配置。 | v2       |
 | secondary-widget | `object` | 否                                     | 副屏应用配置       | v2       |
 | watch-widget     | `object` | 否                                     | 表盘组件模块配置   | v2       |
 | watchface        | `object` | 是。当 `appType` 为 `watchface` 时必填 | 表盘模块配置       | v2       |
 | app-side         | `object` | 否                                     | 伴生服务配置       | v2       |
 | setting          | `object` | 否                                     | 设置应用配置       | v2       |
 | app-service      | `object` | 否                                     | 后台服务配置       | v3       |
-| app-event        | `object` | 否                                     | 系统事件监听配置   | v3       |
+| app-event        | `object` | 否                                     | 已废弃，请改用 `app-service`。系统事件监听配置。 | v3       |
+| data-widget      | `object` | 否                                     | 运动扩展及系统功能扩展模块配置（`API_LEVEL 3.6+`，详见[运动扩展](../guides/workout-extension/quick-start.mdx)和[自定义键盘](../guides/keyboard/quick-start.mdx)） | v3       |
 
 示例如下
 
@@ -179,7 +194,7 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 {
   "module": {
     "page": {
-      "pages": ["page/gtr-3-pro/loading"]
+      "pages": ["page/balance-2/index"]
     },
     "app-side": {
       "path": "app-side/index"
@@ -280,6 +295,24 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 | ---- | -------- | ---- | ------------ | -------- |
 | path | `string` | 是   | 设置页面路径 | v2       |
 
+#### data-widget: object
+
+`data-widget` 用于配置系统功能扩展模块，例如运动扩展（`API_LEVEL 3.6+`）和自定义键盘（`API_LEVEL 4.2+`）。
+
+| 属性    | 类型            | 必填 | 描述                                                       | 最低版本 |
+| ------- | --------------- | ---- | ---------------------------------------------------------- | -------- |
+| widgets | `Array<object>` | 是   | 扩展插件配置数组（当前同一 `appId` 最多支持 `1` 个插件）   | v3       |
+
+`widgets` 数组元素字段如下：
+
+| 属性            | 类型            | 必填 | 描述                                                                                                             |
+| --------------- | --------------- | ---- | ---------------------------------------------------------------------------------------------------------------- |
+| path            | `string`        | 是   | `DataWidget` 入口路径，如 `"data-widget/common/index"`                                                           |
+| name            | `string`        | 是   | 扩展名称（自定义键盘为语言标识）；多语言通过 `i18n.<locale>["data-widget"].widgets[0].name` 配置                  |
+| icon            | `string`        | 是   | 扩展图标路径                                                                                                     |
+| window.isPinned | `number`        | 否   | 运动扩展顶部悬浮电量/时间栏开关：`0` 显示悬浮栏，`1` 不显示（获得全屏绘图区域）                                   |
+| runtime.ability | `Array<object>` | 是   | 能力声明数组：含 `type`（`1` 运动扩展，`2` 自定义键盘）、`subType`（`Array<number>`，`[]` 表示全部）与可选 `name` |
+
 #### platforms: object
 
 `platforms` 表示目标平台选择。需要跟着开发者选择类型：`target.platforms` 规范取值规范。
@@ -297,13 +330,20 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 
 ```js
 {
-  "platforms": [{
-    "name": "gts-3",
-    "deviceSource": 229
-  }, {
-    "name": "gts-3",
-    "deviceSource": 230
-  }]
+  "platforms": [
+    {
+      "name": "balance-2",
+      "deviceSource": 9568512,
+      "st": "r",
+      "sr": "w480"
+    },
+    {
+      "name": "balance-2",
+      "deviceSource": 9568513,
+      "st": "r",
+      "sr": "w480"
+    }
+  ]
 }
 ```
 
@@ -331,7 +371,7 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
     "en-US": {
       "appName": "······"
     },
-    "en-ES": {
+    "es-ES": {
       "appName": "······"
     }
   }
@@ -344,7 +384,7 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 
 ```js
 {
-  "defaultLanguage": "zh-cn"
+  "defaultLanguage": "zh-CN"
 }
 ```
 
@@ -353,12 +393,12 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
 以示例应用 Calories 的 `app.json` 为例
 
 :::caution
-此示例只配置了 Amazfit GTR 3 Pro、Amazfit GTR 3、Amazfit GTS 3 三款设备的 `deviceSource`，如需支持其余设备，请参考 targets 字段的配置自行添加
+此示例使用 `configVersion: "v3"`，仅配置了 Amazfit Balance 2、Amazfit Active 2 (Round) 和 Amazfit Bip 6 三款设备的 `deviceSource`。如需支持其余设备，请参考 [设备基本信息](./related-resources/device-list.mdx) 与 `targets`（或 `st` / `sr`）配置自行添加。
 :::
 
 ```js
 {
-  "configVersion": "v2",
+  "configVersion": "v3",
   "app": {
     "appId": 1000000,
     "appName": "Calories",
@@ -368,70 +408,109 @@ targets 对象的键名可以自由命名，建议使用设备名进行命名，
       "name": "1.0.0"
     },
     "icon": "icon.png",
-    "vender": "huami",
+    "vender": "Zepp Health",
     "description": ""
   },
   "permissions": [],
   "runtime": {
     "apiVersion": {
-      "compatible": "1.0.0",
-      "target": "1.0.1",
-      "minVersion": "1.0.0"
+      "compatible": "3.0.0",
+      "target": "5.0.0",
+      "minVersion": "3.0.0"
     }
   },
   "targets": {
-    "gtr-3-pro": {
+    "balance-2": {
       "module": {
         "page": {
           "pages": [
-            "page/gtr-3/index",
-            "page/gtr-3/foodList"
+            "page/r/index",
+            "page/r/foodList"
           ]
         }
       },
-      "platforms": [{
-        "name": "gtr3pro",
-        "deviceSource": 229
-      }, {
-        "name": "gtr3pro",
-        "deviceSource": 230
-      }],
+      "platforms": [
+        {
+          "name": "balance-2",
+          "deviceSource": 9568512,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "balance-2",
+          "deviceSource": 9568513,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "balance-2",
+          "deviceSource": 9568515,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
       "designWidth": 480
     },
-    "gtr-3": {
+    "active-2-round": {
       "module": {
         "page": {
           "pages": [
-            "page/gtr-3/index",
-            "page/gtr-3/foodList"
+            "page/r/index",
+            "page/r/foodList"
           ]
         }
       },
-      "platforms": [{
-        "name": "gtr3",
-        "deviceSource": 226
-      }, {
-        "name": "gtr3",
-        "deviceSource": 227
-      }],
+      "platforms": [
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913152,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913153,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913155,
+          "st": "r",
+          "sr": "w466"
+        }
+      ],
       "designWidth": 480
     },
-    "gts-3": {
+    "bip-6": {
       "module": {
         "page": {
           "pages": [
-            "page/gts-3/index",
-            "page/gts-3/foodList"
+            "page/s/index",
+            "page/s/foodList"
           ]
         }
       },
-      "platforms": [{
-        "name": "gts3",
-        "deviceSource": 224
-      }, {
-        "name": "gts3",
-        "deviceSource": 225
-      }],
+      "platforms": [
+        {
+          "name": "bip-6",
+          "deviceSource": 9765120,
+          "st": "s",
+          "sr": "w390"
+        },
+        {
+          "name": "bip-6",
+          "deviceSource": 9765121,
+          "st": "s",
+          "sr": "w390"
+        },
+        {
+          "name": "bip-6",
+          "deviceSource": 10158337,
+          "st": "s",
+          "sr": "w390"
+        }
+      ],
       "designWidth": 390
     }
   },

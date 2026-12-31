@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 The developer mode in Zepp App has the following main functions.
 
-- Sacn the Mini Program or Watchface preview QR code to preview the Mini Program or Watchface on the real device
+- Scan the Mini Program or Watchface preview QR code to preview on a real device
 - Watch Screenshot
 - View real device logs
 - Use Bridge mode to establish a connection
@@ -19,13 +19,13 @@ The developer mode in Zepp App has the following main functions.
 - Turn on
   - Go to "Profile" => "Settings" => "About" and click the Zepp icon 7 times in a row until a pop-up window appears
 - Turn off
-  - Go to"Profile" => "Settings" and remove the Developer Mode option
+  - Go to "Profile" => "Settings" and remove the Developer Mode option
 
 ![devInfo.png](/img/docs/watchface/lesson/dev_info.jpg)
 
-## "Scan" real machine preview
+## "Scan" real device preview
 
-The "Zeus CLI" `preview` command compiles a preview and the "Watchface Maker" installation generates a QR code, which can be scanned and installed on the device using the "Scan" function.
+The Zeus CLI `preview` command and Watchface Maker generate a QR code, which can be scanned and installed on the device using the **Scan** feature.
 
 ![installAppScanCode.png](/img/docs/watchface/lesson/install_app_scan_code.jpg)
 
@@ -35,25 +35,25 @@ Click the screenshot icon to take a screenshot on the watch device. The image wi
 
 <img src={useBaseUrl('/img/docs/watchface/lesson/screenshot_icon.jpg')} width="400" title="api_level" />
 
-## View real machine logs
+## View real device logs {#view-real-machine-logs}
 
-Click the Mini Program icon to enter the log screen, you can view the log screen of "Device App" and "Side Service".
+Click the Mini Program icon to open the log screen, where you can view logs for the Device App and Side Service.
 
-Click the button at the bottom right to start collecting logs, and then run the Mini Program on the real machine to collect the relevant logs.
+Tap the button in the bottom-right corner to start collecting logs, then run the Mini Program on the real device to capture them.
 
 ![installAppScanCode.png](/img/docs/guides/tools/real_machine_log.jpg)
 
 :::caution
-The "Settings app" real machine log is temporarily unavailable for viewing.
+Settings App logs on a real device are temporarily unavailable for viewing.
 :::
 
 ## Turn on Bridge mode
 
-Click the Bridge button to enable Develop Bridge Mode.
+Tap the **Bridge** button to enable Developer Bridge Mode.
 
-Please refer to [Developer Bridge Mode](../faq/developer-bridge-mode.md) for more information about the Develop Bridge mode.
+Please refer to [Developer Bridge Mode](../faq/developer-bridge-mode.md) for more information about Developer Bridge Mode.
 
-## Query the device API LEVEL
+## Query the device API LEVEL {#query-the-device-api-level}
 
 Click the Device information button, a pop-up window will appear, showing the API_LEVEL of the watch device.
 

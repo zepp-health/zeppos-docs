@@ -57,7 +57,21 @@ function mstWriteDescriptor(
 ## 代码示例
 
 ```js
-import { mstWriteDescriptor } from '@zos/ble'
+import { mstGetProfileInstance, mstWriteDescriptor } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+const CCCD_UUID = '00002902-0000-1000-8000-00805f9b34fb'
+// [0x01, 0x00] enables notifications on standard CCCD descriptors
+const enableNotify = new Uint8Array([0x01, 0x00])
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  const ok = mstWriteDescriptor(
+    profile,
+    CHAR_UUID,
+    CCCD_UUID,
+    enableNotify.buffer,
+    enableNotify.byteLength,
+  )
+  console.log('descriptor write queued:', ok)
+}
 ```

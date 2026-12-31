@@ -37,6 +37,26 @@ getToday(): number
 getLastWeek(): Array<number>
 ```
 
+### getWeekDaily
+
+> API_LEVEL `5.2`
+
+获取近 7 天每天获得的 PAI，按今天到六天前的顺序排列，索引 `0` 为今天，索引 `6` 为六天前，与 `getLastWeek` 顺序一致。近 7 天数据不可用时返回空数组 `[]`；仅个别日期缺少记录时对应位置填 `0`，其余日期索引不变
+
+```ts
+getWeekDaily(): Array<number>
+```
+
+### getWeekTotal
+
+> API_LEVEL `5.2`
+
+获取近 7 天各日的累计 PAI，每项为截至该日的近 7 天累计值，与系统 PAI 应用柱图取值一致。返回数组按今天到六天前的顺序排列，索引 `0` 为今天，索引 `6` 为六天前，与 `getLastWeek` 顺序一致；如需按六天前到今天的顺序绘制系统柱图，需反转数组。近 7 天数据不可用时返回空数组 `[]`；仅个别日期缺少记录时对应位置填 `0`，其余日期索引不变
+
+```ts
+getWeekTotal(): Array<number>
+```
+
 ## 代码示例
 
 ```js
@@ -46,4 +66,13 @@ const pai = new Pai()
 const total = pai.getTotal()
 const today = pai.getToday()
 const lastWeek = pai.getLastWeek()
+console.log('PAI total:', total, 'today:', today, 'lastWeek:', lastWeek)
+
+// API_LEVEL 5.2+
+const weekDaily = pai.getWeekDaily()
+const weekTotal = pai.getWeekTotal()
+if (weekDaily.length > 0 && weekTotal.length > 0) {
+  console.log('daily (today->-6d):', weekDaily)
+  console.log('cumulative (today->-6d):', weekTotal)
+}
 ```

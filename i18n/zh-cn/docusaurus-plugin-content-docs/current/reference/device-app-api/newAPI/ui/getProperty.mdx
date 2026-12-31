@@ -1,23 +1,43 @@
 ---
-title: widget.getProperty(key)
+title: widget.getProperty(propertyId, val?)
 sidebar_label: getProperty
 ---
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-获取 UI 控件属性，可以使用 `widget.getProperty(prop.MORE, {})` 获取 UI 控件的全部属性。
+获取 UI 控件属性。可传入单个属性常量（如 `prop.H`、`prop.DATASET`），或传入 `prop.MORE` 及可选参数 `{}` 一次获取控件属性对象。
 
 ## 类型
 
 ```ts
-(key: any) => result
+(propertyId: PropertyId, val?: any) => any
 ```
 
 ## 参数
 
-| 参数 | 说明   | 类型  |
-| ---- | ------ | ----- |
-| key  | 属性值 | `any` |
+| 参数       | 说明                                                                                           | 类型         |
+| ---------- | ---------------------------------------------------------------------------------------------- | ------------ |
+| propertyId | 属性 id（`prop.*` 常量）                                                                       | `PropertyId` |
+| val        | 可选附加参数。使用 `prop.MORE` 读取多属性对象时可传入 `{}`；读取单个属性（如 `prop.H`、`prop.ID`、`prop.DATASET`）时可省略 | `any`        |
+
+### PropertyId (prop.*)
+
+常用公开属性常量如下（各控件具体可读写支持情况请以对应控件页的“属性获取支持列表”为准）：
+
+| 常量           | 说明                                         |
+| -------------- | -------------------------------------------- |
+| `prop.MORE`    | 组合属性，配合可选 `{}` 读取控件属性对象     |
+| `prop.X`       | 控件 x 坐标                                  |
+| `prop.Y`       | 控件 y 坐标                                  |
+| `prop.W`       | 控件显示宽度                                 |
+| `prop.H`       | 控件显示高度                                 |
+| `prop.TEXT`    | 文本内容                                     |
+| `prop.COLOR`   | 控件颜色                                     |
+| `prop.SRC`     | 图片资源路径                                 |
+| `prop.VISIBLE` | 控件是否可见                                 |
+| `prop.ID`      | 控件 id                                      |
+| `prop.DATASET` | 开发者通过 `setProperty(prop.DATASET, ...)` 写入的自定义数据 |
+| `prop.ANGLE`   | 旋转角度                                     |
 
 ## 代码示例
 
@@ -37,10 +57,11 @@ const imgHeight = img_bkg.getProperty(prop.H)
 
 ```js
 import { createWidget, widget } from '@zos/ui'
+import { showToast } from '@zos/interaction'
 
 Page({
   state: {
-    buttonY: 0
+    buttonY: 0,
   },
   build() {
     this.state.buttonY = 300
@@ -51,8 +72,8 @@ Page({
     })
 
     showToast({
-      text: this.state.buttonY
+      text: String(this.state.buttonY),
     })
-  }
+  },
 })
 ```

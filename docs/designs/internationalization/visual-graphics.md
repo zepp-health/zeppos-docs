@@ -1,9 +1,9 @@
 ---
-sidebar_label: Visual graphics
+sidebar_label: Graphics
 ---
 
-# Visual graphics
+# Graphics
 
-- Try to use common graphic images (for common graphic images, see: [Illustration](../visual/illustrations.md)), and reduce the metaphors used in graphics, images, and colors.
-- Avoid the use of gestures to convey meaning in graphic designs.
-- Avoid religious, mythological, politically related content, signs, symbols, and similar.
+- Choose familiar graphics and check what their shapes, colors, and gestures mean in each target region. See [Illustrations](../visual/illustrations.md).
+- Avoid gestures whose meanings differ across regions.
+- Avoid religious, mythological, or political imagery and symbols.

@@ -21,7 +21,16 @@ function createConnect(callback: Callback): void
 ## 代码示例
 
 ```js
-import { createConnect } from '@zos/ble'
+import { createConnect, disConnect } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    createConnect((index, data, size) => {
+      console.log('packet received:', index, size, data)
+    })
+  },
+  onDestroy() {
+    disConnect()
+  },
+})
 ```

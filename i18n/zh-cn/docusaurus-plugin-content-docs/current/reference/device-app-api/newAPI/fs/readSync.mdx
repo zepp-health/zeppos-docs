@@ -37,16 +37,20 @@ function readSync(option: Option): Result
 ## 代码示例
 
 ```js
-import { openSync, readSync, O_RDONLY } from '@zos/fs'
+import { statSync, openSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY,
-})
-
-const buffer = new ArrayBuffer(4)
-const result = readSync({
-  fd,
-  buffer,
-})
+const path = 'test.txt'
+const stat = statSync({ path })
+if (stat && stat.isFile) {
+  const fd = openSync({ path, flag: O_RDONLY })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      const bytesRead = readSync({ fd, buffer })
+      console.log('bytes read:', bytesRead)
+    } finally {
+      closeSync({ fd })
+    }
+  }
+}
 ```

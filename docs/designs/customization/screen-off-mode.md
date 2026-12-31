@@ -1,56 +1,63 @@
 ---
-sidebar_label: Always-On Display Mode
+sidebar_label: Always-on display (AOD)
 ---
 
-# Always-On Display Mode
+# Always-on display (AOD)
 
-![Design](/img/design/2ffc61f3-4d57-4570-9500-071e80ffea80.png)
+![Always-on display (AOD) overview](/img/design/v6/aod-overview.webp)
 
-> ① Watch face A
->
-> ② Watch face A's Always-On Display Mode
->
-> ③ Watch face B
->
-> ④ Watch face B's Always-On Display Mode
+> ① Watch face A  ② Watch face A in AOD mode  ③ Watch face B  ④ Watch face B in AOD mode
 
-The Always-On Display mode allows the device to show key information like time even when the screen is off, enabling users to quickly access important information without needing to raise their wrist.
-The display types for the Always-On Display mode are mainly divided into the following two categories:
+Always-on display (AOD) keeps essential information such as the time visible in low-power mode so users can check it without raising their wrist. These guidelines apply to devices that support AOD.
 
-- Follows the current watch face: Uses the Always-On Display style associated with the currently active watch face.
-- Custom selected watch face: Users can choose any Always-On Display style according to their personal preferences and usage habits.
-For the production guidelines of the Always-On Display watch face, please refer to: [Always-On Display Production Guidelines](../../watchface/specification.md).
+Always-on display styles fall into two categories:
 
-## Design Principles
+- **Follow current watch face**: Uses the AOD style designed for the active watch face.
+- **User-selected style**: Lets users pick any standalone AOD style based on personal preference.
 
-- Hands and Numbers: Avoid displaying the second hand or digital seconds.
-- Time Scale: The time scale can be retained to improve time recognition.
-- Resource Consistency: Ensure that the size of the hands and numbers in the cutout matches the normal watch face.
-- Switching between Always-On Display mode and Normal Display mode: Minimize the positional differences of elements between different modes to avoid displacement during switching.
-- Other Data: In addition to time, display other data as needed (such as step count, date, weather, battery level, heart rate, etc.).
+Design the matching AOD style separately. For asset slicing and naming requirements, see [Watchface asset slicing specification](../../watchface/specification.md#image-slicing-specification).
 
-## Digital Watch Face Handling Method
+## Design principles
 
-![Design](/img/design/e8c952bb-e60e-4903-8705-684eeaf6f235.png)
-> ① Watch face A
->
-> ② Always-On Display Mode example A
->
-> ③ Always-On Display Mode example B
+- **Hands and digits**: Avoid displaying a second hand or digital seconds.
+- **Hour markers**: Keep basic time markers where helpful for legibility.
+- **Asset consistency**: Keep hand and numeral asset dimensions identical to those of the active watch face.
+- **Transition stability**: Minimize element position shifts between AOD and normal modes to prevent visual jumping.
+- **Additional data**: Beyond the time, include extra data as needed (such as steps, date, weather, battery level, or heart rate).
 
-- Time Numbers:
-  - It is recommended to use an outlined design, with the lines in pure white (#FFFFFF).
-  - Second Numbers: Please remove the second digits.
-- Watch Face Background: Please remove the gradient background color and large area background images. Set the watch face background to pure black (#000000).
-- Color Specifications: Avoid using too many colors, and ensure that at least one value in the RGB color values is greater than or equal to 128 (e.g., R:0, G:0, B:128). If using gray, ensure that the RGB color values are greater than 153 (e.g., R:160, G:160, B:160).
-- Large Area Elements: When one of the RGB values exceeds 182 (e.g., R:120, G:120, B:200), it is recommended to change the large area elements to outlines with a line width of 6px or less. For elements where all RGB values are below 182, no changes are currently necessary.
+## Digital watch faces
 
-![Design](/img/design/05dffa12-3cd7-45a0-b120-e545ec4bb073.png)
+![Digital watch face AOD examples](/img/design/v6/aod-digital-examples.webp)
 
-> ① Incorrect Example: All RGB color values are below 128
->
-> ② Correct Example
->
-> ③ Incorrect Example: There are large area elements, and one of the RGB values exceeds 182
->
-> ④ Correct Example
+> ① Watch face  ② AOD example A  ③ AOD example B
+
+- **Time digits**:
+  - Use an outlined style with pure white (`#FFFFFF`) strokes.
+  - Seconds: Remove the seconds digits.
+- **Background**: Remove gradient fills and large background images, and set the background to pure black (`#000000`).
+- **Color rules**: Limit the number of colors and make sure at least one RGB channel is `>= 128` (for example, `R:0, G:0, B:128`). If you use gray, keep all RGB channel values `> 153` (for example, `R:160, G:160, B:160`).
+- **Large-area elements**: When any RGB channel exceeds `182` (for example, `R:120, G:120, B:200`), convert large filled shapes into outlines with a stroke width of `6 px` or less. Elements whose RGB values are all below `182` do not require outlining.
+
+![Digital watch face color and large-area element examples](/img/design/v6/aod-digital-color-rules.webp)
+
+> ① Incorrect: all RGB values are below 128  ② Correct  ③ Incorrect: large-area element has an RGB channel above 182  ④ Correct
+
+## Analog watch faces
+
+![Analog watch face AOD examples](/img/design/v6/aod-analog-examples.webp)
+
+> ① Watch face  ② AOD example A  ③ AOD example B
+
+- **Hands**:
+  - Use pure white (`#FFFFFF`) so the hands remain clearly legible.
+  - Remove the second hand.
+  - Hand styling: Retain structural highlights and shadows on the hands.
+  - Outer edge: Add a `1–2 px` black outline around the hands to separate overlapping hands and distinguish hands from the data layer.
+- **Background**: Remove gradient fills and large background images, and set the background to pure black (`#000000`).
+- **Markers**: Keep dial markers inside the safe area.
+- **Color rules**: Limit the number of colors and make sure at least one RGB channel is `>= 128` (for example, `R:0, G:0, B:128`). If you use gray, keep all RGB channel values `> 153` (for example, `R:160, G:160, B:160`).
+- **Large-area elements**: When any RGB channel exceeds `182` (for example, `R:120, G:120, B:200`), convert large filled shapes into outlines with a stroke width of `6 px` or less. Elements whose RGB values are all below `182` do not require outlining.
+
+![Analog watch face color and large-area element examples](/img/design/v6/aod-analog-color-rules.webp)
+
+> ① Incorrect: all RGB values are below 128  ② Correct  ③ Incorrect: large-area element has an RGB channel above 182  ④ Correct

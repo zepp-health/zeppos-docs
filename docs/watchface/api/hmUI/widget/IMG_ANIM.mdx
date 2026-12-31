@@ -30,8 +30,8 @@ const imgAnim = hmUI.createWidget(hmUI.widget.IMG_ANIM, Param)
 | anim_size             | The number of images.                                                                                                                                              | YES      | `number`   |
 | anim_status           | The status of animation; Reference `hmUI.anim_status`                                                                                                              | YES      | `number`   |
 | anim_complete_call    | This function is callback when the animation is executed successfully. `repeat_count` is invalid if `0`. Parameters `anim` is an instance to create the animation. | NO       | `function` |
-| display_on_restart    | Whether to restart the animation when the dial resume triggers                                                                                                     | NO       | `boolean`  |
-| anim_auto_resume_call | When `diaplay_on_restart` is set to `true`, this callback function will be called before the animation is played automatically and then replayed                   | NO       | `boolean`  |
+| display_on_restart    | Whether to restart the animation when the watchface resume triggers                                                                                                | NO       | `boolean`  |
+| anim_auto_resume_call | When `display_on_restart` is set to `true`, this callback function will be called before the animation is played automatically and then replayed                   | NO       | `function` |
 | step                  | Frame animation step, will skip frames when greater than `1`.                                                                                                      | NO       | `number`   |
 | default_frame_index   | Index of displayed sequence frames in power saving mode                                                                                                            | NO       | `number`   |
 

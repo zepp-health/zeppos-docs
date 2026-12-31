@@ -6,9 +6,14 @@ sidebar_label: 路由
 路由功能可以通过 [路由模块 API](../../../reference/device-app-api/newAPI/router/push.mdx) 来实现，主要有如下方法：
 
 - [`push`](../../../reference/device-app-api/newAPI/router/push.mdx)
+- [`back`](../../../reference/device-app-api/newAPI/router/back.mdx)
 - [`exit`](../../../reference/device-app-api/newAPI/router/exit.mdx)
 - [`replace`](../../../reference/device-app-api/newAPI/router/replace.mdx)
 - [`home`](../../../reference/device-app-api/newAPI/router/home.mdx)
+
+:::tip 设计规范参考（Zepp OS 6.0）
+页面层级、右滑返回及转场规范请参考 [页面切换](../../../designs/structure/switching-pages.md)。
+:::
 
 ## 例子
 

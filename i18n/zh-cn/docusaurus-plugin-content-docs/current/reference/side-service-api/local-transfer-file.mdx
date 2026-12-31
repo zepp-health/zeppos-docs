@@ -1,0 +1,178 @@
+---
+title: LocalTransferFile 本地文件传输
+sidebar_label: LocalTransferFile
+---
+
+> API_LEVEL `5.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../guides/framework/device/compatibility.md)。
+
+`localTransferFile` 全局对象用于通过高带宽通道从手机伴生服务（`app-side`）向手表设备端发送大文件，需与设备端 `@zos/ble` 的 [`LocalTransferFile`](../device-app-api/newAPI/ble/LocalTransferFile.mdx) 配套使用。
+
+在伴生服务中，`localTransferFile` 是运行时注入的全局单例对象。请直接调用 `localTransferFile.getOutbox()`，不要在 `app-side` 中导入 `@zos/*` 或执行 `new LocalTransferFile()`。
+
+:::info 如何选择 `LocalTransferFile` 与 `TransferFile`
+- `LocalTransferFile`（`API_LEVEL 5.0+`）为**单向传输：仅支持伴生服务（`app-side`）→ 手表设备端**（手表端无 `outbox`，伴生端无 `inbox`），适合大文件并支持通道模式选择（`AUTO` / `BT` / `WIFI` / `FTP` / `HTTP`）。
+- 如需双向传输或兼容 `API_LEVEL 3.0–4.x` 设备，请使用 [`TransferFile`](./transfer-file.mdx)（`API_LEVEL 3.0+`）。
+:::
+
+## 方法列表
+
+### `getOutbox()`
+
+返回用于创建和跟踪发送任务的 `Outbox` 对象。
+
+```ts
+() => LocalOutbox
+```
+
+### `isAvailable()`
+
+查询当前设备与连接环境是否支持本地高带宽文件传输。
+
+```ts
+() => Promise<unknown>
+```
+
+### `connect(opts)`
+
+建立或准备本地文件传输通道。
+
+```ts
+(opts: { timeout?: number; mode?: number }) => Promise<unknown>
+```
+
+| 属性 | 类型 | 是否必须 | 说明 |
+| --- | --- | --- | --- |
+| timeout | `number` | 否 | 连接超时时间（毫秒） |
+| mode | `number` | 否 | 传输模式（`outbox.Mode.*`，默认 `AUTO`） |
+
+### `disconnect()`
+
+断开当前传输通道。
+
+```ts
+() => Promise<unknown>
+```
+
+### `getStatus()`
+
+查询当前传输通道连接状态。
+
+```ts
+() => Promise<unknown>
+```
+
+### `transferFile(opts)` / `cancelTransferFile(taskId)` / `cancelAllTransferFile()` / `getTaskInfo(taskId)` / `getAllTasks()`
+
+与 `Outbox` 对应的底层任务控制接口。日常开发推荐优先使用 `outbox.enqueueFile(...)` 与 `fileObject.cancel()`。
+
+## `Outbox` 对象
+
+### `Mode` 常量
+
+| 常量名 | 值 | 说明 |
+| --- | --- | --- |
+| `UNKNOWN` | `-1` | 未知通道 |
+| `AUTO` | `0` | 自动选择（默认） |
+| `BT` | `1` | 蓝牙通道 |
+| `WIFI` | `2` | Wi-Fi 通道 |
+| `FTP` | `21` | FTP 通道 |
+| `HTTP` | `22` | HTTP 通道 |
+
+### `enqueueFile(fileName, params?, opts?)`
+
+向发送队列添加文件并返回 `FileObject`。
+
+```ts
+(fileName: string, params?: Record<string, unknown>, opts?: { appId?: number; compress?: boolean }) => LocalFileObject
+```
+
+| 属性 | 类型 | 是否必须 | 说明 |
+| --- | --- | --- | --- |
+| fileName | `string` | 是 | 文件路径（如 `'data://download/asset.bin'`） |
+| params | `object` | 否 | 传递给手表端 `FileObject.params` 的自定义 JSON 元数据 |
+| opts | `object` | 否 | 可选传输配置（`{ appId?: number, compress?: boolean }`） |
+
+### `cancel(fileObject)` / `getTaskInfo(fileObject)` / `getAllTasks()` / `connect(opts)` / `disconnect()` / `getStatus()` / `isAvailable()`
+
+直接通过 `Outbox` 实例管理任务生命周期与通道连接状态。
+
+## `FileObject` 事件与注意事项
+
+- 任务标识为 **`taskId`**（UUID `string`），与 `TransferFile` 的 `sessionId` 不同。
+- `on('progress', (event) => ...)`：触发 `{ type: 'fileTransferProgress', target: 'outbox', data: { progress }, timestamp }`。
+- `on('change', (event) => ...)`：触发 `{ type: 'readyStateChanged', target, data: { readyState }, timestamp }`，`readyState` 取值为 `'init'` / `'pending'` / `'transferring'` / `'transferred'` / `'error'` / `'canceled'`。**`change` 事件不包含 `progress` 字段**，进度仅在 `'progress'` 回调中读取。
+- 在 `'transferred'` 后清理临时源文件（如 `fs.removeFile(...)`），在终态及 `onDestroy()` 中注销监听；连续发送多文件时可防抖延迟调用 `outbox.disconnect()`。
+
+:::caution 设备端 `LocalTransferFile.Inbox` 注意事项（`5.0+`）
+- **先绑定监听再调用 `inbox.init(opts)`**：离线已完成传输的 `'offline'` 事件在 `inbox.init(opts)` 内同步触发，需在调用 `init()` 之前先注册 `'offline'`、`'newfile'` 与 `'file'` 监听。
+- **保持单例且只调用一次 `inbox.init(opts)`**：当前 `inbox.stop()` 为空操作，重复调用 `init()` 会导致重复注册监听。
+- **设备端无 `'progress'` 回调**：手表端 `Inbox` 仅触发 `'offline'`、`'newfile'`、`'file'`、`'error'`、`'ready'` 事件。
+:::
+
+## 完整示例
+
+```js
+const outbox = localTransferFile.getOutbox()
+let activeTask = null
+let onProgress = null
+let onChange = null
+let disconnectTimer = null
+
+function cleanupTask() {
+  if (!activeTask) return
+  if (onProgress) activeTask.off('progress', onProgress)
+  if (onChange) activeTask.off('change', onChange)
+  activeTask = null
+  onProgress = null
+  onChange = null
+}
+
+function scheduleDisconnect(delayMs = 15000) {
+  if (disconnectTimer) clearTimeout(disconnectTimer)
+  disconnectTimer = setTimeout(() => {
+    disconnectTimer = null
+    outbox.disconnect().catch(() => {})
+  }, delayMs)
+}
+
+AppSideService({
+  async onInit() {
+    const available = await localTransferFile.isAvailable()
+    if (!available) return
+
+    const status = await outbox.getStatus()
+    if (status !== 'connected' && status !== 'connecting') {
+      await outbox.connect({ mode: outbox.Mode.AUTO, timeout: 30000 })
+    }
+
+    const filePath = 'data://download/pack.bin'
+    onProgress = (event) => {
+      console.log('local transfer progress', event.data.progress)
+    }
+    onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred' || state === 'error' || state === 'canceled') {
+        cleanupTask()
+        if (state === 'transferred') {
+          fs.removeFile(filePath).catch(() => {})
+        }
+        scheduleDisconnect()
+      }
+    }
+
+    activeTask = outbox.enqueueFile(filePath, { kind: 'pack' })
+    activeTask.on('progress', onProgress)
+    activeTask.on('change', onChange)
+  },
+  onRun() {},
+  onDestroy() {
+    if (disconnectTimer) {
+      clearTimeout(disconnectTimer)
+      disconnectTimer = null
+    }
+    cleanupTask()
+    outbox.disconnect().catch(() => {})
+  },
+})
+```
+

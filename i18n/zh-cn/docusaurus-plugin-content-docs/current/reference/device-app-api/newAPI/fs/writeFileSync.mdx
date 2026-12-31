@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地将数据写入小程序 `/data` 目录下的文件，如果文件已存在则替换文件，不存在则新建文件。
+同步地将数据写入小程序 `/data` 目录下的文件，如果文件已存在则替换文件，不存在则新建文件。注意事项：1）若 `path` 传入数值型文件句柄 `fd`，本函数会在写入后无条件关闭该 `fd`，调用前请自行校验 `fd >= 0`，如需手动控制句柄生命周期请改用 `openSync` / `writeSync` / `closeSync`；2）若 `data` 传入 `DataView` 或 `TypedArray` 子视图（如 `subarray()`），运行时会直接写入底层 `data.buffer` 而忽略 `byteOffset` 与 `byteLength`，请传入独立的 `ArrayBuffer`（或先执行 `view.slice().buffer`）。
 
 ## 类型
 
@@ -22,24 +22,26 @@ function writeFileSync(option: Option): void
 
 ### Options
 
-| 属性     | 类型                | 必填 | 默认值            | 说明                                      | API_LEVEL |
-| -------- | ------------------- | ---- | ----------------- | ----------------------------------------- | --------- |
-| encoding | <code>string</code> | 否   | <code>utf8</code> | 如果数据格式为 `string`，需要指定编码方式 | 2.0       |
+| 属性     | 类型                | 必填 | 默认值            | 说明                                          | API_LEVEL |
+| -------- | ------------------- | ---- | ----------------- | --------------------------------------------- | --------- |
+| encoding | <code>string</code> | 否   | <code>utf8</code> | 如果 `data` 格式为 `string`，需要指定编码方式 | 2.0       |
 
 ## 代码示例
 
 ```js
 import { writeFileSync } from '@zos/fs'
 
-const buffer = new ArrayBuffer(4)
+// Pass a standalone ArrayBuffer (slice views first to preserve offset/length)
+const full = new Uint8Array([0, 1, 2, 3, 4, 5])
+const sliceBuffer = full.slice(1, 5).buffer
 writeFileSync({
-  path: 'test.txt',
-  data: buffer,
+  path: 'data.bin',
+  data: sliceBuffer,
 })
 
 writeFileSync({
   path: 'content.txt',
-  data: 'some content...',
+  data: 'hello world',
   options: {
     encoding: 'utf8',
   },

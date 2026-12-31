@@ -1,0 +1,145 @@
+---
+title: LocalTransferFile
+sidebar_label: LocalTransferFile
+---
+
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
+
+Local file transfer client for receiving large files from the Side Service (one-way only: global `localTransferFile.outbox` in `app-side` to device `LocalTransferFile.getInbox()`).
+
+Usage notes:
+
+- **No progress events**: The device `inbox` emits `'offline'`, `'newfile'`, `'file'`, `'ready'`, `'error'`, and `'stop'` only.
+- **Register listeners before `init()`**: During offline recovery, `'offline'` fires synchronously inside `inbox.init(params)`.
+- **Keep a singleton and call `init()` once**: Repeated `inbox.init(params)` calls register duplicate underlying listeners, and `stop()` / `dispose()` may be a no-op on some firmware.
+- **Safe reads and cleanup**: `fileObj.cancel()` is not implemented on the device inbox. Read `fileObj.filePath` only when `readyState === 'transferred'`, and detach listeners with `inbox.off(...)` in `onDestroy`.
+
+## Methods
+
+### getInbox
+
+Get the inbox object
+
+```ts
+getInbox(): Inbox
+```
+
+#### ReceiveFileState
+
+| Type                                                                                                                    | Description                      |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| <code>&#124; 'pending' &#124;'attaching' &#124;'transferring' &#124;'transferred' &#124;'error' &#124;'canceled'</code> | File transfer ready state values |
+
+#### InboxEventName
+
+| Type                                                                                    | Description       |
+| --------------------------------------------------------------------------------------- | ----------------- |
+| <code>'newfile'&#124;'file'&#124;'offline'&#124;'ready'&#124;'error'&#124;'stop'</code> | Inbox event names |
+
+#### ChangeEvent
+
+| Property  | Type                                                                                | Description                                                     | API_LEVEL |
+| --------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------- |
+| type      | <code>'readyStateChanged'</code>                                                    | Event type, value is `readyStateChanged`                        | 5.0       |
+| target    | <code>FileObject</code>                                                             | Target file transfer object                                     | 5.0       |
+| data      | <code>&#123; readyState: ReceiveFileState; oldState: ReceiveFileState &#125;</code> | State transition payload containing `readyState` and `oldState` | 5.0       |
+| timestamp | <code>number</code>                                                                 | UTC timestamp of the event in milliseconds                      | 5.0       |
+
+#### FileObject
+
+| Property   | Type                                                                                               | Description                                                                                               | API_LEVEL |
+| ---------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
+| sessionId  | <code>number</code>                                                                                | Transfer session identifier (optional; may be `undefined` when restored from offline inbox or unassigned) | 5.0       |
+| type       | <code>'sender'&#124;'receiver'&#124;'unknown'</code>                                               | Transfer task direction type                                                                              | 5.0       |
+| code       | <code>number</code>                                                                                | Status or error code (`0` means success)                                                                  | 5.0       |
+| errMsg     | <code>string</code>                                                                                | Error message                                                                                             | 5.0       |
+| fileName   | <code>string</code>                                                                                | File name                                                                                                 | 5.0       |
+| filePath   | <code>string</code>                                                                                | File path after transfer completes                                                                        | 5.0       |
+| metaPath   | <code>string</code>                                                                                | Metadata file path                                                                                        | 5.0       |
+| params     | <code>Record&#60;string, unknown&#62;</code>                                                       | Custom JSON parameters sent by the companion side service                                                 | 5.0       |
+| readyState | <code>ReceiveFileState</code>                                                                      | Current transfer state                                                                                    | 5.0       |
+| remove     | <code>() =&#62; void</code>                                                                        | Remove the received file and its metadata file                                                            | 5.0       |
+| on         | <code>(eventName: 'change', callback: (event: ChangeEvent) =&#62; void) =&#62; FileObject</code>   | Listen to file object state change events                                                                 | 5.0       |
+| once       | <code>(eventName: 'change', callback: (event: ChangeEvent) =&#62; void) =&#62; FileObject</code>   | Listen to a file object state change event once                                                           | 5.0       |
+| off        | <code>(eventName?: 'change', callback?: (event: ChangeEvent) =&#62; void) =&#62; FileObject</code> | Remove file object event listener(s)                                                                      | 5.0       |
+
+#### Inbox
+
+| Property           | Type                                                                                               | Description                                                                                                                  | API_LEVEL |
+| ------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------- |
+| init               | <code>(launchOpts?: string) =&#62; boolean</code>                                                  | Initialize the inbox and attach the underlying listener; pass launch options `launchOpts` to pick up files completed offline | 5.0       |
+| getNextFile        | <code>() =&#62; FileObject&#124;undefined</code>                                                   | Dequeue the next completed file transfer object                                                                              | 5.0       |
+| remove             | <code>(fileObject: FileObject) =&#62; void</code>                                                  | Remove local file and metadata for the given file object                                                                     | 5.0       |
+| getCurrentTransfer | <code>() =&#62; FileObject&#124;null</code>                                                        | Get the currently active transfer object                                                                                     | 5.0       |
+| isInitialized      | <code>() =&#62; boolean</code>                                                                     | Check whether the inbox has been initialized                                                                                 | 5.0       |
+| isReceiving        | <code>() =&#62; boolean</code>                                                                     | Check whether a file transfer is currently in progress                                                                       | 5.0       |
+| stop               | <code>() =&#62; void</code>                                                                        | Stop listening and clear internal inbox state                                                                                | 5.0       |
+| on                 | <code>(eventName: InboxEventName, callback: (payload?: unknown) =&#62; void) =&#62; Inbox</code>   | Listen to inbox events (`'newfile'` / `'file'` / `'offline'` / `'ready'` / `'error'` / `'stop'`)                             | 5.0       |
+| once               | <code>(eventName: InboxEventName, callback: (payload?: unknown) =&#62; void) =&#62; Inbox</code>   | Listen to an inbox event once                                                                                                | 5.0       |
+| off                | <code>(eventName?: InboxEventName, callback?: (payload?: unknown) =&#62; void) =&#62; Inbox</code> | Remove inbox event listener(s)                                                                                               | 5.0       |
+
+### dispose
+
+Dispose the local file transfer instance and stop listening
+
+```ts
+dispose(): void
+```
+
+## Example
+
+```js
+import { LocalTransferFile } from '@zos/ble'
+
+// Keep a single instance so inbox.init() is invoked only once
+const localTransfer = new LocalTransferFile()
+const inbox = localTransfer.getInbox()
+let initialized = false
+
+Page({
+  state: {
+    listeners: [],
+  },
+  onInit(params) {
+    const handleCompleted = (fileObj) => {
+      if (!fileObj) return
+      if (fileObj.readyState === 'transferred' && fileObj.filePath) {
+        console.log('received:', fileObj.fileName, fileObj.filePath, fileObj.params)
+      } else {
+        console.log('transfer ended:', fileObj.readyState, fileObj.code, fileObj.errMsg)
+      }
+    }
+
+    this.state.listeners = [
+      ['offline', handleCompleted],
+      [
+        'newfile',
+        (fileObj) => {
+          if (fileObj) {
+            console.log('incoming:', fileObj.fileName, fileObj.readyState)
+          }
+        },
+      ],
+      ['file', handleCompleted],
+      [
+        'error',
+        (errEvent) => {
+          console.log('inbox error:', errEvent)
+        },
+      ],
+    ]
+
+    // Register all listeners BEFORE calling init() because 'offline' fires synchronously
+    this.state.listeners.forEach(([event, handler]) => inbox.on(event, handler))
+
+    if (!initialized) {
+      initialized = true
+      inbox.init(params)
+    }
+  },
+  onDestroy() {
+    this.state.listeners.forEach(([event, handler]) => inbox.off(event, handler))
+    this.state.listeners = []
+  },
+})
+```

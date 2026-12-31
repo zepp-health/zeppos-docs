@@ -2,7 +2,11 @@
 
 ## 介绍
 
-[卡路里计算器 - https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories) 是一款通过读取手表中当天消耗的卡路里数据，并计算相当于多少食物的工具应用。
+[卡路里计算器 - https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories](https://github.com/zepp-health/zeppos-samples/tree/main/application/3.0/calories)（`API_LEVEL 3.0+`）是一款读取手表中当天消耗的卡路里数据，并换算食物当量的工具应用。
+
+:::tip 多机型适配与新范本推荐
+适配新机型时请使用 `@zos/utils` 的 `px()` 包裹坐标与字号，也可同时参考 [FetchAPI](./fetchAPI.md) 与 [ToDoList](./toDoList.md)。
+:::
 
 ## 覆盖场景
 
@@ -12,7 +16,7 @@
   - i18n 国际化
   - 页面跳转
   - 跨页面通信
-  - 文件读写
+  - 数据持久化
   - `RADIO_GROUP` 单选控件
   - 多款设备适配
 - 副屏应用

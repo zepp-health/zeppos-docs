@@ -37,16 +37,19 @@ function writeSync(option: Option): Result
 ## 代码示例
 
 ```js
-import { openSync, writeSync, O_RDWR, O_CREAT } from '@zos/fs'
+import { openSync, writeSync, closeSync, O_RDWR, O_CREAT, O_TRUNC } from '@zos/fs'
 
 const fd = openSync({
   path: 'test.txt',
-  flag: O_RDWR | O_CREAT,
+  flag: O_RDWR | O_CREAT | O_TRUNC,
 })
-
-const buffer = new ArrayBuffer(4)
-const result = writeSync({
-  fd,
-  buffer,
-})
+if (fd >= 0) {
+  try {
+    const data = new Uint8Array([1, 2, 3, 4])
+    const bytesWritten = writeSync({ fd, buffer: data.buffer })
+    console.log('bytes written:', bytesWritten)
+  } finally {
+    closeSync({ fd })
+  }
+}
 ```

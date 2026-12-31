@@ -14,7 +14,7 @@
 
 ```js
 // 旧方式
-const textWidth = textWidget.getProperty(prop.W)
+const oldWidth = textWidget.getProperty(prop.W)
 
 // 新方式 (API_LEVEL 4.0+)
 const textWidth = textWidget.w
@@ -84,7 +84,7 @@ textWidget.setProperty(prop.MORE, {
 
 以 `TEXT` 控件支持的属性列表举例：
 
-| 属性名      | setProperty | setProperty | setter | getter |
+| 属性名      | getProperty | setProperty | setter | getter |
 | ----------- | ----------- | ----------- | ------ | ------ |
 | x           | Y           | Y           | Y      | Y      |
 | y           | Y           | Y           | Y      | Y      |

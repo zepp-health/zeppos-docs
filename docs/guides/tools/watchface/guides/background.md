@@ -104,17 +104,17 @@ Create a new Watchface (or edit an existing Watchface), add the "Background - Sc
 
 ![backgroundAddScale](/img/docs/guides/tools/watchface/bg-add-scale-en.png)
 
-#### Material
+### Material
 
 Image of scales less than or equal to the size of the Watchface
 
-#### Operation
+### Operation
 
 Upload the image in the right menu
 
 ![backgroundScaleImg](/img/docs/guides/tools/watchface/bg-scale-img-en.png)
 
-#### Preview and use
+### Preview and use
 
 See [Install through scanning QR code](scanCode.md)
 

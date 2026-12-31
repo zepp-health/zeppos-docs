@@ -3,6 +3,10 @@ title: 安装与启动（v1.x.x 模拟器参考）
 sidebar_label: 安装与启动（v1.x.x 模拟器参考）
 ---
 
+:::tip 仅适用于旧版 v1 模拟器
+日常开发推荐使用新版模拟器 v2+，无需安装或配置虚拟网卡。请前往 [模拟器下载](./download.md) 获取最新版本并查看 [模拟器使用说明](./index.md)。
+:::
+
 不同操作系统对应着不同的安装和启动方式，请开发者根据操作系统参考对应章节：
 
 - [Windows 版本安装](#windows-版本安装)
@@ -37,7 +41,7 @@ sidebar_label: 安装与启动（v1.x.x 模拟器参考）
 
 #### 1.安装虚拟网卡
 
-下载并安装虚拟网卡 [Tap-Windows](https://upload-cdn.huami.com/zeppos/simulator/download/tap-windows-9.21.2.zip)，执行默认安装即可。
+下载并安装虚拟网卡 [Tap-Windows](https://upload-cdn.zepp.com/zeppos/simulator/download/tap-windows-9.21.2.zip)，执行默认安装即可。
 
 #### 2.配置虚拟网卡
 
@@ -120,7 +124,7 @@ ls /dev
 :::tip
 如果安装失败，请仔细检查上述步骤，可以尝试如下方法
 
-重新执行 [步骤 2 配置虚拟网卡](#2-配置虚拟网卡) ，如果显示已安装 `tun/tap` 系统扩展 ，则先卸载后再重新安装，安装完成后重新启动操作系统
+重新执行 [步骤 2 配置虚拟网卡](#2-配置虚拟网卡) ，如果显示已安装 `tun/tap` 系统扩展 ，则先卸载后再重新安装，安装完成后重新启动操作系统。部分用户可能需要手动执行 `/Applications/Tunnelblick.app/Contents/Resources/openvpnstart loadKexts 3` 启动 `tap/tun` 设备（参考 [Tunnelblick #703](https://github.com/Tunnelblick/Tunnelblick/issues/703)）。
 :::
 
 ### 安装并启动模拟器

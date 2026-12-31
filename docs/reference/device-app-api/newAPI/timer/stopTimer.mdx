@@ -21,16 +21,36 @@ function stopTimer(timerId: TimerId): void
 ## Example
 
 ```js
+// Inside an app-service module
 import { createSysTimer, stopTimer } from '@zos/timer'
 
-// Create a periodic timer that executes every 10 seconds
-const timerId = createSysTimer(true, 10000, () => {
-  console.log('Execute every 10 seconds')
-})
-
-// Stop the timer after 5 seconds
-createSysTimer(false, 5000, () => {
-  stopTimer(timerId)
-  console.log('Timer stopped')
+AppService({
+  state: {
+    intervalId: null,
+    timeoutId: null,
+  },
+  onInit() {
+    this.state.intervalId = createSysTimer(true, 10000, () => {
+      console.log('execute every 10 seconds')
+    })
+    this.state.timeoutId = createSysTimer(false, 30000, () => {
+      if (this.state.intervalId !== null) {
+        stopTimer(this.state.intervalId)
+        this.state.intervalId = null
+      }
+      this.state.timeoutId = null
+      console.log('periodic timer stopped')
+    })
+  },
+  onDestroy() {
+    if (this.state.timeoutId !== null) {
+      stopTimer(this.state.timeoutId)
+      this.state.timeoutId = null
+    }
+    if (this.state.intervalId !== null) {
+      stopTimer(this.state.intervalId)
+      this.state.intervalId = null
+    }
+  },
 })
 ```

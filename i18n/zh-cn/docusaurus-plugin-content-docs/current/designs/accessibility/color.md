@@ -2,29 +2,24 @@
 sidebar_label: 色彩
 ---
 
+# 色彩
 
-# 色彩  
+## 不只依靠颜色
 
-## 避免使用颜色作为传达重要信息的唯一方式  
+不同用户对颜色的辨识能力不同。状态、结果及必要操作应同时通过文本、形状或图标表达，避免仅靠颜色区分。
 
-许多视觉障碍用户很难区分蓝色和橙色，或者红色和绿色，在应用设计过程中需要避免只使用颜色来传达信息，也需要结合文字或图形，来帮助视觉障碍用户理解。  
+开关应通过滑块位置、图形或状态标签表达开启与关闭，不应仅依靠颜色变化。
 
-开关提供了一种标签来描述切换控件的状态，借助图形来告知用户对应选择的开/关状态。  
+![色彩](/img/design/v6/e586fd8a2175.webp)
 
-![Design](/img/design/color.png)
->①常规开关样式   ②带标签的开关样式
+> ① 常规开关样式   ② 带标签的开关样式
 
-## 无障碍色板应该满足视觉障碍用户的识别需求  
+## 验证配色的可辨识性
 
-可以通过模拟类似色彩缺陷效果，找到安全的色板。可使用色彩缺陷模拟器辅助进行设计：[模拟器](https://www.colorhexa.com/d14221)  
+可使用色觉差异模拟工具辅助检查配色，并结合灰度检查、对比度测量和目标设备验证。模拟工具：[模拟器](https://www.colorhexa.com/d14221)
 
-![Design](/img/design/3bf292eb0e6389150a27e7f80e9f6d9c.png)  
+![色彩](/img/design/v6/b0911727e167.webp)
 
-- 两个需要区分的颜色，需要足够的色相差异，保证△Euv≥20(ISO9421-307)。  
-    色差在CIE L*A*B*色彩空间中的色差值△Eab*，在CIE LUV色彩空间中色差值△Euv*   
+- 需要区分的颜色应辅以文本、形状或图标，并分别检查色彩可辨识性与视觉对比度。ΔE\*ab 与 ΔE\*uv 分别表示在 CIELAB 和 CIELUV 色彩空间中计算的色差，计算结果须注明所用公式与条件。[颜色工具集](https://www.colortell.com/colortool)：用于将 RGB 颜色转换到 CIELAB 或 CIELUV 色彩空间。[色差计算器](https://m.qtccolor.com/tool/colorde.aspx)：用于计算 ΔE\*uv。
 
-    [颜色工具集](https://www.colortell.com/colortool)  ：用来转化RGB色彩到L*A*B*色彩空间与CIE LUV色彩空间。  
-      
-    [色差计算器](https://m.qtccolor.com/tool/colorde.aspx)  ：用来计算△Euv。  
-
-![Design](/img/design/d558d054b485affa60a96baca7c1b7df.png)
+![色彩](/img/design/v6/d5db7fef1bcc.webp)

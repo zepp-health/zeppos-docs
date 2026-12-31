@@ -1,0 +1,45 @@
+# getFontSizeInfo
+
+> Start from API_LEVEL `4.1` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
+
+Get the current system font size and display scaling information.
+
+## Type
+
+```ts
+function getFontSizeInfo(): Result
+```
+
+## Parameters
+
+### Result
+
+| Property     | Type                | Description                                                       | API_LEVEL |
+| ------------ | ------------------- | ----------------------------------------------------------------- | --------- |
+| curSizeLevel | <code>number</code> | Current system font size level; see the font size level constants | 4.1       |
+| DPIFactor    | <code>number</code> | DPI scale factor used to convert `dp` values to screen pixels     | 4.1       |
+| PiScaler     | <code>number</code> | Scale factor for font and pixel sizing                            | 4.1       |
+
+## Constants
+
+### Font size level constants
+
+| Constant                  | Description                        | API_LEVEL |
+| ------------------------- | ---------------------------------- | --------- |
+| `FONT_SIZE_LEVEL_TINY`    | Tiny font size level               | 4.1       |
+| `FONT_SIZE_LEVEL_SMALL`   | Small font size level              | 4.1       |
+| `FONT_SIZE_LEVEL_MEDIUM`  | Medium font size level             | 4.1       |
+| `FONT_SIZE_LEVEL_LARGE`   | Large font size level              | 4.1       |
+| `FONT_SIZE_LEVEL_XLARGE`  | Extra-large font size level        | 4.1       |
+| `FONT_SIZE_LEVEL_XXLARGE` | Double extra-large font size level | 4.1       |
+
+## Example
+
+```js
+import { getFontSizeInfo, FONT_SIZE_LEVEL_MEDIUM } from '@zos/settings'
+
+const fontSizeInfo = getFontSizeInfo()
+if (fontSizeInfo.curSizeLevel === FONT_SIZE_LEVEL_MEDIUM) {
+  console.log(fontSizeInfo.DPIFactor, fontSizeInfo.PiScaler)
+}
+```

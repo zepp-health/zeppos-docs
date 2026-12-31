@@ -5,7 +5,13 @@ sidebar_label: 整体架构
 
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-<img src={useBaseUrl('/img/docs/guides/architecture/architecture.jpg')} width="600" title="arc" />
+```mermaid
+flowchart LR
+  Watch["Zepp OS 手表（设备应用 / 运动扩展）"] <-->|"BLE / @zeppos/zml / TransferFile"| Side["Zepp App（伴生服务 Side Service）"]
+  Side -->|"LocalTransferFile (5.0+ 单向)"| Watch
+  Side <-->|"Settings Storage"| Settings["Zepp App（设置应用 Settings App）"]
+  Side -->|"Fetch API / Downloader"| Server["第三方网络服务"]
+```
 
 一个完整的 Zepp OS 小程序分为三个部分：
 
@@ -16,7 +22,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
   - 「设置应用」运行在 Zepp App（通常是智能手机设备）中
   - 「设置应用」通过 Render Function 绘制 UI
 - 「伴生服务」 Side Service（可选）
-  - 「设置应用」运行在 Zepp App（通常是智能手机设备）中
+  - 「伴生服务」运行在 Zepp App（通常是智能手机设备）中
   - 「伴生服务」无 UI 界面，可以使用 Fetch API 与网络服务器通信
 
 ## 通信关系
@@ -55,13 +61,19 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 用法参考 [Fetch API](../../reference/side-service-api/fetch.mdx)
 
+### 文件传输（`TransferFile` 与 `LocalTransferFile`）
+
+- 中小体积双向文件传输：使用 [`TransferFile`](../../reference/side-service-api/transfer-file.mdx)（`API_LEVEL 3.0+`）。
+- 大体积单向传输（伴生服务 → 手表）：使用 [`LocalTransferFile`](../../reference/side-service-api/local-transfer-file.mdx)（`API_LEVEL 5.0+`）。
+
 ### 更多说明
 
 :::caution
-「设备应用」与「设置应用」间不可直接通信，需要借助「伴生服务」
+「设备应用」与「设置应用」间不可直接通信，需要借助「伴生服务」。运动扩展（`API_LEVEL 3.6+`）可通过 `App(BaseApp({ ... }))` + `DataWidget(BasePage({ ... }))` 复用同一套 `BaseSideService` + `AppSettingsPage` 架构。
 :::
 
-:::tip
-- 更多有关通信关系内容请参考 [How To Extract Health Data from Amazfit Smartwatches to a Web Server](https://github.com/orgs/zepp-health/discussions/276)
-- 「设备应用」、「伴生服务」、「设置应用」间的完整通信示例请参考示例 [Post-Health-Data](https://github.com/zepp-health/zeppos-samples/tree/main/application/2.0/post-health-data)
+:::tip 官方示例
+- [ToDoList](../../samples/app/toDoList.md) — 设备应用、伴生服务与设置应用三端通信示例
+- [FetchAPI](../../samples/app/fetchAPI.md) — 伴生服务网络请求示例
+- [`zepp-health/zeppos-samples`](https://github.com/zepp-health/zeppos-samples) — 官方示例仓库
 :::

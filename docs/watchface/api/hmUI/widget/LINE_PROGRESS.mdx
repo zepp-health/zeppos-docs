@@ -1,0 +1,83 @@
+---
+title: LINE_PROGRESS
+sidebar_label: LINE_PROGRESS
+---
+
+> Supported on devices with `API_LEVEL 2.0` and above. Watchface development uses `hmUI` / `hmSensor` watchface APIs rather than Mini Program `API_LEVEL 2.0+` `@zos/*` module syntax.
+
+Linear progress bar widget for watchfaces. Supports setting a manual percentage (`progress`) or binding automatically to a watchface data source (`hmUI.data_type.*`).
+
+## Create UI widget
+
+```js
+const lineProgress = hmUI.createWidget(hmUI.widget.LINE_PROGRESS, Param)
+```
+
+## Type
+
+### Param: object
+
+| Properties    | Description | Required | Type |
+| ------------- | ----------- | -------- | ---- |
+| x             | x-coordinate of the widget | YES | `number` |
+| y             | y-coordinate of the widget | YES | `number` |
+| w             | Width of the widget | YES | `number` |
+| h             | Height of the widget | YES | `number` |
+| track_fill    | Background track style: `{ alpha?: number, radius?: number, color: number }` | NO | `object` |
+| progress_fill | Active progress bar style: `{ alpha?: number, radius?: number, color: number }` | YES | `object` |
+| progress      | Initial progress value (`0`–`100`); when omitted, progress is driven automatically by `type` | NO | `number` |
+| type          | Data source type (`hmUI.data_type.*`) for automatic updates | NO | `number` |
+| show_level    | Display level (`hmUI.show_level.ONLY_NORMAL`, `ONLY_AOD`, `ONLY_EDIT`) | NO | `number` |
+
+## Dynamic updates
+
+Update progress or properties via `setProperty`:
+
+- `lineProgress.setProperty(hmUI.prop.LINE_PROGRESS_PROGRESS, value)`
+- `lineProgress.setProperty(hmUI.prop.MORE, { x, y, w, h, progress })`
+
+## Code example
+
+```js
+// Manual progress bar with runtime update
+const lineProgress = hmUI.createWidget(hmUI.widget.LINE_PROGRESS, {
+  x: 80,
+  y: 300,
+  w: 320,
+  h: 16,
+  track_fill: {
+    alpha: 120,
+    radius: 8,
+    color: 0x333333
+  },
+  progress_fill: {
+    alpha: 255,
+    radius: 8,
+    color: 0x00e676
+  },
+  progress: 65,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+
+lineProgress.setProperty(hmUI.prop.LINE_PROGRESS_PROGRESS, 80)
+
+// Data-bound progress bar (omit progress to bind to hmUI.data_type.*)
+hmUI.createWidget(hmUI.widget.LINE_PROGRESS, {
+  x: 80,
+  y: 340,
+  w: 320,
+  h: 16,
+  track_fill: {
+    alpha: 120,
+    radius: 8,
+    color: 0x333333
+  },
+  progress_fill: {
+    alpha: 255,
+    radius: 8,
+    color: 0x00e676
+  },
+  type: hmUI.data_type.STEP,
+  show_level: hmUI.show_level.ONLY_NORMAL
+})
+```

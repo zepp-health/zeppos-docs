@@ -48,10 +48,8 @@ Zepp OS 模拟器没有内置「设备模拟器」，需要在「设备模拟器
 
 成功开启「设备模拟器」后，[Zeus CLI `dev` 编译预览](../cli/index.md#zeus-dev-编译预览模拟器) 命令就可以与模拟器成功连接，自动预览项目。
 
-:::caution
-如果点击「设备模拟器」开启按钮后没有成功弹出「设备模拟器」，请仔细检查安装过程是否有遗漏，参考 [模拟器 - 安装与启动](./setup.md)
-
-通常来说在 Windows 和 MacOS 平台下出现此现象是由于虚拟网卡没有成功安装与正确配置
+:::tip
+如果点击「设备模拟器」开启按钮后没有成功弹出「设备模拟器」，请确认已从 [模拟器下载](./download.md) 安装 v2+ 最新版本，并参考 [模拟器常见问题](../../faq/simulator-faq.md) 排查系统环境问题。
 :::
 
 #### 键盘模拟真机实体按键
@@ -69,32 +67,37 @@ Zepp OS 模拟器没有内置「设备模拟器」，需要在「设备模拟器
 
 数字表冠旋转使用鼠标滚轮来模拟。
 
+:::info 五键手表与按键模式说明
+- 对于配备五枚实体键的模拟器机型，可通过点击表壳左侧中键触发 `KEY_MIDDLE`（暂未绑定独立默认桌面快捷键）。
+- 双/三键表冠表的系统「按键模式」（`getSystemMode().button`）与原生四/五键表的差异请参考 [实体按键、数字表冠与按键模式](../../framework/device/physical-keys-and-button-mode.md)。
+:::
+
 ### Apps
 
 小程序开发历史，管理已连接过的小程序
 
-![applist.png](/img/simulator/1.png)
+![模拟器 Apps 面板（小程序开发历史）](/img/simulator/1.png)
 
 ### Sensors
 
 传感器设置，可以 mock 传感器的数值
 
-![applist.png](/img/simulator/2.png)
+![模拟器 Sensors 面板（模拟传感器数值）](/img/simulator/2.png)
 
 ### Display
 
 自定义设置
 
-![applist.png](/img/simulator/3.png)
+![模拟器 Display 面板（自定义显示设置）](/img/simulator/3.png)
 
 ### User
 
 模拟用户设置
 
-![applist.png](/img/simulator/4.png)
+![模拟器 User 面板（模拟用户设置）](/img/simulator/4.png)
 
 ### Console
 
 可以查看设备应用的日志，并提供了筛选功能
 
-![applist.png](/img/simulator/5.png)
+![模拟器 Console 面板（设备应用日志与筛选）](/img/simulator/5.png)

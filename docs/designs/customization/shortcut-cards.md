@@ -4,118 +4,111 @@ sidebar_label: Shortcut Cards
 
 # Shortcut Cards
 
-Shortcut Cards are visual containers on the Negative Screen that display core functionalities or important information of an application.
+Shortcut cards are visual containers on the Negative Screen that present an app's core features or important information.
 
-## Design Principles
+## Design principles
 
-**Lightweight and Practical**: With shortcuts cards, users can quickly view function information, or perform quick actions through lightweight interactions, It allows users to reach functions directly, reducing the need for navigating through multiple levels.Please distill and display the information or functions that users care most about on the shortcut cards, avoiding too many secondary functions or marketing messages.
-
-**Clear at a Glance**: The core concept of shortcut cards is to provide users with clear, immediate access to information and facilitate convenient, quick operations. Within the limited space of the card, please arrange text, images, and operational entry points rationally, It allows users to obtain information or complete actions at a glance.
+- **Lightweight and practical**: Help users check information quickly and complete simple tasks directly, with fewer navigation steps. Focus on the information and features that matter most to users. Avoid secondary features and promotional content.
+- **Clear at a glance**: Help users find information or complete an action within a few seconds. Arrange text, images, and controls clearly within the card's limited space.
 
 ## Composition
 
-The components of a shortcut card include the card background, text, actions, and rich media.
+A shortcut card can include a background, text, controls, and rich media.
 
-Background: By default, use the system color `color_sys_item_bg` for the background. Custom colors or textures that add additional meaning can also be used.
+Background: Use the system color `color_sys_item_bg` by default. Custom colors or textures can also be used to convey additional meaning.
 
-![Design](/img/design/6e07088d-5c2b-4200-9c76-496d9f543716.png)
+![Shortcut card background examples](/img/design/v6/376fa03dfffc.webp)
 
->① Default system color background.
+> ① Default system background color
 >
->② Meaningful colored backgrounds.
+> ② Color that conveys meaning
 >
->③ Texture backgrounds that incorporate brand-specific colors and graphic information.
+> ③ Textured background using brand colors and graphics
 
-Text: Title, subtitle, and descriptive text.
+Text: Titles, subtitles, and descriptive text.
 
-![Design](/img/design/a4502ace-d793-42e0-9aa0-4e6b582a5666.png)
+![Shortcut card text examples](/img/design/v6/da285225895d.webp)
 
-Rich Media: Elements such as charts, graphics, audio playback, etc.
+Rich media: Elements such as charts, icons, and audio playback.
 
-![Design](/img/design/897f2682-86eb-4ac3-add4-872e4080c49e.png)
+![Shortcut card rich media examples](/img/design/v6/fa54b4db6ae7.webp)
 
->① 带有图表元素的卡片
+> ① Card with a chart
 >
->② 带有图形元素的卡片
+> ② Card with graphics
 >
->③ 音频播放样式的卡片
+> ③ Card with audio playback
 
-Actions: Buttons, switches, selectors, and other operable components.
+Controls: Interactive elements such as buttons, switches, and selectors.
 
-![Design](/img/design/23c230ae-33c1-4f57-bee9-e4b1cfcb7df2.png)
+![Shortcut card control examples](/img/design/v6/d52ab4a27e8b.webp)
 
->① Card with chart elements
+> ① Card with a button
 >
->② Card with graphic elements
+> ② Card with a switch
 >
->③ Card styled for audio playback
+> ③ Card with selection controls
 
 ## Visual guidelines
 
-- - There is a fixed maximum height for a single card. If the card exceeds this height, the top text will not display completely when the card is at the top of the screen. Additionally, the minimum height for a single card is the height of two lines of text (120 px).
+- The minimum height of a shortcut card is `120 px`. The maximum height is `240 px` on round-screen devices and `290 px` on rectangular-screen devices. Measure card height from the top edge to the bottom edge, including top and bottom padding. Exclude the information area above the card and the spacing between cards.
 
-![Design](/img/design/33c879df-bee4-4dc2-a2c2-877538135818.png)
+![Shortcut card maximum height specification](/img/design/v6/5a3b70084410.webp)
 
->① Maximum card height for round screen devices
+> ① Round screen (`480 × 480 px`): Maximum card height is `240 px`.
 >
->② Maximum card height for square screen devices
+> ② Rectangular screen (`390 × 450 px`): Maximum card height is `290 px`.
 
-![Design](/img/design/eb303f9b-cd30-4fda-bf7c-f24ac2838ac5.png)
+![Shortcut card minimum height specification](/img/design/v6/70cdae630123.webp)
 
->① Minimum card height for round screen devices
+> ① Round screen: Minimum card height is `120 px`.
 >
->② Minimum card height for square screen devices
+> ② Rectangular screen: Minimum card height is `120 px`.
 
-- A safety margin (16px) should be maintained between the card content and the card edges to prevent the content from crowding the edges, which could make the overall appearance look cluttered.
+- Use `14 px` of padding on all four sides of every shortcut card, including cards in an empty state. Measure padding from the card edge to the content area. Keep the sizes and spacing of elements within the content area unchanged.
 
-![Design](/img/design/d3e08c30-baf5-46ab-b52c-c35c850d10b2.png)
+![Shortcut card padding specification](/img/design/v6/e4708c29fcea.webp)
 
-![Design](/img/design/24fdc203-eedb-4b8d-b945-9531597df6dc.png)
+- Focus the layout on core content. Use concise titles and body text. Shorten long text first, then choose an appropriate display method, such as truncation with an ellipsis or scrolling, for the context. For details, see [Design for multiple languages](../internationalization/interface-layouts.md#design-for-multiple-languages).
 
-- Due to limited space on the card, focus on the core content when arranging the layout. Use concise and summarized text for titles and content to convey information effectively. For overly long text, prioritize refining and optimizing the copy first. Depending on the specific usage scenario, choose suitable display methods such as showing ellipses or scrolling text. For further details, refer to guidelines [Interface layouts](../internationalization/interface-layouts.md#compatible-with-multilingual-text)
+![Shortcut card text truncation example](/img/design/v6/ff88be41b740.webp)
 
-![Design](/img/design/05181aa4-7c2c-4169-a74f-a2531105cacc.png)
+![Shortcut card multi-line text example](/img/design/v6/59085f68d43d.webp)
 
-![Design](/img/design/c3a0649a-3445-4140-a046-6df814275de0.png)
-
-![Design](/img/design/769717d6-0640-4ad7-99ad-9b28e485dee7.gif)
+![Shortcut card text scrolling example](/img/design/v6/e8886676f987.gif)
 
 ## Content layout
 
-We offer a variety of content layout styles to accommodate different information display or functional needs. You can design  the layout by referencing corresponding templates based on the content.
+Choose a layout that suits the information or features your card presents. Use the corresponding templates as a starting point, and adapt them to your content.
 
-- Plain text
+### Plain text
 
-![Design](/img/design/1de4eb78-e974-4772-a8ff-0ce4281884d5.png)
+![Plain text layout: title with supporting text](/img/design/v6/c311d523b00d.webp)
 
->① Title and annotation information, for example: event, To Do.
+> ① Title with supporting text, such as calendar events and to-do items
 
-![Design](/img/design/a21b080d-6c9e-4ebe-b60a-2923f13d920f.png)
+![Plain text layout: title with large numbers](/img/design/v6/1fd273f7cdde.webp)
 
->② Title and large numerical information, for example: flight information, pollen allergy index.
+> ② Title with large numbers, such as flight information and pollen allergy indices
 
-- Combinations
+### Combinations
 
-![Design](/img/design/302bca11-8797-421a-95a4-201d189d9d82.png)
+![Combination layout: text with icons or images](/img/design/v6/8acc7351d0ac.webp)
 
->③ Text with icons or images, for example: call logs, weather conditions.
+> ③ Text with icons or images, such as call history and weather
 
-![Design](/img/design/5e49b336-f027-49b7-9341-3db2f4b643f0.png)
+![Combination layout: text with charts](/img/design/v6/4271fb5ba834.webp)
 
->④ Text with charts, for example: last night sleep, air pressure trend, temperature.
+> ④ Text with charts, such as sleep status, air pressure trends, and temperature
 
-![Design](/img/design/fccf41dc-6f52-4b15-ab76-6d55116367d0.png)
+![Combination layout: text with controls](/img/design/v6/53d4ad1c38c5.webp)
 
->⑤ Text with actionable elements, for example: breathe, alarm, To Do.
+> ⑤ Text with controls, such as breathing exercises, alarms, and to-do items
 
-![Design](/img/design/0d64c6e9-2bee-41a9-b6cd-2ceac01ba744.png)
+![Combination layout: vertically arranged equal information](/img/design/v6/0555ef7a16ed.webp)
 
->⑥ Vertical layout of Peer information, for example: workout record, weather indicator.
+> ⑥ Vertically arranged information of equal importance, such as workout records and weather metrics
 
-![Design](/img/design/334b7648-9a38-4013-a9f0-07ad6559b0b4.png)
+![Combination layout: horizontally arranged equal information](/img/design/v6/9e97e66e36f2.webp)
 
->⑦ Horizontal layout of Peer information, for example: recent workout, today's activities, timers.
-
-## Figma Design template file link
-
-[Shortcut Cards Templates](https://www.figma.com/community/file/1372844485569677237)
+> ⑦ Horizontally arranged information of equal importance, such as recent workouts, today's activity, and timers

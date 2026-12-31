@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Listen to key events, only one event is allowed to be registered, if multiple registrations will cause the last registered event to fail.
+Listen to key events. Only one listener can be registered; registering again replaces the previous listener. When System Button Mode is enabled on supported two-key/three-key crown devices, crown rotation emits `KEY_UP`/`KEY_DOWN` click events and `KEY_HOME`/`KEY_SHORTCUT` are remapped to `KEY_SELECT`/`KEY_BACK`.
 
 ## Type
 
@@ -38,44 +38,74 @@ function onKey(callback: (key: Key, event: KeyEvent) => PreventDefault): void
 
 ### PreventDefault
 
-| Type                 | Description                                                                   |
-| -------------------- | ----------------------------------------------------------------------------- |
-| <code>boolean</code> | Whether to skip the default key behavior, `true` - skip, `false` - don't skip |
+| Type                 | Description                                                                                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>boolean</code> | Whether to skip the default key behavior, `true` - skip, `false` - don't skip. Return `false` for unhandled keys to preserve default system behavior such as `KEY_BACK` navigation |
 
 ## Constants
 
 ### Key name constants
 
-| Constant       | Description  | API_LEVEL |
-| -------------- | ------------ | --------- |
-| `KEY_BACK`     | BACK KEY     | 2.0       |
-| `KEY_SELECT`   | SELECT KEY   | 2.0       |
-| `KEY_HOME`     | HOME KEY     | 2.0       |
-| `KEY_UP`       | UP KEY       | 2.0       |
-| `KEY_DOWN`     | SHORTCUT KEY | 2.0       |
-| `KEY_SHORTCUT` | SHORTCUT KEY | 2.0       |
+| Constant       | Description                                                                                                                                                                                  | API_LEVEL |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `KEY_BACK`     | BACK key (physical BACK key on four-key/five-key devices; on two-key/three-key crown devices with System Button Mode enabled, the lower `KEY_SHORTCUT` key is remapped to `KEY_BACK`)        | 2.0       |
+| `KEY_SELECT`   | SELECT key (physical SELECT key on four-key/five-key devices; on two-key/three-key crown devices with System Button Mode enabled, pressing the `KEY_HOME` crown is remapped to `KEY_SELECT`) | 2.0       |
+| `KEY_HOME`     | HOME key (main button or crown press on single-key/two-key/three-key devices; remapped to `KEY_SELECT` when System Button Mode is enabled on supported two-key/three-key crown devices)      | 2.0       |
+| `KEY_UP`       | UP key (physical UP key on four-key/five-key devices; rotating the digital crown upward also emits `KEY_UP` in System Button Mode on two-key/three-key crown devices)                        | 2.0       |
+| `KEY_DOWN`     | DOWN key (physical DOWN key on four-key/five-key devices; rotating the digital crown downward also emits `KEY_DOWN` in System Button Mode on two-key/three-key crown devices)                | 2.0       |
+| `KEY_SHORTCUT` | SHORTCUT key (lower side key on two-key/three-key devices; remapped to `KEY_BACK` when System Button Mode is enabled on supported two-key/three-key crown devices)                           | 2.0       |
+| `KEY_MIDDLE`   | MIDDLE key (left-middle key on five-key devices)                                                                                                                                             | 5.0       |
 
 ### Key event constants
 
-| Constant                 | Description            | API_LEVEL |
-| ------------------------ | ---------------------- | --------- |
-| `KEY_EVENT_CLICK`        | Key click event        | 2.0       |
-| `KEY_EVENT_LONG_PRESS`   | Key long-press event   | 2.0       |
-| `KEY_EVENT_DOUBLE_CLICK` | Key double-click event | 2.0       |
-| `KEY_EVENT_PRESS`        | Key press event        | 2.0       |
-| `KEY_EVENT_RELEASE`      | Key release event      | 2.0       |
+| Constant                 | Description                                                                                                                                                                                               | API_LEVEL |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `KEY_EVENT_CLICK`        | Key click event. Fired when a key is pressed and released within 800 ms; a short press fires `KEY_EVENT_PRESS` -> `KEY_EVENT_RELEASE` -> `KEY_EVENT_CLICK` in sequence                                    | 2.0       |
+| `KEY_EVENT_LONG_PRESS`   | Key long-press event. Fired directly when a key is held for 800 ms (without waiting for release); releasing afterward fires `KEY_EVENT_RELEASE` and does not fire `KEY_EVENT_CLICK`                       | 2.0       |
+| `KEY_EVENT_DOUBLE_CLICK` | Key double-click event. Supported only on devices and firmware with double-click detection enabled; for cross-device compatibility, measure the interval between two consecutive `KEY_EVENT_CLICK` events | 2.0       |
+| `KEY_EVENT_PRESS`        | Key press event. Fired immediately when a physical key is pressed (always fires)                                                                                                                          | 2.0       |
+| `KEY_EVENT_RELEASE`      | Key release event. Fired immediately when a physical key is released (always fires, arriving before resolved events such as `KEY_EVENT_CLICK`)                                                            | 2.0       |
 
 ## Example
 
 ```js
-import { onKey, KEY_UP, KEY_EVENT_CLICK } from '@zos/interaction'
+import {
+  onKey,
+  offKey,
+  KEY_UP,
+  KEY_DOWN,
+  KEY_SELECT,
+  KEY_HOME,
+  KEY_MIDDLE,
+  KEY_EVENT_CLICK,
+} from '@zos/interaction'
 
-onKey({
-  callback: (key, keyEvent) => {
-    if (key === KEY_UP && keyEvent === KEY_EVENT_CLICK) {
-      console.log('up click')
-    }
-    return true
+Page({
+  onInit() {
+    onKey({
+      callback: (key, keyEvent) => {
+        if (keyEvent !== KEY_EVENT_CLICK) {
+          return false
+        }
+        if (key === KEY_UP || key === KEY_DOWN) {
+          console.log(key === KEY_UP ? 'up' : 'down')
+          return true
+        }
+        if (key === KEY_SELECT || key === KEY_HOME) {
+          console.log('confirm')
+          return true
+        }
+        if (typeof KEY_MIDDLE === 'number' && key === KEY_MIDDLE) {
+          console.log('five-key middle click')
+          return true
+        }
+        // Preserve default behavior such as KEY_BACK navigation
+        return false
+      },
+    })
+  },
+  onDestroy() {
+    offKey()
   },
 })
 ```

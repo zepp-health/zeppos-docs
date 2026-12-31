@@ -1,80 +1,79 @@
 ---
-sidebar_label: Selectors
+sidebar_label: Pickers
 ---
 
-# Selectors
+# Pickers
 
-## Data selectors
+## Data picker
 
-A data selector component is an option collection control that provides a single or multiple parameters for the user.
+A data picker is used to select one or a set of parameter values from predefined options.
 
 ### Design principles
-
 **Reasonable**
 
-- Provide reasonable default options: Provide reasonable default options to convey the correct information, reduce the number of user operations, and improve efficiency.
-- Reasonable sorting: Sort the options based on product features, logics, or user experience to help users make quick selections.
+- Provide sensible defaults: reasonable default options convey the right information, reduce the number of actions, and improve efficiency.
+- Arrange options in numeric, chronological, or otherwise familiar logical order, and provide reasonable default values.
 
-**Simplicity**
+**Simple**
 
-- Simple description: The text (titles and description text) in the selector should be simple and clear, so the user can understand it with ease. Use internationally accepted abbreviations for option units.
-- Simple options: Due to the screen size limitation of smart wearables, if there are too many options or the options are complicated and difficult to understand, use another form of operation. We recommend that selector options do not exceed 3 lines. Try not to use selectors that require text description for options.
+- Simple descriptions: keep text inside the picker (titles, descriptive text) clear and concise for quick understanding; use internationally recognized abbreviations for option units.
+- Keep individual options short and easy to understand; present complex options in a list or similar form. It is recommended that a single page contain no more than 3 picker options.
 
-![Design](/img/design/input_1.png)
+![Pickers](/img/design/v6/4e746ff230b4.webp)
 
 ### Types
 
-Digit selectors：A selector consisting of numerical options.
+Number picker: a picker made up of numeric options
 
-![Design](/img/design/input_2.png)
+![Pickers](/img/design/v6/6d164cb6283d.webp)
 
-Combination selectors: A selector consisting of numerical and textual options.
+Combined multi-option picker: a picker made up of numeric and text options
 
-![Design](/img/design/input_3.png)
+![Pickers](/img/design/v6/0455886d6d6b.webp)
 
-### Rules for use  
+### Usage guidelines
 
-- Click to activate the item to be set, and switch the parameter value setting vertically by sliding up and down or rotating the crown. Direct sliding can also activate the vertical parameter setting.
+- Tap a column to select it, then swipe up or down or turn the crown to change its value. You can also swipe directly within a column to select it and adjust its value in one gesture.
 
-![Design](/img/design/input_4.png)
-![Design](/img/design/input_5.png)
->① Default state       ② Selected state  
+![Pickers](/img/design/v6/6f1202cc0cfb.webp)
 
+![Pickers](/img/design/v6/98204373ac07.webp)
 
-- The method to switch between text type options is the same as switching between numerical type options. It is done by scrolling up and down or rotating the crown vertically to adjust the parameter values. Direct sliding can also activate the vertical parameter setting.
+> ① Default state  ② Selected state
 
-![Design](/img/design/input_6.png)
+- Tap a column to select it, then swipe up or down or turn the crown to change the selected option. You can also swipe directly within a column to select it and change the option in one gesture.
 
-- Use internationally accepted abbreviations for option units.
+![Pickers](/img/design/v6/603963af1379.webp)
 
-![Design](/img/design/input_7.png)
+- Use internationally recognized abbreviations for option units.
 
-### Visual specifications
-
-- The position of the control is automatically adjusted to the center according to the upper and lower blocks.
-
-- Option digit font: DIN1451    Default color value: color_text_title, color value for selected digits: color_sys_key
-
-![Design](/img/design/input_8.png)
-
-![Design](/img/design/input_9.png)
-
-## Page selectors
-
-A page selector is a control that provides the user with a choice of pages.
-![Design](/img/design/input_10.png)
-
-### Rules for use
-
-The user switches pages by swiping horizontally or rotating the crown, and taps to confirm the current page. For example, Watchface editing.
-![Design](/img/design/input_11.png)
+![Pickers](/img/design/v6/cc6af55f7c47.webp)
 
 ### Visual specifications
 
-- Scrollable pages ➀ The interval space between two pages is 2px, color value name: color_sys_item bg
+- Center the picker between the content above and below it. Use up to five columns for single-digit options, three for two-digit options, and two for three-digit options.
+- Option numeral font: Zepp OS Number; color names: default color_text_title, selected color_sys_key
 
-![Design](/img/design/input_12.png)
+![Pickers](/img/design/v6/5436b26f6a68.webp)
 
-- The same interval space applies to scrollable pages on both square screen devices and circular screen devices. 
+## Page picker
 
-![Design](/img/design/input_13.png)
+A page picker lets users browse and select a page.
+
+![Pickers](/img/design/v6/86fa845091aa.webp)
+
+### Usage guidelines
+
+Swipe left or right, or turn the crown to browse candidate pages; tap to confirm the current selection, such as choosing a watch face to edit.
+
+![Pickers](/img/design/v6/bb85ecc37d1b.webp)
+
+### Visual specifications
+
+- The page preview ① has a 2 px outer stroke; color name: color_sys_item bg
+
+![Pickers](/img/design/v6/aab2799d6552.webp)
+
+- Keep the spacing between candidate pages consistent on rectangular and round screens.
+
+![Pickers](/img/design/v6/e36d82f320e7.webp)

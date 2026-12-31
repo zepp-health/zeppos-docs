@@ -1,0 +1,178 @@
+---
+title: LocalTransferFile
+sidebar_label: LocalTransferFile
+---
+
+> Start from API_LEVEL `5.0`. Please refer to [API_LEVEL](../../guides/framework/device/compatibility.md).
+
+The `localTransferFile` global sends large files from the phone Side Service (`app-side`) to the Device App over high-bandwidth transport channels (paired with [`LocalTransferFile`](../device-app-api/newAPI/ble/LocalTransferFile.mdx) in `@zos/ble`).
+
+On the Side Service, `localTransferFile` is an injected global singleton instance provided by the runtime. Call `localTransferFile.getOutbox()` directly — do not import `@zos/*` or instantiate `new LocalTransferFile()` in `app-side`.
+
+:::info When to use `LocalTransferFile` vs `TransferFile`
+- `LocalTransferFile` (`API_LEVEL 5.0+`) is **one-way: Side Service (`app-side`) → Device App only** (there is no `outbox` on the watch and no `inbox` on the Side Service). Use it for large files with selectable transport modes (`AUTO`, `BT`, `WIFI`, `FTP`, `HTTP`).
+- Use [`TransferFile`](./transfer-file.mdx) (`API_LEVEL 3.0+`) whenever you need bidirectional transfers or support for `API_LEVEL 3.0–4.x` devices.
+:::
+
+## Methods
+
+### `getOutbox()`
+
+Returns an `Outbox` object for creating and tracking outgoing file transfers.
+
+```ts
+() => LocalOutbox
+```
+
+### `isAvailable()`
+
+Checks whether local high-bandwidth file transfer is currently available.
+
+```ts
+() => Promise<unknown>
+```
+
+### `connect(opts)`
+
+Connects the transport channel before or during transfer.
+
+```ts
+(opts: { timeout?: number; mode?: number }) => Promise<unknown>
+```
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| timeout | `number` | NO | Connection timeout in milliseconds |
+| mode | `number` | NO | Transport mode (`outbox.Mode.*`; defaults to `AUTO`) |
+
+### `disconnect()`
+
+Disconnects the active transport channel.
+
+```ts
+() => Promise<unknown>
+```
+
+### `getStatus()`
+
+Queries the current transport connection status.
+
+```ts
+() => Promise<unknown>
+```
+
+### `transferFile(opts)` / `cancelTransferFile(taskId)` / `cancelAllTransferFile()` / `getTaskInfo(taskId)` / `getAllTasks()`
+
+Low-level task helpers corresponding to `Outbox` operations. Prefer `outbox.enqueueFile(...)` and `fileObject.cancel()` for typical app flows.
+
+## `Outbox` Object
+
+### `Mode` Constants
+
+| Constant | Value | Description |
+| --- | --- | --- |
+| `UNKNOWN` | `-1` | Unknown channel |
+| `AUTO` | `0` | Automatic selection (default) |
+| `BT` | `1` | Bluetooth channel |
+| `WIFI` | `2` | Wi-Fi channel |
+| `FTP` | `21` | FTP channel |
+| `HTTP` | `22` | HTTP channel |
+
+### `enqueueFile(fileName, params?, opts?)`
+
+Enqueues a file to transfer to the watch and returns a `FileObject`.
+
+```ts
+(fileName: string, params?: Record<string, unknown>, opts?: { appId?: number; compress?: boolean }) => LocalFileObject
+```
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| fileName | `string` | YES | File path (for example `'data://download/asset.bin'`) |
+| params | `object` | NO | Custom JSON metadata delivered to the watch `FileObject.params` |
+| opts | `object` | NO | Optional transfer flags (`{ appId?: number, compress?: boolean }`) |
+
+### `cancel(fileObject)` / `getTaskInfo(fileObject)` / `getAllTasks()` / `connect(opts)` / `disconnect()` / `getStatus()` / `isAvailable()`
+
+Manage active outgoing tasks and transport connection state directly through the `Outbox` instance.
+
+## `FileObject` Events & Caveats
+
+- Task identifier is **`taskId`** (UUID `string`), distinct from `TransferFile`'s `sessionId`.
+- `on('progress', (event) => ...)`: emits `{ type: 'fileTransferProgress', target: 'outbox', data: { progress }, timestamp }`.
+- `on('change', (event) => ...)`: emits `{ type: 'readyStateChanged', target, data: { readyState }, timestamp }` where `readyState` is `'init'`, `'pending'`, `'transferring'`, `'transferred'`, `'error'`, or `'canceled'`. **`change` does not include `progress`**—read `event.data.progress` only inside `'progress'`.
+- Delete temporary source files (for example via `fs.removeFile(...)`) after `'transferred'`, detach listeners in terminal states and `onDestroy()`, and debounce `outbox.disconnect()` (e.g., idle timer when no tasks remain) if sending back-to-back files.
+
+:::caution Device-side `LocalTransferFile.Inbox` caveats (`5.0+`)
+- **Attach listeners before `inbox.init(opts)`**: Offline completed transfers emit `'offline'` synchronously during `inbox.init(opts)`, so register `'offline'`, `'newfile'`, and `'file'` handlers *before* calling `init()`.
+- **Call `inbox.init(opts)` once on a singleton**: `inbox.stop()` is currently a no-op and calling `init()` multiple times re-registers listeners.
+- **No device-side `'progress'` callback**: The watch `Inbox` emits `'offline'`, `'newfile'`, `'file'`, `'error'`, and `'ready'` only.
+:::
+
+## Full Example
+
+```js
+const outbox = localTransferFile.getOutbox()
+let activeTask = null
+let onProgress = null
+let onChange = null
+let disconnectTimer = null
+
+function cleanupTask() {
+  if (!activeTask) return
+  if (onProgress) activeTask.off('progress', onProgress)
+  if (onChange) activeTask.off('change', onChange)
+  activeTask = null
+  onProgress = null
+  onChange = null
+}
+
+function scheduleDisconnect(delayMs = 15000) {
+  if (disconnectTimer) clearTimeout(disconnectTimer)
+  disconnectTimer = setTimeout(() => {
+    disconnectTimer = null
+    outbox.disconnect().catch(() => {})
+  }, delayMs)
+}
+
+AppSideService({
+  async onInit() {
+    const available = await localTransferFile.isAvailable()
+    if (!available) return
+
+    const status = await outbox.getStatus()
+    if (status !== 'connected' && status !== 'connecting') {
+      await outbox.connect({ mode: outbox.Mode.AUTO, timeout: 30000 })
+    }
+
+    const filePath = 'data://download/pack.bin'
+    onProgress = (event) => {
+      console.log('local transfer progress', event.data.progress)
+    }
+    onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred' || state === 'error' || state === 'canceled') {
+        cleanupTask()
+        if (state === 'transferred') {
+          fs.removeFile(filePath).catch(() => {})
+        }
+        scheduleDisconnect()
+      }
+    }
+
+    activeTask = outbox.enqueueFile(filePath, { kind: 'pack' })
+    activeTask.on('progress', onProgress)
+    activeTask.on('change', onChange)
+  },
+  onRun() {},
+  onDestroy() {
+    if (disconnectTimer) {
+      clearTimeout(disconnectTimer)
+      disconnectTimer = null
+    }
+    cleanupTask()
+    outbox.disconnect().catch(() => {})
+  },
+})
+```
+

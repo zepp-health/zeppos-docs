@@ -1,21 +1,33 @@
 ---
-title: 从 1.0 版本升级
-sidebar_label: 从 1.0 版本升级
+title: 从 1.0 / 2.0 版本迁移至 v3+
+sidebar_label: 从 1.0 / 2.0 版本迁移至 v3+
 ---
 
 ## 介绍
 
-本文档是小程序 API 从 Zepp OS 1.0 至 Zepp OS 2.0 的升级指南。
+本文介绍如何将现有 Zepp OS 小程序迁移升级至 **v3+（`API_LEVEL 3.0+`）**。
 
 :::tip
-在阅读本文档前，建议先完成 [2.0 API 介绍](new-api.md) 的阅读。尤其是 `API_LEVEL` 兼容性部分！
+开始迁移前，建议先阅读 [《选择合适的 API 版本》](./version-choose.md) 与 [《API_LEVEL 兼容性说明》](../framework/device/compatibility.md)，确认目标 `minVersion`。
 :::
+
+## 一、从 2.0 / 2.1 升级至 v3+（API_LEVEL 3.0+）核心变更
+
+若项目已基于 2.0 / 2.1 的 `@zos/*` ESM 模块开发，重点完成以下三项升级即可：
+
+1. **配置与屏幕适配（`configVersion: "v3"`）**：将 `app.json` 升级至 `"configVersion": "v3"`，从按机型拆分的 `targets` 切换为按屏幕形状组织的 `st`（方屏）/ `sr`（圆屏）适配方案，详见 [屏幕适配规范](../framework/device/screen-adaption.md)。
+2. **伴生通信方案（`@zeppos/zml`）**：推荐改用官方 [`@zeppos/zml`](https://github.com/zepp-health/zml)（`BasePage` / `BaseSideService`，推荐用于 `API_LEVEL >= 3.6`），替代手动拷贝 `/shared/message.js` 与 `device-polyfill`。
+3. **后台任务与现代 UI 能力**：
+   - 使用 [设备应用服务（App Service）](../framework/device/app-service.md)（`API_LEVEL 3.0+`）实现页面退出后的无 UI 后台运行；
+   - 使用 [Flex 布局](../framework/device/layout.md)（`API_LEVEL 4.0+`）简化响应式排版，使用 [LIST_VIEW](../../reference/device-app-api/newAPI/ui/widget/LIST_VIEW.mdx)（`API_LEVEL 5.0+`）构建带行内交互的复合列表。
+
+## 二、从 1.0 全局 `hm*` API 迁移至 `@zos/*` ESM 模块
 
 :::info
-为了方便开发者进行快速迁移，Zepp OS 团队提供了提高迁移效率的命令行工具 [`@zeppos/zmt`](#迁移工具)。
+为了方便从 Zepp OS 1.0 快速迁移，Zepp OS 团队提供了提高迁移效率的命令行工具 [`@zeppos/zmt`](#迁移工具)。
 :::
 
-## 升级 2.0 API 的优势
+### 迁移至 `@zos/*` ESM 模块的优势
 
 - 可以用到 Zepp OS 最新的开放能力
 - Zepp OS 团队通过 `API_LEVEL` 对 API 兼容性进行保证，在后续版本升级中保证 `API_LEVEL` 的向下兼容性
@@ -216,12 +228,14 @@ const fd = hmFS.open('test_file.txt', hmFS.O_RDWR | hmFS.O_CREAT)
 对照上文表格，以及 2.0 API 文档，快速完成替换。
 
 ```js title="v2.0page.js"
-import { openSync, O_RDWR, O_CREAT } from '@zos/fs'
+import { openSync, closeSync, O_RDWR, O_CREAT } from '@zos/fs'
 
 const fd = openSync({
   path: 'test.txt',
   flag: O_RDWR | O_CREAT
 })
+
+closeSync({ fd })
 ```
 
 #### 情况 5：传感器模块

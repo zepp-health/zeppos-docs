@@ -12,11 +12,19 @@ This article will introduce how to upload and publish Workout Extension applicat
 Workout Extension is a type of Zepp OS application, and its release process is basically the same as that of Zepp OS application, with the following differences
 
 1. There is a difference in the design of the application icon
-2. No need to manually select the application category, all are "Workout Extension Categories".
+2. No need to manually select the application category; all apps are assigned to the "Workout Extension" category.
 
 :::
 
+## Operation Process
+
+![app_process](/img/docs/distribute/app_process_en.png)
+
 ## App Registration
+
+:::info
+Before registering a Workout Extension, complete account setup and developer onboarding in [Become a Zepp OS Developer](../become-developer.md). Before submitting for review, review the [App Review Guidelines](../../distribute/review-guidelines.md).
+:::
 
 - On the application list page, select **Create App**, enter the application name, and select **Submit**.
 
@@ -65,11 +73,17 @@ Please select the country where you want your app to be listed.
 
 ![app_country](/img/docs/distribute/app_country_en.png)
 
+### Service Category
+
+- **Normal**: No attachment required.
+- **Medical**: Approval certificate of a medical institution is required.
+- **Insurance**: Relevant insurance license attachments are required (legal entity license, insurance business license, insurance brokerage license, insurance loss adjustment license, or insurance agency license).
+- **General Merchandise Sales**: ICP license (Telecommunications and Information Services Business License) and EDI license (Value-Added Telecommunications Business License) attachments are required.
+- **Food, Drug, Health Products, and Medical Devices Sales**: Relevant qualification attachments are required (food business license, internet drug information service qualification certificate, health food approval certificate, Class I medical device production filing voucher, medical device production license, and business license).
+
 ### App Classification
 
-Select the corresponding category according to the purpose of the application.
-
-![app_category](/img/docs/distribute/app_cate_en.jpg)
+No manual category selection is required. Workout Extensions are automatically assigned to the Workout Extension category.
 
 ### Developer
 
@@ -97,12 +111,14 @@ Select the languages supported by your app and fill in the app name, app profile
 
 ### App Introduction Screenshots
 
-App Introduction Screenshots：
+Requirements:
 
 - The output size: 360×360px, format: PNG
-- The background of screenshots should be transparent and not have a fill color.
-- Please ensure that the app interface is maximally displayed in the image area.
+- Use authentic screenshots of the actual app interface in the submitted version.
+- For circular screens, keep the background transparent with a circular silhouette. For rectangular/square screens, provide a valid 360×360px PNG (the App Store handles display framing; centering the full interface cleanly is recommended).
 - 3 or more screenshots are recommended.
+
+For full screenshot requirements, see [App Review Guidelines — Store Preview Screenshots](../../distribute/review-guidelines.md#screenshots).
 
 App Introduction Screenshots (Circular screen devices)
 
@@ -117,23 +133,22 @@ App Introduction Screenshots (Rectangular Screen Devices)
 ![app_preview_square](/img/docs/distribute/app_preview_square.png)
 
 - ① Screenshot of the application interface
-- ② 360×360px square transparent background
-- ③ App introduction screenshot: place the screenshot of the application interface in the middle of the square transparent background with an equal margins on the left and right, and no margins on the top or bottom
+- ② 360×360px PNG canvas (display framing is handled by the App Store; centering the full interface cleanly is recommended)
 
 ### App icon
 
-The Workout Extension application will add a corresponding logo at the top of the icon you upload, which may obscure your icon. Please keep no important information above the icon.
+The App Store automatically adds a Workout Extension badge to the top of the icon you upload, which may obscure that area. Keep important visual elements away from the top edge.
 
 ![icon_standard](/img/design/extension_icon.png)
 
 - ① Application icon, format: PNG
-- ② Square transparent background of 240 * 240 px size
+- ② Square transparent background of 240 × 240 px size
 - ③ The application icon is placed in the middle of a square transparent background, with no margin up, down, left, right
-- ④ After the application icon is uploaded to the mall, it will be automatically identified when displayed
+- ④ After the application icon is uploaded to the App Store, the Workout Extension badge is automatically added to the top of the icon
 
 ![icon_standard](/img/design/extension_store.png)
 
-- ① Users see the effect display of adding logo in the "Workout Extension" category of the app store
+- ① Example of how the icon with the Workout Extension badge appears in the App Store
 
 ### Privacy Statement
 
@@ -143,9 +158,9 @@ Please provide the text content of this application's privacy policy, which can 
 
 Check the data permissions that the application needs to call, or "None" if none.
 
-### Whether the installation package include the SDK
+### Whether the installation package includes an SDK
 
-If the SDK is included, please describe the name of the SDK and the purpose of use.
+If an SDK is included, please describe the name of the SDK and its purpose.
 
 ## Submit For Review
 
@@ -153,14 +168,14 @@ If the SDK is included, please describe the name of the SDK and the purpose of u
 
   ![app_submit_audit](/img/docs/distribute/app_submit_audit_en.png)
 
-- After successful submission, you can check the review status of the app in the app list，the review time is generally 1~5 working days, please wait patiently.
+- After successful submission, you can check the review status of the app in the app list. The review time is generally 1~5 working days; please wait patiently.
 
   ![app_audit_status](/img/docs/distribute/app_audit_status_en.png)
 
-- If the audit does not pass, you can check the reason or select **Edit** to revise it again.
+- If the review does not pass, you can check the reason or select **Edit** to revise and resubmit.
 
   ![app_unapproved](/img/docs/distribute/app_unapproved_en.png)
 
-- Audited applications can also upgrade features or fix exceptions by selecting **Version Upgrade** and updating the version.
+- Approved applications can also be updated with new features or fixes by selecting **Version Upgrade** and updating the version.
 
   ![app_approved](/img/docs/distribute/app_approved_en.png)

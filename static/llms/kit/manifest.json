@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "mirrorPath": "/llms/kit/",
+  "totalFiles": 17,
+  "totalBytes": 140945,
+  "files": [
+    {
+      "path": "skills/zeppos-bridge/SKILL.md",
+      "bytes": 3496,
+      "sha256": "644c579b74386d93ea50a46c7a511ed53edd3447a720945de82fbad4f77ed961"
+    },
+    {
+      "path": "skills/zeppos-bridge/agents/openai.yaml",
+      "bytes": 352,
+      "sha256": "368d71337c70b192a27e29d35f908c738b6e3e60267766148baded47345c68ec"
+    },
+    {
+      "path": "skills/zeppos-bridge/references/logging-and-troubleshooting.md",
+      "bytes": 3230,
+      "sha256": "23f44ab54c8db372f7aabbcce083c7ded210ef5e90bd6a653559448f18b9f824"
+    },
+    {
+      "path": "skills/zeppos-bridge/scripts/bridge_session.py",
+      "bytes": 13715,
+      "sha256": "0dcb38726df6227252ffbe5eaa85b660001f8dabb00c01a8ab96512147345732"
+    },
+    {
+      "path": "skills/zeppos-bridge/scripts/install_receipt.mjs",
+      "bytes": 8980,
+      "sha256": "d1729a4efc1cef2bd0f3a150e1da743cd9878dd656479cabdd37e99cd5a0d7e4"
+    },
+    {
+      "path": "skills/zeppos-mini-program/SKILL.md",
+      "bytes": 7083,
+      "sha256": "8138b26c0f233f97c777b25a43e7e4708f6eb92b4a0af7d35d0684b4c59ed432"
+    },
+    {
+      "path": "skills/zeppos-mini-program/agents/openai.yaml",
+      "bytes": 297,
+      "sha256": "93cdc02eeba900d4ba047790e1b0968b9a4d266580817b1b5739fc2dafd89505"
+    },
+    {
+      "path": "skills/zeppos-mini-program/references/routing-and-contracts.md",
+      "bytes": 4868,
+      "sha256": "305b0b6568ccc78d69d8ee49550646dcf832fdb44fb936a30b45d0958f700eee"
+    },
+    {
+      "path": "skills/zeppos-mini-program/scripts/pre_publish_check.mjs",
+      "bytes": 28652,
+      "sha256": "39759a888895589d4240fc818dc742805a6d8df1e3556e95e7f5ce894e7bc2ec"
+    },
+    {
+      "path": "skills/zeppos-watchface-code/SKILL.md",
+      "bytes": 2803,
+      "sha256": "0debdd758f3d55abb00554676d5bd5bc286f4c3de223e222dd7e145362e2eda0"
+    },
+    {
+      "path": "skills/zeppos-watchface-code/agents/openai.yaml",
+      "bytes": 309,
+      "sha256": "335a7214f6fa95ec50c0cd211a8dc58e2f9bb733931c6dcb215610df9f2187a9"
+    },
+    {
+      "path": "skills/zeppos-watchface-code/references/watchface-checklist.md",
+      "bytes": 2000,
+      "sha256": "56048c56811ae6ed11a0186d36627511c402dee200abe8b440dd024f01947a11"
+    },
+    {
+      "path": "skills/zeppos-watchface-code/scripts/pre_publish_check.mjs",
+      "bytes": 28652,
+      "sha256": "39759a888895589d4240fc818dc742805a6d8df1e3556e95e7f5ce894e7bc2ec"
+    },
+    {
+      "path": "skills/zeppos-workout-extension/SKILL.md",
+      "bytes": 3699,
+      "sha256": "a5485ea76237cb46e964d386e89cf50c4219cbbb37592a3363d3112ea725694e"
+    },
+    {
+      "path": "skills/zeppos-workout-extension/agents/openai.yaml",
+      "bytes": 312,
+      "sha256": "436451638e57e74ff089f16d8a93f01d724916a77b2aa41065df5c46c76f14d5"
+    },
+    {
+      "path": "skills/zeppos-workout-extension/references/workout-recipes.md",
+      "bytes": 3845,
+      "sha256": "e3106c5e8773cd07c278b42f8e15602405dc238dd09009b2698f2e3024beea4d"
+    },
+    {
+      "path": "skills/zeppos-workout-extension/scripts/pre_publish_check.mjs",
+      "bytes": 28652,
+      "sha256": "39759a888895589d4240fc818dc742805a6d8df1e3556e95e7f5ce894e7bc2ec"
+    }
+  ]
+}

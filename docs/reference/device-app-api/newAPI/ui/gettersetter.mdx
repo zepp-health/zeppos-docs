@@ -14,7 +14,7 @@ Before API_LEVEL 4.0, we needed to use `getProperty` and `setProperty` methods t
 
 ```js
 // Old way
-const textWidth = textWidget.getProperty(prop.W)
+const oldWidth = textWidget.getProperty(prop.W)
 
 // New way (API_LEVEL 4.0+)
 const textWidth = textWidget.w
@@ -84,7 +84,7 @@ Different widgets may support different properties through getter/setter access.
 
 Here's an example of the property list supported by the `TEXT` widget:
 
-| Property Name | setProperty | setProperty | setter | getter |
+| Property Name | getProperty | setProperty | setter | getter |
 | ----------- | ----------- | ----------- | ------ | ------ |
 | x           | Y           | Y           | Y      | Y      |
 | y           | Y           | Y           | Y      | Y      |

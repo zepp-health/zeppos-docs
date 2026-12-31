@@ -1,161 +1,144 @@
 ---
-sidebar_label: Animations
+sidebar_label: Motion
 ---
 
-# Animations
+# Motion
 
-The Zepp OS "Air" dynamic animation system creates an operation experience with a sense of nature, space, and transparency to vitalize the product.
+Zepp OS motion centers on nature and space, helping users understand interface changes and complete actions through physics-based movement, clear hierarchy transitions, and moderate feedback.
 
-**Nature**: Follow the physical laws of nature, display perceptible changes in the elements of the real world, and allow users to recognize, understand, and accept them more quickly.
+**Natural**: Follow the physical laws of nature and perceive changes in real-world elements, so users can recognize, understand, and accept them more quickly.
 
-**Space**: Create a vertical visual space using animations, strengthen page structure and the relationship between parent-child pages, and establish a sense of space and order. Give users a more direct perception of the connection between interfaces.
+**Spatial**: Use motion to build a sense of visual depth, reinforce page structure and parent-child relationships, and establish a sense of space and order, giving users a more direct understanding of the connections between interfaces.
 
-**Transparency**: The best animations are the ones the user doesn't notice at all. The movement is silent and imperceptible and the effects are only perceived when needed. They are concise, moderate, and appropriate.
+**Transparent**: The best motion is motion the user barely notices—subtle and unobtrusive, perceived only when needed, simple and moderate, and perfectly balanced.
 
 ## Design principles
-
 ### Natural and smooth
 
-The animations should be visually consistent, and the movement method should conform to the laws of natural movement.
+Motion should remain continuous, with speed and trajectory matching user expectations; avoid sudden starts, stops, or changes in direction.
 
-![Design](/img/design/59a1b0ef96e80f511c386c4c6971f136.gif)
+![Motion](/img/design/v6/51f44a439332.webp)
 
 ### Clear hierarchy
 
-The animations must clearly express the hierarchical relationship within the system, so that the connection between interfaces is natural and clear, and users can perceive the page structure through animations.
+Motion should accurately express page hierarchy and navigation direction, enabling users to judge where content enters from and exits to.
 
-![Design](/img/design/88462a8e918d7cbf05ef27c52bb3b4fb.gif)
+![Motion](/img/design/v6/9667188de1b8.webp)
 
-### Exercise restraint
+### Stay restrained
 
-Due to the screen size limitation of wearable devices, animations should be concise and moderate. Reduce animation elements and motion paths. Do not exceed the user's operation time limit. Pay attention to the psychological impact of the animations on the user.
+Wearable devices have limited display space and performance, so motion should be simple and moderate and avoid too many simultaneous dynamic elements. Motion duration must not block actions, and decorative motion must not interfere with reading information.
 
-![Design](/img/design/a7cbe46e869353fb046bb7f0fda05488.gif)
+![Motion](/img/design/v6/d97873724d02.webp)
 
-## Icon animations
+## Illustration motion
 
-Icon guidance animations use the change of icon elements in the interface to attract user's attention or guide user operation. Reduce the interference of other visual elements to keep the user focused.
+Illustration motion explains processes, gives feedback on states, or provides guidance, helping users understand features and flows.
 
-![Design](/img/design/8977fe4180318e70331ee89a91c82c77.gif)
+- Waiting motion
 
-## Illustration animations
+Waiting motion gives feedback on measurement or loading progress, reducing uncertainty during the wait.
 
-Illustrated animations can enhance the visual information expressed, engage users’ emotions, and help them understand features and processes.
+![Motion](/img/design/v6/1b374db661ce.webp)
 
-- Transition animations
+- Celebration motion
 
-Transition animations in measurement apps can reduce user anxiety while they are waiting for the results.
+Celebration motion provides positive feedback when a goal is achieved or a key process completes.
 
-![Design](/img/design/Illustration-animations.gif)
+![Motion](/img/design/v6/28be4e941fca.webp)
 
-- Motivational animations
+- Guidance motion
 
-Motivational animations can stimulate positive emotions as users interact with and use the product.
+Guidance motion explains how to perform an action and helps users complete tasks; it should not replace necessary text instructions.
 
-![Design](/img/design/Illustration-animations_2.gif)
+![Motion](/img/design/v6/c301f1901db8.webp)
 
-- Guide animations
+## Control motion
 
-Guide animations help users quickly understand how to conduct operations, reduce confusion, and complete tasks.
-
-![Design](/img/design/Illustration-animations_3.gif)
-
-## Chart animations
-
-Chart animations can make it easier to read charts, reduce feelings of monotony, and improve the user experience.
-
-![Design](/img/design/Illustration-animations_4.gif)
-
-## Control animations
-
-Control animations use animations to reflect an element's operation logic.
+Control motion provides feedback on state changes and the results of user actions. For example, it can show when an item is selected, deselected, or deleted, or when a toast appears.
 
 - Radio button
 
-![Design](/img/design/Illustration-animations_5.gif)
+![Motion](/img/design/v6/523d95349b7e.webp)
 
 - Checkbox
 
-![Design](/img/design/Illustration-animations_6.gif)
+![Motion](/img/design/v6/ffefa784bccf.webp)
 
-- Card Deletion
+- Card deletion
 
-![Design](/img/design/Illustration-animations_7.gif)
+![Motion](/img/design/v6/4fc22cd4cd4d.webp)
 
-- Application Deletion
+- App deletion
 
-![Design](/img/design/Illustration-animations_8.gif)
+![Motion](/img/design/v6/df09249c51f8.webp)
 
-- Long press to edit
+- List drag
 
-![Design](/img/design/Illustration-animations_9.gif)
+![Motion](/img/design/v6/f0f3ff0ec2d2.webp)
 
-- List drag and drop
+- Toast
 
-![Design](/img/design/Illustration-animations_10.gif)
+![Motion](/img/design/v6/e3c285f57639.gif)
 
-- Toasts
+## Page motion
 
-![Design](/img/design/Illustration-animations_11.gif)
+Use motion to show page hierarchy and the direction of navigation. Reverse the entry transition when users retrace the same path. In New Launcher, each page moves according to its position relative to the watch face. The workout list slides in from the left and exits to the left. The app list slides in from the right and exits to the right.
 
-## Page animations
+![Motion](/img/design/v6/6fdf335cbe94.webp)
 
-Page animations are used to display switching between different pages in the system and indicate the page hierarchy.
+## Scrolling text
 
-![Design](/img/design/Illustration-animations_12.gif)
+If text doesn’t fit and can’t wrap, you can scroll it horizontally in a loop. Move the text one screen width every 6,800 ms (about 71 px/s on a 480 px wide screen). After each cycle, return the text to its starting position and pause for 2,000 ms before scrolling again.
 
-### Text scrolling display
+![Motion](/img/design/v6/d507f25d7ce9.webp)
 
-When the text length exceeds the display space, use scrolling to display the full text. The scrolling speed is 100% of the screen width every 6800ms. Taking a screen with a width of 480px as an example, the scrolling speed is about 71px every 1000ms. After the text completes a full scroll, it will stop exactly at the starting point and continue scrolling after a pause of 2000ms.
+Apply a fade-out mask to the end of the scrolling text.
 
-![Design](/img/design/Illustration-animations_13.gif)
+![Motion](/img/design/v6/d756aa650b02.webp)
 
-When the text scrolls, a gradient mask should be added to the end of the text.
+> ① Use a square mask with sides equal to the height of one line of text (a).
+> 
+> ② In a square of side length a, apply a horizontal gradient from opaque black on the right to transparent on the left.
 
-![Design](/img/design/Illustration-animations_14.gif)
+## Usage guidelines
 
->①The size of the mask is the same as the height of a single line of text, marked as “a”.
->
->②Draw a gradient area from right to left on a square grid with side length “a”, gradually transitioning from pure black to transparent.
+### Motion duration
 
-### Rules for use
+Match the duration to the extent of the change and the pace of the task. Avoid animations that are too fast to notice or so slow that they delay user actions.
 
-**Basic time unit**
+Choose one of the four durations below based on the type and scope of the change. For longer animations, increase the duration in 100 ms increments.
 
-Regardless of the animation style, the animation transition time should not be too long or too short. Animations with moderate transitions can bring users a comfortable experience.
+Use these durations as a guide:
 
-Based on the scope and type of animation, animation transition time intervals can be divided into the following types:
+![Motion](/img/design/v6/525ba896cf4b.webp)
 
-Shortest time: 100 ms, Short time: 200ms, median time: 300 ms, long time: 400 ms. Subsequent times are segmented in increments of 100ms.
+- Minimum (100 ms): Use when controls appear or disappear.
+- Short (200 ms): Use for simple interactions, such as selecting one or more options.
+- Standard (300 ms): Use for toasts, page transitions, and deletion animations.
+- Long (400 ms): Use for charts and indicators.
+- Custom duration: Use for animated illustrations or icons that need to show a complete sequence, such as how to put on a watch.
 
-![Design](/img/design/basic-time-unit.png)
+![Motion](/img/design/v6/1a4e2b67ce00.webp)
 
-- Shortest time: Appearance and disappearance of controls etc.
-- Short time：Lightweight interactive animation of controls, such as radio buttons and checkboxes.
-- Median time: Interactive animations for page switching, such as toasts, page switching, and deletion.
-- Long time: Chart animations, such as indicator animations.
-- Custom animation time: illustrations and icon animations, such as watch wearing guide animations, etc.
+### Easing curves
 
-![Design](/img/design/basic-time-unit_2.png)
+Objects in the real world need time to accelerate or decelerate; interface motion uses easing curves to simulate this change, making starts and stops more natural.
 
-### Animation curve
+- Position motion
 
-In the physical world, elements do not move or stop immediately. Instead, they are affected by natural forces such as friction and gravity, and take time to accelerate and decelerate, which is also known as easing.
+Position motion uses ease-in-out, cubic-bezier(0.42, 0, 0.58, 1).
 
-- Movement shift animations
+![Motion](/img/design/v6/bc2274d80594.webp)
 
-The movement of an object within the visible range is ease-in-out, cubic-bezier (.42,0,.58,1)
+- Entrance motion
 
-![Design](/img/design/01f5329d4b05cb88f51a632cee8d3920.gif)
+Entrance motion uses ease-out, cubic-bezier(0, 0, 0.58, 1).
 
-- Entry animations
+![Motion](/img/design/v6/c2c1b318916a.webp)
 
-The movement of an object into the visible range is ease-out, cubic-bezier (0,0,.58,1)
+- Exit motion
 
-![Design](/img/design/ffd916968c3ec5067aad82f0daed31bf.gif)
+Exit motion uses ease-in, cubic-bezier(0.42, 0, 1, 1).
 
-- Exit animations
-
-The movement of an object out of the visible range is ease-in, cubic-bezier (.42,0,1,1)
-
-![Design](/img/design/53d015d2268b4a278da7ffba44777293.gif)
+![Motion](/img/design/v6/c2e49fb7d5b0.webp)

@@ -4,6 +4,8 @@ sidebar_label: PICKER 通用选择器
 ---
 
 > API_LEVEL `3.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+>
+> 设计规范参考（Zepp OS 6.0）：[选择器](../../../../../designs/input/selectors.md)。
 
 通用的选择器，支持文字和数字列表选择
 
@@ -70,7 +72,7 @@ picker_cb(picker: WIDGET, event_type: number, column_index: number, select_index
 function picker_cb(picker, event_type, column_index, select_index) {
   if (event_type == 2) {
     picker.setProperty(prop.TITLE, 'End Date')
-    picker.setProperty(prop.SUBTITLE, '3 days in totals')
+    picker.setProperty(prop.SUBTITLE, '3 days in total')
 
     picker.setProperty(prop.UPDATE_DATA, {
       col_index: 0,

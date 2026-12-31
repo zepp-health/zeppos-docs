@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Create a media player or recorder.
+Create a media player or recorder. Calling `create(id.RECORDER)` requires declaring the `device:os.mic` permission in `app.json` (playback via `id.PLAYER` does not).
 
 ## Type
 
@@ -14,14 +14,52 @@ function create(controllerId: typeof id.RECORDER): Recorder
 ## Example
 
 ```js
+// Play an audio file
+import { create, id } from '@zos/media'
+
+Page({
+  state: {
+    player: null,
+  },
+  onInit() {
+    const player = create(id.PLAYER)
+    this.state.player = player
+    player.addEventListener(player.event.PREPARE, (result) => {
+      if (result) {
+        player.start()
+      }
+    })
+    player.setSource(player.source.FILE, { file: 'data://music.opus' })
+    player.prepare()
+  },
+  onDestroy() {
+    if (this.state.player) {
+      this.state.player.stop()
+      this.state.player = null
+    }
+  },
+})
+```
+
+```js
+// Record audio to a file (requires device:os.mic permission)
 import { codec, create, id } from '@zos/media'
 
-const player = create(id.PLAYER)
-player.setSource(player.source.FILE, { file: 'data://music.opus' })
-player.prepare()
-
-const recorder = create(id.RECORDER)
-recorder.setFormat(codec.OPUS, { target_file: 'data://record.opus' })
-recorder.start()
-recorder.stop()
+Page({
+  state: {
+    recorder: null,
+  },
+  onInit() {
+    const recorder = create(id.RECORDER)
+    this.state.recorder = recorder
+    recorder.setFormat(codec.OPUS, { target_file: 'data://record.opus' })
+    recorder.start()
+  },
+  onDestroy() {
+    if (this.state.recorder) {
+      this.state.recorder.stop()
+      this.state.recorder = null
+    }
+  },
+})
 ```

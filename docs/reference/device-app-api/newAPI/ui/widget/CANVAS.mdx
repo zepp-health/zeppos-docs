@@ -3,7 +3,7 @@ title: CANVAS
 sidebar_label: CANVAS
 ---
 
-> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+> Start from API_LEVEL `3.0`. Please refer to [API_LEVEL](../../../../../guides/framework/device/compatibility.md).
 
 ![canvas_demo.jpg](/img/docs/guides/version_info/canvas_demo.jpg)
 
@@ -33,8 +33,8 @@ const canvas = createWidget(widget.CANVAS, Param)
 | ---------- | -------------------- | -------- | -------- |
 | x          | Canvas x coordinates | YES      | `number` |
 | y          | Canvas y coordinates | YES      | `number` |
-| w          | Canvas canvas width  | YES      | `number` |
-| h          | Canvas canvas height | YES      | `number` |
+| w          | Canvas width         | YES      | `number` |
+| h          | Canvas height        | YES      | `number` |
 
 ```js
 const canvas = createWidget(widget.CANVAS, {
@@ -53,7 +53,7 @@ Set Paint
 setPaint(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description | Required | Type     |
 | ---------- | ----------- | -------- | -------- |
@@ -75,7 +75,7 @@ Drawing individual pixel point
 drawPixel(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description   | Required | Type     |
 | ---------- | ------------- | -------- | -------- |
@@ -99,7 +99,7 @@ Draws a line segment, with the line width and color set by `setPaint` paint
 drawLine(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description               | Required | Type     |
 | ---------- | ------------------------- | -------- | -------- |
@@ -133,7 +133,7 @@ strokeRect(Param: object): void
 drawRect(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description               | Required | Type     |
 | ---------- | ------------------------- | -------- | -------- |
@@ -167,7 +167,7 @@ strokeCircle(Param: object): void
 drawCircle(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description          | Required | Type     |
 | ---------- | -------------------- | -------- | -------- |
@@ -187,7 +187,7 @@ canvas.drawCircle({
 
 ## Ellipse
 
-1. Draw a ellipse path with line width and color set using the `setPaint` brush
+1. Draw an ellipse path with line width and color set using the `setPaint` brush
 
 ```js
 strokeEllipse(Param: object): void
@@ -199,7 +199,7 @@ strokeEllipse(Param: object): void
 drawEllipse(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description                  | Required | Type     |
 | ---------- | ---------------------------- | -------- | -------- |
@@ -235,7 +235,7 @@ strokeArc(Param: object): void
 drawArc(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties  | Description                                        | Required | Type     |
 | ----------- | -------------------------------------------------- | -------- | -------- |
@@ -244,7 +244,7 @@ drawArc(Param: object): void
 | radius_x    | x-directional axis radius                          | YES      | `number` |
 | radius_y    | y-directional axis radius                          | YES      | `number` |
 | start_angle | Start angle (0 degrees in the 3 o'clock direction) | YES      | `number` |
-| end_angle   | Start angle (0 degrees in the 3 o'clock direction) | YES      | `number` |
+| end_angle   | End angle (0 degrees is at the 3 o'clock position) | YES      | `number` |
 | color       | Color                                              | NO       | `number` |
 
 ```js
@@ -273,7 +273,7 @@ strokePoly(Param: object): void
 drawPoly(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description                                    | Required | Type         |
 | ---------- | ---------------------------------------------- | -------- | ------------ |
@@ -296,7 +296,7 @@ const coordinateArray = [
 ]
 
 canvas.strokePoly({
-  data_array: coordinateArray
+  data_array: coordinateArray,
   color: 0x00ffff,
 })
 ```
@@ -309,7 +309,7 @@ Drawing text
 drawText(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description        | Required | Type     |
 | ---------- | ------------------ | -------- | -------- |
@@ -336,7 +336,7 @@ Drawing Image
 drawImage(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description                                   | Required | Type     |
 | ---------- | --------------------------------------------- | -------- | -------- |
@@ -366,7 +366,7 @@ Clean up the canvas by rectangular area
 clear(Param: object): void
 ```
 
-#### Param: object
+### Param: object
 
 | Properties | Description             | Required | Type     |
 | ---------- | ----------------------- | -------- | -------- |

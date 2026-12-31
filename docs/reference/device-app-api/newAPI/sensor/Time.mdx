@@ -77,7 +77,7 @@ getDay(): number
 
 > Start from API_LEVEL `2.1`
 
-Get the current system time format, 12-hour format or 24-hour format，value reference hour format constants
+Get the current system time format (12-hour or 24-hour); see the hour format constants
 
 ```ts
 getHourFormat(): number
@@ -238,6 +238,20 @@ onPhoneTimeSetting(callback: () => void): void
 ```js
 import { Time } from '@zos/sensor'
 
+const pad2 = (n) => (n < 10 ? '0' + n : '' + n)
 const time = new Time()
-const currentTime = time.getTime()
+const utcMs = time.getTime()
+const formatted =
+  time.getFullYear() +
+  '-' +
+  pad2(time.getMonth()) +
+  '-' +
+  pad2(time.getDate()) +
+  ' ' +
+  pad2(time.getHours()) +
+  ':' +
+  pad2(time.getMinutes()) +
+  ':' +
+  pad2(time.getSeconds())
+console.log(utcMs, formatted)
 ```

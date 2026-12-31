@@ -1,25 +1,186 @@
+> **[Context]** Runtime: Device (`@zos/ble`) | App Kind: Mini Program | Min API_LEVEL: 2.0 | Permission: None | Anti-Hallucination: Import from `@zos/ble`; do NOT use legacy `hmUI`/`hmSensor`/`hmApp`/`hmFS` globals.
+
 # @zos/ble
+
+BLE
+
+## LocalTransferFile
+
+### Import
+
+```js
+import { LocalTransferFile } from '@zos/ble'
+```
+
+### Typings
+
+- Description: Local file transfer client for receiving large files from the Side Service (one-way only: global `localTransferFile.outbox` in `app-side` to device `LocalTransferFile.getInbox()`). Usage notes: - **No progress events**: The device `inbox` emits `'offline'`, `'newfile'`, `'file'`, `'ready'`, `'error'`, and `'stop'` only. - **Register listeners before `init()`**: During offline recovery, `'offline'` fires synchronously inside `inbox.init(params)`. - **Keep a singleton and call `init()` once**: Repeated `inbox.init(params)` calls register duplicate underlying listeners, and `stop()` / `dispose()` may be a no-op on some firmware. - **Safe reads and cleanup**: `fileObj.cancel()` is not implemented on the device inbox. Read `fileObj.filePath` only when `readyState === 'transferred'`, and detach listeners with `inbox.off(...)` in `onDestroy`.
+- API_LEVEL: 5.0
+
+### Methods
+
+| Method | Signature | Description | API_LEVEL | Permission |
+|--------|-----------|-------------|-----------|------------|
+| `getInbox` | `getInbox(): LocalTransferFile.getInbox.Inbox` | Get the inbox object | — | — |
+| `dispose` | `dispose(): void` | Dispose the local file transfer instance and stop listening | — | — |
+
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
+
+Local file transfer client for receiving large files from the Side Service (one-way only: global `localTransferFile.outbox` in `app-side` to device `LocalTransferFile.getInbox()`).
+
+Usage notes:
+
+- **No progress events**: The device `inbox` emits `'offline'`, `'newfile'`, `'file'`, `'ready'`, `'error'`, and `'stop'` only.
+- **Register listeners before `init()`**: During offline recovery, `'offline'` fires synchronously inside `inbox.init(params)`.
+- **Keep a singleton and call `init()` once**: Repeated `inbox.init(params)` calls register duplicate underlying listeners, and `stop()` / `dispose()` may be a no-op on some firmware.
+- **Safe reads and cleanup**: `fileObj.cancel()` is not implemented on the device inbox. Read `fileObj.filePath` only when `readyState === 'transferred'`, and detach listeners with `inbox.off(...)` in `onDestroy`.
+
+## Methods
+
+### getInbox
+
+Get the inbox object
+
+```ts
+getInbox(): Inbox
+```
+
+#### ReceiveFileState
+
+| Type                                                                                                                    | Description                      |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `\| 'pending' \|'attaching' \|'transferring' \|'transferred' \|'error' \|'canceled'` | File transfer ready state values |
+
+#### InboxEventName
+
+| Type                                                                                    | Description       |
+| --------------------------------------------------------------------------------------- | ----------------- |
+| `'newfile'\|'file'\|'offline'\|'ready'\|'error'\|'stop'` | Inbox event names |
+
+#### ChangeEvent
+
+| Property  | Type                                                                                | Description                                                     | API_LEVEL |
+| --------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------- |
+| type      | `'readyStateChanged'`                                                    | Event type, value is `readyStateChanged`                        | 5.0       |
+| target    | `FileObject`                                                             | Target file transfer object                                     | 5.0       |
+| data      | `{ readyState: ReceiveFileState; oldState: ReceiveFileState }` | State transition payload containing `readyState` and `oldState` | 5.0       |
+| timestamp | `number`                                                                 | UTC timestamp of the event in milliseconds                      | 5.0       |
+
+#### FileObject
+
+| Property   | Type                                                                                               | Description                                                                                               | API_LEVEL |
+| ---------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
+| sessionId  | `number`                                                                                | Transfer session identifier (optional; may be `undefined` when restored from offline inbox or unassigned) | 5.0       |
+| type       | `'sender'\|'receiver'\|'unknown'`                                               | Transfer task direction type                                                                              | 5.0       |
+| code       | `number`                                                                                | Status or error code (`0` means success)                                                                  | 5.0       |
+| errMsg     | `string`                                                                                | Error message                                                                                             | 5.0       |
+| fileName   | `string`                                                                                | File name                                                                                                 | 5.0       |
+| filePath   | `string`                                                                                | File path after transfer completes                                                                        | 5.0       |
+| metaPath   | `string`                                                                                | Metadata file path                                                                                        | 5.0       |
+| params     | `Record<string, unknown>`                                                       | Custom JSON parameters sent by the companion side service                                                 | 5.0       |
+| readyState | `ReceiveFileState`                                                                      | Current transfer state                                                                                    | 5.0       |
+| remove     | `() => void`                                                                        | Remove the received file and its metadata file                                                            | 5.0       |
+| on         | `(eventName: 'change', callback: (event: ChangeEvent) => void) => FileObject`   | Listen to file object state change events                                                                 | 5.0       |
+| once       | `(eventName: 'change', callback: (event: ChangeEvent) => void) => FileObject`   | Listen to a file object state change event once                                                           | 5.0       |
+| off        | `(eventName?: 'change', callback?: (event: ChangeEvent) => void) => FileObject` | Remove file object event listener(s)                                                                      | 5.0       |
+
+#### Inbox
+
+| Property           | Type                                                                                               | Description                                                                                                                  | API_LEVEL |
+| ------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------- |
+| init               | `(launchOpts?: string) => boolean`                                                  | Initialize the inbox and attach the underlying listener; pass launch options `launchOpts` to pick up files completed offline | 5.0       |
+| getNextFile        | `() => FileObject\|undefined`                                                   | Dequeue the next completed file transfer object                                                                              | 5.0       |
+| remove             | `(fileObject: FileObject) => void`                                                  | Remove local file and metadata for the given file object                                                                     | 5.0       |
+| getCurrentTransfer | `() => FileObject\|null`                                                        | Get the currently active transfer object                                                                                     | 5.0       |
+| isInitialized      | `() => boolean`                                                                     | Check whether the inbox has been initialized                                                                                 | 5.0       |
+| isReceiving        | `() => boolean`                                                                     | Check whether a file transfer is currently in progress                                                                       | 5.0       |
+| stop               | `() => void`                                                                        | Stop listening and clear internal inbox state                                                                                | 5.0       |
+| on                 | `(eventName: InboxEventName, callback: (payload?: unknown) => void) => Inbox`   | Listen to inbox events (`'newfile'` / `'file'` / `'offline'` / `'ready'` / `'error'` / `'stop'`)                             | 5.0       |
+| once               | `(eventName: InboxEventName, callback: (payload?: unknown) => void) => Inbox`   | Listen to an inbox event once                                                                                                | 5.0       |
+| off                | `(eventName?: InboxEventName, callback?: (payload?: unknown) => void) => Inbox` | Remove inbox event listener(s)                                                                                               | 5.0       |
+
+### dispose
+
+Dispose the local file transfer instance and stop listening
+
+```ts
+dispose(): void
+```
+
+## Example
+
+```js
+import { LocalTransferFile } from '@zos/ble'
+
+// Keep a single instance so inbox.init() is invoked only once
+const localTransfer = new LocalTransferFile()
+const inbox = localTransfer.getInbox()
+let initialized = false
+
+Page({
+  state: {
+    listeners: [],
+  },
+  onInit(params) {
+    const handleCompleted = (fileObj) => {
+      if (!fileObj) return
+      if (fileObj.readyState === 'transferred' && fileObj.filePath) {
+        console.log('received:', fileObj.fileName, fileObj.filePath, fileObj.params)
+      } else {
+        console.log('transfer ended:', fileObj.readyState, fileObj.code, fileObj.errMsg)
+      }
+    }
+
+    this.state.listeners = [
+      ['offline', handleCompleted],
+      [
+        'newfile',
+        (fileObj) => {
+          if (fileObj) {
+            console.log('incoming:', fileObj.fileName, fileObj.readyState)
+          }
+        },
+      ],
+      ['file', handleCompleted],
+      [
+        'error',
+        (errEvent) => {
+          console.log('inbox error:', errEvent)
+        },
+      ],
+    ]
+
+    // Register all listeners BEFORE calling init() because 'offline' fires synchronously
+    this.state.listeners.forEach(([event, handler]) => inbox.on(event, handler))
+
+    if (!initialized) {
+      initialized = true
+      inbox.init(params)
+    }
+  },
+  onDestroy() {
+    this.state.listeners.forEach(([event, handler]) => inbox.off(event, handler))
+    this.state.listeners = []
+  },
+})
+```
+
+---
 
 ## addListener
 
 ### Import
 
 ```js
-import { addListener } from '@zos/ble'
+import { addListener, removeListener } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Registering connection status listening callback function
-- Example:
+- Signature: `function addListener(callback: addListener.Callback): void`
 
-```js
-import { addListener } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Registering connection status listening callback function.
 
@@ -40,8 +201,18 @@ function addListener(callback: Callback): void
 ## Example
 
 ```js
+import { addListener, removeListener } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    addListener((status) => {
+      console.log('BLE connection status changed:', status)
+    })
+  },
+  onDestroy() {
+    removeListener()
+  },
+})
 ```
 
 ---
@@ -57,15 +228,9 @@ import { connectStatus } from '@zos/ble'
 ### Typings
 
 - Description: Query connection status, `true` means connected, `false` means not connected
-- Example:
+- Signature: `function connectStatus(): boolean`
 
-```js
-import { connectStatus } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Query connection status, `true` means connected, `false` means not connected.
 
@@ -78,8 +243,10 @@ function connectStatus(): boolean
 ## Example
 
 ```js
+import { connectStatus } from '@zos/ble'
 
-// ...
+const isConnected = connectStatus()
+console.log('BLE connected:', isConnected)
 ```
 
 ---
@@ -89,21 +256,15 @@ function connectStatus(): boolean
 ### Import
 
 ```js
-import { createConnect } from '@zos/ble'
+import { createConnect, disConnect } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Create connection
-- Example:
+- Signature: `function createConnect(callback: createConnect.Callback): void`
 
-```js
-import { createConnect } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Create connection.
 
@@ -124,8 +285,18 @@ function createConnect(callback: Callback): void
 ## Example
 
 ```js
+import { createConnect, disConnect } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    createConnect((index, data, size) => {
+      console.log('packet received:', index, size, data)
+    })
+  },
+  onDestroy() {
+    disConnect()
+  },
+})
 ```
 
 ---
@@ -135,21 +306,15 @@ function createConnect(callback: Callback): void
 ### Import
 
 ```js
-import { disConnect } from '@zos/ble'
+import { createConnect, disConnect } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Disconnect
-- Example:
+- Signature: `function disConnect(): void`
 
-```js
-import { disConnect } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Disconnect.
 
@@ -162,8 +327,14 @@ function disConnect(): void
 ## Example
 
 ```js
+import { createConnect, disConnect } from '@zos/ble'
 
-// ...
+createConnect((index, data, size) => {
+  console.log('packet received:', index, size, data)
+})
+
+// Call when BLE messaging session is no longer needed
+disConnect()
 ```
 
 ---
@@ -173,22 +344,16 @@ function disConnect(): void
 ### Import
 
 ```js
-import { mstBuildProfile } from '@zos/ble'
+import { mstBuildProfile, mstGetProfileInstance, mstPrepare } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Creating a Profile connection
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstBuildProfile(profile: mstBuildProfile.ProfileObj): mstBuildProfile.Result`
 
-```js
-import { mstBuildProfile } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Creating a Profile connection.
 
@@ -225,7 +390,7 @@ function mstBuildProfile(profile: ProfileObj): Result
 | uuid       | `string`                           | Y        | -              | Service UUID                               | 3.0       |
 | permission | `number`                           | N        | `0` | Permission control, default `0` No control | 3.0       |
 | len1       | `number`                           | Y        | -              | Characteristic array length                | 3.0       |
-| list       | `Array<CharacteristicObj>` | Y        | -              | Characteristic length                      | 3.0       |
+| list       | `Array<CharacteristicObj>` | Y        | -              | Characteristic array                       | 3.0       |
 
 ### CharacteristicObj
 
@@ -252,8 +417,51 @@ function mstBuildProfile(profile: ProfileObj): Result
 ## Example
 
 ```js
+import { mstBuildProfile, mstGetProfileInstance, mstPrepare } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = 1
+const profileName = 'hr_profile'
+
+const built = mstBuildProfile({
+  pair: false,
+  id: connectId,
+  profile: profileName,
+  dev: remoteAddr,
+  len: 1,
+  list: [
+    {
+      len: 1,
+      list: [
+        {
+          uuid: '0000180d-0000-1000-8000-00805f9b34fb',
+          permission: 0,
+          len1: 1,
+          list: [
+            {
+              uuid: '00002a37-0000-1000-8000-00805f9b34fb',
+              permission: 0,
+              len: 1,
+              list: [
+                {
+                  uuid: '00002902-0000-1000-8000-00805f9b34fb',
+                  permission: 0,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+})
+
+if (built) {
+  const profile = mstGetProfileInstance(profileName, connectId)
+  if (typeof profile === 'number') {
+    mstPrepare(profile)
+  }
+}
 ```
 
 ---
@@ -263,22 +471,16 @@ function mstBuildProfile(profile: ProfileObj): Result
 ### Import
 
 ```js
-import { mstConnect } from '@zos/ble'
+import { mstConnect, mstDisconnect, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Connecting Devices
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstConnect( deviceAddress: mstConnect.DeviceAddress, callback: mstConnect.Callback, ): mstConnect.Result`
 
-```js
-import { mstConnect } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Connecting Devices.
 
@@ -319,8 +521,38 @@ function mstConnect(deviceAddress: DeviceAddress, callback: Callback): Result
 ## Example
 
 ```js
+import { mstConnect, mstDisconnect, mstOffAllCb } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+
+Page({
+  state: {
+    connectId: null,
+  },
+  onInit() {
+    const ok = mstConnect(remoteAddr, (result) => {
+      if (result.connected === 0) {
+        this.state.connectId = result.connect_id
+        console.log('connected, id:', result.connect_id)
+      } else if (result.connected === 1) {
+        console.log('connection failed')
+      } else if (result.connected === 2) {
+        this.state.connectId = null
+        console.log('disconnected')
+      }
+    })
+    if (!ok) {
+      console.log('mstConnect call failed')
+    }
+  },
+  onDestroy() {
+    if (typeof this.state.connectId === 'number') {
+      mstDisconnect(this.state.connectId)
+      this.state.connectId = null
+    }
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -330,22 +562,16 @@ function mstConnect(deviceAddress: DeviceAddress, callback: Callback): Result
 ### Import
 
 ```js
-import { mstDestroyProfileInstance } from '@zos/ble'
+import { mstGetProfileInstance, mstDestroyProfileInstance } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Destroy Profile
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstDestroyProfileInstance(profile: mstDestroyProfileInstance.Profile): void`
 
-```js
-import { mstDestroyProfileInstance } from '@zos/ble'
-
-mstDestroyProfileInstance()
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Destroy Profile.
 
@@ -366,8 +592,12 @@ function mstDestroyProfileInstance(profile: Profile): void
 ## Example
 
 ```js
+import { mstGetProfileInstance, mstDestroyProfileInstance } from '@zos/ble'
 
-mstDestroyProfileInstance()
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstDestroyProfileInstance(profile)
+}
 ```
 
 ---
@@ -377,22 +607,16 @@ mstDestroyProfileInstance()
 ### Import
 
 ```js
-import { mstDisconnect } from '@zos/ble'
+import { mstGetConnIdByRemoteAddr, mstDisconnect } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Disconnecting devices
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstDisconnect(connectId: mstDisconnect.ConnectId): mstDisconnect.Result`
 
-```js
-import { mstDisconnect } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Disconnecting devices.
 
@@ -419,8 +643,14 @@ function mstDisconnect(connectId: ConnectId): Result
 ## Example
 
 ```js
+import { mstGetConnIdByRemoteAddr, mstDisconnect } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = mstGetConnIdByRemoteAddr(remoteAddr)
+if (typeof connectId === 'number') {
+  const disconnected = mstDisconnect(connectId)
+  console.log('disconnected:', disconnected)
+}
 ```
 
 ---
@@ -437,15 +667,9 @@ import { mstGetConnIdByRemoteAddr } from '@zos/ble'
 
 - Description: Look up the connection Id based on the Peripheral MAC address
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstGetConnIdByRemoteAddr( deviceAddress: mstGetConnIdByRemoteAddr.DeviceAddress, ): mstGetConnIdByRemoteAddr.Result`
 
-```js
-import { mstGetConnIdByRemoteAddr } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Look up the connection Id based on the Peripheral MAC address.
 
@@ -467,13 +691,20 @@ function mstGetConnIdByRemoteAddr(deviceAddress: DeviceAddress): Result
 
 | Type                               | Description                                                                                                    |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `number&#124;undefined` | The result of the function call returns `connectId` for a successful query and `undefined` for a failed query. |
+| `number\|undefined` | The result of the function call returns `connectId` for a successful query and `undefined` for a failed query. |
 
 ## Example
 
 ```js
+import { mstGetConnIdByRemoteAddr } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = mstGetConnIdByRemoteAddr(remoteAddr)
+if (typeof connectId === 'number') {
+  console.log('active connectId:', connectId)
+} else {
+  console.log('device is not connected')
+}
 ```
 
 ---
@@ -490,15 +721,9 @@ import { mstGetProfileInstance } from '@zos/ble'
 
 - Description: Query Profile pointer based on Profile name and connection ID
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstGetProfileInstance( profileName: mstGetProfileInstance.ProfileName, connectId: mstGetProfileInstance.ConnectId, ): mstGetProfileInstance.Result`
 
-```js
-import { mstGetProfileInstance } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Query Profile pointer based on Profile name and connection ID.
 
@@ -526,13 +751,20 @@ function mstGetProfileInstance(profileName: ProfileName, connectId: ConnectId): 
 
 | Type                               | Description                                                                          |
 | ---------------------------------- | ------------------------------------------------------------------------------------ |
-| `number&#124;undefined` | A successful search returns the Profile pointer, a failed search returns `undefined` |
+| `number\|undefined` | A successful search returns the Profile pointer, a failed search returns `undefined` |
 
 ## Example
 
 ```js
+import { mstGetProfileInstance } from '@zos/ble'
 
-// ...
+const connectId = 1
+const profile = mstGetProfileInstance('hr_profile', connectId)
+if (typeof profile === 'number') {
+  console.log('profile pointer:', profile)
+} else {
+  console.log('profile instance not found')
+}
 ```
 
 ---
@@ -542,22 +774,16 @@ function mstGetProfileInstance(profileName: ProfileName, connectId: ConnectId): 
 ### Import
 
 ```js
-import { mstOffAllCb } from '@zos/ble'
+import { mstOnPrepare, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Unregister of all registered Bluetooth-related callback functions
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOffAllCb(): void`
 
-```js
-import { mstOffAllCb } from '@zos/ble'
-
-mstOffAllCb()
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Unregister of all registered Bluetooth-related callback functions.
 
@@ -570,8 +796,19 @@ function mstOffAllCb(): void
 ## Example
 
 ```js
+import { mstOnPrepare, mstOffAllCb } from '@zos/ble'
 
-mstOffAllCb()
+Page({
+  onInit() {
+    mstOnPrepare((profile, status) => {
+      console.log('prepare:', profile, status)
+    })
+  },
+  onDestroy() {
+    // Remove all registered BLE master callbacks when leaving the page
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -581,22 +818,16 @@ mstOffAllCb()
 ### Import
 
 ```js
-import { mstOnCharaNotification } from '@zos/ble'
+import { mstOnCharaNotification, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register Characteristic Notification to reach the callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnCharaNotification( callback: mstOnCharaNotification.Callback, ): mstOnCharaNotification.Result`
 
-```js
-import { mstOnCharaNotification } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register Characteristic Notification to reach the callback function.
 
@@ -628,9 +859,9 @@ function mstOnCharaNotification(callback: Callback): Result
 
 ### Data
 
-| Type                     | Description                                                   |
-| ------------------------ | ------------------------------------------------------------- |
-| `ArrayBuffer` | It is recommended to use the Uint8Array view to read the data |
+| Type                     | Description                                                           |
+| ------------------------ | --------------------------------------------------------------------- |
+| `ArrayBuffer` | Data read from the characteristic; use a `Uint8Array` view to read it |
 
 ### Length
 
@@ -647,8 +878,19 @@ function mstOnCharaNotification(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnCharaNotification, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaNotification((profile, uuid, data, length) => {
+      const bytes = new Uint8Array(data, 0, length)
+      console.log('notify:', profile, uuid, 'bytes:', Array.from(bytes))
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -658,22 +900,16 @@ function mstOnCharaNotification(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnCharaReadComplete } from '@zos/ble'
+import { mstOnCharaReadComplete, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the read Characteristic completion callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnCharaReadComplete( callback: mstOnCharaReadComplete.Callback, ): mstOnCharaReadComplete.Result`
 
-```js
-import { mstOnCharaReadComplete } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the read Characteristic completion callback function.
 
@@ -718,8 +954,22 @@ function mstOnCharaReadComplete(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnCharaReadComplete, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaReadComplete((profile, uuid, status) => {
+      if (status === 0) {
+        console.log('read complete:', profile, uuid)
+      } else {
+        console.log('read failed:', uuid, status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -729,22 +979,16 @@ function mstOnCharaReadComplete(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnCharaValueArrived } from '@zos/ble'
+import { mstOnCharaValueArrived, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register to read Characteristic data to the callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnCharaValueArrived( callback: mstOnCharaValueArrived.Callback, ): mstOnCharaValueArrived.Result`
 
-```js
-import { mstOnCharaValueArrived } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register to read Characteristic data to the callback function.
 
@@ -795,8 +1039,23 @@ function mstOnCharaValueArrived(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnCharaValueArrived, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaValueArrived((profile, uuid, data, status) => {
+      if (status !== 0) {
+        console.log('value read error:', status)
+        return
+      }
+      const bytes = new Uint8Array(data)
+      console.log('characteristic:', profile, uuid, 'bytes:', Array.from(bytes))
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -806,22 +1065,16 @@ function mstOnCharaValueArrived(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnCharaWriteComplete } from '@zos/ble'
+import { mstOnCharaWriteComplete, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the Write Characteristic data completion callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnCharaWriteComplete( callback: mstOnCharaWriteComplete.Callback, ): mstOnCharaWriteComplete.Result`
 
-```js
-import { mstOnCharaWriteComplete } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the Write Characteristic data completion callback function.
 
@@ -866,8 +1119,22 @@ function mstOnCharaWriteComplete(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnCharaWriteComplete, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnCharaWriteComplete((profile, uuid, status) => {
+      if (status === 0) {
+        console.log('write complete:', profile, uuid)
+      } else {
+        console.log('write failed:', uuid, status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -877,22 +1144,16 @@ function mstOnCharaWriteComplete(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnDescValueArrived } from '@zos/ble'
+import { mstOnDescValueArrived, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the Read Descriptor data arrival callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnDescValueArrived( callback: mstOnDescValueArrived.Callback, ): mstOnDescValueArrived.Result`
 
-```js
-import { mstOnDescValueArrived } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the Read Descriptor data arrival callback function.
 
@@ -949,8 +1210,23 @@ function mstOnDescValueArrived(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnDescValueArrived, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnDescValueArrived((profile, uuid, descUuid, data, status) => {
+      if (status !== 0) {
+        console.log('descriptor read error:', status)
+        return
+      }
+      const bytes = new Uint8Array(data)
+      console.log('descriptor:', profile, uuid, descUuid, 'bytes:', Array.from(bytes))
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -960,22 +1236,16 @@ function mstOnDescValueArrived(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnDescWriteComplete } from '@zos/ble'
+import { mstOnDescWriteComplete, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register Descriptor data write completion callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnDescWriteComplete( callback: mstOnDescWriteComplete.Callback, ): mstOnDescWriteComplete.Result`
 
-```js
-import { mstOnDescWriteComplete } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register Descriptor data write completion callback function.
 
@@ -1026,8 +1296,22 @@ function mstOnDescWriteComplete(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnDescWriteComplete, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnDescWriteComplete((profile, uuid, descUuid, status) => {
+      if (status === 0) {
+        console.log('descriptor write complete:', profile, uuid, descUuid)
+      } else {
+        console.log('descriptor write failed:', descUuid, status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -1037,22 +1321,16 @@ function mstOnDescWriteComplete(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnPrepare } from '@zos/ble'
+import { mstOnPrepare, mstReadCharacteristic, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the prepare operation callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnPrepare(callback: mstOnPrepare.Callback): mstOnPrepare.Result`
 
-```js
-import { mstOnPrepare } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the prepare operation callback function.
 
@@ -1091,8 +1369,25 @@ function mstOnPrepare(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnPrepare, mstReadCharacteristic, mstOffAllCb } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+
+Page({
+  onInit() {
+    mstOnPrepare((profile, status) => {
+      if (status === 0) {
+        console.log('profile ready:', profile)
+        mstReadCharacteristic(profile, CHAR_UUID)
+      } else {
+        console.log('prepare failed, status:', status)
+      }
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -1102,22 +1397,16 @@ function mstOnPrepare(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnServiceChangeBegin } from '@zos/ble'
+import { mstOnServiceChangeBegin, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the Service start change callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnServiceChangeBegin( callback: mstOnServiceChangeBegin.Callback, ): mstOnServiceChangeBegin.Result`
 
-```js
-import { mstOnServiceChangeBegin } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the Service start change callback function.
 
@@ -1150,8 +1439,18 @@ function mstOnServiceChangeBegin(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnServiceChangeBegin, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnServiceChangeBegin((profile) => {
+      console.log('service change started for profile:', profile)
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -1161,22 +1460,16 @@ function mstOnServiceChangeBegin(callback: Callback): Result
 ### Import
 
 ```js
-import { mstOnServiceChangeEnd } from '@zos/ble'
+import { mstOnServiceChangeEnd, mstOffAllCb } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the Service change end callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstOnServiceChangeEnd( callback: mstOnServiceChangeEnd.Callback, ): mstOnServiceChangeEnd.Result`
 
-```js
-import { mstOnServiceChangeEnd } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the Service change end callback function.
 
@@ -1209,8 +1502,18 @@ function mstOnServiceChangeEnd(callback: Callback): Result
 ## Example
 
 ```js
+import { mstOnServiceChangeEnd, mstOffAllCb } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    mstOnServiceChangeEnd((profile) => {
+      console.log('service change ended for profile:', profile)
+    })
+  },
+  onDestroy() {
+    mstOffAllCb()
+  },
+})
 ```
 
 ---
@@ -1220,22 +1523,16 @@ function mstOnServiceChangeEnd(callback: Callback): Result
 ### Import
 
 ```js
-import { mstPair } from '@zos/ble'
+import { mstGetConnIdByRemoteAddr, mstPair } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Pairing with devices via `connectId`
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstPair(connectId: mstPair.ConnectId): mstPair.Result`
 
-```js
-import { mstPair } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Pairing with devices via `connectId`.
 
@@ -1262,8 +1559,14 @@ function mstPair(connectId: ConnectId): Result
 ## Example
 
 ```js
+import { mstGetConnIdByRemoteAddr, mstPair } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = mstGetConnIdByRemoteAddr(remoteAddr)
+if (typeof connectId === 'number') {
+  const started = mstPair(connectId)
+  console.log('pair started:', started)
+}
 ```
 
 ---
@@ -1273,22 +1576,16 @@ function mstPair(connectId: ConnectId): Result
 ### Import
 
 ```js
-import { mstPrepare } from '@zos/ble'
+import { mstGetProfileInstance, mstPrepare } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: prepare interface
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstPrepare(profile: mstPrepare.Profile): void`
 
-```js
-import { mstPrepare } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 prepare interface.
 
@@ -1309,8 +1606,13 @@ function mstPrepare(profile: Profile): void
 ## Example
 
 ```js
+import { mstGetProfileInstance, mstPrepare } from '@zos/ble'
 
-// ...
+const connectId = 1
+const profile = mstGetProfileInstance('hr_profile', connectId)
+if (typeof profile === 'number') {
+  mstPrepare(profile)
+}
 ```
 
 ---
@@ -1320,22 +1622,16 @@ function mstPrepare(profile: Profile): void
 ### Import
 
 ```js
-import { mstReadCharacteristic } from '@zos/ble'
+import { mstGetProfileInstance, mstReadCharacteristic } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Read Characteristic information
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstReadCharacteristic( profile: mstReadCharacteristic.Profile, uuid: mstReadCharacteristic.UUID, ): void`
 
-```js
-import { mstReadCharacteristic } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Read Characteristic information.
 
@@ -1362,8 +1658,13 @@ function mstReadCharacteristic(profile: Profile, uuid: UUID): void
 ## Example
 
 ```js
+import { mstGetProfileInstance, mstReadCharacteristic } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstReadCharacteristic(profile, CHAR_UUID)
+}
 ```
 
 ---
@@ -1373,22 +1674,16 @@ function mstReadCharacteristic(profile: Profile, uuid: UUID): void
 ### Import
 
 ```js
-import { mstReadDescriptor } from '@zos/ble'
+import { mstGetProfileInstance, mstReadDescriptor } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Write characteristic information
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstReadDescriptor( profile: mstReadDescriptor.Profile, uuid: mstReadDescriptor.UUID, descUUID: mstReadDescriptor.DescUUID, ): void`
 
-```js
-import { mstReadDescriptor } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Write characteristic information.
 
@@ -1421,8 +1716,14 @@ function mstReadDescriptor(profile: Profile, uuid: UUID, descUUID: DescUUID): vo
 ## Example
 
 ```js
+import { mstGetProfileInstance, mstReadDescriptor } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+const CCCD_UUID = '00002902-0000-1000-8000-00805f9b34fb'
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstReadDescriptor(profile, CHAR_UUID, CCCD_UUID)
+}
 ```
 
 ---
@@ -1432,38 +1733,32 @@ function mstReadDescriptor(profile: Profile, uuid: UUID, descUUID: DescUUID): vo
 ### Import
 
 ```js
-import { mstStartScan } from '@zos/ble'
+import { mstStartScan, mstStopScan } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Scan and discover Bluetooth peripherals, which can be filtered according to filter conditions
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstStartScan( callback: mstStartScan.Callback, filter?: mstStartScan.Filter, timeout?: mstStartScan.Timeout, ): mstStartScan.Result`
 
-```js
-import { mstStartScan } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Scan and discover Bluetooth peripherals, which can be filtered according to filter conditions.
 
 ## Type
 
 ```ts
-function mstStartScan(callback: Callback, filter?: Filter): Result
+function mstStartScan(callback: Callback, filter?: Filter, timeout?: Timeout): Result
 ```
 
 ## Parameters
 
 ### Callback
 
-| Type                                                                              | Description                                  |
-| --------------------------------------------------------------------------------- | -------------------------------------------- |
-| `(result: ScanResult, filter?: Filter, timeout?: Timeout) => void` | Callback function for receiving scan results |
+| Type                                          | Description                                  |
+| --------------------------------------------- | -------------------------------------------- |
+| `(result: ScanResult) => void` | Callback function for receiving scan results |
 
 ### ScanResult
 
@@ -1484,13 +1779,13 @@ function mstStartScan(callback: Callback, filter?: Filter): Result
 
 ### Filter
 
-| Property          | Type                | Required | DefaultValue | Description                                        | API_LEVEL |
-| ----------------- | ------------------- | -------- | ------------ | -------------------------------------------------- | --------- |
-| device_name       | `string` | N        | -            | Device name                                        | 3.0       |
-| fuzzy_mode        | `string` | N        | -            | Whether to use fuzzy mode for device name matching | 3.0       |
-| service_uuid      | `string` | N        | -            | Service UUID                                       | 3.0       |
-| service_data_uuid | `string` | N        | -            | Service data UUID                                  | 3.0       |
-| manufacturer_id   | `number` | N        | -            | Manufacturer ID                                    | 3.0       |
+| Property          | Type                | Required | DefaultValue | Description                                       | API_LEVEL |
+| ----------------- | ------------------- | -------- | ------------ | ------------------------------------------------- | --------- |
+| device_name       | `string` | N        | -            | Device name                                       | 3.0       |
+| fuzzy_mode        | `string` | N        | -            | Whether to use fuzzy matching for the device name | 3.0       |
+| service_uuid      | `string` | N        | -            | Service UUID                                      | 3.0       |
+| service_data_uuid | `string` | N        | -            | Service data UUID                                 | 3.0       |
+| manufacturer_id   | `number` | N        | -            | Manufacturer ID                                   | 3.0       |
 
 ### Timeout
 
@@ -1508,8 +1803,33 @@ function mstStartScan(callback: Callback, filter?: Filter): Result
 ## Example
 
 ```js
+import { mstStartScan, mstStopScan } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    const started = mstStartScan(
+      (result) => {
+        const mac = Array.from(new Uint8Array(result.dev_addr))
+          .map((b) => (b < 16 ? '0' : '') + b.toString(16))
+          .join(':')
+        console.log('found:', result.dev_name, mac, result.rssi)
+      },
+      { service_uuid: '0000180d-0000-1000-8000-00805f9b34fb' },
+      {
+        duration: 10,
+        on_timeout: () => {
+          console.log('scan timeout')
+        },
+      },
+    )
+    if (!started) {
+      console.log('failed to start BLE scan')
+    }
+  },
+  onDestroy() {
+    mstStopScan()
+  },
+})
 ```
 
 ---
@@ -1519,22 +1839,16 @@ function mstStartScan(callback: Callback, filter?: Filter): Result
 ### Import
 
 ```js
-import { mstStopScan } from '@zos/ble'
+import { mstStartScan, mstStopScan } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Stop device scanning, used in conjunction with `mstStartScan`
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstStopScan(): mstStopScan.Result`
 
-```js
-import { mstStopScan } from '@zos/ble'
-
-mstStopScan()
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Stop device scanning, used in conjunction with `mstStartScan`.
 
@@ -1555,8 +1869,15 @@ function mstStopScan(): Result
 ## Example
 
 ```js
+import { mstStartScan, mstStopScan } from '@zos/ble'
 
-mstStopScan()
+const started = mstStartScan((result) => {
+  console.log('device:', result.dev_name, 'rssi:', result.rssi)
+  mstStopScan()
+})
+if (!started) {
+  console.log('scan start failed')
+}
 ```
 
 ---
@@ -1566,22 +1887,16 @@ mstStopScan()
 ### Import
 
 ```js
-import { mstWriteCharacteristic } from '@zos/ble'
+import { mstGetProfileInstance, mstWriteCharacteristic } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Write Characteristic information
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstWriteCharacteristic( profile: mstWriteCharacteristic.Profile, uuid: mstWriteCharacteristic.UUID, data: mstWriteCharacteristic.Data, length: mstWriteCharacteristic.Length, ): void`
 
-```js
-import { mstWriteCharacteristic } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Write Characteristic information.
 
@@ -1620,8 +1935,14 @@ function mstWriteCharacteristic(profile: Profile, uuid: UUID, data: Data, length
 ## Example
 
 ```js
+import { mstGetProfileInstance, mstWriteCharacteristic } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a39-0000-1000-8000-00805f9b34fb'
+const payload = new Uint8Array([0x01])
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  mstWriteCharacteristic(profile, CHAR_UUID, payload.buffer, payload.byteLength)
+}
 ```
 
 ---
@@ -1631,22 +1952,16 @@ function mstWriteCharacteristic(profile: Profile, uuid: UUID, data: Data, length
 ### Import
 
 ```js
-import { mstWriteDescriptor } from '@zos/ble'
+import { mstGetProfileInstance, mstWriteDescriptor } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Register the Characteristic notification arrival callback function
 - API_LEVEL: 3.0
-- Example:
+- Signature: `function mstWriteDescriptor( profile: mstWriteDescriptor.Profile, uuid: mstWriteDescriptor.UUID, descUUID: mstWriteDescriptor.DescUUID, data: mstWriteDescriptor.Data, length: mstWriteDescriptor.Length, ): mstWriteDescriptor.Result`
 
-```js
-import { mstWriteDescriptor } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Register the Characteristic notification arrival callback function.
 
@@ -1703,8 +2018,23 @@ function mstWriteDescriptor(
 ## Example
 
 ```js
+import { mstGetProfileInstance, mstWriteDescriptor } from '@zos/ble'
 
-// ...
+const CHAR_UUID = '00002a37-0000-1000-8000-00805f9b34fb'
+const CCCD_UUID = '00002902-0000-1000-8000-00805f9b34fb'
+// [0x01, 0x00] enables notifications on standard CCCD descriptors
+const enableNotify = new Uint8Array([0x01, 0x00])
+const profile = mstGetProfileInstance('hr_profile', 1)
+if (typeof profile === 'number') {
+  const ok = mstWriteDescriptor(
+    profile,
+    CHAR_UUID,
+    CCCD_UUID,
+    enableNotify.buffer,
+    enableNotify.byteLength,
+  )
+  console.log('descriptor write queued:', ok)
+}
 ```
 
 ---
@@ -1714,21 +2044,15 @@ function mstWriteDescriptor(
 ### Import
 
 ```js
-import { removeListener } from '@zos/ble'
+import { addListener, removeListener } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Cancel connection status listening callback function
-- Example:
+- Signature: `function removeListener(): void`
 
-```js
-import { removeListener } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Cancel connection status listening callback function.
 
@@ -1741,8 +2065,18 @@ function removeListener(): void
 ## Example
 
 ```js
+import { addListener, removeListener } from '@zos/ble'
 
-// ...
+Page({
+  onInit() {
+    addListener((status) => {
+      console.log('BLE connected:', status)
+    })
+  },
+  onDestroy() {
+    removeListener()
+  },
+})
 ```
 
 ---
@@ -1752,21 +2086,15 @@ function removeListener(): void
 ### Import
 
 ```js
-import { send } from '@zos/ble'
+import { connectStatus, send } from '@zos/ble'
 ```
 
 ### Typings
 
 - Description: Send message, `data` data to be sent, `size` length of data to be sent
-- Example:
+- Signature: `function send(data: object, size: number): void`
 
-```js
-import { send } from '@zos/ble'
-
-// ...
-```
-
-> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility).
+> Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](https://docs.zepp.com/docs/guides/framework/device/compatibility/).
 
 Send message, `data` data to be sent, `size` length of data to be sent.
 
@@ -1779,9 +2107,14 @@ function send(data: object, size: number): void
 ## Example
 
 ```js
+import { connectStatus, send } from '@zos/ble'
 
-// ...
+if (connectStatus()) {
+  const payload = new Uint8Array([0x01, 0x02, 0x03, 0x04])
+  send(payload.buffer, payload.byteLength)
+} else {
+  console.log('BLE is not connected')
+}
 ```
 
 ---
-

@@ -3,7 +3,7 @@ title: Downloader 文件下载
 sidebar_label: Downloader 文件下载
 ---
 
-文件下载模块 `network.downloader` 可以将网络文件下载至伴生服务。
+文件下载模块通过伴生服务全局对象 `network` 下的 `network.downloader` 暴露，可将网络文件下载至伴生服务（无需额外导入或另查独立的 `network` 模块）。
 
 ## network.downloader 模块
 
@@ -174,13 +174,56 @@ downloadTask.onFail = (event) => {
 
 ```js
 const downloadTask = network.downloader.downloadFile({
-  url: 'https://docs.zepp.com/zh-cn/img/logo.png',
+  url: 'https://api.example.com/assets/pack.json',
   headers: {},
   timeout: 60000,
-  filePath: 'data://download/1.png'
+  filePath: 'data://download/pack.json',
 })
 
 downloadTask.onComplete = () => {
-  console.log('do something when success or fail')
+  console.log('下载任务已结束（成功或失败）')
 }
 ```
+
+## 完整示例：下载并通过 `TransferFile` 转发
+
+在转发前先校验 `event.statusCode`，并在传输终态及时注销监听与删除临时文件。
+
+```js
+const outbox = transferFile.getOutbox()
+
+function downloadAndSend(url, fileName) {
+  const task = network.downloader.downloadFile({
+    url,
+    headers: {},
+    timeout: 30000,
+    filePath: `data://download/${fileName}`,
+  })
+
+  task.onSuccess = (event) => {
+    if (event.statusCode < 200 || event.statusCode >= 300) {
+      console.log('unexpected HTTP status:', event.statusCode)
+      return
+    }
+    const localPath = event.filePath || event.tempFilePath
+    const transferTask = outbox.enqueueFile(localPath, { name: fileName })
+
+    const onChange = (ev) => {
+      const state = ev.data.readyState
+      if (state === 'transferred' || state === 'error' || state === 'canceled') {
+        transferTask.off('change', onChange)
+        if (state === 'transferred') {
+          fs.removeFile(localPath).catch(() => {})
+        }
+      }
+    }
+
+    transferTask.on('change', onChange)
+  }
+
+  task.onFail = (event) => {
+    console.log('download failed:', event.code, event.message)
+  }
+}
+```
+

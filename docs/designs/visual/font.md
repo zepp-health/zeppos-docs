@@ -1,66 +1,89 @@
 ---
-sidebar_label: Font
+sidebar_label: Typography
 ---
 
-# Font
+# Typography
 
-When selecting and applying fonts, it is essential to ensure that the text is legible, the information hierarchy is clear, and key information is prominent. Zepp OS use the following fonts:
+Zepp OS uses three typeface families—Noto Sans, Zepp OS Number, and Zepp OS Number Condensed—and you should choose among them based on text type and usage scenario.
 
 - Noto Sans
 - Zepp OS Number
 - Zepp OS Number Condensed
 
-## Noto Sans
+![Typography](/img/design/v6/86c8a68a9f04.webp)
 
-Noto Sans is the default system font for Zepp OS and includes two weights: Regular and Medium. It is primarily used for system and feature interfaces, general content, and information.
+**Noto Sans**
 
-![Noto Sans 示例](/img/design/font_specification1.png)
+Noto Sans is the system default typeface, available in Regular and Medium weights, and is suited to general text such as titles, body text, labels, and supporting information. Regular is used for body text and supporting information; Medium is used for titles or short text that needs emphasis.
 
-## Zepp OS Number
+![Typography](/img/design/v6/ebda40b861be.webp)
 
-In certain scenarios, the Zepp OS Number font is used to highlight key fitness or health data to draw the user's attention. This font includes Regular and Bold weights; please choose the appropriate weight based on the specific context.
+**Zepp OS Number**
 
-![Zepp OS Number 示例](/img/design/font_specification2.png)
+Zepp OS Number is the key numeric typeface, available in Regular and Bold weights, and is suited to health and activity data such as heart rate and step count. Use it only for numbers and their units or symbols, not for titles or long text.
 
-![Zepp OS Number 示例](/img/design/font_specification3.png)
+![Typography](/img/design/v6/f565ab78f625.webp)
 
->① Heart rate values in the Heart Rate app use the Zepp OS Number font
->
->② Step count values in the Activity app use the Zepp OS Number font.
+![Typography](/img/design/v6/48fcc6d9c4e1.webp)
 
-## Zepp OS Number Condensed
+> ① Heart rate value in the Heart Rate app, using the Zepp OS Number typeface
+> 
+> ② Step count value in the Today's Activity app, using the Zepp OS Number typeface
 
-In sports-related features, key metric values such as "Pace" and "Distance" are displayed using the Zepp OS Number Condensed font. This font includes Regular and Bold weights; please choose the appropriate weight based on the specific context.
+**Zepp OS Number Condensed**
 
-![Zepp OS Number Condensed 示例](/img/design/font_specification4.png)
+Zepp OS Number Condensed is a narrow numeric typeface, available in Regular and Bold weights, and is suited to key data that is space-constrained during workouts, shown side by side, or needs to be scanned quickly, such as pace, distance, and duration. Use it only when you need to increase the amount of information per unit of space; do not choose it solely because of a 'sport scenario'.
 
-![Zepp OS Number Condensed 示例](/img/design/font_specification5.png)
+![Typography](/img/design/v6/7d4533b1afb3.webp)
 
->① During workouts, data-driven information uses the Zepp OS Number Condensed font to achieve clearer value recognition and info emphasis.
->
->② Post-workout, the Zepp OS Number Condensed font is used to reinforce user focus on key results.
+![Typography](/img/design/v6/5ffa82d06576.webp)
 
-## Line height settings
+> ① During a workout, data information uses the Zepp OS Number Condensed typeface for clearer number recognition and information emphasis.
+> 
+> ② After a workout, use the Zepp OS Number Condensed typeface to draw attention to key results.
 
-To ensure readability and visual consistency across multilingual interfaces, the default system font, Noto Sans, uses tiered line height settings across different language environments. Based on the typographical characteristics of each script, the line height strategy is divided into three categories:
+## Font sizes
+Zepp OS offers six system font sizes.
 
-- ① English-like Languages (Recommended Line Height: Font Size * 116%)
-  These languages have glyph structures close to English, including scripts using Latin letters (excluding Vietnamese), Greek, Cyrillic, Hebrew, Armenian, and Georgian.
-- ② Tall-character languages (Recommended Line Height: Font Size * 132%)
-  These languages feature taller glyph structures that require extra vertical space, commonly found in South Asian, Southeast Asian, and certain Eastern language systems.
-- ③ Compact Languages (Recommended Line Height: Font Size * 125%)
-  Chinese, Japanese, and Korean consist of high-density block character structures. Although their overall visual presence is high, their vertical spacing requirements differ from Tall languages and must be configured separately to maintain rhythm and breathing room between text blocks.
+The following values are based on a round screen of 480 × 480 px and 323 ppi as a reference. Devices with other sizes and pixel densities should call the corresponding font styles and adaptation rules.
 
-| Category | Languages | Line Height |
-| --- | --- | --- |
-| English-like | English, Spanish, German, French, Italian, Portuguese (Brazil/Portugal), Dutch, Hungarian, Czech, Polish, Slovak, Turkish, Russian, Ukrainian, Serbian, Hebrew, Romanian | 116% |
-| Tall-character | Arabic, Hindi, Thai, Vietnamese | 132% |
-| Compact | Simplified Chinese, Traditional Chinese (HK), Traditional Chinese (TW), Japanese, Korean | 125% |
+| Text styles | xSmall | Small | Default | Medium | Large | xLarge |
+|-|-|-|-|-|-|-|
+| Supporting text 2 (caption2) | 20 | 22 | 24 | 26 | 29 | 31 |
+| Supporting text 1 (caption1) | 22 | 25 | 28 | 31 | 34 | 36 |
+| Subtitle (subtitle) | 26 | 29 | 32 | 35 | 38 | 42 |
+| Body text (body) | 29 | 32 | 36 | 40 | 43 | 47 |
+| Title 2 (title2) | 32 | 36 | 40 | 44 | 48 | 52 |
+| Large title (largeTitle) | 41 | 43 | 48 | 53 | 58 | 62 |
 
-![行高设置示例](/img/design/font_specification6.png)
+## Line height
 
-For the special fonts “Zepp OS Number” and “Zepp OS Number Condensed,” the recommended line height is: font size * 100%.
+To ensure the complete display of multilingual text and maintain a consistent reading rhythm, the line height of Noto Sans is divided into three categories according to the vertical space required by each writing system.
 
-![特殊字体行高示例](/img/design/font_specification7.png)
+① Regular-height text  Line height = font size × 1.16
 
-To get font resources, please vist: Font Resources [Resource Downloads](../download.md)。
+Scripts in this category have structures close to English, including the Latin alphabet (except Vietnamese), Greek, Cyrillic, Hebrew, Armenian, and Georgian.
+
+② Text requiring expanded line height  Line height = font size × 1.32
+
+Scripts in this category have taller glyph structures that need extra vertical space, commonly found in South Asian, Southeast Asian, and some East Asian writing systems.
+
+③ CJK text  Line height = font size × 1.25
+
+Chinese, Japanese, and Korean are dense square scripts. Although their characters have a large visual footprint, their vertical requirements differ from those of tall scripts and need to be set separately to maintain the rhythm and breathing room between blocks of text.
+
+- See the table below for the classification of currently supported languages:
+
+| Category | Language | Font line height |
+|-|-|-|
+| Regular-height text | English, Spanish, German, French, Italian, Portuguese (Brazil/Portugal), Dutch, Hungarian, Czech, Polish, Slovak, Turkish, Russian, Ukrainian, Serbian, Hebrew, Romanian | 116% |
+| Text requiring expanded line height | Arabic, Hindi, Thai, Vietnamese | 132% |
+| CJK text | Simplified Chinese, Traditional Chinese (Hong Kong, China), Traditional Chinese (Taiwan, China), Japanese, Korean | 125% |
+
+![Typography](/img/design/v6/a98ad0514547.webp)
+
+- When Zepp OS Number and Zepp OS Number Condensed display numbers on a single line, the line height is set to font size × 1.00. When they include units, superscripts, or are mixed with other typefaces, check the top and bottom edges according to the actual glyphs to avoid clipping.
+
+![Typography](/img/design/v6/10dec355ceb5.webp)
+
+To download Zepp OS fonts, see [Design resources](../download.md#font).

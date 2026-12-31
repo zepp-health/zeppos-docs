@@ -9,7 +9,7 @@ https://github.com/orgs/zepp-health/discussions
 
 ![github_forum](/img/docs/guides/community/github_forum.jpg)
 
-适合在公共场合讨论的技术问题建议在 Zepp OS 技术论坛进行发布，与 Github 代码仓库有更好的关联，讨论内容可以标记，方便搜索，随着内容的不断积累，Zepp OS 技术论坛会发挥越来越大的价值。
+适合在公共场合讨论的技术问题建议在 Zepp OS 技术论坛进行发布，与 GitHub 代码仓库有更好的关联，讨论内容可以标记，方便搜索，随着内容的不断积累，Zepp OS 技术论坛会发挥越来越大的价值。
 
 来自 Zepp Health 官方的工作人员和社区的开发者会解答一系列技术问题，由于社区面向全世界的 Zepp OS 开发者，建议使用英文进行讨论。
 
@@ -25,8 +25,13 @@ https://github.com/orgs/zepp-health/discussions
 
 我们在 Discord 上建立了 Zepp Health 团队，在这里你可以更及时的收到官方的通知，与官方人员实时沟通一些涉及隐私的问题。
 
-## Youtube
+## YouTube
 
-我们在 Youtube 频道发布了一系列 Zepp OS 相关视频
+我们在 YouTube 频道发布了一系列 Zepp OS 相关视频
 
 https://www.youtube.com/channel/UCU8LoAkoGotUNL82arnib5w
+
+## 官方 GitHub 开源仓库
+
+- **Zepp OS Agent Skills**：https://github.com/zepp-health/zeppos-skills — 官方 AI 编程 Skills（`npx skills add zepp-health/zeppos-skills`），覆盖小程序、运动扩展、JS 代码表盘及 Zeus CLI 联调工作流。
+- **Zepp OS Samples**：https://github.com/zepp-health/zeppos-samples — 官方小程序、表盘、运动扩展与自定义键盘示例项目。

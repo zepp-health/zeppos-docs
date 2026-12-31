@@ -1,0 +1,194 @@
+---
+title: File System
+sidebar_label: File System
+---
+
+The global `fs` object is injected into the Side Service (`app-side`) runtime (no `import` is required). It provides asynchronous file and directory operations backed by the companion mobile filesystem.
+
+:::caution
+Side Service global `fs` is **separate** from the device-side [`@zos/fs`](../device-app-api/newAPI/fs/openSync.mdx) module. Do not import `@zos/fs` inside `app-side/`.
+:::
+
+Supported path schemes include `data://` (default), `root://`, `app-side://`, `app-settings://`, `app-side-data://`, and `app-settings-data://`. Downloaded files from [`network.downloader`](./download-file.mdx) default to `data://download/`.
+
+All methods below are asynchronous and return a `Promise`. If the native layer returns an error, the returned `Promise` rejects with that error.
+
+## Methods
+
+### fs.readFile
+
+Read a file from the Side Service app directory and decode the binary response into an `ArrayBuffer`.
+
+#### Types
+
+```ts
+fs.readFile(filePath: string, options?: { encoding?: 'base64' | 'hex' | string }): Promise<ArrayBuffer>
+```
+
+#### Parameters
+
+| Property         | Description                                                                   | Required | Type     |
+| ---------------- | ----------------------------------------------------------------------------- | -------- | -------- |
+| filePath         | Target file path within the Side Service storage                              | YES      | `string` |
+| options          | Read options                                                                  | NO       | `object` |
+| options.encoding | Transfer encoding used by the native bridge (`'base64'` default, or `'hex'`)  | NO       | `string` |
+
+### fs.writeFile
+
+Write an `ArrayBuffer` to a file in the Side Service app directory.
+
+#### Types
+
+```ts
+fs.writeFile(filePath: string, data: ArrayBuffer, options?: Record<string, unknown>): Promise<Record<string, unknown>>
+```
+
+#### Parameters
+
+| Property | Description                                           | Required | Type          |
+| -------- | ----------------------------------------------------- | -------- | ------------- |
+| filePath | Target file path within the Side Service storage      | YES      | `string`      |
+| data     | Binary content to write                               | YES      | `ArrayBuffer` |
+| options  | Optional extra parameters passed to the native bridge | NO       | `object`      |
+
+Resolves to `{}` on success.
+
+### fs.removeFile
+
+Delete a file from the Side Service app directory.
+
+#### Types
+
+```text
+fs.removeFile(filePath: string): Promise<{ code: number; message: string }>
+```
+
+Resolves to `{ code: 1, message: 'success' }` on success.
+
+### fs.stat
+
+Get metadata for a file or directory.
+
+#### Types
+
+```ts
+fs.stat(filePath: string): Promise<FileStat>
+```
+
+### fs.copyFile
+
+Copy a file from `srcPath` to `destPath`.
+
+#### Types
+
+```ts
+fs.copyFile(srcPath: string, destPath: string): Promise<[]>
+```
+
+### fs.rename
+
+Rename or move a file or directory from `oldPath` to `newPath`.
+
+#### Types
+
+```ts
+fs.rename(oldPath: string, newPath: string): Promise<[]>
+```
+
+### fs.mkdir
+
+Create a directory.
+
+#### Types
+
+```ts
+fs.mkdir(path: string, options?: { recursive?: boolean }): Promise<[]>
+```
+
+`options.recursive` is forwarded as provided; the SDK does **not** enable recursive creation automatically.
+
+### fs.rmdir
+
+Remove a directory.
+
+#### Types
+
+```ts
+fs.rmdir(path: string, options?: { recursive?: boolean }): Promise<[]>
+```
+
+`options.recursive` is forwarded as provided; the SDK does **not** enable recursive deletion automatically.
+
+### fs.readdir
+
+List directory entries.
+
+#### Types
+
+```ts
+fs.readdir(path: string): Promise<Array<Dir | File>>
+```
+
+## Return Types
+
+### FileStat
+
+| Property    | Description                                  | Type      |
+| ----------- | -------------------------------------------- | --------- |
+| isDirectory | Whether the entry is a directory             | `boolean` |
+| isFile      | Whether the entry is a regular file          | `boolean` |
+| size        | File size in bytes                           | `number`  |
+| createdAt   | Creation timestamp (Unix milliseconds)       | `number`  |
+| updatedAt   | Last modified timestamp (Unix milliseconds)  | `number`  |
+
+### Dir
+
+| Property    | Description                                  | Type     |
+| ----------- | -------------------------------------------- | -------- |
+| name        | Directory name                               | `string` |
+| isDirectory | Always `true`                                | `true`   |
+| isFile      | Always `false`                               | `false`  |
+| createdAt   | Creation timestamp (Unix milliseconds)       | `number` |
+| updatedAt   | Last modified timestamp (Unix milliseconds)  | `number` |
+
+### File
+
+Extends `FileStat` with:
+
+| Property    | Description                                  | Type     |
+| ----------- | -------------------------------------------- | -------- |
+| name        | File name                                    | `string` |
+| isDirectory | Always `false`                               | `false`  |
+| isFile      | Always `true`                                | `true`   |
+| size        | File size in bytes                           | `number` |
+| createdAt   | Creation timestamp (Unix milliseconds)       | `number` |
+| updatedAt   | Last modified timestamp (Unix milliseconds)  | `number` |
+
+`createdAt` and `updatedAt` are returned directly as Unix millisecond timestamps without unit conversion.
+
+## Code Example
+
+```js
+AppSideService({
+  async onInit() {
+    try {
+      await fs.mkdir('parent/child', { recursive: true })
+      await fs.writeFile('parent/child/file.bin', new Uint8Array([0, 1, 255]).buffer)
+      await fs.copyFile('parent/child/file.bin', 'parent/child/copy.bin')
+      await fs.rename('parent/child/copy.bin', 'parent/child/renamed.bin')
+
+      const entries = await fs.readdir('parent/child')
+      const info = await fs.stat('parent/child/file.bin')
+      const content = await fs.readFile('parent/child/file.bin', { encoding: 'hex' })
+      Logger.info('fs ready', entries.length, info.size, content.byteLength)
+
+      await fs.removeFile('parent/child/renamed.bin')
+      await fs.removeFile('parent/child/file.bin')
+      await fs.rmdir('parent/child', { recursive: true })
+    } catch (err) {
+      Logger.error('fs error', err)
+    }
+  },
+})
+```
+

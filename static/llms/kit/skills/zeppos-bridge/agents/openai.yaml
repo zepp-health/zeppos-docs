@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zepp OS Bridge"
+  short_description: "Connect Simulator or Zepp App via zeus bridge, capture logs/screenshots, and verify install receipts"
+  default_prompt: "Use $zeppos-bridge to connect Simulator or Zepp App, record bridge.log, verify the install receipt with install_receipt.mjs, and capture a screenshot if supported."

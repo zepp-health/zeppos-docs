@@ -2,7 +2,7 @@
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../guides/framework/device/compatibility.md)。
 
-同步地打开小程序 `/data` 目录下的文件，获取文件句柄。
+同步地打开小程序文件并获取文件句柄。默认操作 `/data` 目录（可读写，对应 `data://`）；打包在小程序内的只读资源（`assets://`）请改用 `openAssetsSync` 与 `statAssetsSync`。自 API_LEVEL 5.2 起支持逻辑路径前缀 `private://`（仅本应用可读写，禁止跨 `appId` 访问）与 `protected://`（受保护隐私文件仅允许目录/元数据操作，禁止 JS 打开或读写文件内容）；`private://` 与 `protected://` 文件无加密且随应用卸载删除。
 
 ## 类型
 
@@ -49,10 +49,20 @@ function openSync(option: Option): Result
 ## 代码示例
 
 ```js
-import { openSync, O_RDONLY } from '@zos/fs'
+import { statSync, openSync, readSync, closeSync, O_RDONLY } from '@zos/fs'
 
-const fd = openSync({
-  path: 'test.txt',
-  flag: O_RDONLY,
-})
+const path = 'test.txt'
+const stat = statSync({ path })
+if (stat && stat.isFile) {
+  const fd = openSync({ path, flag: O_RDONLY })
+  if (fd >= 0) {
+    try {
+      const buffer = new ArrayBuffer(stat.size)
+      const bytesRead = readSync({ fd, buffer })
+      console.log('bytes read:', bytesRead)
+    } finally {
+      closeSync({ fd })
+    }
+  }
+}
 ```

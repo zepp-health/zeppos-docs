@@ -45,30 +45,28 @@ Specifying that the `minVersion` of a Mini Program is `2.0` means that the Mini 
 
 ### How to check the `API_LEVEL` of the current firmware version
 
-As of now, the `API_LEVEL` of all firmware versions with Zepp OS 2.0 devices is `2.0`, and subsequent `API_LEVEL` updates will provide the relevant query interface.
+To check the Zepp OS version and `API_LEVEL` of each device, refer to [List of devices with Zepp OS](../../../reference/related-resources/device-list.mdx). At runtime, you can read the device's `API_LEVEL` via `@zos/device` (`getSystemInfo()` on `API_LEVEL 3.0+`).
 
-To check the Zepp OS version of your device, please refer to [List of devices with Zepp OS](../../../reference/related-resources/device-list.mdx).
-
-Query equipment API_LEVEL, please refer to [Query the device API LEVEL](../../../guides/tools/zepp-app.mdx#query-the-device-api-level)
+To query a real device's `API_LEVEL` directly in the Zepp App, see [Query the device API LEVEL](../../../guides/tools/zepp-app.mdx#query-the-device-api-level).
 
 :::caution
-Devices running Zepp OS 1.0 do not support API_LEVEL. To develop a Mini Program for Zepp OS 1.0 devices, please refer to the v1.0 developer documentation
+Devices running Zepp OS 1.0 do not support `API_LEVEL`. To develop a Mini Program for Zepp OS 1.0 devices, switch the documentation version switcher to `1.0`.
 :::
 
 ### Compatibility Guarantee
 
-Since the release of Zepp OS 2.0 JS API, Zepp OS 1.0 JS API will enter the maintenance phase and in principle only bug fixes will be done and no new capabilities will be provided.
+Since the release of the modular Zepp OS JS API (`API_LEVEL 2.0+`, currently spanning `2.0 ~ 5.2+`), Zepp OS 1.0 JS API (`hm*`) has entered maintenance mode and receives only critical bug fixes.
 
-Mini Programs developed using the Zepp OS 1.0 JS API will still work fine on firmware with Zepp OS version 2.0.
+Mini Programs developed using the Zepp OS 1.0 JS API continue to run on newer firmware versions that maintain backward compatibility.
 
 :::tip
-If there is an incompatibility with the Zepp OS 1.0 JS API in a subsequent Zepp OS release, developers will be notified in advance.
+If a future Zepp OS release introduces any incompatibility with Zepp OS 1.0 JS APIs, developers will be notified in advance.
 
-Developers are encouraged to migrate the 1.0 -> 2.0 API in order to take advantage of the latest capabilities that Zepp OS is opening up, see [Migration from version 1.0](https://docs.zepp.com/zh-cn/docs/v2/guides/version-info/migration-guide/) for details.
+We recommend migrating from `1.0` / `2.0` to `API_LEVEL 3.0+` to take advantage of modern Zepp OS capabilities. See [Migration Guide](../../version-info/migration-guide.md) for details.
 :::
 
 :::caution
-Since Zepp OS version 1.0 firmware does not support `API_LEVEL`, Mini Program developed using Zepp OS 2.0 JS API will not run on Zepp OS 1.0 devices. The App Marketplace also does not distribute Mini Programs with the specified `API_LEVEL` on devices with Zepp OS 1.0.
+Because Zepp OS 1.0 firmware does not support `API_LEVEL`, Mini Programs built with `API_LEVEL 2.0+` modular `@zos/*` APIs cannot run on Zepp OS 1.0 devices, and the App Store will not distribute them to 1.0 devices.
 :::
 
-Zepp OS version 2.0 JS API is designed with a version compatibility scheme `API_LEVEL`, subsequent firmware versions will support `API_LEVEL` and ensure backward compatibility, i.e. the new version `API_LEVEL` is compatible with the old version `API_LEVEL`.
+Every firmware release with `API_LEVEL` support (`2.0 ~ 5.2+`) maintains backward compatibility: newer `API_LEVEL` versions remain compatible with Mini Programs targeting lower `API_LEVEL` versions.

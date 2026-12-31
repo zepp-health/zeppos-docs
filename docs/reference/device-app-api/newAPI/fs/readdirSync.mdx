@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Read the directory under the `/data` directory of the Mini Program synchronously.
+Read directory entries synchronously. Defaults to `/data`. Since API_LEVEL 5.2, `private://` and `protected://` logical path prefixes are supported.
 
 ## Type
 
@@ -29,7 +29,10 @@ function readdirSync(option: Option): Result
 ```js
 import { readdirSync } from '@zos/fs'
 
-const result = readdirSync({
+const entries = readdirSync({
   path: 'content',
 })
+if (Array.isArray(entries)) {
+  console.log('entries:', entries)
+}
 ```

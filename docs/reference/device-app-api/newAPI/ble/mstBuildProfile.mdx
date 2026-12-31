@@ -37,7 +37,7 @@ function mstBuildProfile(profile: ProfileObj): Result
 | uuid       | <code>string</code>                           | Y        | -              | Service UUID                               | 3.0       |
 | permission | <code>number</code>                           | N        | <code>0</code> | Permission control, default `0` No control | 3.0       |
 | len1       | <code>number</code>                           | Y        | -              | Characteristic array length                | 3.0       |
-| list       | <code>Array&#60;CharacteristicObj&#62;</code> | Y        | -              | Characteristic length                      | 3.0       |
+| list       | <code>Array&#60;CharacteristicObj&#62;</code> | Y        | -              | Characteristic array                       | 3.0       |
 
 ### CharacteristicObj
 
@@ -64,7 +64,49 @@ function mstBuildProfile(profile: ProfileObj): Result
 ## Example
 
 ```js
-import { mstBuildProfile } from '@zos/ble'
+import { mstBuildProfile, mstGetProfileInstance, mstPrepare } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = 1
+const profileName = 'hr_profile'
+
+const built = mstBuildProfile({
+  pair: false,
+  id: connectId,
+  profile: profileName,
+  dev: remoteAddr,
+  len: 1,
+  list: [
+    {
+      len: 1,
+      list: [
+        {
+          uuid: '0000180d-0000-1000-8000-00805f9b34fb',
+          permission: 0,
+          len1: 1,
+          list: [
+            {
+              uuid: '00002a37-0000-1000-8000-00805f9b34fb',
+              permission: 0,
+              len: 1,
+              list: [
+                {
+                  uuid: '00002902-0000-1000-8000-00805f9b34fb',
+                  permission: 0,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+})
+
+if (built) {
+  const profile = mstGetProfileInstance(profileName, connectId)
+  if (typeof profile === 'number') {
+    mstPrepare(profile)
+  }
+}
 ```

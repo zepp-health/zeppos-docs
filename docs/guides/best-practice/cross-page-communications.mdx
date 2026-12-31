@@ -13,7 +13,7 @@ This article gives some solution ideas for some common scenarios.
 
 ## Page Jumping
 
-When jumping from `pageA.js` page to `pageB.js` page, use the [`push`](../../reference/device-app-api/newAPI/router/push.mdx) API to pass parameters to the `pageB.js` page via the `param` parameter.
+When navigating from `pageA.js` to `pageB.js`, use the [`push`](../../reference/device-app-api/newAPI/router/push.mdx) API to pass parameters to `pageB.js` via the `params` option (`string | object`).
 
 ```js title=pageA.js
 import { push } from '@zos/router'

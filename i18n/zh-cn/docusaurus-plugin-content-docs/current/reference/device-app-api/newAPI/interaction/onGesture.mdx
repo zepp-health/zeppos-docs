@@ -50,14 +50,22 @@ function onGesture(callback: (event: GestureEvent) => PreventDefault): void
 ## 代码示例
 
 ```js
-import { onGesture, GESTURE_UP } from '@zos/interaction'
+import { onGesture, offGesture, GESTURE_UP } from '@zos/interaction'
 
-onGesture({
-  callback: (event) => {
-    if (event === GESTURE_UP) {
-      console.log('up')
-    }
-    return true
+Page({
+  onInit() {
+    onGesture({
+      callback: (event) => {
+        if (event === GESTURE_UP) {
+          console.log('gesture up')
+          return true
+        }
+        return false
+      },
+    })
+  },
+  onDestroy() {
+    offGesture()
   },
 })
 ```

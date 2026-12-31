@@ -19,27 +19,36 @@ function setLaunchAppTimeout(option: Option): Result
 | appId  | <code>number</code>             | 是   | -              | 小程序 ID                                                                                                                    | 2.0       |
 | url    | <code>string</code>             | 是   | -              | 页面路径                                                                                                                     | 2.0       |
 | utc    | <code>number</code>             | 否   | -              | utc 时间戳（毫秒），优先级高于 `delay`，当与 `delay` 字段同时设置的时候，只有 `utc` 字段生效                                 | 2.0       |
-| delay  | <code>number</code>             | 否   | <code>0</code> | 等待时间（毫秒）                                                                                                             | 3.0       |
+| delay  | <code>number</code>             | 否   | <code>0</code> | 唤醒小程序前的等待时间（毫秒）                                                                                               | 3.0       |
 | params | <code>string&#124;object</code> | 否   | -              | 传递给 app.js 生命周期 `onCreate` 中的参数，支持字符串或者标准 JSON 对象。如果传递标准 JSON 对象，该方法内部会将其转为字符串 | 2.0       |
 
 ### Result
 
-| 类型                | 说明                                                                    |
-| ------------------- | ----------------------------------------------------------------------- |
-| <code>number</code> | 表示定时器的编号，这个值可以传递给 `clearLaunchAppTimeout` 来取消定时器 |
+| 类型                | 说明                                                                                                     |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | 表示定时器的编号，这个值可以传递给 `clearLaunchAppTimeout` 来取消定时器（由 `setLaunchAppTimeout` 返回） |
 
 ## 代码示例
 
 ```js
 import { setLaunchAppTimeout, clearLaunchAppTimeout } from '@zos/router'
 
-const timeoutId = setLaunchAppTimeout({
-  url: 'pages/js_widget_sample',
-  appId: 1000001,
-  delay: 1000,
-})
-
-clearLaunchAppTimeout({
-  timeoutId,
+Page({
+  state: {
+    timeoutId: null,
+  },
+  onInit() {
+    this.state.timeoutId = setLaunchAppTimeout({
+      url: 'pages/index',
+      appId: 1000001,
+      delay: 10000,
+    })
+  },
+  onDestroy() {
+    if (this.state.timeoutId !== null) {
+      clearLaunchAppTimeout({ timeoutId: this.state.timeoutId })
+      this.state.timeoutId = null
+    }
+  },
 })
 ```

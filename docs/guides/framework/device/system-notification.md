@@ -5,7 +5,7 @@ sidebar_label: System Notification
 
 ## Introduction
 
-In Zepp OS v3, the API for the system notification center is opened, and Mini Programs can send system notifications, a friendlier way to reach users.
+Starting from API_LEVEL 3.0, the system notification center API is available, and Mini Programs can send system notifications, a friendlier way to reach users.
 
 The system notification API provides a high degree of customizability, with the number of buttons, content, and vibration effects all customizable through parameters.
 

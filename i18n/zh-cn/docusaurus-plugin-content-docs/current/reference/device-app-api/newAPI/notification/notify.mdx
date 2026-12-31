@@ -18,12 +18,13 @@ function notify(option: Option): Result
 
 ### Option
 
-| 属性    | 类型                               | 必填 | 默认值         | 说明                                                                                                           | API_LEVEL |
-| ------- | ---------------------------------- | ---- | -------------- | -------------------------------------------------------------------------------------------------------------- | --------- |
-| title   | <code>string</code>                | 是   | -              | 通知标题文本                                                                                                   | 3.0       |
-| content | <code>string</code>                | 是   | -              | 通知内容文本                                                                                                   | 3.0       |
-| actions | <code>Array&#60;Action&#62;</code> | 是   | -              | 定制按钮数组                                                                                                   | 3.0       |
-| vibrate | <code>number</code>                | 否   | <code>0</code> | 指定通知中心弹出通知时的振动效果, 0 - 默认、1 - 蜂鸣、2 - 鸟鸣、3 - 鼓点、4 - 轻柔、5 - 加急，仅对线性马达生效 | 3.0       |
+| 属性    | 类型                               | 必填 | 默认值             | 说明                                                                                                                                                                                                                | API_LEVEL |
+| ------- | ---------------------------------- | ---- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| title   | <code>string</code>                | 是   | -                  | 通知标题文本                                                                                                                                                                                                        | 3.0       |
+| content | <code>string</code>                | 是   | -                  | 通知内容文本                                                                                                                                                                                                        | 3.0       |
+| actions | <code>Array&#60;Action&#62;</code> | 是   | -                  | 定制按钮数组。无按钮时传 `[]`，当前最多处理前 3 个按钮                                                                                                                                                              | 3.0       |
+| vibrate | <code>number&#124;boolean</code>   | 否   | <code>0</code>     | 指定通知中心弹出通知时的振动效果，0 - 默认、1 - 蜂鸣、2 - 鸟鸣、3 - 鼓点、4 - 轻柔、5 - 加急，仅对线性马达生效。API 5.2 起支持布尔值，传 `false` 时仅关闭本条通知的系统振动（适用于小程序需要自定义振动效果等场景） | 3.0       |
+| silence | <code>boolean</code>               | 否   | <code>false</code> | 传 `true` 时只存入通知中心、不触发系统提醒策略（适用于结合应用自身静默通知设置等场景）；省略或传 `false` 时遵循系统提醒策略                                                                                         | 5.2       |
 
 ### Action
 
@@ -43,4 +44,22 @@ function notify(option: Option): Result
 
 ```js
 import { notify } from '@zos/notification'
+
+const notificationId = notify({
+  title: 'Sync Complete',
+  content: 'Your latest schedule is ready.',
+  actions: [
+    {
+      text: 'Open',
+      file: 'app-service/index',
+      param: 'action=open',
+    },
+  ],
+  vibrate: 0,
+})
+if (notificationId !== 0) {
+  console.log('notification sent, id:', notificationId)
+} else {
+  console.log('notification failed')
+}
 ```

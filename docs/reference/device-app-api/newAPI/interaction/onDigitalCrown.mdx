@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Listen to the digital crown rotation event, only one event is allowed to be registered, if multiple registrations will cause the last registered event to fail.
+Listen to digital crown rotation events. Only one listener can be registered; registering again replaces the previous listener. When System Button Mode is enabled on supported two-key/three-key crown devices (`getSystemMode().button === true`), crown rotation emits `KEY_UP`/`KEY_DOWN` key events instead of triggering this callback.
 
 ## Type
 
@@ -26,39 +26,47 @@ function onDigitalCrown(callback: (key: Key, degree: Degree) => void): void
 
 ### Key
 
-| Type                | Description                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| <code>number</code> | Key name, value reference key name constants, currently only `KEY_HOME` is supported |
+| Type                | Description                                                                                                                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | Key name, value reference key name constants, currently always `KEY_HOME` (identifies the digital crown channel; pressing the same crown physically on five-key devices reports `KEY_SELECT` in `onKey`) |
 
 ### Degree
 
-| Type                | Description                                                                                                                                                                                               |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <code>number</code> | The rotation angle, positive number is counterclockwise rotation, negative number is clockwise rotation. The value is the angle of rotation, the faster the rotation speed, the larger the absolute value |
+| Type                | Description                                                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>number</code> | Rotation angle: positive for counterclockwise rotation, negative for clockwise rotation. The value is the angle rotated; the faster the rotation, the larger the absolute value |
 
 ## Constants
 
 ### Key name constants
 
-| Constant       | Description  | API_LEVEL |
-| -------------- | ------------ | --------- |
-| `KEY_BACK`     | BACK KEY     | 2.0       |
-| `KEY_SELECT`   | SELECT KEY   | 2.0       |
-| `KEY_HOME`     | HOME KEY     | 2.0       |
-| `KEY_UP`       | UP KEY       | 2.0       |
-| `KEY_DOWN`     | SHORTCUT KEY | 2.0       |
-| `KEY_SHORTCUT` | SHORTCUT KEY | 2.0       |
+| Constant       | Description                                                                                                                                                                                  | API_LEVEL |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `KEY_BACK`     | BACK key (physical BACK key on four-key/five-key devices; on two-key/three-key crown devices with System Button Mode enabled, the lower `KEY_SHORTCUT` key is remapped to `KEY_BACK`)        | 2.0       |
+| `KEY_SELECT`   | SELECT key (physical SELECT key on four-key/five-key devices; on two-key/three-key crown devices with System Button Mode enabled, pressing the `KEY_HOME` crown is remapped to `KEY_SELECT`) | 2.0       |
+| `KEY_HOME`     | HOME key (main button or crown press on single-key/two-key/three-key devices; remapped to `KEY_SELECT` when System Button Mode is enabled on supported two-key/three-key crown devices)      | 2.0       |
+| `KEY_UP`       | UP key (physical UP key on four-key/five-key devices; rotating the digital crown upward also emits `KEY_UP` in System Button Mode on two-key/three-key crown devices)                        | 2.0       |
+| `KEY_DOWN`     | DOWN key (physical DOWN key on four-key/five-key devices; rotating the digital crown downward also emits `KEY_DOWN` in System Button Mode on two-key/three-key crown devices)                | 2.0       |
+| `KEY_SHORTCUT` | SHORTCUT key (lower side key on two-key/three-key devices; remapped to `KEY_BACK` when System Button Mode is enabled on supported two-key/three-key crown devices)                           | 2.0       |
+| `KEY_MIDDLE`   | MIDDLE key (left-middle key on five-key devices)                                                                                                                                             | 5.0       |
 
 ## Example
 
 ```js
-import { onDigitalCrown, KEY_HOME } from '@zos/interaction'
+import { onDigitalCrown, offDigitalCrown, KEY_HOME } from '@zos/interaction'
 
-onDigitalCrown({
-  callback: (key, degree) => {
-    if (key === KEY_HOME) {
-      console.log(degree)
-    }
+Page({
+  onInit() {
+    onDigitalCrown({
+      callback: (key, degree) => {
+        if (key === KEY_HOME) {
+          console.log('crown delta:', degree)
+        }
+      },
+    })
+  },
+  onDestroy() {
+    offDigitalCrown()
   },
 })
 ```

@@ -6,16 +6,67 @@ sidebar_label: TextImageRow 图标和标题
 ## 类型
 
 ```ts
-(props: Props) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| 名称      | 说明                          | 必填 | 类型      | 默认值 |
-| --------- | ----------------------------- | ---- | --------- | ------ |
-| label     | TextImageRow 的主要文本       | 否   | `string`  | -      |
-| sublabel  | 标签下面的灰色文本            | 否   | `string`  | -      |
-| icon      | 图标的来源                    | 否   | `string`  | -      |
-| iconColor | 图标的颜色                    | 否   | `string`  | -      |
-| rounded   | 如果为 true，则图标是圆形的。 | 否   | `boolean` | -      |
-| iconRight | 如果为 true，则图标位于右侧。 | 否   | `boolean` | -      |
+| 名称      | 说明                            | 必填 | 类型      | 默认值 |
+| --------- | ------------------------------- | ---- | --------- | ------ |
+| label     | `TextImageRow` 的主要文本       | 否   | `string`  | -      |
+| sublabel  | 标签下面的灰色文本              | 否   | `string`  | -      |
+| icon      | 图标图片 URL 来源               | 否   | `string`  | -      |
+| iconColor | 图标区域的纯色背景色            | 否   | `string`  | -      |
+| rounded   | 如果为 `true`，则图标为圆形     | 否   | `boolean` | -      |
+| iconRight | 如果为 `true`，则图标位于右侧   | 否   | `boolean` | -      |
+
+:::info
+`TextImageRow` 未声明 `style` 属性。外层边框、间距与卡片背景请通过 `View({ style })` 包裹实现。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build() {
+    return View({ style: { padding: '12px 16px' } }, [
+      View(
+        {
+          style: {
+            backgroundColor: '#fff',
+            borderRadius: '10px',
+            padding: '10px 12px',
+            marginBottom: '10px',
+          },
+        },
+        [
+          TextImageRow({
+            label: '账号已连接',
+            sublabel: '每 30 分钟同步一次',
+            icon: 'https://docs.zepp.com/img/logo.png',
+            rounded: true,
+          }),
+        ],
+      ),
+      View(
+        {
+          style: {
+            backgroundColor: '#fff',
+            borderRadius: '10px',
+            padding: '10px 12px',
+          },
+        },
+        [
+          TextImageRow({
+            label: '主题强调色',
+            sublabel: '用于手表端组件高亮展示',
+            iconColor: '#D85E33',
+            rounded: true,
+            iconRight: true,
+          }),
+        ],
+      ),
+    ])
+  },
+})
+```

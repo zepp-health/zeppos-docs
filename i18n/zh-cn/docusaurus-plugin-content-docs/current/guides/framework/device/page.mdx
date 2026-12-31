@@ -13,6 +13,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 小程序中的每个页面都需要在 `app.json` 的 `targets` 对象中配置文件路径。
 :::
 
+:::tip 设计规范参考（Zepp OS 6.0）
+页面结构规范、页面类型与空状态设计请参考 [使用规范](../../../designs/structure/usage-specifications.md)、[页面类型](../../../designs/structure/page-types.md) 与 [空页面](../../../designs/template/empty-pages.md)。
+:::
+
 使用 [`getCurrentPage` 方法](../../../reference/device-app-api/newAPI/global/getCurrentPage.mdx) 获取 `page` 实例
 
 ```js title="page.js"

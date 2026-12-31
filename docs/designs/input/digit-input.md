@@ -1,51 +1,51 @@
 ---
-sidebar_label: Digit input
+sidebar_label: Numeric input
 ---
 
-# Digit input
+# Numeric input
 
-Digit input provides users with a visual way to enter digit-related information.
+Numeric input provides users with a visual way to enter number-related information.
 
 ## Design goals
 
-Provide users with a simple and effective form to enter digital information so that they can complete tasks with efficient input.  
+Provide a simple and effective way to input numeric information, helping users enter data efficiently and complete tasks.
 
-Provide clear visual feedback to guide user input during operations.
+Provide clear visual feedback during user actions to guide input.
 
 ## Types
 
 - Unlock control
-- Dial control
-- Calculator tool  
+- Dial pad control
+- Calculator tool
 
-![Design](/img/design/input_14.png)  
+![Numeric input](/img/design/v6/65e4598dd15e.webp)
 
-![Design](/img/design/input_15.png)
+![Numeric input](/img/design/v6/d56d2681c310.webp)
 
-## Rules for use
+## Usage guidelines
 
-The unlock control is enabled when it detects that the wearable device is off the wrist. The user taps to enter the digits, and the screen displays the digits for 500ms before it hides the digits.
+When wrist lock is enabled and the watch detects that it has been removed, the device enters a locked state. To unlock, the user taps number keys to enter the password; each character is briefly shown for 500 ms and then replaced by a mask.
 
-![Design](/img/design/input_16.png)
+![Numeric input](/img/design/v6/6ce160445b69.webp)
 
 ## Visual specifications
 
-- For the dial/unlock control, when the user taps a digit in the digit input area, the digit and its background color are enlarged by a ratio of 1.26, and they will return to the normal size when the tap ends.Background color value for a tapped digit: #FFFFFF 20% 
+- When you tap a dial pad or unlock number key, the character appears on a background and scales up to 1.26× its original size; on release, it returns to the default style. Pressed-state background color: #FFFFFF at 20%
 
-![Design](/img/design/input_17.png)
+![Numeric input](/img/design/v6/30a6eef27a57.webp)
 
-- In the circular button area of the calculator tool, when the user taps a digit/character, the digit/character and its background color are enlarged by a ratio of 1.26, and they will return to the normal size when the tap ends.
+- When you tap a calculator circular button, the button scales up to 1.26× its original size; on release, it returns to the default style.
 
-![Design](/img/design/input_18.png)
+![Numeric input](/img/design/v6/ccf2a9f8eafb.webp)
 
->The changes of the background color values for tapped digits/symbols/signs: 
->
->① digits: #333333 — #666666 
->
->② math symbols: #666666 — #999999 
->
->③ equals sign: #0986D4 — #3A9EDD       
- 
-- The calculator tool symbol button will light up after the user taps OK to inform the user of the current calculation method.  
+> Pressed-state background color changes as follows:
+> 
+> ① Number button in pressed state: color changes from #333333 to #666666
+> 
+> ② Symbol button in pressed state: color changes from #666666 to #999999
+> 
+> ③ Equals button in pressed state: color changes from #0986D4 to #3A9EDD
 
-![Design](/img/design/input_19.png)
+- On the calculator, after a symbol button is confirmed, the lit state tells the user which operation is currently in use.
+
+![Numeric input](/img/design/v6/7df424040ad6.webp)

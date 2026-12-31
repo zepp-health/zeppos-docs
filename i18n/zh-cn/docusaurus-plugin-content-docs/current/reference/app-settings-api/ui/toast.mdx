@@ -6,16 +6,48 @@ sidebar_label: Toast 提示
 ## 类型
 
 ```ts
-(props: Props, renderFuncArr?: RenderFunc | Array<RenderFunc>) => result: RenderFunc
+(props: Props) => RenderFunc
 ```
 
 ## Props: object
 
-| 名称       | 说明                       | 必填 | 类型       | 默认值   |
-| ---------- | -------------------------- | ---- | ---------- | -------- |
-| duration   | 弹窗提示持续时间           | 否   | number     | `2000`   |
-| horizontal | Toast 的水平位置           | 否   | `string`   | `center` |
-| message    | 要显示的消息               | 否   | `string`   | -        |
-| vertical   | Toast 的垂直位置           | 否   | `string`   | `top`    |
-| visible    | 如果为 true，则 Toast 可见 | 否   | `boolean`  | -        |
-| onClose    | 当组件请求关闭时触发回调   | 否   | `function` | -        |
+| 名称       | 说明                                         | 必填 | 类型       | 默认值   |
+| ---------- | -------------------------------------------- | ---- | ---------- | -------- |
+| duration   | 弹窗提示持续时间（毫秒）                     | 否   | `number`   | `2000`   |
+| horizontal | 水平位置（`'left'`、`'center'`、`'right'`）  | 否   | `string`   | `center` |
+| message    | 要显示的消息                                 | 否   | `string`   | -        |
+| vertical   | 垂直位置（`'top'`、`'bottom'`）              | 否   | `string`   | `top`    |
+| visible    | 如果为 `true`，则 Toast 可见                 | 否   | `boolean`  | -        |
+| onClose    | 当组件请求关闭时触发回调                     | 否   | `function` | -        |
+
+:::info
+`Toast` 不支持 `style` 属性。显示位置请通过 `vertical`（`'top'` \| `'bottom'`）与 `horizontal`（`'left'` \| `'center'` \| `'right'`）控制。
+:::
+
+## 示例
+
+```js
+AppSettingsPage({
+  build(props) {
+    const showSaved = props.settingsStorage.getItem('toastVisible') === 'true'
+    return Section({ title: '提示反馈' }, [
+      Button({
+        label: '保存配置',
+        onClick: () => {
+          props.settingsStorage.setItem('toastVisible', 'true')
+        },
+      }),
+      Toast({
+        message: '已保存',
+        visible: showSaved,
+        duration: 2000,
+        vertical: 'top',
+        horizontal: 'center',
+        onClose: () => {
+          props.settingsStorage.setItem('toastVisible', 'false')
+        },
+      }),
+    ])
+  },
+})
+```

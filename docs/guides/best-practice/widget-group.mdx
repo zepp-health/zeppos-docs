@@ -42,7 +42,7 @@ img_arrow_widget.setProperty(prop.VISIBLE, false)
 text_name_widget.setProperty(prop.VISIBLE, false)
 ```
 
-Need to set property `hmUI.prop.VISIBLE` once for each widget in this area, this code is not well maintained, use `GROUP` widget to transform the code.
+Setting `prop.VISIBLE` separately on every widget in this area is tedious and hard to maintain. Refactor it with a `GROUP` widget:
 
 ```js
 import { createWidget, widget, prop } from '@zos/ui'
@@ -138,4 +138,4 @@ group_widget.addEventListener(event.CLICK_DOWN, callback)
 
 ![holidays screenshot](/img/docs/guides/best-practice/widget-group4.jpg)
 
-Only need to register the event once and you can observe that the clickable area gets bigger!
+You only need to register the event once, and the clickable area is noticeably larger and easier to tap.

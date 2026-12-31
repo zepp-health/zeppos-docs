@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Pixel scaling calculation. The `designWidth` of each model in the `targets` object in the `app.json` is used as the base..
+Scales a pixel value proportionally based on the `designWidth` configured under `targets` in `app.json`. Do not wrap physical screen dimensions returned by `getDeviceInfo()` with `px()`. In API_LEVEL 4.0+ Flex layout (`layout` property), `px` units are also scaled by `designWidth`—use `unscaled(...)` or `tags: 'unscaled'` when unscaled physical pixels are required.
 
 ## Type
 
@@ -29,5 +29,6 @@ function px(value: PxValue): Result
 ```js
 import { px } from '@zos/utils'
 
-px(480)
+const width = px(480)
+console.log(width)
 ```

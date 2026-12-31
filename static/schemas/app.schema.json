@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.zepp.com/schemas/app.schema.json",
+  "title": "Zepp OS app.json",
+  "description": "Manifest schema for Zepp OS Mini Program and Watchface projects.",
+  "type": "object",
+  "required": [
+    "configVersion",
+    "app",
+    "runtime",
+    "permissions",
+    "targets",
+    "i18n",
+    "defaultLanguage"
+  ],
+  "properties": {
+    "configVersion": {
+      "type": "string",
+      "enum": [
+        "v2",
+        "v3"
+      ],
+      "description": "Manifest version (`v3` for Zepp OS 3.0+; `v2` for legacy 1.0/2.x)."
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "appId",
+        "appName",
+        "appType",
+        "version",
+        "vender",
+        "description"
+      ],
+      "properties": {
+        "appId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "appName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appType": {
+          "type": "string",
+          "enum": [
+            "app",
+            "watchface"
+          ]
+        },
+        "extType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "workout"
+          ],
+          "description": "Extension package classification (`\"workout\"` is required for Workout Extension packages)."
+        },
+        "version": {
+          "type": "object",
+          "required": [
+            "code",
+            "name"
+          ],
+          "properties": {
+            "code": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "vender": {
+          "type": "string"
+        },
+        "venderId": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "cover": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "apiVersion"
+      ],
+      "properties": {
+        "apiVersion": {
+          "type": "object",
+          "required": [
+            "minVersion"
+          ],
+          "properties": {
+            "minVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1
+            },
+            "compatible": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "type": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "Runtime loader type: 0 (JS source, default), 1 (C loader), 2 (JS bytecode), 3 (reserved)."
+        }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "module",
+          "platforms"
+        ],
+        "properties": {
+          "module": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "object",
+                "required": [
+                  "pages"
+                ],
+                "properties": {
+                  "pages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "app-side": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              },
+              "setting": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              },
+              "app-service": {
+                "type": "object",
+                "properties": {
+                  "services": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "secondary-widget": {
+                "type": "object",
+                "description": "SecondaryWidget card module. Device support is model-specific per device-list.mdx (newer models such as Balance 3, T-Rex 3, and Active 3 report NO); prefer app-widget (Negative Screen Shortcut Card) for broad reach.",
+                "properties": {
+                  "widgets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              },
+              "watchface": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "main": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "editable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "lockscreen": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "photoscreen": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "preview": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "data-widget": {
+                "type": "object",
+                "required": [
+                  "widgets"
+                ],
+                "properties": {
+                  "widgets": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "name",
+                        "icon",
+                        "runtime"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "icon": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "window": {
+                          "type": "object",
+                          "properties": {
+                            "isPinned": {
+                              "type": "integer",
+                              "enum": [
+                                0,
+                                1
+                              ]
+                            }
+                          }
+                        },
+                        "runtime": {
+                          "type": "object",
+                          "required": [
+                            "ability"
+                          ],
+                          "properties": {
+                            "ability": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "type",
+                                  "subType"
+                                ],
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "integer",
+                                    "enum": [
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "subType": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": 1
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "app-widget": {
+                "type": "object",
+                "description": "Active Negative Screen Shortcut Card (AppWidget) module across API_LEVEL 2.0–5.0+.",
+                "required": [
+                  "widgets"
+                ],
+                "properties": {
+                  "widgets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "icon",
+                        "name"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "icon": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "runtime": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "i18n": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "app-event": {
+                "type": "object",
+                "deprecated": true,
+                "description": "Deprecated 3.0 system event module; use app-service instead.",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              },
+              "shortcut": {
+                "type": "object",
+                "properties": {
+                  "scheme": {
+                    "type": "string"
+                  },
+                  "appLangType": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "appId": {
+                    "type": "integer"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "string"
+                  }
+                }
+              },
+              "watch-widget": {
+                "type": "object",
+                "properties": {
+                  "widgets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "platforms": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "deviceSource": {
+                  "type": "integer"
+                },
+                "st": {
+                  "type": "string",
+                  "enum": [
+                    "r",
+                    "s",
+                    "b"
+                  ]
+                },
+                "sr": {
+                  "type": "string",
+                  "pattern": "^w[0-9]+$"
+                }
+              }
+            }
+          },
+          "designWidth": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "defaultLanguage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "debug": {
+      "type": "boolean"
+    }
+  }
+}

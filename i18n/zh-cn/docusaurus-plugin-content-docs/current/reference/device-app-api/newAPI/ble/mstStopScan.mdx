@@ -21,7 +21,13 @@ function mstStopScan(): Result
 ## 代码示例
 
 ```js
-import { mstStopScan } from '@zos/ble'
+import { mstStartScan, mstStopScan } from '@zos/ble'
 
-mstStopScan()
+const started = mstStartScan((result) => {
+  console.log('device:', result.dev_name, 'rssi:', result.rssi)
+  mstStopScan()
+})
+if (!started) {
+  console.log('scan start failed')
+}
 ```

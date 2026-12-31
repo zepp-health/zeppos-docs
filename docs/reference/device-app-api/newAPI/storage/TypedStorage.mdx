@@ -3,9 +3,9 @@ title: TypedStorage
 sidebar_label: TypedStorage
 ---
 
-> Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
+> Start from API_LEVEL `5.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Typed key-value storage backed by system properties. Suitable for primitive values such as booleans, numbers and strings..
+Typed key-value storage backed by system properties. Suitable for primitive values such as booleans, numbers and strings.
 
 ## Constructor
 
@@ -57,6 +57,16 @@ Get a string value
 getString(key: string, defaultValue: string): string
 ```
 
+### getBytes
+
+> Start from API_LEVEL `5.0`
+
+Read binary data and return the default value when the key does not exist
+
+```ts
+getBytes(key: string, defaultValue: ArrayBuffer): ArrayBuffer
+```
+
 ### putBool
 
 Set a boolean value
@@ -95,6 +105,16 @@ Set a string value
 
 ```ts
 putString(key: string, value: string): number
+```
+
+### putBytes
+
+> Start from API_LEVEL `5.0`
+
+Save binary data
+
+```ts
+putBytes(key: string, val: ArrayBuffer): number
 ```
 
 ### has

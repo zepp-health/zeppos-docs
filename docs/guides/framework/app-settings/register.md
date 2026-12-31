@@ -5,15 +5,17 @@ sidebar_label: Register Settings App
 
 The settings application needs to be registered using the `AppSettingsPage` constructor and has only one `build` lifecycle.
 
-```js title="app.js"
+```js title="setting/index.js"
 AppSettingsPage({
   build(props) {
-    return RenderFunc
-  }
+    return View({ style: { padding: '12px 16px' } }, [
+      Text({ bold: true }, 'Hello Zepp OS'),
+    ])
+  },
 })
 ```
 
-`AppSettingsPage` constructor signature.
+`AppSettingsPage` constructor signature:
 
 ```ts
 interface Props {
@@ -21,67 +23,87 @@ interface Props {
 }
 
 interface Option {
+  state?: Record<string, any>
   build: (props: Props) => RenderFunc
+  [key: string]: any
 }
 
-interface AppSettingsPage {
-  (option: Option): void
-}
+declare function AppSettingsPage(option: Option): void
 ```
 
-The `build` lifecycle is executed immediately after the constructor call, the returned `RenderFunc` is the UI rendering function, the UI is drawn by `RenderFunc`, all the UI component functions return the value of `RenderFunc`, for more information about the UI components, please refer to [Introduction to the use of UI components](./ui-intro.md).
-
-Call the SettingsStorage API via `props.settingsStorage` for the purpose of data updates, view updates, and communication with companion services, see [SettingsStorage API](../../../reference/side-service-api/settings-storage.mdx).
+- `build(props)` runs immediately after registration and returns a `RenderFunc` **UI node** (not a callback function—return `View(...)` or `Section(...)` directly, never `() => View(...)`).
+- `AppSettingsPage` has **only** the `build(props)` lifecycle (no `onInit` / `onReady` / `onShow` / `onHide` / `onDestroy`).
+- `AppSettingsPage` and all 13 UI components are runtime globals—do not `import` them and do not write JSX. See [Introduction to the use of UI components](./ui-intro.md).
+- Access storage through `props.settingsStorage` (there is no global `settingsStorage` variable); see [SettingsStorage API](../../../reference/app-settings-api/settings-storage.mdx).
 
 :::info
-The Settings app is responsive, executing the `build` lifecycle function to re-render the view whenever the data in `SettingsStorage` changes.
+Mutating `this.state` alone does **not** re-render the UI. Writing, removing, or clearing keys in `props.settingsStorage` is the only mechanism that automatically re-runs `build(props)` and notifies the companion Side Service (`app-side`).
 :::
 
 ## Example
 
-It is recommended that developers refer to the following code structure to develop a Settings App.
+Organize a Settings App into five parts inside `setting/index.js`:
 
 ```js
+function parseJson(raw, fallback) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
 AppSettingsPage({
-  // 1. Define state
+  // 1. Define state (local cache populated from props.settingsStorage)
   state: {
-    testKey: null
+    config: null,
   },
   build(props) {
-    // 2. Get SettingsStorage
+    // 2. Read & normalize props.settingsStorage
     this.getStorage(props)
 
-    // 3. Logic
-    const toggleButtonMap = {
-      ['Hello Zepp OS']: 'Hello World',
-      ['Hello World']: 'Hello Zepp OS'
+    // 3. Helper to persist partial updates reactively
+    const update = (patch) => {
+      const next = { ...this.state.config, ...patch }
+      props.settingsStorage.setItem('appConfig', JSON.stringify(next))
     }
 
-    // 4. Return Render Function
-    return Button({
-      label: this.state.testKey,
-      style: {
-        fontSize: '12px',
-        borderRadius: '30px',
-        background: '#D85E33',
-        color: 'white'
-      },
-      onClick: () => {
-        // 5. Modify the data in settingsStorage in the callback function of the event
-        props.settingsStorage.setItem('testKey', toggleButtonMap[this.state.testKey])
-      }
-    })
+    // 4. Return a UI node directly (never wrap in () => ...)
+    return Section({ title: 'Preferences' }, [
+      Toggle({
+        label: 'Offline Demo Mode',
+        value: Boolean(this.state.config.offlineDemo),
+        onChange: (offlineDemo) => update({ offlineDemo }),
+      }),
+      Button({
+        label: this.state.config.greeting,
+        style: {
+          fontSize: '12px',
+          borderRadius: '30px',
+          background: '#D85E33',
+          color: 'white',
+        },
+        onClick: () => {
+          // 5. Mutate props.settingsStorage to trigger a reactive re-render
+          const nextGreeting =
+            this.state.config.greeting === 'Hello Zepp OS' ? 'Hello World' : 'Hello Zepp OS'
+          update({ greeting: nextGreeting })
+        },
+      }),
+    ])
   },
   getStorage(props) {
-    this.state.testKey = props.settingsStorage.getItem('testKey') || 'Hello World'
-  }
+    this.state.config = parseJson(props.settingsStorage.getItem('appConfig'), {
+      offlineDemo: false,
+      greeting: 'Hello World',
+    })
+  },
 })
 ```
 
-It is recommended that the code for the Settings App be organized in five sections
-
-1. Define `state`, which can be accessed from within the constructor via `this.state`
-2. Get the data in `SettingsStorage` at the beginning of the `build` lifecycle and store it in `state`
-3. Program logic
-4. Returns the Render function, which renders the UI
-5. Manipulate `SettingsStorage` in the registration event callback function to re-execute the `build` lifecycle function to trigger the UI update
+1. Define `state` to cache parsed values (accessible via `this.state`).
+2. Read and deserialize string values from `props.settingsStorage` at the start of `build(props)`.
+3. Implement event handlers and helper methods.
+4. Return the root UI node directly (`View(...)` or `Section(...)`).
+5. Update `props.settingsStorage` inside event callbacks to trigger a re-render.

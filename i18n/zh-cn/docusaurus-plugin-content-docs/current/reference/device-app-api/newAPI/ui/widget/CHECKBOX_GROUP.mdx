@@ -4,6 +4,8 @@ sidebar_label: CHECKBOX_GROUP 复选框
 ---
 
 > API_LEVEL `2.0` 开始支持，API 兼容性请参考 [API_LEVEL](../../../../../guides/framework/device/compatibility.md)。
+>
+> 设计规范参考（Zepp OS 6.0）：[选择与状态指示](../../../../../designs/operations/selection-and-status-indicators.md)。
 
 ![check_group_sample](/img/api/check_group_sample.jpg)
 
@@ -50,7 +52,7 @@ const stateButton = createWidget(widget.STATE_BUTTON, stateButtonParam)
 | 属性           | 说明                                    | 是否必须 | 类型     | API_LEVEL |
 | -------------- | --------------------------------------- | -------- | -------- | --------- |
 | x              | 控件 x 坐标，相对于 `radioGroup` 的坐标 | 是       | `number` | 2.0       |
-| y              | 控件 y 坐标, 相对于 `radioGroup` 的坐标 | 是       | `number` | 2.0       |
+| y              | 控件 y 坐标，相对于 `radioGroup` 的坐标 | 是       | `number` | 2.0       |
 | w              | 控件显示宽度                            | 是       | `number` | 2.0       |
 | h              | 控件显示高度                            | 是       | `number` | 2.0       |
 | select_color   | 选中的颜色                              | 否       | `number` | 4.0       |

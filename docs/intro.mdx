@@ -1,26 +1,67 @@
 ---
 title: Introduction to Zepp OS
 sidebar_label: Introduction to Zepp OS
+hide_title: true
+hide_table_of_contents: true
 ---
 
-![welcome image](/img/welcome.png)
+import IntroLanding from '@site/src/components/IntroLanding';
+import LlmDigest from '@site/src/components/LlmDigest';
 
-Zepp OS is a health management system designed for smart wearable devices, creating products and user experiences centered around "creating health value for users". At the same time, through a "lightweight" development framework on top of the operating system, it supports the development of watch faces and Mini Programs.
+<IntroLanding locale="en" />
 
-Here, following the documentation guide, you can quickly build Mini Programs and watch faces for devices running Zepp OS (such as Amazfit Active 2, Amazfit T-Rex 3, Amazfit Balance).
+<LlmDigest>
+
+Zepp OS is a health-focused operating system for smart wearables with a lightweight JavaScript development framework. Follow this documentation to build Mini Programs, Watch Faces, Workout Extensions, and Custom Keyboards for Zepp OS devices such as Amazfit Balance 3, Amazfit T-Rex 3, and Amazfit Active 2.
+
+- **1,000+** Mini Programs on Amazfit Balance 3 (as of end of 2026)
+- **5,000+** Watch faces in the Zepp App (as of end of 2026)
+- **61M+** Mini Program downloads (FY2025 Form 20-F)
 
 :::tip
-API_LEVEL 4.2 is now available! Click to learn more about [API_LEVEL 4.2 New Features](./guides/version-info/new-features-42.md)
+API_LEVEL 5.2 is now available! Click to learn more about [API_LEVEL 5.2 New Features](./guides/version-info/new-features-52.md).
 :::
 
-:::info
-For a quick start with Zepp OS Mini Programs, please refer to: [Quick Start](./guides/quick-start.mdx)
-:::
+## AI-Assisted Development
 
-:::info
-For more community support, please refer to [Developer Community](./guides/community.md)
-:::
+Install the official Zepp OS Agent Skills (`zeppos-mini-program`, `zeppos-workout-extension`, `zeppos-watchface-code`, and `zeppos-bridge`) from [zepp-health/zeppos-skills](https://github.com/zepp-health/zeppos-skills):
 
-:::info
-For information about devices running Zepp OS, please refer to [Device Basic Information](./reference/related-resources/device-list.mdx)
-:::
+```sh
+npx skills add zepp-health/zeppos-skills
+```
+
+This documentation also provides `llms.txt` indexes alongside structured schemas, device specs, and TypeScript declarations so coding agents (such as Claude Code and Codex) can retrieve accurate `@zos/*` APIs and device parameters without version mix-ups:
+
+- **[`/llms.txt`](pathname:///llms.txt)**: Site-wide index of clean Markdown files organized by track and module across `@zos/*` Device APIs, Side Service, Settings App, ZML, Watchfaces, Workout Extensions, Custom Keyboards, and store publishing guides.
+- **[`/llms-full.txt`](pathname:///llms-full.txt)**: Mini Program full-stack single-file bundle (`@zos/*` Device APIs, Side/Settings, ZML, Workout & Samples; Watchface docs are in separate slices).
+- **[`/schemas/app.schema.json`](pathname:///schemas/app.schema.json)**: Official JSON Schema for `app.json` validation and autocomplete.
+- **[`/devices.json`](pathname:///devices.json)**: Released device matrix (`deviceSource`, screen shape/resolution, `API_LEVEL`, and recommended `minVersion`).
+- **[`/typings/app-side.d.ts`](pathname:///typings/app-side.d.ts)** and **[`/typings/setting.d.ts`](pathname:///typings/setting.d.ts)**: Standalone TypeScript declarations for Side Service and Settings App runtimes.
+
+## What You Can Build
+
+- **Mini Programs (`API_LEVEL 3.0+`, `@zos/*`)**: Use watch sensors, UI widgets, and connectivity APIs (official samples include Osmo Action GPS remote, ToDoList, and Calories). See [Quick Start](./guides/quick-start.mdx), [Samples](./samples/index.md), and [app.json Configuration](./reference/app-json.mdx).
+- **Watch Faces**: Design visually with [Watchface Maker](./guides/tools/watchface/index.md) or write `WatchFace()` JavaScript code (official samples include Timer and Color World). See [Watchface Quick Start](./watchface/watchface-quick-start.mdx) and [Watchface Design Specifications](./designs/customization/watchface.md).
+- **Workout Extensions (`API_LEVEL 3.6+`, `data-widget`)**: Extend the native Workout app with custom live data views. See [Workout Extension Overview](./guides/workout-extension/intro.mdx) and [Quick Start](./guides/workout-extension/quick-start.mdx).
+- **Custom Keyboards (`API_LEVEL 4.2+`)**: Build custom input widgets integrated into the system keyboard menu (such as the official T9 Keyboard sample). See [Custom Keyboard Overview](./guides/keyboard/intro.mdx) and [Quick Start](./guides/keyboard/quick-start.mdx).
+
+## Bluetooth & Network Connectivity
+
+- **Bluetooth Accessories (`Bluetooth LE`)**: Use `@zos/ble` (BLE Central) to scan and connect directly to compatible heart-rate straps, environmental sensors, and action cameras. See [BLE Central Guide](./guides/framework/device/ble-central.md) and [`mstStartScan` Reference](./reference/device-app-api/newAPI/ble/mstStartScan.mdx).
+- **Network Services (`Side Service` & `@zeppos/zml`)**: Route HTTPS requests through the companion Side Service using `Fetch API`, and sync settings via Settings App. See [Architecture](./guides/architecture/arc.mdx), [Side Service Guide](./guides/framework/side-service/intro.md), and [Fetch API Reference](./reference/side-service-api/fetch.mdx).
+
+## Onboarding, Toolchain & Publishing
+
+- **Account & Onboarding**: Start with [Become a Zepp OS Developer](./guides/become-developer.md) to set up your unified Zepp account, enable Developer Mode in the Zepp App, and configure development and debugging tools (**Corporate Developer Certification is currently available in Mainland China only**; individual developers can register for free globally).
+- **Version Selection & Devices**: See [Version Overview](./intro/version.mdx), [Selecting the appropriate API version](./guides/version-info/version-choose.md), and [Device Basic Information](./reference/related-resources/device-list.mdx).
+- **Toolchain (Windows, macOS, Linux)**: [Zeus CLI](./guides/tools/cli/index.md), [Zepp OS Simulator](./guides/tools/simulator/index.md), [On-Device Preview](./guides/quick-start/preview.mdx), and the [Zepp Developer Console](https://console.zepp.com/).
+- **Distribution & Community**: [How to submit an App](./distribute/index.md), [How to submit a Watchface](./distribute/watchface.md), [Developer Community](./guides/community.md), [Design Specifications](./designs/index.md), and [FAQ](./guides/faq/index.md).
+
+## Zepp User Health & Fitness Data Access
+
+If your app or platform needs access to user health and fitness data stored in Zepp servers (activities & workouts, sleep, heart rate, HRV, and SpO₂—separate from on-watch real-time sensors), integrate through the **Zepp Open Platform** (`devopen.zepp.com`). Data is shared via REST APIs and Webhooks after OAuth 2.0 user authorization.
+
+- Onboarding steps: `1. Create developer account → 2. Enterprise verification → 3. Register app → 4. Request data permissions → 5. Get API credentials`
+- [Open Platform Access Guide](./distribute/open-platform.md) · [Zepp Open Platform Overview](https://devopen.zepp.com/docs/getting-started/introduction) · [Partner Onboarding](https://devopen.zepp.com/docs/getting-started/partner-onboarding) · [OAuth 2.0 Authorization](https://devopen.zepp.com/docs/authentication/oauth2-overview) · `open-api-support@zepp.com`
+
+</LlmDigest>

@@ -24,5 +24,9 @@ function getAppIdByName(name: string): Result
 import { getAppIdByName } from '@zos/router'
 
 const appId = getAppIdByName('calculator')
-console.log(appId)
+if (appId > 0) {
+  console.log('matched appId:', appId)
+} else {
+  console.log('app not found')
+}
 ```

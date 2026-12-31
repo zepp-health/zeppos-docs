@@ -27,7 +27,12 @@ function mstPair(connectId: ConnectId): Result
 ## 代码示例
 
 ```js
-import { mstPair } from '@zos/ble'
+import { mstGetConnIdByRemoteAddr, mstPair } from '@zos/ble'
 
-// ...
+const remoteAddr = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66]).buffer
+const connectId = mstGetConnIdByRemoteAddr(remoteAddr)
+if (typeof connectId === 'number') {
+  const started = mstPair(connectId)
+  console.log('pair started:', started)
+}
 ```

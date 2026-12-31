@@ -1,33 +1,39 @@
 ---
-title: Zepp OS Version Description
-sidebar_label: Zepp OS Version Description
+title: Version Overview
+sidebar_label: Version Overview
 ---
 
-## Document Version Description
+## Documentation Switcher vs. `API_LEVEL` vs. Zepp OS Version
 
-Zepp OS documentation version `v3+` includes content for `API_LEVEL` 3.0 and above. Click the version switch button in the upper left corner of the documentation platform to view the documentation for earlier versions of Zepp OS.
+Zepp OS documentation involves three distinct version concepts. Knowing how they relate avoids switching to the wrong docs or misconfiguring `app.json`:
 
-![version_change](/img/version_change.gif)
+| Concept | What It Controls | Current Scope |
+| --- | --- | --- |
+| **Docs Switcher (Top-Left)** | Switches between active documentation and legacy archives | **`Latest`** covers Mini Programs (`API_LEVEL 2.0 ~ 5.2+`, `@zos/*`, including the `2.0 / 2.1` portion), Watchfaces (all generations, `WatchFace()` + `hmUI`), Workout Extensions, Custom Keyboards, and **Zepp OS 6.0 Design Guidelines**. **`1.0`** documents the legacy `API_LEVEL 1.0` (`hm*`) Mini Program stack. **`v2 (Deprecated)`** means the standalone `v2` documentation platform version is deprecated and kept for historical links only. |
+| **Device `API_LEVEL`** | **Sole technical source of truth** for runtime APIs and `app.json` `minVersion` | `1.0`, `2.0 / 2.1`, `3.0`, `3.5`, `3.6`, `4.0`, `4.2`, `5.0`, `5.2` (higher `API_LEVEL` is backward-compatible with lower-version apps). |
+| **Zepp OS Version** | Commercial system version & Design Guidelines edition (not used for API gating) | Design Guidelines default to **Zepp OS 6.0** ([Zepp OS 5.0 archived here](../designs/v5/index.md)). |
 
 :::info
-`API_LEVEL` is the version number of Zepp OS's open capabilities, introduced since Zepp OS 2.0. It defines the range of system functions that applications can use, including system interfaces, UI Widgets, etc. The higher the `API_LEVEL` version number, the richer the available features.
+`API_LEVEL` is the version number of Zepp OS's open capabilities, introduced since Zepp OS 2.0. Each device has a corresponding `API_LEVEL`, and newer devices typically support higher `API_LEVEL` while staying backward-compatible with lower-version applications.
 
-Each device running Zepp OS has a corresponding `API_LEVEL` version, with newer devices typically supporting higher `API_LEVEL`. The system ensures that higher version `API_LEVEL` is fully compatible with lower version applications.
-
-For complete `API_LEVEL` and compatibility-related content, please refer to ['API_LEVEL (Compatibility)'](../guides/framework/device/compatibility.md).
-
-To check the `API_LEVEL` version of Zepp OS devices, please refer to [Zepp OS Device List](../reference/related-resources/device-list.mdx).
+- Full compatibility rules: [API_LEVEL Compatibility](../guides/framework/device/compatibility.md)
+- Check each watch model's `API_LEVEL`: [Zepp OS Device List](../reference/related-resources/device-list.mdx)
 :::
 
-:::tip
-If developers want to develop applications for devices running Zepp OS 1.0, please check the v1.0 version documentation.
+## Which Documentation Version Should I Use?
 
-For developing applications for devices running Zepp OS 2.x and above, directly check the latest version documentation.
-:::
+- **`Latest` (Recommended for almost everyone)**: Stay on **`Latest`** for all Mini Programs (**`API_LEVEL 2.0 ~ 5.2+`**, including `2.0 / 2.1` `@zos/*` APIs), **Watchfaces** (across all Zepp OS generations), Workout Extensions, Custom Keyboards, and **Zepp OS 6.0 Design Guidelines**.
+- **`1.0`**: Switch to **`1.0`** only when building Mini Programs specifically for `API_LEVEL 1.0` (`hm*` global APIs) devices such as Amazfit GTR 3, Amazfit GTR 3 Pro, Amazfit GTS 3, Amazfit Band 7, and Amazfit GTS 4 mini.
+- **`v2 (Deprecated)`**: The **standalone `v2` documentation platform version** is deprecated and no longer maintained—it is kept solely for historical links. Because **`Latest`** already includes the `API_LEVEL 2.0 / 2.1` portion, read **`Latest`** directly even when targeting `API_LEVEL 2.0 / 2.1` devices (such as Amazfit Bip 5, Amazfit T-Rex 2, and Amazfit GTR Mini).
+- Not sure which `API_LEVEL` to target? Read [Selecting the appropriate API version](../guides/version-info/version-choose.md).
 
 ## Version Information
 
-- [API_LEVEL 4.0 Features](../guides/version-info/new-features-40.md)
-- [Zepp OS 3.0 Features](../guides/version-info/new-features-30.md)
-- [Zepp OS 2.1 Features](../guides/version-info/new-features-21.md)
-- [Zepp OS 2.0 Features](../guides/version-info/new-features.md)
+- [Selecting the appropriate API version](../guides/version-info/version-choose.md)
+- [API_LEVEL 5.2 New Features](../guides/version-info/new-features-52.md)
+- [API_LEVEL 5.0 New Features](../guides/version-info/new-features-50.md)
+- [API_LEVEL 4.2 New Features](../guides/version-info/new-features-42.md)
+- [API_LEVEL 4.0 New Features](../guides/version-info/new-features-40.md)
+- [Zepp OS 3.5 New Features](../guides/version-info/new-features-35.md)
+- [Zepp OS 3.0 New Features](../guides/version-info/new-features-30.md)
+- [Migrating from 1.0 / 2.0 to v3+](../guides/version-info/migration-guide.md)

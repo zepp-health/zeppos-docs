@@ -5,7 +5,7 @@ sidebar_label: TransferFile
 
 > Start from API_LEVEL `3.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-File Transfer.
+Bidirectional file transfer between the Device App and the Mini Program Side Service (paired with global `transferFile` in `app-side`). When handling `'newfile'`, only read `filePath` after `readyState === 'transferred'`, and detach listeners with `off()` on terminal states and in `onDestroy`.
 
 ## Methods
 
@@ -19,47 +19,50 @@ getInbox(): Inbox
 
 #### Inbox
 
-| Property    | Type                                                                           | Description                                            | API_LEVEL |
-| ----------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ | --------- |
-| getNextFile | <code>() =&#62; FileObject&#124;undefined</code>                               | Return `FileObject` to receive the file object         | 3.0       |
-| on          | <code>(eventName: InboxEventName, callback: () =&#62; void) =&#62; void</code> | Listening event, event name reference `InboxEventName` | 3.0       |
+| Property    | Type                                                                                                    | Description                                                                      | API_LEVEL |
+| ----------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------- |
+| getNextFile | <code>() =&#62; FileObject&#124;undefined</code>                                                        | Return `FileObject` to receive the file object                                   | 3.0       |
+| cancel      | <code>(fileObject: FileObject) =&#62; boolean</code>                                                    | Cancel a receiving file transfer task                                            | 3.0       |
+| on          | <code>(eventName: InboxEventName, callback: (fileObject: FileObject) =&#62; void) =&#62; Inbox</code>   | Listen to inbox events (`'newfile'` or `'file'`), see `InboxEventName`           | 3.0       |
+| once        | <code>(eventName: InboxEventName, callback: (fileObject: FileObject) =&#62; void) =&#62; Inbox</code>   | Listen to an inbox event once and remove the listener automatically              | 3.0       |
+| off         | <code>(eventName?: InboxEventName, callback?: (fileObject: FileObject) =&#62; void) =&#62; Inbox</code> | Remove inbox event listener(s); removes all listeners when arguments are omitted | 3.0       |
 
 #### FileObject
 
-| Property   | Type                                                                                                | Description                                                                  | API_LEVEL |
-| ---------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------- |
-| sessionId  | <code>number</code>                                                                                 | Session identifier for transferring files                                    | 3.0       |
-| fileName   | <code>string</code>                                                                                 | File name                                                                    | 3.0       |
-| filePath   | <code>string</code>                                                                                 | File path                                                                    | 3.0       |
-| params     | <code>object</code>                                                                                 | User passed parameters                                                       | 3.0       |
-| fileSize   | <code>number</code>                                                                                 | File size                                                                    | 3.0       |
-| readyState | <code>ReceiveFileState</code>                                                                       | For the status value of the received file, see 'ReceiveFileState'            | 3.0       |
-| cancel     | <code>() =&#62; void</code>                                                                         | Cancel a file transfer task                                                  | 3.0       |
-| on         | <code>(eventName: FileEventName, callback: ChangeCallback&#124;ProgressCallback) =&#62; void</code> | Listen to the file transfer task event, event name reference `FileEventName` | 3.0       |
+| Property   | Type                                                                                                                                                       | Description                                                                                   | API_LEVEL |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------- |
+| sessionId  | <code>number</code>                                                                                                                                        | Session identifier for transferring files                                                     | 3.0       |
+| type       | <code>'sender'&#124;'receiver'&#124;'unknown'</code>                                                                                                       | Transfer task direction type                                                                  | 3.0       |
+| code       | <code>number</code>                                                                                                                                        | Status or error code                                                                          | 3.0       |
+| errMsg     | <code>string</code>                                                                                                                                        | Error message                                                                                 | 3.0       |
+| fileName   | <code>string</code>                                                                                                                                        | File name                                                                                     | 3.0       |
+| filePath   | <code>string</code>                                                                                                                                        | File path                                                                                     | 3.0       |
+| url        | <code>string</code>                                                                                                                                        | Internal file transfer descriptor URL                                                         | 3.0       |
+| params     | <code>Record&#60;string, unknown&#62;</code>                                                                                                               | User passed parameters                                                                        | 3.0       |
+| fileSize   | <code>number</code>                                                                                                                                        | File size                                                                                     | 3.0       |
+| readyState | <code>ReceiveFileState</code>                                                                                                                              | For the status value of the received file, see `ReceiveFileState`                             | 3.0       |
+| cancel     | <code>() =&#62; boolean</code>                                                                                                                             | Cancel a file transfer task                                                                   | 3.0       |
+| on         | <code>((eventName: 'change', callback: ChangeCallback) =&#62; FileObject) & ((eventName: 'progress', callback: ProgressCallback) =&#62; FileObject)</code> | Listen to the file transfer task event, event name reference `FileEventName`                  | 3.0       |
+| once       | <code>((eventName: 'change', callback: ChangeCallback) =&#62; FileObject) & ((eventName: 'progress', callback: ProgressCallback) =&#62; FileObject)</code> | Listen to a file transfer task event once                                                     | 3.0       |
+| off        | <code>(eventName?: FileEventName, callback?: ChangeCallback&#124;ProgressCallback) =&#62; FileObject</code>                                                | Remove file transfer task event listener(s); removes all listeners when arguments are omitted | 3.0       |
 
 #### InboxEventName
 
-| Value   | Type                | Description                                 | API_LEVEL |
-| ------- | ------------------- | ------------------------------------------- | --------- |
-| NEWFILE | <code>string</code> | The event that just received the file       | 3.0       |
-| FILE    | <code>string</code> | The event that completed receiving the file | 3.0       |
+| Type                               | Description                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| <code>'newfile'&#124;'file'</code> | Inbox event names: `newfile` when receiving starts, `file` when receiving completes |
 
 #### ReceiveFileState
 
-| Value        | Type                | Description  | API_LEVEL |
-| ------------ | ------------------- | ------------ | --------- |
-| pending      | <code>string</code> | Pending      | 3.0       |
-| transferring | <code>string</code> | Transferring | 3.0       |
-| transferred  | <code>string</code> | Transferred  | 3.0       |
-| error        | <code>string</code> | Error        | 3.0       |
-| canceled     | <code>string</code> | Canceled     | 3.0       |
+| Type                                                                                       | Description                      |
+| ------------------------------------------------------------------------------------------ | -------------------------------- |
+| <code>'pending'&#124;'transferring'&#124;'transferred'&#124;'error'&#124;'canceled'</code> | File transfer ready state values |
 
 #### FileEventName
 
-| Value    | Type                | Description                                                                                                         | API_LEVEL |
-| -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------- | --------- |
-| change   | <code>string</code> | The event name that occurs when `readyState` changes state, corresponding to the `ChangeCallback` callback function | 3.0       |
-| progress | <code>string</code> | The event name when the file transfer progress changes, corresponding to the `ProgressCallback` callback function   | 3.0       |
+| Type                                  | Description                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| <code>'change'&#124;'progress'</code> | File object event names: `change` for state changes, `progress` for transfer progress |
 
 #### ChangeCallback
 
@@ -71,15 +74,16 @@ getInbox(): Inbox
 
 | Property  | Type                             | Description                                       | API_LEVEL |
 | --------- | -------------------------------- | ------------------------------------------------- | --------- |
-| type      | <code>'readyStateChanged'</code> | Event type, value is ` readyStateChanged` string  | 3.0       |
+| type      | <code>'readyStateChanged'</code> | Event type, value is `readyStateChanged` string   | 3.0       |
+| target    | <code>FileObject</code>          | Target file transfer object                       | 3.0       |
 | data      | <code>ChangeEventData</code>     | Event data object, see `ChangeEventData` for type | 3.0       |
 | timestamp | <code>number</code>              | UTC timestamp of the event, in milliseconds       | 3.0       |
 
 #### ChangeEventData
 
-| Property   | Type                | Description               | API_LEVEL |
-| ---------- | ------------------- | ------------------------- | --------- |
-| readyState | <code>string</code> | File transfer task status | 3.0       |
+| Property   | Type                          | Description               | API_LEVEL |
+| ---------- | ----------------------------- | ------------------------- | --------- |
+| readyState | <code>ReceiveFileState</code> | File transfer task status | 3.0       |
 
 #### ProgressCallback
 
@@ -92,6 +96,7 @@ getInbox(): Inbox
 | Property  | Type                           | Description                                         | API_LEVEL |
 | --------- | ------------------------------ | --------------------------------------------------- | --------- |
 | type      | <code>'progress'</code>        | Event type, value is `progress` string              | 3.0       |
+| target    | <code>'transferFile'</code>    | Event target identifier, value is `transferFile`    | 3.0       |
 | data      | <code>ProgressEventData</code> | Event data object, see `ProgressEventData` for type | 3.0       |
 | timestamp | <code>number</code>            | UTC timestamp at the time of the event              | 3.0       |
 
@@ -112,62 +117,148 @@ getOutbox(): Outbox
 
 #### Outbox
 
-| Property    | Type                                                                        | Description                                                                                                                                                                                                       | API_LEVEL |
-| ----------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| enqueueFile | <code>(fileName: string, params?: object) =&#62; getInbox.FileObject</code> | Returns `FileObject`, `fileName` is the path to the file, and `params` is a customized file transfer object, retrieved from `FileObject` on the receiving end. The `getInbox.FileObject` type is referenced above | 3.0       |
+| Property    | Type                                                                                                              | Description                                                                                                                                                                                                       | API_LEVEL |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| enqueueFile | <code>( filePath: string, params?: Record&#60;string, unknown&#62;&#124;null, ) =&#62; getInbox.FileObject</code> | Returns `FileObject`, `filePath` is the path to the file, and `params` is a customized file transfer object, retrieved from `FileObject` on the receiving end. The `getInbox.FileObject` type is referenced above | 3.0       |
+| cancel      | <code>(fileObject: getInbox.FileObject) =&#62; boolean</code>                                                     | Cancel an outgoing file transfer task                                                                                                                                                                             | 3.0       |
 
 ## Example
 
 ```js
-// Receiving File
+// Receiving files in Page
 import TransferFile from '@zos/ble/TransferFile'
 
 const transferFile = new TransferFile()
 const inbox = transferFile.getInbox()
 
 Page({
+  state: {
+    destroyed: false,
+    activeTasks: [],
+    onNewFile: null,
+  },
   onInit() {
-    inbox.on('NEWFILE', function () {
-      const fileObject = inbox.getNextFile()
-      if (!fileObject) return
-      fileObject.on('progress', (event) => {
-        console.log('progress total size', event.data.fileSize)
-        console.log('progress total size', event.data.loadedSize)
-      })
+    this.state.destroyed = false
+    this.state.activeTasks = []
+    const onNewFile = () => {
+      this.attachNextFile()
+    }
+    this.state.onNewFile = onNewFile
+    inbox.on('newfile', onNewFile)
+    this.attachNextFile()
+  },
+  attachNextFile() {
+    let fileObject = inbox.getNextFile()
+    while (fileObject) {
+      this.trackFile(fileObject)
+      fileObject = inbox.getNextFile()
+    }
+  },
+  trackFile(fileObject) {
+    if (fileObject.readyState === 'transferred') {
+      console.log('received file:', fileObject.filePath)
+      return
+    }
 
-      fileObject.on('change', (event) => {
-        if (event.data.readyState === 'transferred') {
-          console.log('transfered file success')
-        } else if (event.data.readyState === 'error') {
-          console.log('transfer failed')
+    const cleanup = () => {
+      fileObject.off('progress', onProgress)
+      fileObject.off('change', onChange)
+      this.state.activeTasks = this.state.activeTasks.filter((item) => item.file !== fileObject)
+    }
+
+    const onProgress = (event) => {
+      if (this.state.destroyed) return
+      const total = event.data.fileSize || 0
+      const loaded = event.data.loadedSize || 0
+      const percent = total > 0 ? Math.floor((loaded / total) * 100) : 0
+      console.log('receive progress:', percent, '%', loaded, '/', total)
+    }
+
+    const onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('transferred file successfully:', fileObject.filePath)
         }
-      })
-    })
+      } else if (state === 'error' || state === 'canceled') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('receive ended with state:', state, fileObject.code, fileObject.errMsg)
+        }
+      }
+    }
+
+    this.state.activeTasks.push({ file: fileObject, cleanup })
+    fileObject.on('progress', onProgress)
+    fileObject.on('change', onChange)
+  },
+  onDestroy() {
+    this.state.destroyed = true
+    if (this.state.onNewFile) {
+      inbox.off('newfile', this.state.onNewFile)
+      this.state.onNewFile = null
+    }
+    this.state.activeTasks.forEach((task) => task.cleanup())
+    this.state.activeTasks = []
   },
 })
+```
 
-// Send File
+```js
+// Sending a file from Page
 import TransferFile from '@zos/ble/TransferFile'
 
 const transferFile = new TransferFile()
 const outbox = transferFile.getOutbox()
 
 Page({
+  state: {
+    destroyed: false,
+    cleanupSend: null,
+  },
   onInit() {
-    const fileObject = outbox.enqueueFile('assets://logo.png', { test: 1 })
+    this.state.destroyed = false
+    const fileObject = outbox.enqueueFile('data://note.txt', { source: 'device' })
 
-    fileObject.on('progress', (event) => {
-      console.log('progress total size', event.data.fileSize)
-      console.log('progress total size', event.data.loadedSize)
-    })
+    const cleanup = () => {
+      fileObject.off('progress', onProgress)
+      fileObject.off('change', onChange)
+      this.state.cleanupSend = null
+    }
 
-    fileObject.on('change', (event) => {
-      if (event.data.readyState === 'transferred') {
-        console.log('transfered file success')
-      } else if (event.data.readyState === 'error') {
-        console.log('transfer failed')
+    const onProgress = (event) => {
+      if (this.state.destroyed) return
+      const total = event.data.fileSize || 0
+      const loaded = event.data.loadedSize || 0
+      const percent = total > 0 ? Math.floor((loaded / total) * 100) : 0
+      console.log('send progress:', percent, '%', loaded, '/', total)
+    }
+
+    const onChange = (event) => {
+      const state = event.data.readyState
+      if (state === 'transferred') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('transferred file success')
+        }
+      } else if (state === 'error' || state === 'canceled') {
+        cleanup()
+        if (!this.state.destroyed) {
+          console.log('send ended with state:', state, fileObject.code, fileObject.errMsg)
+        }
       }
-    })
+    }
+
+    this.state.cleanupSend = cleanup
+    fileObject.on('progress', onProgress)
+    fileObject.on('change', onChange)
+  },
+  onDestroy() {
+    this.state.destroyed = true
+    if (this.state.cleanupSend) {
+      this.state.cleanupSend()
+    }
   },
 })
 ```

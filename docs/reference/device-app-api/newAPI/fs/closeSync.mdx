@@ -2,7 +2,7 @@
 
 > Start from API_LEVEL `2.0` . Please refer to [API_LEVEL](../../../../guides/framework/device/compatibility.md).
 
-Close the file handle synchronously.
+Close the file handle synchronously. Always pair `openSync` / `openAssetsSync` with `closeSync` inside `try/finally` to avoid leaking descriptors.
 
 ## Type
 
@@ -39,11 +39,14 @@ const fd = openSync({
   path: 'test.txt',
   flag: O_RDONLY,
 })
-const result = closeSync({
-  fd,
-})
-
-if (result === 0) {
-  console.log('file descriptor closed')
+if (fd >= 0) {
+  try {
+    console.log('opened fd:', fd)
+  } finally {
+    const result = closeSync({ fd })
+    if (result === 0) {
+      console.log('file descriptor closed')
+    }
+  }
 }
 ```

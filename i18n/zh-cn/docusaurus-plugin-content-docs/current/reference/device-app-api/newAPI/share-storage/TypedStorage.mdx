@@ -60,7 +60,7 @@ getString(key: string, defaultValue: string): string
 ## 代码示例
 
 ```js
-// ==================== Application A (data provider) ====================
+// Application A (data provider)
 import { ShareTypedStorage } from '@zos/storage'
 
 const sharedStorage = new ShareTypedStorage('watchface-data')
@@ -75,14 +75,17 @@ if (sharedStorage.has('legacy-theme')) {
 }
 // Clear all shared typed data when it is no longer needed.
 // sharedStorage.clear()
+```
 
-// ==================== Application B (data consumer) ====================
+```js
+// Application B (data consumer): use application A's appId
 import { TypedStorage } from '@zos/share-storage'
 
-const storage = new TypedStorage(100001, 'watchface-data') // 100001 is application A's appId
+const storage = new TypedStorage(100001, 'watchface-data')
 const enabled = storage.getBool('enabled', false)
 const steps = storage.getInt('steps', 0)
 const lastUpdatedAt = storage.getInt64('lastUpdatedAt', 0)
 const progress = storage.getDouble('progress', 0)
 const theme = storage.getString('theme', 'light')
+console.log(enabled, steps, lastUpdatedAt, progress, theme)
 ```
